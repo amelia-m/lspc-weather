@@ -242,6 +242,14 @@ export const METAR_STATION_OFFSET: DzOffset = offsetFromDz(
   SITE.metarStation.lon,
 );
 
+/** The deployed site's main address: where the Share page's link and its QR
+ *  code lead (src/config/share.ts), the one host page views are counted on
+ *  (src/config/pageCount.ts) and the site the live-site check loads. Written
+ *  here and not read from the page's own location: a local or preview build
+ *  must still print and encode the address a reader can open. Its path is
+ *  the build's default base (vite.config.ts; a test holds the two). */
+export const SITE_URL = 'https://amelia-m.github.io/lspc-weather/';
+
 /** Where this dashboard's source lives. The citations page sends a reviewer's
  *  answers here as a new issue, and the club-policy citation links here. */
 export const REPO_URL = 'https://github.com/amelia-m/lspc-weather';

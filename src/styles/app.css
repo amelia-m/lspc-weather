@@ -1904,6 +1904,44 @@ a.sim-term {
   margin: 8px 0;
 }
 
+/* The Share page (#share): the code, the address under it, two lines. */
+.share {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.share p {
+  margin: 0;
+  max-width: 34rem;
+}
+/* As wide as the card allows up to 410 px: 41 units a side (33 modules and
+   a quiet zone of 4 on each side), so 10 px a module on a wide screen, and
+   258 px in all on a 320 px page, the card's inner width. Its black and
+   white are set on the drawing itself (SharePage.tsx), not here from the
+   theme's colours: a code in the theme's colours is one a scanner may not
+   read. Chromium's forced-colours mode leaves them as drawn (emulated,
+   2026-11-30). */
+.share-qr {
+  display: block;
+  width: 100%;
+  max-width: 410px;
+  height: auto;
+  aspect-ratio: 1;
+}
+.share-url {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+/* The address's two pieces, host and path: each a box that moves to the
+   next line whole. A link's underline does not reach into such a box, so
+   each piece draws its own. */
+.share-url span {
+  display: inline-block;
+  text-decoration: underline;
+}
+
 /* Error boundary fallback */
 .crash {
   background: var(--panel);

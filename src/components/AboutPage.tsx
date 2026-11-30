@@ -2,6 +2,7 @@ import { SITE_PAGES } from './sitePages';
 import { PageLink } from './AppFooter';
 import { OpenMeteoCredit } from './OpenMeteoCredit';
 import { Panel } from './common/Panel';
+import { PageFoot } from './PageFoot';
 
 /**
  * About this site (`#about`, since 2026-11-25): what belongs to no one card
@@ -55,6 +56,8 @@ export function AboutPage(): JSX.Element {
           <a href="#citations">citations page</a> asks one to.
         </p>
       </Panel>
+
+      <PageFoot />
     </div>
   );
 }

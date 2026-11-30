@@ -29,6 +29,16 @@ export interface SitePage {
   external?: boolean;
 }
 
+/** The Share page (`#share`): the site's address as a QR code, to hold up
+ *  at the drop zone. Named apart from the list so the pages that render in
+ *  place of the dashboard can link it from their own footers (`PageFoot`);
+ *  the dashboard's footer and `#about` reach it through the list. */
+export const SHARE_PAGE: SitePage = {
+  label: 'Share this site',
+  href: '#share',
+  about: 'the site’s address as a QR code, to scan from another phone.',
+};
+
 export const SITE_PAGES: readonly SitePage[] = [
   { label: 'Citations to verify', href: '#citations', about: 'what this dashboard claims, and what nobody has checked yet.' },
   {
@@ -58,5 +68,6 @@ export const SITE_PAGES: readonly SitePage[] = [
     href: TALK_URL,
     about: 'a short talk on the project’s development with AI agents, with every claim traced to the repository.',
   },
+  SHARE_PAGE,
   { label: 'Source on GitHub', href: REPO_URL, about: 'the code, the citations’ readings, and the open questions.', external: true },
 ];

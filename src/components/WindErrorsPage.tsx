@@ -13,6 +13,7 @@ import {
 import type { SiteJsonState } from '../hooks/useSiteJson';
 import { Panel } from './common/Panel';
 import { OpenMeteoCredit } from './OpenMeteoCredit';
+import { PageFoot } from './PageFoot';
 
 /**
  * "How far the wind forecasts were from KPMV": histograms of forecast minus
@@ -284,9 +285,7 @@ export function WindErrorsPage({ data, state }: { data: WindErrorsData | null; s
       )}
       {data && <p className="muted small">Figures written {spanDay(data.generatedAt)}.</p>}
 
-      <footer className="app-foot">
-        <a href="#">← Back to the dashboard</a>
-      </footer>
+      <PageFoot />
     </div>
   );
 }

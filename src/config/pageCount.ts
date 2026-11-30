@@ -1,3 +1,5 @@
+import { SITE_URL } from './site';
+
 /**
  * Where the dashboard's page views are counted: the maintainer's
  * GoatCounter site `amelia-m`, the same one her personal site counts to,
@@ -22,4 +24,4 @@ export const PAGE_COUNT_ENDPOINT: string | null = 'https://amelia-m.goatcounter.
  *  public repository deployed to its own github.io, a preview and a dev
  *  server all have another host, and would otherwise count into the
  *  maintainer's account under the same paths. */
-export const PAGE_COUNT_HOST = 'amelia-m.github.io';
+export const PAGE_COUNT_HOST = new URL(SITE_URL).hostname;
