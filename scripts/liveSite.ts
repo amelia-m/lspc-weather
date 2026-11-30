@@ -213,6 +213,15 @@ async function observe(
       cardIds: [...document.querySelectorAll('[data-card]')].map((c) => c.getAttribute('data-card') ?? ''),
       canopyCards: ['Exit weight & wing loading', 'Canopy Risk Quotient'].filter((t) => text.includes(t)).length,
       advisoryList: document.querySelector('.advisory-panel') != null,
+      // The banner above the flags: whether it is the short line, and the
+      // buttons it offers.
+      banner: ((d) =>
+        d
+          ? {
+              short: d.classList.contains('disclaimer-short'),
+              buttons: [...d.querySelectorAll('button')].map((b) => (b.textContent ?? '').trim()),
+            }
+          : null)(document.querySelector('.disclaimer')),
       // The Share page's code as drawn: its box, how many runs of dark
       // modules its path holds (one subpath each), and where the address
       // under it leads.
@@ -240,6 +249,17 @@ async function observe(
       name: 'radar image drew',
       ok: !seen.radarFailed && !!seen.radar?.complete && (seen.radar?.natural ?? 0) > 0,
       detail: seen.radarFailed ? 'the card says the image is unavailable' : `naturalWidth ${seen.radar?.natural ?? 'no image'}`,
+    });
+  }
+  if (['Jumpers', 'Pilots', 'Canopy'].includes(page.name) || page.name.startsWith('Trial: ')) {
+    // A browser that has not tapped "Got it" (this one never has) is shown
+    // the note in full, with the button that shortens it (since 2026-11-30;
+    // src/domain/disclaimerSeen.ts). The short line on a first visit is the
+    // fault: a reader who never saw the note.
+    o.checks.push({
+      name: 'the note above the flags is in full on a first visit',
+      ok: seen.banner != null && !seen.banner.short && seen.banner.buttons.join() === 'Got it',
+      detail: seen.banner ? `${seen.banner.short ? 'the short line' : 'in full'}; buttons: ${seen.banner.buttons.join(', ') || 'none'}` : 'no note',
     });
   }
   if (page.name === 'Jumpers' || page.name === 'Pilots') {
