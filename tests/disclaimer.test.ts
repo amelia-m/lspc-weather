@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { DashboardDisclaimer } from '../src/components/DashboardDisclaimer';
+import { DashboardDisclaimer, DisclaimerFull, DisclaimerLine } from '../src/components/DashboardDisclaimer';
+import { DISCLAIMER_WORDING } from '../src/domain/disclaimerSeen';
 import { METAR_STATION_OFFSET, SITE } from '../src/config/site';
 import { withoutGlossaryLinks } from './support/glossaryLinks';
 
@@ -35,5 +36,57 @@ describe('the dashboard banner', () => {
     const station = `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass} of the drop zone, not from the field`;
     expect(shown).toContain(station);
     expect(more).not.toContain('Observations are from');
+  });
+});
+
+/* The maintainer, 2026-11-30: in full until the reader taps "Got it", then
+ * one line. Which of the two shows is src/domain/disclaimerSeen.ts (its own
+ * tests); these are the two forms. */
+describe('the banner in full and as one line', () => {
+  const station = `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass} of the drop zone, not from the field`;
+  const noop = (): void => {};
+  const line = renderToStaticMarkup(createElement(DisclaimerLine, { onReadFull: noop }));
+
+  it('shows a reader with nothing stored the note in full, with the button that shortens it', () => {
+    // Node has no localStorage, which is the browser that refuses storage.
+    const first = renderToStaticMarkup(createElement(DashboardDisclaimer));
+    expect(first).toContain('verify each against its source');
+    expect(first).toContain('<details class="disclaimer-more">');
+    expect(first).toMatch(/<button type="button" class="disclaimer-button">Got it<\/button>/);
+    expect(first).not.toContain('Read in full');
+  });
+
+  it('keeps on the one line who has not endorsed it, that it does not decide, and where the observations are taken', () => {
+    expect(line).toContain('In development: not endorsed by USPA or LSPC.');
+    expect(line).toContain('It does not decide whether it is safe to jump.');
+    expect(line).toContain(station);
+  });
+
+  it('puts nothing of the one line in a fold, and offers the full note from it', () => {
+    expect(line).not.toContain('<details');
+    expect(line).toMatch(/<button type="button" class="disclaimer-link">Read in full<\/button>/);
+    expect(line).not.toContain('Got it');
+  });
+
+  it('draws the full note with no button where there is nothing to tap for', () => {
+    expect(renderToStaticMarkup(createElement(DisclaimerFull))).not.toContain('<button');
+  });
+
+  it('holds the words in view to the date a tap is recorded against: reword them and the date has to move', async () => {
+    // Node's own module, reached as tests/profileSelector.test.ts reaches
+    // the file system: the app's TypeScript settings carry no Node types.
+    const { createHash } = (await import(/* @vite-ignore */ 'node:' + 'crypto')) as {
+      createHash: (algorithm: string) => { update: (text: string) => { digest: (encoding: string) => string } };
+    };
+    // A tap on "Got it" is a tap on these words. When they change, move
+    // DISCLAIMER_WORDING to the day of the change (every reader then sees
+    // the note in full again) and put the new fingerprint here beside it.
+    const [inView] = renderToStaticMarkup(createElement(DisclaimerFull)).split('<details');
+    const words = inView!.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const sha = createHash('sha256').update(words).digest('hex');
+    expect({ wording: DISCLAIMER_WORDING, sha }).toEqual({
+      wording: '2026-11-30',
+      sha: '0066ada321557797efb9920061181b2152483a7545cb5e7419cfa0e60bfd45af',
+    });
   });
 });

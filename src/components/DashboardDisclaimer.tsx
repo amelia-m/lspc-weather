@@ -1,19 +1,40 @@
+import { useEffect, useRef, useState, type Ref } from 'react';
 import { METAR_STATION_OFFSET, SITE } from '../config/site';
 import { SIM_LAST_READ } from '../config/readingLog';
+import { safeLocalGet, safeLocalSet } from '../api/safeStorage';
+import { disclaimerAck, disclaimerIsShort } from '../domain/disclaimerSeen';
 import { SimTerm } from './common/SimTerm';
 
+const SEEN_KEY = 'lspc:disclaimerSeen';
+
+/** Where the observations are taken: a limit on every reading on the page,
+ *  so the full note and the short line both carry it (the maintainer,
+ *  2026-11-24: in plain view, not in a fold). */
+function stationSentence(): string {
+  return `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass} of the drop zone, not from the field`;
+}
+
 /**
- * The banner above the advisories on both tabs.
+ * The banner in full.
  *
  * What stays in view is what every reader needs before acting on anything
  * below it: nobody has endorsed this, it decides nothing, its cited limits
  * are readings rather than a professional's sign-off, and who does decide.
  * The provenance behind that (when the citations were read, that the club
- * tiers come from a photo, where the observation is taken) is in a section
- * closed by default. It is detail for a reader checking a value,
- * and printed in full it pushed the advisories down a phone screen.
+ * tiers come from a photo) is in a section closed by default. It is detail
+ * for a reader checking a value, and printed in full it pushed the
+ * advisories down a phone screen.
+ *
+ * `onGotIt` draws the button that shortens it; without one (a browser that
+ * cannot be asked, a test) the note is simply in full.
  */
-export function DashboardDisclaimer(): JSX.Element {
+export function DisclaimerFull({
+  onGotIt,
+  buttonRef,
+}: {
+  onGotIt?: () => void;
+  buttonRef?: Ref<HTMLButtonElement>;
+}): JSX.Element {
   return (
     <div className="disclaimer">
       <p>
@@ -29,11 +50,7 @@ export function DashboardDisclaimer(): JSX.Element {
       {/* Out of the fold below (the maintainer, 2026-11-24): where the
           observations are taken is a limit on every reading on the page,
           not background on the sources. */}
-      <p>
-        Observations are from {SITE.metarStation.id}, about {Math.round(METAR_STATION_OFFSET.distanceMi)} mi{' '}
-        {METAR_STATION_OFFSET.compass} of the drop zone, not from the field; forecasts and winds are gridded
-        to the drop zone.
-      </p>
+      <p>{stationSentence()}; forecasts and winds are gridded to the drop zone.</p>
       <details className="disclaimer-more">
         <summary>About the sources</summary>
         <p>
@@ -43,6 +60,85 @@ export function DashboardDisclaimer(): JSX.Element {
           says, what a reading could not settle, and when each source was last read.
         </p>
       </details>
+      {onGotIt && (
+        <p className="disclaimer-act">
+          <button type="button" className="disclaimer-button" ref={buttonRef} onClick={onGotIt}>
+            Got it
+          </button>{' '}
+          shortens this note to one line in this browser.
+        </p>
+      )}
     </div>
+  );
+}
+
+/**
+ * The banner after "Got it": one sentence-length line (four lines of a
+ * phone against the full note's dozen), in the full note's own type and
+ * colours. It keeps the three things the page cannot be read without: the
+ * club and USPA have not endorsed it, it does not decide, and the
+ * observations are not from the field. The rest (no licensed professional's
+ * approval either, that the limits are readings to verify, who to confirm
+ * with, the sources) is a tap away, and comes back unasked when the words
+ * change or the period runs out (src/domain/disclaimerSeen.ts).
+ */
+export function DisclaimerLine({
+  onReadFull,
+  buttonRef,
+}: {
+  onReadFull: () => void;
+  buttonRef?: Ref<HTMLButtonElement>;
+}): JSX.Element {
+  return (
+    <div className="disclaimer disclaimer-short">
+      <p>
+        <strong>In development: not endorsed by USPA or LSPC.</strong> It does not decide whether it is safe
+        to jump. {stationSentence()}.{' '}
+        <button type="button" className="disclaimer-link" ref={buttonRef} onClick={onReadFull}>
+          Read in full
+        </button>
+      </p>
+    </div>
+  );
+}
+
+/**
+ * The banner above the advisories on every tab, in both layouts: in full
+ * until the reader taps "Got it", then one line (the maintainer,
+ * 2026-11-30). The tap is kept in this browser; when it stops holding is
+ * src/domain/disclaimerSeen.ts. Storage that cannot be read is no tap, so a
+ * private window sees the note in full on every load.
+ */
+export function DashboardDisclaimer(): JSX.Element {
+  const [short, setShort] = useState(() => disclaimerIsShort(safeLocalGet(SEEN_KEY), Date.now()));
+  // After a tap the tapped button is gone; put the keyboard on the one that
+  // took its place, or a keyboard reader is dropped at the top of the page.
+  // Not on first render: the page should not open with focus in the banner.
+  const tapped = useRef(false);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (tapped.current) button.current?.focus();
+  }, [short]);
+
+  if (short) {
+    return (
+      <DisclaimerLine
+        buttonRef={button}
+        onReadFull={() => {
+          tapped.current = true;
+          setShort(false);
+        }}
+      />
+    );
+  }
+  return (
+    <DisclaimerFull
+      buttonRef={button}
+      onGotIt={() => {
+        tapped.current = true;
+        safeLocalSet(SEEN_KEY, disclaimerAck(Date.now()));
+        setShort(true);
+      }}
+    />
   );
 }

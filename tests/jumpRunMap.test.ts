@@ -175,7 +175,7 @@ describe('the jump run over the aerial image', () => {
     expect(html).toContain(`class="jumprun-scale" style="width:${(feetToPixels(1000, SITE.gpsPin.lat, 14) * IMAGE_SCALE).toFixed(1)}px"`);
     // The GPS point is the maintainer's belief, and the key says so and when.
     expect(html).toContain(
-      'Cross: the drop zone’s GPS point, as the maintainer believes it (2026-11-24; not confirmed against a pilot’s GPS). Ring: the landing area.',
+      'Blue cross: the drop zone’s GPS point, as the maintainer believes it (2026-11-24; not confirmed against a pilot’s GPS). Orange ring: the landing area.',
     );
     expect(html).toContain('The bearing only: where the run lies and exits start is the spotter’s and the pilot’s.');
     expect(html).toContain('>USDA, USGS The National Map: Orthoimagery</a>');
