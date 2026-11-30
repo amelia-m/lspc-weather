@@ -53,6 +53,7 @@ import { SunPanel } from './components/SunPanel';
 import { WingLoadingPanel } from './components/WingLoadingPanel';
 import { CanopyRiskPanel } from './components/CanopyRiskPanel';
 import { AboutPage } from './components/AboutPage';
+import { SharePage } from './components/SharePage';
 import { SectionBar } from './components/SectionBar';
 import { TrialLayout } from './components/TrialLayout';
 import { CardAnchor } from './components/common/cardAnchor';
@@ -103,9 +104,9 @@ function toWindProfileId(raw: string | null): WindProfileId {
 
 /** Which page or dashboard tab is showing. A hash rather than a router: the
  *  app is a single page served from a GitHub Pages subpath, and `#citations`,
- *  `#parity`, `#wind-errors`, `#winds-method`, `#about`, `#pilots` or `#canopy` needs no server rewrite, no dependency, and
+ *  `#parity`, `#wind-errors`, `#winds-method`, `#about`, `#share`, `#pilots` or `#canopy` needs no server rewrite, no dependency, and
  *  survives a reload and a shared link. No hash is the Jumpers tab. */
-type Route = 'citations' | 'parity' | 'wind-errors' | 'winds-method' | 'about' | 'pilots' | 'canopy';
+type Route = 'citations' | 'parity' | 'wind-errors' | 'winds-method' | 'about' | 'share' | 'pilots' | 'canopy';
 
 /** The address's `#` part, kept current. */
 function useHash(): string {
@@ -124,6 +125,7 @@ function routeOf(hash: string): Route | null {
   if (hash === '#wind-errors') return 'wind-errors';
   if (hash === '#winds-method') return 'winds-method';
   if (hash === '#about') return 'about';
+  if (hash === '#share') return 'share';
   if (hash === VIEW_HASH.pilots) return 'pilots';
   if (hash === VIEW_HASH.canopy) return 'canopy';
   return null;
@@ -297,6 +299,7 @@ export default function App(): JSX.Element {
   if (route === 'wind-errors') return <WindErrorsRoute />;
   if (route === 'winds-method') return <WindsMethodPage />;
   if (route === 'about') return <AboutPage />;
+  if (route === 'share') return <SharePage />;
 
   const cards: Record<CardId, JSX.Element> = {
     metar: <MetarPanel current={snapshot.current} unit={unit} onUnitChange={setUnit} {...temp} />,

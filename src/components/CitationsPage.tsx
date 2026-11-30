@@ -22,6 +22,7 @@ import {
 import { clearAnswers, loadAnswers, saveAnswers } from '../api/citationAnswers';
 import { Panel } from './common/Panel';
 import { SourceLink } from './common/SourceLink';
+import { PageFoot } from './PageFoot';
 
 /**
  * The verification checklist, as a page a jumper or instructor can actually
@@ -302,9 +303,7 @@ export function CitationsPage(): JSX.Element {
         })}
       </ul>
 
-      <footer className="app-foot">
-        <a href="#">← Back to the dashboard</a>
-      </footer>
+      <PageFoot />
     </div>
   );
 }

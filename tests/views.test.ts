@@ -98,7 +98,8 @@ describe('the Pilots tab and the jumper wind limits', () => {
   const all = evaluateAdvisories(snapshot, resolveThresholds('waiver:0-5'), now, 'kt');
 
   it('offers the profile and Settings on the Jumpers tab only, and fires Pilots flags on published figures', async () => {
-    // The wiring lives in App.tsx, which no test renders (it fetches). Read it.
+    // The wiring lives in App.tsx. Only tests/sharePage.test.ts renders it,
+    // statically for the #share route; the dashboard's wiring is read here.
     const fs = (await import(/* @vite-ignore */ 'node:' + 'fs')) as { readFileSync: (p: string, e: string) => string };
     const app = fs.readFileSync(decodeURIComponent(new URL('../src/App.tsx', import.meta.url).pathname), 'utf8');
     expect(VIEW_USES_PROFILE).toEqual({ jumpers: true, pilots: false, canopy: false });

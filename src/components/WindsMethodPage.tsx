@@ -2,6 +2,7 @@ import { REPO_URL, SITE } from '../config/site';
 import { DATA_SOURCES } from '../config/sources';
 import { Panel } from './common/Panel';
 import { SimTerm } from './common/SimTerm';
+import { PageFoot } from './PageFoot';
 
 /**
  * The Winds aloft card's method, on a page of its own (`#winds-method`,
@@ -102,9 +103,7 @@ export function WindsMethodPage(): JSX.Element {
         </p>
       </Panel>
 
-      <footer className="app-foot">
-        <a href="#">← Back to the dashboard</a>
-      </footer>
+      <PageFoot />
     </div>
   );
 }
