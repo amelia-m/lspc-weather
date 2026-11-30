@@ -187,8 +187,9 @@ export function JumpRunMap({
             </g>
             {/* The landing area, where it lies from the GPS point. */}
             <circle className="jumprun-dz" r="7" cx={landing.x.toFixed(1)} cy={landing.y.toFixed(1)} />
-            {/* The GPS point, at the centre: a cross, so the two marks differ
-                by shape and not by colour. */}
+            {/* The GPS point, at the centre: a cross, in blue beside the
+                ring's orange (the maintainer, 2026-11-30), so the two marks
+                differ by shape and by colour, and both from the white run. */}
             <path className="jumprun-pin-casing" d="M-8,0H8M0,-8V8" />
             <path className="jumprun-pin" d="M-8,0H8M0,-8V8" />
           </svg>
@@ -214,8 +215,8 @@ export function JumpRunMap({
       {/* A key, not a paragraph (the maintainer, 2026-11-25: the card was
           "super wordy"). North and the bar's length are on the image. */}
       <figcaption className="muted small">
-        Cross: the drop zone&rsquo;s GPS point, as the maintainer believes it (2026-11-24; not confirmed against a
-        pilot&rsquo;s GPS). Ring: the landing area.{tenths > 0 ? ` Diamond: ${offsetPoint}.` : ''} Ticks:{' '}
+        Blue cross: the drop zone&rsquo;s GPS point, as the maintainer believes it (2026-11-24; not confirmed against a
+        pilot&rsquo;s GPS). Orange ring: the landing area.{tenths > 0 ? ` Diamond: ${offsetPoint}.` : ''} Ticks:{' '}
         {tenthTicks ? 'every 0.1 nautical mile' : 'every 0.5 nautical mile at this zoom'} from the{' '}
         {tenths > 0 ? 'diamond' : 'cross'}. The bearing{tenths > 0 ? ' and offset' : ''} only: where the run lies
         and exits start is the spotter&rsquo;s and the pilot&rsquo;s. Image:{' '}
