@@ -22,6 +22,7 @@ import { Panel } from './common/Panel';
 import { OpenMeteoCredit } from './OpenMeteoCredit';
 import { ParityContext } from './ParityContext';
 import { ParityTimeline } from './ParityTimeline';
+import { PageFoot } from './PageFoot';
 
 /**
  * "How different from other sources": what the live comparison logs add up
@@ -119,9 +120,7 @@ export function ParityPage({
         </>
       )}
 
-      <footer className="app-foot">
-        <a href="#">← Back to the dashboard</a>
-      </footer>
+      <PageFoot />
     </div>
   );
 }

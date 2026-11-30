@@ -1,6 +1,6 @@
 /**
  * Load the deployed site in a browser and say whether a reader would meet a
- * fault: every page (Jumpers, Pilots, Canopy, two pages of the trial layout at beta/, #citations, #parity, #wind-errors, #winds-method, #about, the
+ * fault: every page (Jumpers, Pilots, Canopy, two pages of the trial layout at beta/, #citations, #parity, #wind-errors, #winds-method, #about, #share, the
  * ceiling-error page and, since 2026-11-11, the talk) at 1280, 390 and 320 px,
  * live data. What counts as a fault is src/domain/liveSite.ts; this file
  * drives the browser and prints.
@@ -38,11 +38,13 @@ import { judgeLoad, pagePasses, type LoadObservation, type LoadVerdict, type Sou
 import { TAF_RELAY_SET } from '../src/config/tafRelay';
 import { collectOverflowing, measureHourNavs } from './liveSiteDom';
 import { ALLOWED_ORIGINS as RELAY_ORIGINS } from '../relay/src/station';
-import { SITE } from '../src/config/site';
+import { SITE, SITE_URL } from '../src/config/site';
+import { SHARE_QR_ROWS } from '../src/config/shareQrRows';
+import { qrDarkRuns } from '../src/domain/qrPath';
 
 // `||`, not `??`: the workflow sets both from a matrix expression that is
 // the empty string on the live leg.
-const BASE = process.env.LIVE_SITE_URL || 'https://amelia-m.github.io/lspc-weather/';
+const BASE = process.env.LIVE_SITE_URL || SITE_URL;
 const CLOCK = process.env.LIVE_CLOCK ? new Date(process.env.LIVE_CLOCK) : null;
 if (CLOCK && Number.isNaN(CLOCK.getTime())) {
   console.error(`LIVE_CLOCK is not an ISO instant: ${process.env.LIVE_CLOCK}`);
@@ -62,11 +64,16 @@ const PAGES: { name: string; path: string }[] = [
   { name: 'Wind errors', path: '#wind-errors' },
   { name: 'Winds method', path: '#winds-method' },
   { name: 'About', path: '#about' },
+  { name: 'Share', path: '#share' },
   { name: 'Ceiling errors', path: 'ceiling-errors/index.html' },
   // The talk, a reveal.js deck in one file (public/talk/, scripts/renderTalk.sh).
   { name: 'Talk', path: 'talk/index.html' },
 ];
 const WIDTHS = [1280, 390, 320];
+// The least the Share page's QR code may measure, a side, quiet zone
+// included: the maintainer's figure for a phone (2026-11-30). At 320 px the
+// card leaves it 258.
+const SHARE_QR_MIN_PX = 240;
 // How long a card may stay pending before the check counts it. The app
 // polls the observation every 2 minutes; the first fetch of every source
 // has come back within 20 seconds in every load from the sandbox.
@@ -176,6 +183,8 @@ async function observe(
       flags: (li.getAttribute('data-flags') ?? '').split(' ').filter(Boolean),
     }));
     const radar = document.querySelector<HTMLImageElement>('img.radar-img');
+    const qr = document.querySelector('svg.share-qr');
+    const qrBox = qr?.getBoundingClientRect();
     return {
       scrollWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
@@ -204,6 +213,18 @@ async function observe(
       cardIds: [...document.querySelectorAll('[data-card]')].map((c) => c.getAttribute('data-card') ?? ''),
       canopyCards: ['Exit weight & wing loading', 'Canopy Risk Quotient'].filter((t) => text.includes(t)).length,
       advisoryList: document.querySelector('.advisory-panel') != null,
+      // The Share page's code as drawn: its box, how many runs of dark
+      // modules its path holds (one subpath each), and where the address
+      // under it leads.
+      share: qrBox
+        ? {
+            width: Math.round(qrBox.width),
+            height: Math.round(qrBox.height),
+            right: Math.round(qrBox.right),
+            runs: (qr?.querySelector('path')?.getAttribute('d') ?? '').split('M').length - 1,
+            href: document.querySelector('.share-url a')?.getAttribute('href') ?? null,
+          }
+        : null,
     };
   });
   if (seen.hourNavs) o.hourNavs = await p.evaluate(measureHourNavs);
@@ -262,6 +283,27 @@ async function observe(
       ok: seen.canopyCards === 2 && seen.rows.length === 0 && !seen.advisoryList,
       detail: `${seen.canopyCards} of 2 cards, ${seen.rows.length} Data health rows, advisory list ${seen.advisoryList ? 'shown' : 'absent'}`,
     });
+  }
+  if (page.name === 'Share') {
+    // The code drew whole (every run of dark modules the committed rows
+    // hold), square, at a size a phone can scan, inside the page; and the
+    // address under it is the deployed site's even on a build served
+    // somewhere else, as the fixture leg's is.
+    const runs = qrDarkRuns(SHARE_QR_ROWS).length;
+    const s = seen.share;
+    o.checks.push({
+      name: 'the QR code drew',
+      ok:
+        s != null &&
+        s.runs === runs &&
+        s.width >= SHARE_QR_MIN_PX &&
+        Math.abs(s.width - s.height) <= 1 &&
+        s.right <= seen.viewportWidth,
+      detail: s
+        ? `${s.runs} of ${runs} runs of modules, ${s.width} x ${s.height} px (at least ${SHARE_QR_MIN_PX}), right edge at ${s.right} of ${seen.viewportWidth} px`
+        : 'no code on the page',
+    });
+    o.checks.push({ name: 'the address under the code is the deployed site', ok: s?.href === SITE_URL, detail: s?.href ?? 'no link' });
   }
   if (page.name === 'Parity') o.checks.push({ name: 'parity summary loaded', ok: seen.paritySummary === 'ok', detail: seen.paritySummary });
   if (page.name === 'Wind errors') {
