@@ -54,8 +54,10 @@ import { WingLoadingPanel } from './components/WingLoadingPanel';
 import { CanopyRiskPanel } from './components/CanopyRiskPanel';
 import { AboutPage } from './components/AboutPage';
 import { SectionBar } from './components/SectionBar';
+import { TrialLayout } from './components/TrialLayout';
 import { CardAnchor } from './components/common/cardAnchor';
 import { VIEW_SECTIONS } from './config/sections';
+import { isBetaPath, trialPageOf } from './domain/trialNav';
 import { DashboardDisclaimer } from './components/DashboardDisclaimer';
 import { ProfileSelector } from './components/ProfileSelector';
 import { AppFooter } from './components/AppFooter';
@@ -103,13 +105,20 @@ function toWindProfileId(raw: string | null): WindProfileId {
  *  app is a single page served from a GitHub Pages subpath, and `#citations`,
  *  `#parity`, `#wind-errors`, `#winds-method`, `#about`, `#pilots` or `#canopy` needs no server rewrite, no dependency, and
  *  survives a reload and a shared link. No hash is the Jumpers tab. */
-function useRoute(): 'citations' | 'parity' | 'wind-errors' | 'winds-method' | 'about' | 'pilots' | 'canopy' | null {
+type Route = 'citations' | 'parity' | 'wind-errors' | 'winds-method' | 'about' | 'pilots' | 'canopy';
+
+/** The address's `#` part, kept current. */
+function useHash(): string {
   const [hash, setHash] = useState(() => window.location.hash);
   useEffect(() => {
     const onHashChange = (): void => setHash(window.location.hash);
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+  return hash;
+}
+
+function routeOf(hash: string): Route | null {
   if (hash === '#citations') return 'citations';
   if (hash === '#parity') return 'parity';
   if (hash === '#wind-errors') return 'wind-errors';
@@ -135,7 +144,8 @@ function WindErrorsRoute(): JSX.Element {
 }
 
 export default function App(): JSX.Element {
-  const route = useRoute();
+  const hash = useHash();
+  const route = routeOf(hash);
   // One GoatCounter view per page shown, the `#` pages included
   // (docs/page-counts.md). Counted only on the deployed site, never under
   // automation; the cleanup drops a count still waiting on a background tab.
@@ -367,8 +377,7 @@ export default function App(): JSX.Element {
     nearbyMetars: <NearbyMetarsPanel />,
   };
 
-  return (
-    <div className={showBar ? 'app has-section-bar' : 'app'}>
+  const header = (
       <header className="app-head">
         <div>
           <h1>LSPC Weather</h1>
@@ -404,6 +413,64 @@ export default function App(): JSX.Element {
           {VIEW_SHOWS_WEATHER[view] && <UnitToggle unit={unit} onChange={setUnit} />}
         </div>
       </header>
+  );
+  const flags = {
+    advisories: advisoriesFor(view, advisories),
+    profile: profileLabel(profile),
+    /* Not "is the wind high": whether there is a limit to flag it
+       against: a published one, or the reader's own on Licensed. With
+       neither the Jumpers list cannot carry the sustained wind at any
+       speed and says so: in its empty state, or, beside an own gust
+       ceiling (ownLimits), in either state. The Pilots list carries no
+       jumper wind flag on any profile and says that instead (forPilots).
+       The same test gates the wind flag and the card's band. */
+    hasWindLimit: hasWindLimit(advisoryThresholds),
+    editedLimits: editedLimits(advisoryThresholds).map((k) => EDITABLE_LIMITS[k].label),
+    ownLimits: ownLimits(advisoryThresholds).map((k) => EDITABLE_LIMITS[k].ownLabel),
+    forPilots: !VIEW_USES_PROFILE[view],
+    report: snapshot.current ? { station: snapshot.current.station, observedAt: snapshot.current.observedAt } : null,
+  };
+  const dataHealth = (
+    <DataFreshness
+      status={status}
+      provenance={provenance}
+      lastUpdated={lastUpdated}
+      onRefresh={refresh}
+      openMeteoUsage={usage}
+      reportAt={snapshot.current?.observedAt ?? null}
+    />
+  );
+  const settings = (
+    <SettingsPanel
+      thresholds={thresholds}
+      base={base}
+      label={profileLabel(profile)}
+      modified={modified}
+      onChange={setThreshold}
+      onReset={resetProfile}
+    />
+  );
+
+  // The trial layout (option C): the same cards on five short pages, served
+  // from beta/ (vite.config.ts). The path is read once: it does not change
+  // while the page is open.
+  if (isBetaPath(window.location.pathname)) {
+    return (
+      <TrialLayout
+        page={trialPageOf(hash)}
+        header={header}
+        flags={VIEW_SHOWS_WEATHER[view] ? flags : null}
+        cards={cards}
+        settings={VIEW_USES_PROFILE[view] ? settings : null}
+        dataHealth={dataHealth}
+        base={import.meta.env.BASE_URL}
+      />
+    );
+  }
+
+  return (
+    <div className={showBar ? 'app has-section-bar' : 'app'}>
+      {header}
 
       {/* Links, not buttons: each tab is an address (#pilots, or none for
           Jumpers), so the browser's back button, a reload and a shared link
@@ -423,24 +490,7 @@ export default function App(): JSX.Element {
 
       <DashboardDisclaimer />
 
-      {VIEW_SHOWS_WEATHER[view] && (
-        <AdvisoryPanel
-          advisories={advisoriesFor(view, advisories)}
-          profile={profileLabel(profile)}
-          /* Not "is the wind high": whether there is a limit to flag it
-             against: a published one, or the reader's own on Licensed. With
-             neither the Jumpers list cannot carry the sustained wind at any
-             speed and says so: in its empty state, or, beside an own gust
-             ceiling (ownLimits), in either state. The Pilots list carries no
-             jumper wind flag on any profile and says that instead (forPilots).
-             The same test gates the wind flag and the card's band. */
-          hasWindLimit={hasWindLimit(advisoryThresholds)}
-          editedLimits={editedLimits(advisoryThresholds).map((k) => EDITABLE_LIMITS[k].label)}
-          ownLimits={ownLimits(advisoryThresholds).map((k) => EDITABLE_LIMITS[k].ownLabel)}
-          forPilots={!VIEW_USES_PROFILE[view]}
-          report={snapshot.current ? { station: snapshot.current.station, observedAt: snapshot.current.observedAt } : null}
-        />
-      )}
+      {VIEW_SHOWS_WEATHER[view] && <AdvisoryPanel {...flags} />}
 
       {/* The cards each tab shows, in its order: src/config/views.ts. Order
           matters most on mobile, where the grid is a single linear column; at
@@ -455,27 +505,9 @@ export default function App(): JSX.Element {
         ))}
       </MasonryGrid>
 
-      {VIEW_SHOWS_WEATHER[view] && (
-        <DataFreshness
-          status={status}
-          provenance={provenance}
-          lastUpdated={lastUpdated}
-          onRefresh={refresh}
-          openMeteoUsage={usage}
-          reportAt={snapshot.current?.observedAt ?? null}
-        />
-      )}
+      {VIEW_SHOWS_WEATHER[view] && dataHealth}
 
-      {VIEW_USES_PROFILE[view] && (
-        <SettingsPanel
-          thresholds={thresholds}
-          base={base}
-          label={profileLabel(profile)}
-          modified={modified}
-          onChange={setThreshold}
-          onReset={resetProfile}
-        />
-      )}
+      {VIEW_USES_PROFILE[view] && settings}
 
       <AppFooter />
       {showBar && <SectionBar sections={VIEW_SECTIONS[view]} />}
