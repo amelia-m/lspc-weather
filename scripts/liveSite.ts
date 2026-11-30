@@ -1,6 +1,6 @@
 /**
  * Load the deployed site in a browser and say whether a reader would meet a
- * fault: every page (Jumpers, Pilots, Canopy, #citations, #parity, #wind-errors, #winds-method, #about, the
+ * fault: every page (Jumpers, Pilots, Canopy, two pages of the trial layout at beta/, #citations, #parity, #wind-errors, #winds-method, #about, the
  * ceiling-error page and, since 2026-11-11, the talk) at 1280, 390 and 320 px,
  * live data. What counts as a fault is src/domain/liveSite.ts; this file
  * drives the browser and prints.
@@ -52,6 +52,11 @@ const PAGES: { name: string; path: string }[] = [
   { name: 'Jumpers', path: '' },
   { name: 'Pilots', path: '#pilots' },
   { name: 'Canopy', path: '#canopy' },
+  // The trial layout (option C, src/domain/trialNav.ts): the build's copy of
+  // the page at beta/, which Pages serves only if the file is there. Its
+  // first page, and the one whose two cards share an hour.
+  { name: 'Trial: Now', path: 'beta/' },
+  { name: 'Trial: Aloft', path: 'beta/#aloft' },
   { name: 'Citations', path: '#citations' },
   { name: 'Parity', path: '#parity' },
   { name: 'Wind errors', path: '#wind-errors' },
@@ -192,6 +197,11 @@ async function observe(
       slides: document.querySelectorAll('.reveal .slides section').length,
       hourNavs: document.querySelector('.fc-nav') != null,
       sectionBar: [...document.querySelectorAll('nav.section-bar button')].map((b) => (b.textContent ?? '').trim()),
+      placeBar: [...document.querySelectorAll('nav.place-bar a')].map((a) => (a.textContent ?? '').trim() + (a.getAttribute('aria-current') ? '*' : '')),
+      flagBar: ((d) => (d ? { open: d.open, text: (d.querySelector('summary')?.textContent ?? '').trim() } : null))(
+        document.querySelector<HTMLDetailsElement>('details.flag-bar'),
+      ),
+      cardIds: [...document.querySelectorAll('[data-card]')].map((c) => c.getAttribute('data-card') ?? ''),
       canopyCards: ['Exit weight & wing loading', 'Canopy Risk Quotient'].filter((t) => text.includes(t)).length,
       advisoryList: document.querySelector('.advisory-panel') != null,
     };
@@ -222,6 +232,27 @@ async function observe(
   } else if (page.name !== 'Talk' && page.name !== 'Ceiling errors') {
     // And on no page without sections: Canopy and the pages behind the dashboard.
     o.checks.push({ name: 'no section bar on a page without sections', ok: seen.sectionBar.length === 0, detail: seen.sectionBar.join(', ') || undefined });
+  }
+  if (page.name.startsWith('Trial: ')) {
+    // The trial: its five places with this page marked, the flags as a bar
+    // (open on Now, closed elsewhere, and never an empty summary: closed it
+    // has to name what is flagged), and the page's own cards.
+    const here = page.name.slice('Trial: '.length);
+    o.checks.push({
+      name: 'the trial drew its five places with this one marked',
+      ok: seen.placeBar.length === 5 && seen.placeBar.includes(`${here}*`),
+      detail: seen.placeBar.join(', ') || 'no bar',
+    });
+    o.checks.push({
+      name: 'the trial drew its flag bar',
+      ok: seen.flagBar != null && seen.flagBar.text.length > 0 && seen.flagBar.open === (here === 'Now'),
+      detail: seen.flagBar ? `${seen.flagBar.open ? 'open' : 'closed'}: ${seen.flagBar.text.slice(0, 60)}` : 'no flag bar',
+    });
+    const want = here === 'Now' ? 'surfaceWind' : 'windsAloft';
+    o.checks.push({ name: 'the trial page drew its cards', ok: seen.cardIds[0] === want, detail: seen.cardIds.join(', ') || 'no cards' });
+  } else if (page.name !== 'Talk' && page.name !== 'Ceiling errors') {
+    // The standard layout carries none of the trial's pieces.
+    o.checks.push({ name: 'no trial bar on a standard page', ok: seen.placeBar.length === 0 && seen.flagBar == null, detail: seen.placeBar.join(', ') || undefined });
   }
   if (page.name === 'Canopy') {
     // The tab about the wing: both its cards, and none of the weather's

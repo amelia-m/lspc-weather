@@ -104,12 +104,20 @@ describe('the Pilots tab and the jumper wind limits', () => {
     expect(VIEW_USES_PROFILE).toEqual({ jumpers: true, pilots: false, canopy: false });
     expect(app).toMatch(/const advisoryThresholds = VIEW_USES_PROFILE\[view\] \? thresholds : base;/);
     expect(app).toMatch(/useWeatherData\(advisoryThresholds, unit\)/);
-    expect(app).toMatch(/advisories=\{advisoriesFor\(view, advisories\)\}/);
-    expect(app).toMatch(/forPilots=\{!VIEW_USES_PROFILE\[view\]\}/);
+    // The flag list's props are built once (`flags`) and handed to both
+    // layouts, the standard page and the trial at beta/.
+    expect(app).toMatch(/advisories: advisoriesFor\(view, advisories\),/);
+    expect(app).toMatch(/forPilots: !VIEW_USES_PROFILE\[view\],/);
+    expect(app).toMatch(/\{VIEW_SHOWS_WEATHER\[view\] && <AdvisoryPanel \{\.\.\.flags\} \/>\}/);
+    expect(app).toMatch(/flags=\{VIEW_SHOWS_WEATHER\[view\] \? flags : null\}/);
     const selector = app.match(/\{VIEW_USES_PROFILE\[view\] && \(\s*(<ProfileSelector\b[^>]*\/>)\s*\)\}/)?.[1] ?? '';
     expect(selector).toContain('onChange={chooseProfile}');
     expect(selector).toContain('onLicenseChange={chooseLicense}');
-    expect(app).toMatch(/\{VIEW_USES_PROFILE\[view\] && \(\s*<SettingsPanel/);
+    // Settings likewise: one element, offered by each layout only where
+    // the tab uses the profile.
+    expect(app).toMatch(/const settings = \(\s*<SettingsPanel/);
+    expect(app).toMatch(/\{VIEW_USES_PROFILE\[view\] && settings\}/);
+    expect(app).toMatch(/settings=\{VIEW_USES_PROFILE\[view\] \? settings : null\}/);
   });
 
   /* A license stored from an earlier Licensed visit must not reach the drift

@@ -7,7 +7,7 @@ import type { CardId, View } from './views';
  * a guess, and more than five do not fit a phone's width at a size a thumb
  * can hit. The Canopy tab is two cards and has no bar.
  */
-export type SectionIcon = 'wind' | 'aloft' | 'sky' | 'outlook' | 'radar' | 'now' | 'chart' | 'taf';
+export type SectionIcon = 'wind' | 'aloft' | 'sky' | 'outlook' | 'radar' | 'now' | 'chart' | 'taf' | 'more';
 
 export interface ViewSection {
   id: string;
