@@ -3,7 +3,8 @@
 Transcribed from the policy posted at the Lincoln Sport Parachute Club
 (photo: [`lspc-waivered-wind-limits.jpg`](./lspc-waivered-wind-limits.jpg); the
 dashboard links a crop of it to the framed sign, `public/lspc-waiver-sign.jpg`,
-under the waiver tier buttons).
+beside the source of a waiver tier's limit on the Surface wind card and on
+its citations page).
 
 > **All winds are measured in MPH and all gusts measured in the last 30 minutes.**
 

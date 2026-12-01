@@ -47,12 +47,25 @@ export function AboutPage(): JSX.Element {
         </ul>
       </Panel>
 
+      {/* The trial layout (option C, src/domain/trialNav.ts) is linked from
+          here and nowhere else on the standard pages (the maintainer,
+          2026-11-30: "y for now" to the About page only): a reader who goes
+          looking finds it, and a first-timer on the dashboard is not sent
+          into a layout still being settled. */}
+      <Panel title="A layout on trial">
+        <p className="muted small">
+          The same cards on five short pages, with a bar at the foot and the flags as one bar that opens:{' '}
+          <a href={`${import.meta.env.BASE_URL}beta/`}>the trial layout</a>. It may change or go; this layout
+          is the site.
+        </p>
+      </Panel>
+
       <Panel title="Who makes it, and how">
         <p className="muted small">
           Nearly all of this site was written by AI coding agents (Anthropic&rsquo;s Claude Code) at the
           maintainer&rsquo;s direction. She sets what it should do, decides what ships, and supplies the facts
           about the drop zone, which the cards date and attribute to her. The cited rules were read at their
-          sources by the agents; no instructor or other licensed professional has reviewed them, and the{' '}
+          sources by the agents; no instructor or S&amp;TA has reviewed them, and the{' '}
           <a href="#citations">citations page</a> asks one to.
         </p>
       </Panel>

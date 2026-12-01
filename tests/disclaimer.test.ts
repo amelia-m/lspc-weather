@@ -14,11 +14,14 @@ describe('the dashboard banner', () => {
   const [shown, more] = html.split('<details');
 
   it('keeps who has not endorsed it, that it decides nothing, that its limits are readings and not a sign-off, and who decides outside the closed section', () => {
-    expect(shown).toContain('not endorsed or approved by USPA, LSPC, or any licensed professional');
+    expect(shown).toContain('not endorsed or approved by USPA, LSPC, or any instructor or S&amp;TA.');
+    // Not "licensed professional" (the maintainer, 2026-11-30): a licensed
+    // skydiver is not who the note means.
+    expect(html).not.toMatch(/licensed professional/i);
     expect(shown).toContain('it does not decide whether it is safe to jump');
     // A reading is not a sign-off, and CLAUDE.md says the difference is not a
     // detail to smooth over: it stays in view.
-    expect(shown).toContain('not a licensed professional’s sign-off: verify each against its source');
+    expect(shown).toContain('not an instructor’s or S&amp;TA’s sign-off: verify each against its source');
     expect(shown).toContain('href="#citations"');
     expect(withoutGlossaryLinks(shown)).toContain('the S&amp;TA, and the pilot in command');
   });
@@ -85,8 +88,8 @@ describe('the banner in full and as one line', () => {
     const words = inView!.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     const sha = createHash('sha256').update(words).digest('hex');
     expect({ wording: DISCLAIMER_WORDING, sha }).toEqual({
-      wording: '2026-11-30',
-      sha: '0066ada321557797efb9920061181b2152483a7545cb5e7419cfa0e60bfd45af',
+      wording: '2026-12-01',
+      sha: '8249db9e3f02d8866d835d16093de1fba2ce93138550b93cfc51c848ce5163b4',
     });
   });
 });
