@@ -60,15 +60,17 @@ Her words: the template's setup "should offer user a list of the closest with in
 
 - Which they are (the maintainer, 2026-11-30, on a Google Maps aerial she sent: "likely the three green rectangles", then "for now, assume those are correct"). Read off USGS's aerial image (zoom 16, the deepest it serves here; 17 and 18 answered 404; the service's own credit says "refreshed June, 2024") with `scripts/dzImageryTiles.mjs` and `scripts/dzImageryCrop.mjs`, the centres measured on an enlarged crop, good to about 13 ft (2 pixels):
 
-  | Area (my label, not the DZ's name) | Centre | Size, E-W by N-S |
+  | Area (named by where it lies, at her word of 2026-11-30: "for now name them based on location"; not the DZ's names) | Centre | Size, E-W by N-S |
   |---|---|---|
-  | north, beside the buildings | 32.80612, -111.58155 | about 420 by 290 ft |
-  | south | 32.80328, -111.58002 | about 280 by 500 ft |
-  | east, south of the wind tunnel | 32.80505, -111.57661 | about 220 by 360 ft |
+  | Northwest, beside the buildings | 32.80612, -111.58155 | about 420 by 290 ft |
+  | South | 32.80328, -111.58002 | about 280 by 500 ft |
+  | East, south of the wind tunnel | 32.80505, -111.57661 | about 220 by 360 ft |
 
   ![The three rectangles marked on USGS's aerial image](img/sdaz-landing-areas-2026-11-30.jpg)
 
-  Image: USDA, USGS The National Map: Orthoimagery. Candidates for her to confirm: that these are the landing areas is her assumption for now, their names and who each is for are unread, and the point the earlier lookups used (32.8070, -111.5866, from memory) is about 0.3 mi west of the north area, in the same NWS grid cell (not re-run; the station distances move by a few tenths of a mile).
+  Each is named from the middle of the three: the first lies about 800 ft to the northwest of it, the second 600 ft south, the third 850 ft east.
+
+  Image: USDA, USGS The National Map: Orthoimagery. Candidates for her to confirm: that these are the landing areas is her assumption for now, their names and who each is for are unread, and the point the earlier lookups used (32.8070, -111.5866, from memory) is about 0.3 mi west of the Northwest area, in the same NWS grid cell (not re-run; the station distances move by a few tenths of a mile).
 - The Bent Prop Saloon's winter hours, pasted by her from <https://www.skydiveaz.com/bent-prop-saloon/> (2026-11-30): restaurant every day 7am to 9pm; bar Sunday to Thursday 11am to midnight, Friday and Saturday 11am to 2am, each of which "may close a little earlier if not busy". Her word on what it is for, the same day: "we either want a tab with this info or a link to it", with the saloon page's "Order Online" QR code and the menu, <https://www.skydiveaz.com/BentProp%20Main%20Menu%20PROOF.pdf>. The code in the image she sent decodes to `https://bit.ly/4fR5YOA?r=qr` (read with jsQR; not opened, so where it leads is unread, and neither the menu nor the saloon page was opened from here). My answer, not chosen: links, not a copy. A list of the DZ's own pages in the config (label, address, a line on what it is), drawn as a short "At the DZ" list on the trial layout's More page and `#about`; no hours, menu or QR artwork copied, since "winter hours" go stale, the menu's file name says PROOF, the artwork is theirs, an on-screen QR cannot be scanned by the phone showing it, and an unofficial page carrying a business's menu reads as official. For the template: every DZ has such links (manifest, facilities, events), so the list is generic.
 
 Hosts the sandbox could not reach in this work, each hers to add in the environment's settings if she wants them read: `www.skydiveaz.com`, `maps.app.goo.gl` (and whatever Google Maps address it leads to), `epqs.nationalmap.gov`. One proposal to add the last was rejected by the environments service, so none was repeated.
