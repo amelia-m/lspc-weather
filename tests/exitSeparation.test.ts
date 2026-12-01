@@ -12,7 +12,7 @@ import {
 } from '../src/domain/exitSeparation';
 import { ExitSeparation } from '../src/components/ExitSeparation';
 import { DriftPanel } from '../src/components/DriftPanel';
-import { EXIT_SEPARATION_FT, JUMP_RUN_AIRSPEED_KT } from '../src/config/thresholds';
+import { CITATIONS, EXIT_SEPARATION_FT, JUMP_RUN_AIRSPEED_KT, USPA_SEPARATION_SECONDS } from '../src/config/thresholds';
 import { CHECKLIST } from '../src/config/citationsChecklist';
 import type { WindsAloftLevel } from '../src/domain/types';
 
@@ -219,9 +219,32 @@ describe('the Drift card’s exit separation', () => {
 
   it('ties its distances to the SIM, says what it leaves out, and links the section', () => {
     const html = section({ initialIndicatedKt: 80 });
-    expect(html).toContain('The distances are SIM 4-7 C’s, which gives none for larger groups; seconds are rounded up.');
+    expect(html).toContain(
+      'The distances are SIM 4-7 C’s, which gives none for larger groups; seconds are rounded up, so they can read a second longer than USPA’s own table of them (Category F, in 5 kt steps).',
+    );
     expect(html).toContain('Separation at exit only: drift after it is not worked out.');
     expect(html).toContain('href="https://www.uspa.org/sim/4-7#7C"');
+    // USPA's table of the same distances as seconds, cited beside the section
+    // (the maintainer, 2026-11-30).
+    expect(html).toContain(`href="${CITATIONS.uspaCategoryF.url}"`);
+    expect(html).toContain('>USPA Skydive School, Category F</a>');
+  });
+
+  it('holds what the note says of USPA’s table: never shorter than it, and a second longer at most', () => {
+    // The table as read (USPA_SEPARATION_SECONDS) against the card's own
+    // arithmetic at each of its ground speeds. If the card stopped rounding
+    // up, or a row were mistyped by more than rounding, this is where it shows.
+    const diffs: number[] = [];
+    for (const row of USPA_SEPARATION_SECONDS) {
+      for (const [ft, uspa] of [[EXIT_SEPARATION_FT[0].ft, row.solo], [EXIT_SEPARATION_FT[1].ft, row.groups]] as const) {
+        diffs.push(secondsToCover(ft, row.groundSpeedKt)! - uspa);
+      }
+    }
+    expect(diffs).toHaveLength(28);
+    expect(Math.min(...diffs)).toBe(0);
+    expect(Math.max(...diffs)).toBe(1);
+    // As counted when the table was read: the same in 22 cells, a second longer in 6.
+    expect(diffs.filter((d) => d === 1)).toHaveLength(6);
   });
 
   it('is on the Drift card, under the spot, at the card’s exit altitude', () => {

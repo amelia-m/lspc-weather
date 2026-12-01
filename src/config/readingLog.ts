@@ -328,6 +328,14 @@ export const READING_LOG: SourceReading[] = [
   },
   {
     kind: 'cited',
+    section: 'USPA Skydive School, Category F: Exit Separation',
+    citations: ['uspaCategoryF'],
+    lastRead: '2026-12-01',
+    edition: 'undated: the online page, filed by uspa.org under the Skydiver’s Information Manual',
+    how: 'the page as uspa.org served it; its table of seconds is checked daily against the copy in this app',
+  },
+  {
+    kind: 'cited',
     section: 'Performance Designs, Wing Loading Chart Interpretation',
     citations: ['pdWingLoadingGuide'],
     lastRead: '2026-10-08',
