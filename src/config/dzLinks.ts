@@ -10,13 +10,15 @@
  * copy would go stale and would read as the club's own word on a page that
  * is not the club's.
  *
- * These four are as she gave them that day. None was opened from the
- * sandbox this was written in (its network allows none of the four hosts),
- * so each rests on her word, and no check here watches them: Facebook and
- * Instagram answer a script with a sign-in wall, which would fail a daily
- * check on days nothing was wrong. The club's Burble manifest is not among
- * them yet: its address has not been given, and is not guessed from the
- * storefront's.
+ * These four are as she gave them that day. Read on 2026-12-01, once she
+ * had allowed the hosts: skydivelspc.com is the club's site by its own
+ * title, the storefront's page is headed "Lincoln Sport Parachute Club",
+ * and the club's site itself links the storefront and both social pages at
+ * these addresses. Facebook and Instagram were not opened (they answer a
+ * script with a sign-in wall), which is also why no daily check watches
+ * the list: it would fail on days nothing was wrong. The club's Burble
+ * manifest is not among them yet: its address has not been given, the
+ * club's site links none, and it is not guessed from the storefront's.
  */
 export interface DzLink {
   /** The link's own words. */

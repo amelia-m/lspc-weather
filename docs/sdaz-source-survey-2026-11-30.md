@@ -88,6 +88,21 @@ Her words: the template's setup "should offer user a list of the closest with in
 
 Hosts the sandbox could not reach in this work, each hers to add in the environment's settings if she wants them read: `www.skydiveaz.com`, `maps.app.goo.gl` (and whatever Google Maps address it leads to), `epqs.nationalmap.gov`. Four proposals to add hosts from the session, the later ones at her word ("ask and ye shall receive", "add the host to allowed"), the last for a single host, were each rejected by the environments service before any card reached her, so adding them is hers in the environment's settings (Network access, Allowed domains). For LSPC's own links the same holds: `skydivelspc.com` and `store.burblesoft.com` (Facebook and Instagram answer a script with a sign-in wall, so allowing them would not make them readable).
 
+## Elevation, read (2026-12-01Z)
+
+She allowed `epqs.nationalmap.gov` that day. USGS's Elevation Point Query Service (`/v1/json`, feet, 1 m data acquired 2021-11-06 by its own answer) gave, for the three pins and the middle of them:
+
+| Point | Elevation |
+|---|---|
+| Northwest | 1,506 ft |
+| South | 1,509 ft |
+| East | 1,510 ft |
+| Middle of the three | 1,508 ft |
+
+AXIS's page gives 1,510 ft for its "Main Landing Area", so the two sources agree within 4 ft and the field is flat to within 4 ft across the three areas. The service needed no key. Its terms of use were not read.
+
+`www.skydiveaz.com` is allowed too but did not answer from the sandbox: curl got "Empty reply from server" and a browser `ERR_HTTP2_PROTOCOL_ERROR`, on the home page and the facilities page alike, which reads as the site refusing this network's addresses. Its pages are still unread from here.
+
 ## Not checked
 
 Whether the field has a weather station of its own on no public network; the NBM text bulletins for KCGZ or KP08; Open-Meteo for this point (its quota is not the sandbox's to spend); aviationweather.gov; and sources this app does not use that a survey could name, each from memory and unread: the University of Arizona's AZMET farm-weather network, Synoptic's mesonet API (a free tier that needs a token), CWOP citizen stations, FAA weather cameras. KP08's report cadence and how long it has reported were not read.
