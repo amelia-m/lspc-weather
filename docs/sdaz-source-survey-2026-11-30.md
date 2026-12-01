@@ -34,6 +34,10 @@ The maintainer, 2026-11-30: search for every TAF and METAR within a preset dista
 
 Two things a fixed 60 shows: Tucson's TAF is 0.7 mi past it, and the stations run from 968 to 3,278 ft against the point's 1,500 or so. The TAF column counts NWS-issued TAFs only; a military field's (Davis-Monthan and Luke are in the 100) is issued by the USAF and is not in that list, as Offutt's is not for LSPC. Put to her in chat, not chosen: separate distances for reports and for TAFs, each with a floor ("the nearest three even if farther"), every station listed with its distance, bearing and elevation, and the DZ choosing which to show.
 
+## The DZ's own facts, as given so far
+
+- Aircraft (the maintainer, 2026-11-30): at the Christmas boogie, at the least, Otters, Skyvans, a DC-3 and a Huey. Her word, not read from the DZ's pages. What it means for the config: a DZ's aircraft is a list, and the Drift card's jump-run speed would open on the plane the reader picks, where LSPC's opens on one figure for its 182s.
+
 ## Not checked
 
 Whether the field has a weather station of its own on no public network; the NBM text bulletins for KCGZ or KP08; Open-Meteo for this point (its quota is not the sandbox's to spend); aviationweather.gov; and sources this app does not use that a survey could name, each from memory and unread: the University of Arizona's AZMET farm-weather network, Synoptic's mesonet API (a free tier that needs a token), CWOP citizen stations, FAA weather cameras. KP08's report cadence and how long it has reported were not read.
