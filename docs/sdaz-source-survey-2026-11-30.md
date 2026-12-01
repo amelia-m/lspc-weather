@@ -58,6 +58,19 @@ Her words: the template's setup "should offer user a list of the closest with in
 
 - Landing areas (the maintainer, 2026-11-30, from the DZ's own page, <https://www.skydiveaz.com/facilities/>): three, grass. Her reading; the page was not opened from here (the proxy answered 403 for `www.skydiveaz.com`, and the fetch tool could not resolve it), so their names, sizes and who each is for are unread. For the config: three named pins, one of them the reference point.
 
+- Which they are (the maintainer, 2026-11-30, on a Google Maps aerial she sent: "likely the three green rectangles", then "for now, assume those are correct"). Read off USGS's aerial image (zoom 16, the deepest it serves here; 17 and 18 answered 404; the service's own credit says "refreshed June, 2024") with `scripts/dzImageryTiles.mjs` and `scripts/dzImageryCrop.mjs`, the centres measured on an enlarged crop, good to about 13 ft (2 pixels):
+
+  | Area (my label, not the DZ's name) | Centre | Size, E-W by N-S |
+  |---|---|---|
+  | north, beside the buildings | 32.80612, -111.58155 | about 420 by 290 ft |
+  | south | 32.80328, -111.58002 | about 280 by 500 ft |
+  | east, south of the wind tunnel | 32.80505, -111.57661 | about 220 by 360 ft |
+
+  ![The three rectangles marked on USGS's aerial image](img/sdaz-landing-areas-2026-11-30.jpg)
+
+  Image: USDA, USGS The National Map: Orthoimagery. Candidates for her to confirm: that these are the landing areas is her assumption for now, their names and who each is for are unread, and the point the earlier lookups used (32.8070, -111.5866, from memory) is about 0.3 mi west of the north area, in the same NWS grid cell (not re-run; the station distances move by a few tenths of a mile).
+- The Bent Prop Saloon's winter hours, pasted by her from <https://www.skydiveaz.com/bent-prop-saloon/> (2026-11-30): restaurant every day 7am to 9pm; bar Sunday to Thursday 11am to midnight, Friday and Saturday 11am to 2am, each of which "may close a little earlier if not busy". Kept as she gave it; what the page should do with it is not settled (asked in chat).
+
 Hosts the sandbox could not reach in this work, each hers to add in the environment's settings if she wants them read: `www.skydiveaz.com`, `maps.app.goo.gl` (and whatever Google Maps address it leads to), `epqs.nationalmap.gov`. One proposal to add the last was rejected by the environments service, so none was repeated.
 
 ## Not checked
