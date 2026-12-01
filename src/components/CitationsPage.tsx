@@ -3,6 +3,7 @@ import { CHECKLIST, JUDGEMENTS, REVIEW_ENTRIES, type ChecklistEntry } from '../c
 import { REPO_URL } from '../config/site';
 import { READING_LOG, SIM_EDITION, SIM_LAST_READ } from '../config/readingLog';
 import { CITATIONS, simUrl } from '../config/thresholds';
+import { WaiverSignLink } from './common/WaiverSignLink';
 import {
   CLAIM_VERDICTS,
   CLAIM_VERDICT_LABEL,
@@ -254,7 +255,8 @@ export function CitationsPage(): JSX.Element {
         <p className="muted small">
           The club waiver tiers (0–5 jumps: 15 mph wind / 16 mph gust · 6–10: 16/18 · 10–20: 18/19 ·
           21+: 18/20) are transcribed from the club’s posted policy and are <strong>not</strong> app
-          heuristics — please confirm the transcription matches the current posted sign.
+          heuristics: please confirm the transcription matches the current posted sign. It was made from this{' '}
+          <WaiverSignLink />.
         </p>
       </Panel>
 
