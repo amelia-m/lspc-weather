@@ -19,7 +19,10 @@ function stationSentence(): string {
  *
  * What stays in view is what every reader needs before acting on anything
  * below it: nobody has endorsed this, it decides nothing, its cited limits
- * are readings rather than a professional's sign-off, and who does decide.
+ * are readings rather than an instructor's or S&TA's sign-off, and who does
+ * decide. "Instructor or S&TA" since 2026-11-30, at the maintainer's word:
+ * the note said "licensed professional", and a licensed skydiver is not who
+ * it meant.
  * The provenance behind that (when the citations were read, that the club
  * tiers come from a photo) is in a section closed by default. It is detail
  * for a reader checking a value, and printed in full it pushed the
@@ -39,11 +42,11 @@ export function DisclaimerFull({
     <div className="disclaimer">
       <p>
         <strong>
-          In development: not endorsed or approved by USPA, LSPC, or any licensed professional.
+          In development: not endorsed or approved by USPA, LSPC, or any instructor or S&amp;TA.
         </strong>{' '}
         Advisory only. This dashboard flags conditions and cites guidance; it does not decide
-        whether it is safe to jump. Its cited limits are readings of the sources, not a licensed
-        professional&rsquo;s sign-off: verify each against its source before relying on it (the{' '}
+        whether it is safe to jump. Its cited limits are readings of the sources, not an
+        instructor&rsquo;s or S&amp;TA&rsquo;s sign-off: verify each against its source before relying on it (the{' '}
         <a href="#citations">citations page</a> lists them). Always confirm conditions with current
         official sources, the <SimTerm term="sta">S&amp;TA</SimTerm>, and the pilot in command.
       </p>
@@ -77,7 +80,7 @@ export function DisclaimerFull({
  * phone against the full note's dozen), in the full note's own type and
  * colours. It keeps the three things the page cannot be read without: the
  * club and USPA have not endorsed it, it does not decide, and the
- * observations are not from the field. The rest (no licensed professional's
+ * observations are not from the field. The rest (no instructor's or S&TA's
  * approval either, that the limits are readings to verify, who to confirm
  * with, the sources) is a tap away, and comes back unasked when the words
  * change or the period runs out (src/domain/disclaimerSeen.ts).

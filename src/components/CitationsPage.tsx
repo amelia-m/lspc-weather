@@ -3,6 +3,7 @@ import { CHECKLIST, JUDGEMENTS, REVIEW_ENTRIES, type ChecklistEntry } from '../c
 import { REPO_URL } from '../config/site';
 import { READING_LOG, SIM_EDITION, SIM_LAST_READ } from '../config/readingLog';
 import { CITATIONS, simUrl } from '../config/thresholds';
+import { WaiverSignLink } from './common/WaiverSignLink';
 import {
   CLAIM_VERDICTS,
   CLAIM_VERDICT_LABEL,
@@ -141,7 +142,7 @@ export function CitationsPage(): JSX.Element {
         105.17 and 105.19, AIM 7-1-7 and FAA-P-8740-2 on 2026-09-23. The list at the end gives
         each source&rsquo;s last reading. The club&rsquo;s posted wind-limit tiers are a
         transcription of an undated photo of the sign. A reading is each source as served on one
-        day, not a licensed professional&rsquo;s sign-off, and knowing a rule is not knowing how
+        day, not an instructor&rsquo;s or S&amp;TA&rsquo;s sign-off, and knowing a rule is not knowing how
         this DZ applies it. Rule on each claim, answer its questions, and send the answers with the
         button below; they are kept in this browser until you do.
       </p>
@@ -254,7 +255,8 @@ export function CitationsPage(): JSX.Element {
         <p className="muted small">
           The club waiver tiers (0–5 jumps: 15 mph wind / 16 mph gust · 6–10: 16/18 · 10–20: 18/19 ·
           21+: 18/20) are transcribed from the club’s posted policy and are <strong>not</strong> app
-          heuristics — please confirm the transcription matches the current posted sign.
+          heuristics: please confirm the transcription matches the current posted sign. It was made from this{' '}
+          <WaiverSignLink />.
         </p>
       </Panel>
 

@@ -10,6 +10,8 @@ import { FlagBar } from '../src/components/FlagBar';
 import { PlaceBar } from '../src/components/PlaceBar';
 import { MoreMenu } from '../src/components/MoreMenu';
 import { TrialLayout } from '../src/components/TrialLayout';
+import { AboutPage } from '../src/components/AboutPage';
+import { AppFooter } from '../src/components/AppFooter';
 import type { Advisory } from '../src/domain/types';
 
 /* The trial layout (the maintainer, 2026-11-30: "Build option C at beta with
@@ -235,5 +237,21 @@ describe('a trial page', () => {
       expect(html, p).toContain('not endorsed or approved by USPA');
       expect(html, p).toContain('Open-Meteo');
     }
+  });
+});
+
+/* The maintainer, 2026-11-30, asked whether the standard page should link
+ * the trial: "y for now" to the About page only. A reader who goes looking
+ * finds it; the dashboard, its footer and the list of pages do not send a
+ * first-timer into a layout still being settled. */
+describe('where the standard pages link the trial', () => {
+  it('links it from #about, saying it may change or go', () => {
+    const about = renderToStaticMarkup(createElement(AboutPage));
+    expect(about).toContain('<a href="/beta/">the trial layout</a>. It may change or go; this layout is the site.');
+  });
+
+  it('does not link it from the footer or list it among the pages', () => {
+    expect(renderToStaticMarkup(createElement(AppFooter))).not.toMatch(/beta|trial/i);
+    for (const page of SITE_PAGES) expect(`${page.href} ${page.label} ${page.about}`).not.toMatch(/beta|trial/i);
   });
 });

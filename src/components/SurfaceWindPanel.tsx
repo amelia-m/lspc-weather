@@ -1,6 +1,6 @@
 import type { CurrentConditions } from '../domain/types';
 import { fmtLimitSpeed, fmtSpeed, round, toSpeed, type SpeedUnit } from '../domain/units';
-import { EDITABLE_LIMITS, hasWindLimit, isEdited, isOwnLimit, ownLimits, type Thresholds } from '../config/thresholds';
+import { CITATIONS, EDITABLE_LIMITS, hasWindLimit, isEdited, isOwnLimit, ownLimits, type Thresholds } from '../config/thresholds';
 import { lowerLimitPublished, lowerLimitUnchecked, windBandUse, withNotHere } from '../domain/advisories';
 import { DATA_SOURCES } from '../config/sources';
 import { METAR_STATION_OFFSET, SITE } from '../config/site';
@@ -11,6 +11,7 @@ import { spreadLabels } from './format';
 import { Panel } from './common/Panel';
 import { NerdStats } from './common/NerdStats';
 import { SourceLink } from './common/SourceLink';
+import { WaiverSignLink } from './common/WaiverSignLink';
 import { SimTermSegments } from './common/SimTerm';
 import { linkableTerms, splitGlossaryTerms } from '../config/simGlossary';
 import { FORECAST_GUST_NOTE } from '../config/forecastGustNote';
@@ -230,6 +231,15 @@ export function SurfaceWindPanel({
                   <>Caution{t.gustCautionKt != null ? ' and gust ceiling' : ''}: </>
                 )}
                 <SourceLink citation={t.windLimitCitation} />
+                {/* A waiver tier's figures were typed from a photo of the
+                    club's sign; the link above is the typing, this the
+                    photo, so the two can be set side by side. */}
+                {t.windLimitCitation === CITATIONS.lspcWaiver && (
+                  <>
+                    {' '}
+                    (<WaiverSignLink />)
+                  </>
+                )}
               </p>
             </>
           )}
