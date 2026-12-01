@@ -11,6 +11,8 @@ import { PlaceBar } from '../src/components/PlaceBar';
 import { MoreMenu } from '../src/components/MoreMenu';
 import { TrialLayout } from '../src/components/TrialLayout';
 import { AboutPage } from '../src/components/AboutPage';
+import { DzLinks } from '../src/components/DzLinks';
+import { DZ_LINKS } from '../src/config/dzLinks';
 import { AppFooter } from '../src/components/AppFooter';
 import type { Advisory } from '../src/domain/types';
 
@@ -255,3 +257,33 @@ describe('where the standard pages link the trial', () => {
     for (const page of SITE_PAGES) expect(`${page.href} ${page.label} ${page.about}`).not.toMatch(/beta|trial/i);
   });
 });
+
+/* The drop zone's own pages, "At the DZ" (the maintainer, 2026-11-30): links
+ * to them on #about and on the trial's More page, and nothing copied from
+ * them. */
+describe('the drop zone’s own pages', () => {
+  const link = (l: { url: string; label: string }) => `<a href="${l.url.replace(/&/g, '&amp;')}" target="_blank" rel="noopener noreferrer">${l.label}</a>`;
+
+  it('lists each of the club’s links on #about, opening outside this site, and says whose pages they are', () => {
+    const about = renderToStaticMarkup(createElement(AboutPage));
+    expect(DZ_LINKS.length).toBeGreaterThan(0);
+    for (const l of DZ_LINKS) expect(about, l.label).toContain(link(l));
+    expect(about).toContain('>At the DZ</');
+    expect(about).toContain('These are the drop zone’s pages, not this site’s, and nothing on them is copied here.');
+  });
+
+  it('lists them on the trial’s More page too', () => {
+    const more = renderToStaticMarkup(createElement(MoreMenu));
+    for (const l of DZ_LINKS) expect(more, l.label).toContain(link(l));
+  });
+
+  it('draws no card for a drop zone that lists none', () => {
+    expect(renderToStaticMarkup(createElement(DzLinks, { links: [] }))).toBe('');
+  });
+
+  it('leaves them out of the footer, which is not to grow', () => {
+    const footer = renderToStaticMarkup(createElement(AppFooter));
+    for (const l of DZ_LINKS) expect(footer, l.label).not.toContain(l.url);
+  });
+});
+
