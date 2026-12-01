@@ -115,7 +115,7 @@ Tests: recorded answers under `tests/fixtures/setup/` (the point, the stations p
 
 ## For the maintainer
 
-Since this list was written (2026-11-30, her words, docs/open-questions.md): a first instance would be her own unofficial page for SDAZ, likely `sdaz-weather`; the template is to be forked and customised; and it should help a DZ find as many free data sources as it can. docs/sdaz-source-survey-2026-11-30.md is a first run of the lookups for that point and names one fault in step 5's rule (it starts from NWS's station list alone).
+Since this list was written (2026-11-30, her words, docs/open-questions.md): a first instance would be her own unofficial page for SDAZ, likely `sdaz-weather`; the template is to be forked and customised; and it should help a DZ find as many free data sources as it can. docs/sdaz-source-survey-2026-11-30.md is a first run of the lookups for that point and names one fault in step 5's rule (it starts from NWS's station list alone). Her requirement for the setup, the same day: it offers the user a list of the closest stations with what each can give (reports, a TAF), its elevation and the difference from the DZ's, and the user chooses; the survey doc has an example list and the nearest-count rule put to her (five of each kind, more inside a distance, nothing past 150 mi; not yet chosen). So step 5 becomes a list to choose from with a default, not a choice the command makes alone.
 
 Notes of 2026-11-24 are the third review's and notes of 2026-11-30 this revision's, from the code and docs; none is a decision. On 2026-11-30 the repository records an answer to decision 5 alone (docs/open-questions.md, `.agents/project-profile.md` and the commit messages since 2026-11-24, searched for "template").
 

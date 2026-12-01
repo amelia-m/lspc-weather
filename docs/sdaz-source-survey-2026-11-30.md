@@ -34,6 +34,22 @@ The maintainer, 2026-11-30: search for every TAF and METAR within a preset dista
 
 Two things a fixed 60 shows: Tucson's TAF is 0.7 mi past it, and the stations run from 968 to 3,278 ft against the point's 1,500 or so. The TAF column counts NWS-issued TAFs only; a military field's (Davis-Monthan and Luke are in the 100) is issued by the USAF and is not in that list, as Offutt's is not for LSPC. Put to her in chat, not chosen: separate distances for reports and for TAFs, each with a floor ("the nearest three even if farther"), every station listed with its distance, bearing and elevation, and the DZ choosing which to show. Her reply the same day: "a combo of minimum of 3 (or more) closest". My answer: yes, and let the count do the work so no edge drops a near miss: the nearest five of each kind, plus anything else inside the distance (30 mi for reports, 75 mi for TAFs), nothing past 150 mi. At this point that gives the reports KP08, KCGZ, KA39, KMZJ and KCHD (12.9 to 34.5 mi) and the TAFs KIWA, KPHX, KSDL, KTUS and KDVT (34.8 to 67.3 mi), Tucson included. Not yet chosen.
 
+## The list the setup should offer (the maintainer, 2026-11-30)
+
+Her words: the template's setup "should offer user a list of the closest with info about things like differing altitudes, availability of different kinds of data (taf, metar, etc), altitude (including diff from DZ)". What that list would hold for this point, from the files saved above (the difference from the DZ needs the DZ's own elevation, which is hers to give and is never looked up):
+
+| Station | Distance | Elevation | Reports (METAR): which feed | TAF (NWS-issued) | Last report read | IEM's archive from |
+|---|---|---|---|---|---|---|
+| KP08 Coolidge | 12.9 mi NE | 1,553 ft | IEM only | no | 00:20Z | 1944 |
+| KCGZ Casa Grande | 14.6 mi NW | 1,463 ft | IEM and NWS | no | 23:56Z | 1992 |
+| KA39 Ak-Chin | 23.1 mi WNW | 1,283 ft | IEM and NWS | no | 23:55Z | 2016 |
+| KMZJ Pinal Airpark | 25.4 mi SE | 1,873 ft | IEM only | no | 00:10Z | 1942 |
+| KCHD Chandler | 34.5 mi NNW | 1,243 ft | IEM and NWS | no | 23:47Z | 1999 |
+| KAVQ Marana | 34.8 mi SE | 2,020 ft | IEM only | no | 00:15Z | 2014 |
+| KIWA Phoenix-Mesa Gateway | 34.8 mi N | 1,385 ft | IEM and NWS | yes | 23:48Z | 1942 |
+
+"IEM only" is its own finding: three of the nearest seven are not in the NWS gridpoint's list, so NWS's feed, this app's fallback for the observation, would not serve them (assumed from the list; a request for one of them was not made). Columns a fuller list would add, none read here: how often the station reports and whether round the clock, ASOS or AWOS, whether its reports carry gusts and sky, and whether the NBM bulletins cover it.
+
 ## The DZ's own facts, as given so far
 
 - Aircraft (the maintainer, 2026-11-30): at the Christmas boogie, at the least, Otters, Skyvans, a DC-3 and a Huey. Her word, not read from the DZ's pages. What it means for the config: a DZ's aircraft is a list, and the Drift card's jump-run speed would open on the plane the reader picks, where LSPC's opens on one figure for its 182s.
