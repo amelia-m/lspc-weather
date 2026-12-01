@@ -71,8 +71,10 @@ Phases, each its own pull request, gated as this repository's work always is (fo
 
 ## Open, for her before any phase starts
 
-1. **Form of the config:** a JSON file per drop zone with a typed loader (my pick, since the later setup command writes JSON), or a TypeScript module.
-2. **Where SDAZ's config lives for now:** in this repository beside LSPC's, picked at build time (my pick), until `sdaz-weather` exists.
-3. **LSPC's research pages and comparisons:** kept as things LSPC's config turns on (my pick), not removed.
+Her answers of 2026-11-30 are beside each.
+
+1. **Form of the config:** a JSON file per drop zone with a typed loader (my pick, since the later setup command writes JSON), or a TypeScript module. She asked for the arguments (given in chat): JSON can be read and written by the setup command, the Python scripts and the relay, edited by someone who is not a programmer, and holds no logic, but takes no comments, so every "who said so, and when" becomes a field of its own, which is the shape a dated DZ fact already has; a TypeScript module is checked as it is typed, keeps comments and is the smallest change from today's `site.ts`, but only TypeScript can read it and a setup command would have to write code. Not yet chosen.
+2. **Where SDAZ's config lives for now:** settled, "y": in this repository beside LSPC's, picked at build time, until `sdaz-weather` exists.
+3. **LSPC's research pages and comparisons:** kept as things LSPC's config turns on (my pick), not removed. Her thought: "might be useful to have a toolbox of comparisons for other DZs to compare data sources?" My answer, not yet chosen: yes, as a later phase of its own and not part of this cut-down work. The comparisons that need only public archives and one run (NDFD's forecast wind and gust against the DZ's station, Open-Meteo's archived wind against it) would give any DZ its own figures in an afternoon and are the ones to make portable first; the samplers that loop for weeks, and the comparisons against Mark Schulze's tool and usairnet, stay LSPC's. In this work the scripts only stop hard-coding the station where a phase already touches them. One rule either way: a page prints a comparison only from that DZ's own run, never LSPC's figures borrowed.
 4. **SDAZ's exit altitudes:** hers to give; blank until then.
 5. **Who does the work:** this session phase by phase (my pick), or an agent per phase under this contract.
