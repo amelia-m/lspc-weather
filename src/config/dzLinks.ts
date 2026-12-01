@@ -10,8 +10,8 @@
  * copy would go stale and would read as the club's own word on a page that
  * is not the club's.
  *
- * These three are as she gave them that day. None was opened from the
- * sandbox this was written in (its network allows none of the three hosts),
+ * These four are as she gave them that day. None was opened from the
+ * sandbox this was written in (its network allows none of the four hosts),
  * so each rests on her word, and no check here watches them: Facebook and
  * Instagram answer a script with a sign-in wall, which would fail a daily
  * check on days nothing was wrong. The club's Burble manifest is not among
@@ -27,6 +27,7 @@ export interface DzLink {
 }
 
 export const DZ_LINKS: readonly DzLink[] = [
+  { label: 'skydivelspc.com', url: 'https://skydivelspc.com/', about: 'the club’s website' },
   { label: 'Burble storefront', url: 'https://store.burblesoft.com/?dz_id=6743', about: 'the club’s store' },
   { label: 'Facebook', url: 'https://www.facebook.com/skydivelspc' },
   { label: 'Instagram', url: 'https://www.instagram.com/skydivelspc/' },
