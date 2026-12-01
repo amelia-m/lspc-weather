@@ -14,9 +14,10 @@
  * - the words in view change (`DISCLAIMER_WORDING`): the reader said "got
  *   it" to other words;
  * - `DISCLAIMER_RETURNS_AFTER_DAYS` pass: a shared tablet at the DZ, or a
- *   season away, should not hide the note for good. The 30 is this app's
- *   pick and the maintainer's to change (docs/open-questions.md); it limits
- *   nothing about the weather.
+ *   season away, should not hide the note for good. 90 days is the
+ *   maintainer's word of 2026-11-30 ("go with 90"), over the 30 it shipped
+ *   with: a regular reader shown the full note every month learns to tap
+ *   it away unread. It limits nothing about the weather.
  *
  * Anything unreadable is "not tapped": a browser that refuses storage, a
  * record from another shape, a clock set back behind the tap. The failure
@@ -31,7 +32,7 @@
 export const DISCLAIMER_WORDING = '2026-12-01';
 
 /** Days a tap holds before the note is shown in full again. */
-export const DISCLAIMER_RETURNS_AFTER_DAYS = 30;
+export const DISCLAIMER_RETURNS_AFTER_DAYS = 90;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

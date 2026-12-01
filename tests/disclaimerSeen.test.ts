@@ -19,9 +19,11 @@ describe('when the banner is the short line', () => {
     expect(disclaimerIsShort('', tap)).toBe(false);
   });
 
-  it('is short after a tap, the same minute and three weeks on', () => {
+  it('is short after a tap, the same minute, three weeks on and two months on', () => {
     expect(disclaimerIsShort(stored, tap)).toBe(true);
     expect(disclaimerIsShort(stored, tap + 21 * DAY)).toBe(true);
+    // Past the 30 days it first shipped with: the maintainer's 90 holds.
+    expect(disclaimerIsShort(stored, tap + 60 * DAY)).toBe(true);
   });
 
   it('is in full again once the period has run, and not a moment before', () => {
