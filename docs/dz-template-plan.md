@@ -85,6 +85,8 @@ It writes `dz.derived.json`, committed, every field as `{ value, from: { url, re
 
 Tests: recorded answers under `tests/fixtures/setup/` (the point, the stations page, one IEM `currents` answer, one IEM network file, the TAF locations, the radar stations, two IEM archive answers for the interval, a fixed cycle and a part-time station) and the choice rules on them, a two-state case and a tie among them.
 
+**Settled 2026-11-30 (the maintainer: "y start with 5 for now"), and it overrides steps 2, 5 and 6 where they differ.** The setup offers a list and the user chooses; it does not pick alone. Candidates are the union of the NWS gridpoint's stations and IEM's network for each state in reach, since at Eloy the nearest reporting station is in IEM's list and not the gridpoint's (docs/sdaz-source-survey-2026-11-30.md). Listed: the nearest five reporting stations and the nearest five with a TAF, plus any other within 30 mi (reports) or 75 mi (TAFs), nothing past 150 mi; five and the two distances are the plan's own and hers to change. Each row gives distance and bearing, elevation and its difference from the DZ's (which the DZ types), what the station offers (reports, a TAF and who issues it), and which feed serves its reports: IEM, the NWS API asked for the station by name, or both, read by asking, not inferred from a list. The nearest reporting station is the default for the observation and the nearest three TAFs the default chain, each overridable in `dz.config.json`.
+
 ## Phases
 
 1. **Decisions** (the list below). Nothing else starts before the first three and decision 12, how instances are made and updated: it sets how strict the config boundary in phase 3 must be.
