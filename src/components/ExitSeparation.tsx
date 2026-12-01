@@ -168,7 +168,8 @@ export function ExitSeparation({
       {/* Cut to what a figure rests on (the maintainer, 2026-11-25: the
           card was "super wordy"). */}
       <p className="muted small">
-        The distances are SIM 4-7 C&rsquo;s, which gives none for larger groups; seconds are rounded up.
+        The distances are SIM 4-7 C&rsquo;s, which gives none for larger groups; seconds are rounded up, so they can
+        read a second longer than USPA&rsquo;s own table of them (Category F, in 5 kt steps).
         {est && (
           <>
             {' '}
@@ -178,7 +179,7 @@ export function ExitSeparation({
           </>
         )}{' '}
         {JUMP_RUN_AIRSPEED_FACT.sentence} Separation at exit only: drift after it is not worked out. Source:{' '}
-        <SourceLink citation={CITATIONS.uspaSpotting} />
+        <SourceLink citation={CITATIONS.uspaSpotting} /> · <SourceLink citation={CITATIONS.uspaCategoryF} />
       </p>
     </div>
   );

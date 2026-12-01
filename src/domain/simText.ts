@@ -124,6 +124,28 @@ function moduleEnd(page: string, from: number): number {
 }
 
 /**
+ * The rows of USPA's table of exit-separation times on its Category F page:
+ * ground speed in knots, then the seconds for 1,000 ft and for 1,500 ft.
+ * The table is the first after the sentence that introduces it ("a chart of
+ * calculated separation times"); its heading row has words, not numbers,
+ * and is passed over. Null when the sentence or a table after it is not
+ * there, which is a changed page, not an empty table.
+ */
+export function separationTableRows(page: string): Array<[number, number, number]> | null {
+  const intro = page.indexOf('calculated separation times');
+  if (intro < 0) return null;
+  const start = page.indexOf('<table', intro);
+  const end = start < 0 ? -1 : page.indexOf('</table>', start);
+  if (end < 0) return null;
+  const rows: Array<[number, number, number]> = [];
+  for (const [, row] of page.slice(start, end).matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
+    const cells = [...row!.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(([, cell]) => cell!.replace(/<[^>]+>|&nbsp;/g, ' ').trim());
+    if (cells.length === 3 && cells.every((c) => /^\d+$/.test(c))) rows.push([Number(cells[0]), Number(cells[1]), Number(cells[2])]);
+  }
+  return rows;
+}
+
+/**
  * The edition year uspa.org's SIM landing page names in its heading, which
  * read "<h1>2026 Skydiver&#39;s Information Manual</h1>" on 2026-10-09. The
  * heading is the one place the page states the edition; the list of change

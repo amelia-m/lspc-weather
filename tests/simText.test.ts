@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { failureLine, glossaryHeadings, isGlossaryEntry, refusalDetail, simEditionYear, simPartText } from '../src/domain/simText';
+import { failureLine, glossaryHeadings, isGlossaryEntry, refusalDetail, separationTableRows, simEditionYear, simPartText } from '../src/domain/simText';
+import { USPA_SEPARATION_SECONDS } from '../src/config/thresholds';
+
+/* The "Winds on Jump Run" and "Exit Separation" passage of USPA's Category F
+ * page, saved from uspa.org on 2026-12-01. */
+const CATEGORY_F = Object.values(
+  import.meta.glob('./fixtures/uspa/category-f-exit-separation.html', { query: '?raw', import: 'default', eager: true }),
+)[0] as string;
 
 /* A section page in the shape uspa.org serves: each part opens with an
  * anchoroffset, some parts hold anchors of their own, and the content
@@ -293,5 +300,27 @@ describe('failureLine', () => {
     expect(failureLine('x', 'y', Object.assign(new Error('a'), { cause: null }))).toBe('x: y: Error: a');
     expect(failureLine('x', 'y', Object.assign(new Error('a'), { cause: Object.create(null) }))).toBe('x: y: Error: a');
     expect(failureLine('x', 'y', Object.assign(new Error('a'), { cause: { code: 'ECONNRESET' } }))).toBe('x: y: Error: a (ECONNRESET)');
+  });
+});
+
+describe('USPA’s table of separation times, read off its Category F page', () => {
+  it('reads every row of the page as saved, and they are the rows the Drift card cites', () => {
+    const rows = separationTableRows(CATEGORY_F);
+    expect(rows).toHaveLength(14);
+    expect(rows![0]).toEqual([115, 5, 8]);
+    expect(rows![13]).toEqual([50, 12, 18]);
+    expect(rows).toEqual(USPA_SEPARATION_SECONDS.map((r) => [r.groundSpeedKt, r.solo, r.groups]));
+  });
+
+  it('shows a changed figure, so the daily check can fail on it', () => {
+    const changed = CATEGORY_F.replace(/<p>18<\/p>/, '<p>19</p>');
+    expect(changed).not.toBe(CATEGORY_F);
+    expect(separationTableRows(changed)![13]).toEqual([50, 12, 19]);
+  });
+
+  it('is null, not an empty table, when the sentence that introduces the table or the table itself is gone', () => {
+    expect(separationTableRows(CATEGORY_F.replace('calculated separation times', 'separation'))).toBeNull();
+    expect(separationTableRows(CATEGORY_F.replace(/<table[\s\S]*<\/table>/, ''))).toBeNull();
+    expect(separationTableRows('<html><body><p>404 Error Page</p></body></html>')).toBeNull();
   });
 });

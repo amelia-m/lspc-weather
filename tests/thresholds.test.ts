@@ -97,7 +97,7 @@ describe('isSimSectionUrl', () => {
 
 /** Every link on uspa.org, by its parsed host. Every USPA citation in this
  *  app is a SIM citation, so any link on the site (a PDF mirror, a mistyped
- *  path, another subdomain) is held to the SIM shape below and fails there,
+ *  path, another subdomain) is held to the SIM shapes below and fails there,
  *  rather than being guessed at by its path and passing unseen. */
 const onUspa = (url: string): boolean => {
   try {
@@ -137,7 +137,15 @@ describe('USPA SIM citations', () => {
     // The section index, /sim/<section>, or /sim/<section>#<anchor> where the
     // anchor is the page's own part marker (section digit + part letter, e.g.
     // 1H for 2-1 H) — no PDF mirrors or other shapes, which rot or 404.
-    expect(citation.url).toMatch(/^https:\/\/www\.uspa\.org\/sim(\/\d+-\d+(#\d+[A-Z][A-Za-z0-9]*)?)?$/);
+    // One other shape since 2026-12-01: a category page of the online ground
+    // school, which uspa.org files under the SIM ("Skydiver's Information
+    // Manual > Skydive School", its own page title) and which has no part
+    // anchors. The Drift card cites Category F's table of separation times,
+    // and the daily SIM check holds that table's rows, which is the guard
+    // against rot a part's fingerprint gives a section link.
+    expect(citation.url).toMatch(
+      /^https:\/\/www\.uspa\.org\/(sim(\/\d+-\d+(#\d+[A-Z][A-Za-z0-9]*)?)?|skydiveschool\/[a-h])$/,
+    );
   });
 
   it.each(sim)('%s: a section link lands on the part it cites', (_key, citation) => {
@@ -167,7 +175,8 @@ describe('USPA SIM citations', () => {
     // has checked would send a jumper to the wrong rule while looking
     // authoritative — but it has to be visibly deliberate, not an oversight.
     for (const [key, citation] of sim) {
-      if (isSimSectionUrl(citation.url)) continue;
+      // A ground-school page is a page of its own, not the contents page.
+      if (isSimSectionUrl(citation.url) || /\/skydiveschool\/[a-h]$/.test(citation.url)) continue;
       expect(citation.note, `${key} links to the SIM index without saying why`).toMatch(
         /not been identified/,
       );
