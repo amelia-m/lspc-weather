@@ -1,0 +1,26 @@
+# A first look at free data for a point at Eloy, Arizona (2026-12-01Z)
+
+Made at the maintainer's word of 2026-11-30 that she would like to start a version for SDAZ, and that the template "should help users identify as many available sources of free data as possible". A by-hand run of the template plan's setup lookups (docs/dz-template-plan.md, "The setup command") with `scripts/dzSourceSurvey.py`, read-only, for 32.8070, -111.5866: a point typed from memory for Eloy's airport, not the DZ's own landing-area point, which is hers to give. Read about 00:20Z on 2026-12-01.
+
+## What answered
+
+| What | Found | From |
+|---|---|---|
+| NWS forecast grid | PSR 173,27; forecast zone AZZ553; time zone America/Phoenix | `api.weather.gov/points` |
+| Radar | KIWA (Phoenix), 34 mi N | the point, and `radar/stations/KIWA` |
+| Nearest reporting station, NWS's list | KCGZ, Casa Grande, 14.4 mi NW, 1,463 ft; then KA39 23.0 mi, KCHD 34.5, KIWA 35.4 | the gridpoint's 28 stations |
+| Nearest reporting station, IEM's list | KP08, Coolidge, 12.9 mi, reporting wind (a METAR at 00:20Z); KCGZ 14.6 mi | IEM `AZ_ASOS`, 50 stations, and its currents |
+| TAFs | KIWA 35.4 mi N, KPHX 49.2, KSDL 58.9, KDVT 67.0 | `products/types/TAF/locations`, 705 codes |
+| Other IEM networks within 20 mi | `AZ_DCP` (river and rain gauges: Eloy 2.8 mi), `AZ_COOP` and `AZCLIMATE` (daily climate: Robson Ranch 2.6 mi), `AZ_COCORAHS` (rain: 2.4 mi); none in `AZ_RWIS` | IEM's networks list, 600 networks |
+
+No station at the field itself is in either list.
+
+## What it says for the template
+
+1. **The plan's station rule would miss the nearest station here.** It starts from the NWS gridpoint's list and keeps the stations IEM also has; KP08 is in IEM's network and not in NWS's 28, so the rule lands on KCGZ, 1.5 mi farther. A lookup that helps a DZ find sources should take the union of the two lists and print both, with which feed serves each.
+2. **A survey, not only a choice.** The setup command as planned prints the sources it chose. Her ask is wider: print every free source found for the point, used or not, with its distance, what it measures, how often, and its terms of use.
+3. **Not wind, so not a substitute:** the gauge, climate and rain networks near the field measure no wind (assumed from the networks' names; their variables were not read).
+
+## Not checked
+
+Whether the field has a weather station of its own on no public network; the NBM text bulletins for KCGZ or KP08; Open-Meteo for this point (its quota is not the sandbox's to spend); aviationweather.gov; and sources this app does not use that a survey could name, each from memory and unread: the University of Arizona's AZMET farm-weather network, Synoptic's mesonet API (a free tier that needs a token), CWOP citizen stations, FAA weather cameras. KP08's report cadence and how long it has reported were not read.

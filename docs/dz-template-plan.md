@@ -115,6 +115,8 @@ Tests: recorded answers under `tests/fixtures/setup/` (the point, the stations p
 
 ## For the maintainer
 
+Since this list was written (2026-11-30, her words, docs/open-questions.md): a first instance would be her own unofficial page for SDAZ, likely `sdaz-weather`; the template is to be forked and customised; and it should help a DZ find as many free data sources as it can. docs/sdaz-source-survey-2026-11-30.md is a first run of the lookups for that point and names one fault in step 5's rule (it starts from NWS's station list alone).
+
 Notes of 2026-11-24 are the third review's and notes of 2026-11-30 this revision's, from the code and docs; none is a decision. On 2026-11-30 the repository records an answer to decision 5 alone (docs/open-questions.md, `.agents/project-profile.md` and the commit messages since 2026-11-24, searched for "template").
 
 1. Name and home of the template repository, and its licence (`LICENSE` is MIT, read 2026-11-22, so a DZ may already copy and change this code; the template inherits it unless the maintainer chooses another).
