@@ -21,6 +21,19 @@ No station at the field itself is in either list.
 2. **A survey, not only a choice.** The setup command as planned prints the sources it chose. Her ask is wider: print every free source found for the point, used or not, with its distance, what it measures, how often, and its terms of use.
 3. **Not wind, so not a substitute:** the gauge, climate and rain networks near the field measure no wind (assumed from the networks' names; their variables were not read).
 
+## How many a search radius finds here
+
+The maintainer, 2026-11-30: search for every TAF and METAR within a preset distance, 60 mi say. From IEM's `AZ_ASOS` list and the NWS TAF list as saved above, for this point:
+
+| Within | Reporting stations | Of them, with an NWS TAF |
+|---|---|---|
+| 20 mi | 2 (KP08, KCGZ) | 0 |
+| 30 mi | 4 | 0 |
+| 60 mi | 12 | 3 (KIWA 34.8, KPHX 49.8, KSDL 59.4) |
+| 100 mi | 21 | 5 (adds KTUS 60.7, KDVT 67.3) |
+
+Two things a fixed 60 shows: Tucson's TAF is 0.7 mi past it, and the stations run from 968 to 3,278 ft against the point's 1,500 or so. The TAF column counts NWS-issued TAFs only; a military field's (Davis-Monthan and Luke are in the 100) is issued by the USAF and is not in that list, as Offutt's is not for LSPC. Put to her in chat, not chosen: separate distances for reports and for TAFs, each with a floor ("the nearest three even if farther"), every station listed with its distance, bearing and elevation, and the DZ choosing which to show.
+
 ## Not checked
 
 Whether the field has a weather station of its own on no public network; the NBM text bulletins for KCGZ or KP08; Open-Meteo for this point (its quota is not the sandbox's to spend); aviationweather.gov; and sources this app does not use that a survey could name, each from memory and unread: the University of Arizona's AZMET farm-weather network, Synoptic's mesonet API (a free tier that needs a token), CWOP citizen stations, FAA weather cameras. KP08's report cadence and how long it has reported were not read.
