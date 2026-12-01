@@ -3,6 +3,7 @@ import { PageLink } from './AppFooter';
 import { OpenMeteoCredit } from './OpenMeteoCredit';
 import { Panel } from './common/Panel';
 import { PageFoot } from './PageFoot';
+import { DzLinks } from './DzLinks';
 
 /**
  * About this site (`#about`, since 2026-11-25): what belongs to no one card
@@ -46,6 +47,8 @@ export function AboutPage(): JSX.Element {
           ))}
         </ul>
       </Panel>
+
+      <DzLinks />
 
       {/* The trial layout (option C, src/domain/trialNav.ts) is linked from
           here and nowhere else on the standard pages (the maintainer,
