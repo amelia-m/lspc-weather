@@ -17,11 +17,15 @@
  * script with a sign-in wall), which is also why no daily check watches
  * the list: it would fail on days nothing was wrong.
  *
- * The Burble sign-in is the address she gave on 2026-11-30 after asking why
- * the club's Burble manifest was not on the page. It was not opened: the
- * sandbox's network does not allow the host, and it is a sign-in page, so
- * what is behind it is hers to say, and the line beside it says only that
- * it is for jumpers with an account.
+ * The club's manifest has no web page to link: by her word of 2026-11-30
+ * it "seems to be only available via the burble me app", and she gave the
+ * app's two store pages, which are on the list with that said beside
+ * them. Neither store page was opened (the sandbox's network allows
+ * neither host); each address names the app itself. Burble's web sign-in
+ * (burblesoft.com/login/me) was on the list for part of that day, labelled
+ * as the manifest on a guess of the agent's from a bare address she
+ * pasted; she said it is not, and it came out. A link goes on this list
+ * for what she says it is, not for what an address looks like.
  */
 export interface DzLink {
   /** The link's own words. */
@@ -33,7 +37,12 @@ export interface DzLink {
 
 export const DZ_LINKS: readonly DzLink[] = [
   { label: 'skydivelspc.com', url: 'https://skydivelspc.com/', about: 'the club’s website' },
-  { label: 'Burble sign-in', url: 'https://burblesoft.com/login/me', about: 'the club’s manifest, for jumpers with a Burble account' },
+  {
+    label: 'BurbleMe app (Android)',
+    url: 'https://play.google.com/store/apps/details?id=com.burble&hl=en_US',
+    about: 'Burble’s app; the club’s manifest is in it, not on a web page',
+  },
+  { label: 'BurbleMe app (iPhone)', url: 'https://apps.apple.com/us/app/burbleme/id835467501' },
   { label: 'Burble storefront', url: 'https://store.burblesoft.com/?dz_id=6743', about: 'the club’s store' },
   { label: 'Facebook', url: 'https://www.facebook.com/skydivelspc' },
   { label: 'Instagram', url: 'https://www.instagram.com/skydivelspc/' },
