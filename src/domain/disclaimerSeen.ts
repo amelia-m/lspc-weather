@@ -28,7 +28,7 @@
 /** The day the banner's in-view words were last changed. A test pins those
  *  words to this date by fingerprint, so a rewording fails until the date
  *  moves, and moving it shows every reader the note in full again. */
-export const DISCLAIMER_WORDING = '2026-11-30';
+export const DISCLAIMER_WORDING = '2026-12-01';
 
 /** Days a tap holds before the note is shown in full again. */
 export const DISCLAIMER_RETURNS_AFTER_DAYS = 30;

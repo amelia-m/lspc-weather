@@ -65,7 +65,7 @@ export function AboutPage(): JSX.Element {
           Nearly all of this site was written by AI coding agents (Anthropic&rsquo;s Claude Code) at the
           maintainer&rsquo;s direction. She sets what it should do, decides what ships, and supplies the facts
           about the drop zone, which the cards date and attribute to her. The cited rules were read at their
-          sources by the agents; no instructor or other licensed professional has reviewed them, and the{' '}
+          sources by the agents; no instructor or S&amp;TA has reviewed them, and the{' '}
           <a href="#citations">citations page</a> asks one to.
         </p>
       </Panel>

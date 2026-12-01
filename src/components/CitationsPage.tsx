@@ -142,7 +142,7 @@ export function CitationsPage(): JSX.Element {
         105.17 and 105.19, AIM 7-1-7 and FAA-P-8740-2 on 2026-09-23. The list at the end gives
         each source&rsquo;s last reading. The club&rsquo;s posted wind-limit tiers are a
         transcription of an undated photo of the sign. A reading is each source as served on one
-        day, not a licensed professional&rsquo;s sign-off, and knowing a rule is not knowing how
+        day, not an instructor&rsquo;s or S&amp;TA&rsquo;s sign-off, and knowing a rule is not knowing how
         this DZ applies it. Rule on each claim, answer its questions, and send the answers with the
         button below; they are kept in this browser until you do.
       </p>

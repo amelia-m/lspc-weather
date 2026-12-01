@@ -164,7 +164,7 @@ describe('the Open-Meteo credit', () => {
       expect(html).toContain(`>${page.label}</a><span class="muted small">: ${page.about}</span>`);
     }
     expect(html).toContain('written by AI coding agents (Anthropic’s Claude Code) at the maintainer’s direction');
-    expect(html).toContain('no instructor or other licensed professional has reviewed them');
+    expect(html).toContain('no instructor or S&amp;TA has reviewed them');
     expect(html).toContain('<a href="#">back to the dashboard</a>');
   });
 
