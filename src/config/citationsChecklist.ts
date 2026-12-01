@@ -215,17 +215,19 @@ export const CHECKLIST: ChecklistEntry[] = [
       'Strong upper winds increase freefall drift and lengthen the spot: plan jump run and exit separation accordingly.',
     where:
       'Winds aloft card, standing note under the table, at any wind speed. Since 2026-11-24 the Freefall drift / spot card also works the section’s two distances into seconds between exits, from a jump-run bearing and an indicated airspeed the reader can change and the forecast wind at exit altitude',
-    sources: [CITATIONS.uspaSpotting],
+    sources: [CITATIONS.uspaSpotting, CITATIONS.uspaCategoryF],
+    citesNote: 'SIM 4-7 C for the distances; USPA’s Category F page for its table of them as seconds',
     found: {
       read: SIM_READ,
       says: [
         'SIM 4-7 C, “Exit Separation on Jump Run”: “On days with strong upper headwinds, allow more time between groups on the same pass to get sufficient horizontal separation over the ground.”',
         'It gives distances: “Provide at least 1,000 feet of ground separation between individuals jumping solo.” and “Provide at least 1,500 feet of ground separation between small groups, adding more as the size of the groups increase.” It gives no figure for larger groups.',
         'It also says that slower-falling groups, having longer exposure to upper headwinds, exit before faster-falling groups when jump run is into the wind.',
+        'USPA’s Category F page (its online ground school, read 2026-12-01), under “Exit Separation”: “Many drop zones post in the aircraft a chart of calculated separation times based on the aircraft’s ground speed.” Its table gives seconds for 1,000 ft between individuals and 1,500 ft between groups at ground speeds from 115 down to 50 knots: 8 and 12 seconds at 75 knots.',
       ],
     },
     asks: [
-      'The drift card turns the 1,000 ft and 1,500 ft figures into seconds between exits (distance over the plane’s ground speed, rounded up). Is that how separation is counted at LSPC, and is anything the club teaches about it missing or contradicted?',
+      'The drift card turns the 1,000 ft and 1,500 ft figures into seconds between exits (distance over the plane’s ground speed, rounded up, so a second longer than USPA’s Category F table in some of its cells). Is that how separation is counted at LSPC, and is anything the club teaches about it missing or contradicted?',
       `${JUMP_RUN_AIRSPEED_FACT.sentenceOnCitations} Is that so for each of the club’s planes, and does the airspeed indicator read knots or mph?`,
     ],
   },

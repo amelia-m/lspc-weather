@@ -140,6 +140,34 @@ export const EXIT_SEPARATION_FT = [
   { ft: 1500, between: 'Small groups' },
 ] as const;
 
+/** USPA's own working of those two distances into seconds: the table in the
+ *  Category F ground school under "Exit Separation" ("Many drop zones post
+ *  in the aircraft a chart of calculated separation times based on the
+ *  aircraft's ground speed"), read at uspa.org on 2026-12-01, every row.
+ *  The Drift card cites it beside SIM 4-7 C (the maintainer, 2026-11-30)
+ *  and does not print from it: the card's ground speed is rarely on a 5 kt
+ *  step. The card rounds up; USPA's figure is the same in 22 of these 28
+ *  cells and a second shorter in six (115 kt at 1,000 ft, and five of the
+ *  1,500 ft cells), which the card's note says and a test holds. The daily
+ *  SIM check reads the page's table against this one
+ *  (scripts/simText.live.ts). */
+export const USPA_SEPARATION_SECONDS = [
+  { groundSpeedKt: 115, solo: 5, groups: 8 },
+  { groundSpeedKt: 110, solo: 6, groups: 8 },
+  { groundSpeedKt: 105, solo: 6, groups: 8 },
+  { groundSpeedKt: 100, solo: 6, groups: 9 },
+  { groundSpeedKt: 95, solo: 7, groups: 9 },
+  { groundSpeedKt: 90, solo: 7, groups: 10 },
+  { groundSpeedKt: 85, solo: 7, groups: 11 },
+  { groundSpeedKt: 80, solo: 8, groups: 11 },
+  { groundSpeedKt: 75, solo: 8, groups: 12 },
+  { groundSpeedKt: 70, solo: 9, groups: 13 },
+  { groundSpeedKt: 65, solo: 10, groups: 14 },
+  { groundSpeedKt: 60, solo: 10, groups: 15 },
+  { groundSpeedKt: 55, solo: 11, groups: 16 },
+  { groundSpeedKt: 50, solo: 12, groups: 18 },
+] as const;
+
 /** BSR 2-1 I's minimum container opening altitudes, ft AGL, as read at
  *  uspa.org on 2026-10-08 ("Tandem jumps: 5,000 feet AGL; All students and
  *  A-license holders: 3,000 feet AGL; B-license holders: 2,500 feet AGL;
@@ -364,6 +392,22 @@ export const CITATIONS = {
     ref: 'SIM 4-7 C, Exit Separation on Jump Run — allow more time between groups in strong upper headwinds',
     url: simUrl('4-7', '7C'),
     note: SIM_READ_NOTE,
+  },
+  /**
+   * USPA's table of seconds between exits by the aircraft's ground speed
+   * (`USPA_SEPARATION_SECONDS`), on the Category F page of its online
+   * ground school, which uspa.org files under the Skydiver's Information
+   * Manual ("Skydiver's Information Manual > Skydive School > CAT F", the
+   * page's own title). Cited on the Drift card beside 4-7 C, whose two
+   * distances the table works out. The page has no part anchors and names
+   * no edition, so the link is to the page, and the daily check holds the
+   * table's rows where a SIM part has a fingerprint.
+   */
+  uspaCategoryF: {
+    source: 'USPA Skydive School, Category F',
+    ref: 'Category F, Exit Separation: separation times by the aircraft’s ground speed',
+    url: 'https://www.uspa.org/skydiveschool/f',
+    note: 'Read on 2026-12-01 at uspa.org, the page as served: the table of seconds between exits by ground speed, 115 down to 50 knots.',
   },
   /**
    * Who chooses the spot, for the drift card's caveat. The card said "the

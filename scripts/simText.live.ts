@@ -25,8 +25,8 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { READING_LOG, SIM_EDITION_YEAR, citationsOf, type SourceReading } from '../src/config/readingLog';
 import { CHECKLIST, SIM_READ } from '../src/config/citationsChecklist';
-import { CITATIONS, SIM_INDEX_URL, simUrl } from '../src/config/thresholds';
-import { failureLine, glossaryHeadings, isGlossaryEntry, refusalDetail, simEditionYear, simPartText } from '../src/domain/simText';
+import { CITATIONS, SIM_INDEX_URL, USPA_SEPARATION_SECONDS, simUrl } from '../src/config/thresholds';
+import { failureLine, glossaryHeadings, isGlossaryEntry, refusalDetail, separationTableRows, simEditionYear, simPartText } from '../src/domain/simText';
 import { GLOSSARY_KEYS, SIM_GLOSSARY } from '../src/config/simGlossary';
 
 const parts = READING_LOG.filter((r) => r.simPart != null);
@@ -143,9 +143,11 @@ describe('cited and quoted SIM parts, against the text they were read in', () =>
  * only ties one more part, and is not caught.
  * Not checked: the claim's own wording, and lines quoting the CFR or the
  * club's document, which A3 and A5 read beside the SIM and are told apart
- * by how the line starts; a SIM quote put on such a line would be skipped. */
+ * by how the line starts; a SIM quote put on such a line would be skipped.
+ * A7's line on USPA's Category F page is skipped the same way: that page is
+ * not a SIM part, and its table has its own check below. */
 const words = (s: string): string => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
-const NOT_SIM = /^(14 CFR|The club document)/;
+const NOT_SIM = /^(14 CFR|The club document|USPA’s Category F page)/;
 const simEntries = CHECKLIST.filter((e) => e.found?.read.includes(SIM_READ));
 
 describe('SIM quotes on #citations, in the parts they are tied to', () => {
@@ -175,6 +177,24 @@ describe('SIM quotes on #citations, in the parts they are tied to', () => {
       }
     });
   }
+});
+
+/* USPA's table of exit-separation times on its Category F page, which the
+ * Drift card cites beside SIM 4-7 C and this app holds a copy of
+ * (USPA_SEPARATION_SECONDS, read 2026-12-01). The page has no part anchors,
+ * so there is no fingerprint: the rows themselves are compared. A changed
+ * row, a table that is gone or the sentence that introduces it reworded all
+ * fail, and each is the signal to read the page again. */
+describe('USPA’s Category F table of separation times, against the copy the Drift card cites', () => {
+  it('still has every row as it was read', async () => {
+    const url = CITATIONS.uspaCategoryF.url;
+    const rows = separationTableRows(await get(url, 'Category F'));
+    if (rows == null) throw failed('Category F', `${url} no longer has the table after "calculated separation times": read the page again`);
+    process.stdout.write(`Category F: ${rows.length} rows at ${url}\n`);
+    expect(rows, 'the page’s rows against USPA_SEPARATION_SECONDS: read the page again and correct the copy and the Drift card’s note').toEqual(
+      USPA_SEPARATION_SECONDS.map((r) => [r.groundSpeedKt, r.solo, r.groups]),
+    );
+  });
 });
 
 /* The SIM glossary entries the cards link to (src/config/simGlossary.ts).
