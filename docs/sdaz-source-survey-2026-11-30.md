@@ -56,6 +56,10 @@ Her words: the template's setup "should offer user a list of the closest with in
 
 - The DZ's Google Maps listing, as she gave it (2026-11-30): <https://maps.app.goo.gl/vEVVs8T9e8ZVJwPw9>. Not opened: the sandbox's proxy answered 403 for the host and the fetch tool could not resolve it, so no point or address has been read from it. The point above is still the one typed from memory.
 
+- Landing areas (the maintainer, 2026-11-30, from the DZ's own page, <https://www.skydiveaz.com/facilities/>): three, grass. Her reading; the page was not opened from here (the proxy answered 403 for `www.skydiveaz.com`, and the fetch tool could not resolve it), so their names, sizes and who each is for are unread. For the config: three named pins, one of them the reference point.
+
+Hosts the sandbox could not reach in this work, each hers to add in the environment's settings if she wants them read: `www.skydiveaz.com`, `maps.app.goo.gl` (and whatever Google Maps address it leads to), `epqs.nationalmap.gov`. One proposal to add the last was rejected by the environments service, so none was repeated.
+
 ## Not checked
 
 Whether the field has a weather station of its own on no public network; the NBM text bulletins for KCGZ or KP08; Open-Meteo for this point (its quota is not the sandbox's to spend); aviationweather.gov; and sources this app does not use that a survey could name, each from memory and unread: the University of Arizona's AZMET farm-weather network, Synoptic's mesonet API (a free tier that needs a token), CWOP citizen stations, FAA weather cameras. KP08's report cadence and how long it has reported were not read.
