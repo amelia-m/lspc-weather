@@ -41,6 +41,7 @@ import { ALLOWED_ORIGINS as RELAY_ORIGINS } from '../relay/src/station';
 import { SITE, SITE_URL } from '../src/config/site';
 import { SHARE_QR_ROWS } from '../src/config/shareQrRows';
 import { qrDarkRuns } from '../src/domain/qrPath';
+import { DISCLAIMER_ACK_LABEL } from '../src/domain/disclaimerSeen';
 
 // `||`, not `??`: the workflow sets both from a matrix expression that is
 // the empty string on the live leg.
@@ -252,13 +253,14 @@ async function observe(
     });
   }
   if (['Jumpers', 'Pilots', 'Canopy'].includes(page.name) || page.name.startsWith('Trial: ')) {
-    // A browser that has not tapped "Got it" (this one never has) is shown
-    // the note in full, with the button that shortens it (since 2026-11-30;
-    // src/domain/disclaimerSeen.ts). The short line on a first visit is the
-    // fault: a reader who never saw the note.
+    // A browser that has not tapped the note's button (this one never has)
+    // is shown the note in full, with the button that shortens it (since
+    // 2026-11-30; src/domain/disclaimerSeen.ts, which holds the button's
+    // words). The short line on a first visit is the fault: a reader who
+    // never saw the note.
     o.checks.push({
       name: 'the note above the flags is in full on a first visit',
-      ok: seen.banner != null && !seen.banner.short && seen.banner.buttons.join() === 'Got it',
+      ok: seen.banner != null && !seen.banner.short && seen.banner.buttons.join() === DISCLAIMER_ACK_LABEL,
       detail: seen.banner ? `${seen.banner.short ? 'the short line' : 'in full'}; buttons: ${seen.banner.buttons.join(', ') || 'none'}` : 'no note',
     });
   }

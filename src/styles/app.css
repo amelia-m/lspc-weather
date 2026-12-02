@@ -414,24 +414,45 @@ a {
 .disclaimer-more p {
   margin-top: 6px;
 }
-/* "Got it" and "Read in full" (DashboardDisclaimer.tsx). A real button, big
-   enough for a thumb; the short line is the full note's own type and
-   colours, not a smaller or greyer one. */
+/* The button that shortens the note, and "Read in full"
+   (DashboardDisclaimer.tsx). The button is the page's body size and bold,
+   48 px tall at least, on a row of its own (the maintainer, 2026-12-02:
+   "bigger"; it was the note's 0.8rem in a 7 px pad), and the full width of
+   a phone so its words wrap inside it and not past the edge. The short line
+   is the full note's own type and colours, not a smaller or greyer one. */
 .disclaimer-button {
+  display: block;
+  min-height: 48px;
   background: var(--panel);
   color: var(--accent);
-  border: 1px solid var(--border);
+  border: 1px solid var(--accent);
   border-radius: 6px;
-  padding: 7px 14px;
+  padding: 12px 20px;
   font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  /* Where the words do take two lines (320 px, a wide font), two even
+     ones, not "days" alone on the second. */
+  text-wrap: balance;
   cursor: pointer;
+}
+@media (max-width: 480px) {
+  .disclaimer-button {
+    width: 100%;
+    padding: 12px;
+  }
 }
 .disclaimer-button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .disclaimer-act {
-  margin-top: 8px;
+  margin-top: 10px;
+}
+.disclaimer-act-note {
+  display: block;
+  margin-top: 6px;
 }
 /* "Read in full" runs on in the short line's text, as a link does: a boxed
    button there took a row of its own on a phone. */

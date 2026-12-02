@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type Ref } from 'react';
 import { METAR_STATION_OFFSET, SITE } from '../config/site';
 import { SIM_LAST_READ } from '../config/readingLog';
 import { safeLocalGet, safeLocalSet } from '../api/safeStorage';
-import { disclaimerAck, disclaimerIsShort } from '../domain/disclaimerSeen';
+import { DISCLAIMER_ACK_LABEL, DISCLAIMER_RETURNS_AFTER_DAYS, disclaimerAck, disclaimerIsShort } from '../domain/disclaimerSeen';
 import { SimTerm } from './common/SimTerm';
 
 const SEEN_KEY = 'lspc:disclaimerSeen';
@@ -66,9 +66,15 @@ export function DisclaimerFull({
       {onGotIt && (
         <p className="disclaimer-act">
           <button type="button" className="disclaimer-button" ref={buttonRef} onClick={onGotIt}>
-            Got it
-          </button>{' '}
-          shortens this note to one line in this browser.
+            {DISCLAIMER_ACK_LABEL}
+          </button>
+          {/* "Dismiss" on the button is not the whole of it: one line
+              stays, and the note is back when its words change. Said here,
+              under the button, in the note's own type. */}
+          <span className="disclaimer-act-note">
+            This shortens the note to one line in this browser. The full note returns after{' '}
+            {DISCLAIMER_RETURNS_AFTER_DAYS} days, or sooner if its words change.
+          </span>
         </p>
       )}
     </div>
@@ -76,7 +82,7 @@ export function DisclaimerFull({
 }
 
 /**
- * The banner after "Got it": one sentence-length line (four lines of a
+ * The banner after the button's tap: one sentence-length line (four lines of a
  * phone against the full note's dozen), in the full note's own type and
  * colours. It keeps the three things the page cannot be read without: the
  * club and USPA have not endorsed it, it does not decide, and the
@@ -107,8 +113,8 @@ export function DisclaimerLine({
 
 /**
  * The banner above the advisories on every tab, in both layouts: in full
- * until the reader taps "Got it", then one line (the maintainer,
- * 2026-11-30). The tap is kept in this browser; when it stops holding is
+ * until the reader taps its button, then one line (the maintainer,
+ * 2026-11-30; the button read "Got it" until 2026-12-02). The tap is kept in this browser; when it stops holding is
  * src/domain/disclaimerSeen.ts. Storage that cannot be read is no tap, so a
  * private window sees the note in full on every load.
  */
