@@ -30,8 +30,11 @@ const observedBody = (html: string): string => {
   const i = html.indexOf('<tbody class="aloft-observed">');
   return i < 0 ? '' : html.slice(i, html.indexOf('</tbody>', i));
 };
-const cells = (body: string): string[] =>
-  [...body.matchAll(/<td>(.*?)<\/td>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+/** The report's own row (the second of the body, after the heading). */
+const cells = (body: string): string[] => {
+  const row = body.split('<tr')[2] ?? '';
+  return [...row.matchAll(/<td>(.*?)<\/td>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+};
 
 describe('the observation at the foot of the Winds aloft table', () => {
   const report = normalizeMetar({ ...METAR_FIXTURE[0], wdir: 190, wspd: 12, wgst: 22, temp: 2.2 });
@@ -77,13 +80,32 @@ describe('the observation at the foot of the Winds aloft table', () => {
     expect(observedBody(card(report))).toContain('transform:rotate(10deg)');
   });
 
-  it('puts a gust on a row of its own from the Speed column across, and no such row without one', () => {
-    // In the Speed cell the gust widened that column and wrapped every
-    // forecast row's direction on a phone (2026-12-02).
-    const gustRow = (html: string): string => /<tr class="aloft-observed-gust"><td colSpan="2"><\/td><td colSpan="3">(.*?)<\/td><\/tr>/.exec(observedBody(html))?.[1]?.replace(/<[^>]+>/g, '') ?? 'no gust row';
-    expect(gustRow(card(report))).toBe('gusting 22 kt');
-    expect(gustRow(card(report, { unit: 'mph' }))).toBe('gusting 25 mph');
-    expect(gustRow(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 190, wspd: 12, wgst: null })))).toBe('no gust row');
+  it('puts a gust on a row of its own, its word in the Wind column and its figure under the speed’s, and no such row without one', () => {
+    // In the Speed cell after the speed, the gust widened that column and
+    // wrapped every forecast row's direction on a phone (2026-12-02).
+    const gustRow = (html: string): string[] | null => {
+      const m = /<tr class="aloft-observed-gust"><td><\/td><td class="aloft-observed-gust-label">(.*?)<\/td><td>(.*?)<\/td><td colSpan="2"><\/td><\/tr>/.exec(observedBody(html));
+      return m ? [m[1]!, m[2]!.replace(/<[^>]+>/g, '')] : null;
+    };
+    expect(gustRow(card(report))).toEqual(['gusting', '22 kt']);
+    expect(gustRow(card(report, { unit: 'mph' }))).toEqual(['gusting', '25 mph']);
+    expect(gustRow(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 190, wspd: 12, wgst: null })))).toBeNull();
+  });
+
+  it('sets the speed’s and the gust’s figures to the longer one’s width, so kt sits under kt, and leaves a lone speed as the forecast rows’ are', () => {
+    // The maintainer, 2026-12-02: "5 kt" over "gusting 12 kt" put one kt
+    // well right of the other.
+    const figures = (html: string): string[] => [...observedBody(html).matchAll(/<span class="aloft-figure" style="min-width:(\d+ch)">(\d+)<\/span> (kt|mph)/g)].map((m) => `${m[2]} ${m[3]} in ${m[1]}`);
+    expect(figures(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 190, wspd: 5, wgst: 12 })))).toEqual(['5 kt in 2ch', '12 kt in 2ch']);
+    expect(figures(card(report))).toEqual(['12 kt in 2ch', '22 kt in 2ch']);
+    // 87 kt is 100 mph: three figures wide in mph, two in kt.
+    const strong = normalizeMetar({ ...METAR_FIXTURE[0], wdir: 190, wspd: 60, wgst: 87 });
+    expect(figures(card(strong))).toEqual(['60 kt in 2ch', '87 kt in 2ch']);
+    expect(figures(card(strong, { unit: 'mph' }))).toEqual(['69 mph in 3ch', '100 mph in 3ch']);
+    // No gust: no width set, the figure flush left like the rows above.
+    const lone = observedBody(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 190, wspd: 12, wgst: null })));
+    expect(lone).not.toContain('aloft-figure');
+    expect(lone).toContain('<td><span>12</span> kt</td>');
   });
 
   it('says in words what a report does not give, and draws no arrow without a direction', () => {

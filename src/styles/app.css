@@ -1192,6 +1192,20 @@ a.sim-term {
 .aloft-table .aloft-observed-gust td {
   padding-top: 0;
 }
+/* "gusting" hard against the Speed column, so it reads on into its figure;
+   regular weight, the figure being what the row's bold is for. */
+.aloft-table .aloft-observed-gust .aloft-observed-gust-label {
+  text-align: right;
+  font-weight: 400;
+}
+/* The speed's and the gust's figures: one width (set on the element, in
+   ch, from the longer of the two), right aligned, in digits of one width,
+   so the units after them start at the same place. */
+.aloft-figure {
+  display: inline-block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
 .aloft-arrow {
   display: inline-block;
   font-size: 1.1rem;

@@ -114,6 +114,19 @@ export function WindsAloftPanel({
   const collapsedTopFtAgl =
     collapsedLevels.length > 0 ? Math.max(...collapsedLevels.map((l) => l.altitudeFtAgl)) : null;
   const observedCells = observed ? windCells(observed, unit) : null;
+  // The speed's and the gust's figures share the wider one's width, right
+  // aligned, so "5 kt" over "12 kt" still sets kt under kt (the maintainer,
+  // 2026-12-02). Only where there is a gust: a lone speed stays flush left
+  // as the forecast rows' are.
+  const figureCh = observedCells?.gust ? Math.max(observedCells.speed?.value.length ?? 0, observedCells.gust.value.length) : null;
+  const figure = (s: { value: string; unit: string }) => (
+    <>
+      <span className={figureCh != null ? 'aloft-figure' : undefined} style={figureCh != null ? { minWidth: `${figureCh}ch` } : undefined}>
+        {s.value}
+      </span>{' '}
+      {s.unit}
+    </>
+  );
   return (
     <Panel
       title="Winds aloft"
@@ -251,7 +264,7 @@ export function WindsAloftPanel({
               <tr>
                 <td>Surface</td>
                 <td>{observedCells.wind}</td>
-                <td>{observedCells.speed}</td>
+                <td>{observedCells.speed && figure(observedCells.speed)}</td>
                 <td>{observed.tempC != null ? fmtTemp(observed.tempC, tempUnit) : 'Not reported'}</td>
                 <td>
                   {observedCells.fromDeg != null && (
@@ -265,15 +278,19 @@ export function WindsAloftPanel({
                   )}
                 </td>
               </tr>
-              {/* The gust on a row of its own, from the Speed column's edge
-                  across the rest: in the Speed cell it widened that column
-                  and wrapped every forecast row's wind on a phone. */}
+              {/* The gust on a row of its own: in the Speed cell, after the
+                  speed, it widened that column and wrapped every forecast
+                  row's wind on a phone. Its word is at the right of the
+                  Wind column and its figure in the Speed column, under the
+                  speed's, so the two read "gusting 22 kt" with kt under kt
+                  (it was one phrase from the Speed column's edge, its unit
+                  well right of the speed's). */}
               {observedCells.gust && (
                 <tr className="aloft-observed-gust">
+                  <td />
+                  <td className="aloft-observed-gust-label">gusting</td>
+                  <td>{figure(observedCells.gust)}</td>
                   <td colSpan={2} />
-                  <td colSpan={3}>
-                    <span className="aloft-observed-span">{observedCells.gust}</span>
-                  </td>
                 </tr>
               )}
             </tbody>
