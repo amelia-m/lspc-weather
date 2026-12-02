@@ -29,6 +29,33 @@ export function describeWind(c: CurrentConditions, unit: SpeedUnit): string {
   return `${dir} ${fmtSpeed(speedKt, unit)}${g}`;
 }
 
+/** The same report's wind as the cells of a winds table row (the Winds
+ *  aloft card's observed row, since 2026-12-02): the direction in the Wind
+ *  column, the steady speed in Speed with the gust apart, and the bearing an
+ *  arrow can be drawn from, null where the report gives none. The words are
+ *  `describeWind`'s, for the same reasons; a missing figure is said in
+ *  words, since a dash in a marked row read as a figure. */
+export function windCells(
+  c: CurrentConditions,
+  unit: SpeedUnit,
+): { wind: string; speed: string | null; gust: string | null; fromDeg: number | null } {
+  const { directionDeg, speedKt, gustKt } = c.wind;
+  if (speedKt == null) return { wind: 'Not reported', speed: null, gust: null, fromDeg: null };
+  if (speedKt === 0) return { wind: 'Calm', speed: fmtSpeed(0, unit), gust: null, fromDeg: null };
+  const wind =
+    directionDeg != null
+      ? `${compass(directionDeg)} (${directionDeg}°)`
+      : /\bVRB\d/.test(c.raw)
+        ? 'Variable'
+        : 'Direction not reported';
+  return {
+    wind,
+    speed: fmtSpeed(speedKt, unit),
+    gust: gustKt != null ? `gusting ${fmtSpeed(gustKt, unit)}` : null,
+    fromDeg: directionDeg,
+  };
+}
+
 /** "Fri": the weekday alone, at the drop zone, for the hourly chart's axis
  *  when it spans days. */
 export const fmtWeekday = (ms: number): string =>

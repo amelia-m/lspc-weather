@@ -98,8 +98,15 @@ they were colour and text rather than flags.
   hourly chart; Open-Meteo's 10 m wind is on the Winds aloft card's Surface
   row and nowhere else (2026-10-30: not beside the observation). The other
   way round, yes: since 2026-10-31 the Winds aloft card shows the same
-  report under its table, labelled with station, distance and time (the
-  `observed` prop; `tests/windsObserved.test.ts`). Each mark carries its
+  report under its forecast rows, labelled with station, distance and time
+  (the `observed` prop; `tests/windsObserved.test.ts`). Since 2026-12-02
+  (her word, of a screenshot) it is a row in the table's own columns, in a
+  body of its own (`.aloft-observed`) headed "Observed at KPMV" in capitals,
+  on a pale slate band with a bar down its edge: no flag's colour, since a
+  colour on a measured wind reads as a judgement on it. A gust is a row of
+  its own from the Speed column across, and the cells across several
+  columns ask the table for no width (`.aloft-observed-span`), or the
+  forecast rows' directions wrap on a phone. Each mark carries its
   figure on the bar (limits above, wind and gust below, pushed apart when
   close, `spreadLabels`), and each limit's line names it, what it is held
   to (the caution the higher of wind and gust, the gust ceiling the gust)

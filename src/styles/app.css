@@ -1068,6 +1068,58 @@ a.sim-term {
   color: var(--muted);
   font-weight: 500;
 }
+/* KPMV's report at the foot of the Winds aloft table (WindsAloftPanel.tsx;
+   the maintainer, 2026-12-02): the table's own columns, set apart by a
+   lighter band, a bar down its left edge and a heading whose first words
+   are in capitals. The band is a pale slate and the bar the text's own
+   colour: none of a flag's (red, amber, green, the info blue) nor the gust
+   ceiling's purple, since a colour on a measured wind would read as a
+   judgement on it. Its figures are the text colour and bold, where the
+   forecast rows are regular. */
+.aloft-observed th,
+.aloft-observed td {
+  background: rgba(179, 194, 209, 0.13);
+  color: var(--text);
+}
+.aloft-observed td {
+  font-weight: 600;
+}
+.aloft-observed tr > :first-child {
+  box-shadow: inset 3px 0 0 var(--text);
+  padding-left: 9px;
+}
+.aloft-table .aloft-observed-head th {
+  border-top: 8px solid var(--panel);
+  border-bottom: 0;
+  padding-top: 7px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.35;
+}
+.aloft-observed-head strong {
+  color: var(--text);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* A cell across several columns asks the table for no width of its own:
+   left to, the heading's sentence took width from the Wind column and
+   wrapped every forecast row's direction on a phone. It fills what the
+   forecast rows' columns give it and wraps inside that. */
+.aloft-observed-span {
+  display: block;
+  width: 0;
+  min-width: 100%;
+}
+/* The report's row and its gust row read as one: no rule between them,
+   and the gust close under the speed it belongs to. */
+.aloft-table .aloft-observed tr:has(+ .aloft-observed-gust) td {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.aloft-table .aloft-observed-gust td {
+  padding-top: 0;
+}
 .aloft-arrow {
   display: inline-block;
   font-size: 1.1rem;
