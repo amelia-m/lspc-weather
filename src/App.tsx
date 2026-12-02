@@ -381,7 +381,7 @@ export default function App(): JSX.Element {
   };
 
   const header = (
-      <header className="app-head">
+      <header className="app-head app-head-dash">
         <div>
           <h1>LSPC Weather</h1>
           <p className="app-sub">
@@ -399,17 +399,24 @@ export default function App(): JSX.Element {
             carries no wind flag, but the cards there print speeds). Beside it stay the controls with no
             per-card home at all: the wind-limit profile and waiver tier are
             page-wide policy, not a display preference. They are a jumper's
-            limits, so the Pilots tab shows neither (VIEW_USES_PROFILE). */}
+            limits, so the Pilots tab shows neither (VIEW_USES_PROFILE).
+            The profile's groups share a box of their own since 2026-12-02,
+            so that below 900 px the stylesheet can set them side by side
+            under the subtitle and lift the unit switch beside the title
+            (app.css, `.app-head-dash`: the maintainer, of a phone
+            screenshot, "so it doesn't take up so much headroom"). */}
         <div className="toggles">
           {VIEW_USES_PROFILE[view] && (
-            <ProfileSelector
-              profile={profile}
-              lastStudent={lastStudent}
-              lastTier={lastTier}
-              onChange={chooseProfile}
-              license={license}
-              onLicenseChange={chooseLicense}
-            />
+            <div className="profile-toggles">
+              <ProfileSelector
+                profile={profile}
+                lastStudent={lastStudent}
+                lastTier={lastTier}
+                onChange={chooseProfile}
+                license={license}
+                onLicenseChange={chooseLicense}
+              />
+            </div>
           )}
           {/* Rendered outside a UnitToggleScope, so it names itself "Wind speed
               unit" — there is no card heading up here to borrow. */}

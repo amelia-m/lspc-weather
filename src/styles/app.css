@@ -173,6 +173,69 @@ a {
   align-items: flex-end;
   margin-left: auto;
 }
+/* The profile's groups (ProfileSelector) within the column: stacked and
+   right-aligned on a wide screen, as they were when they sat in `.toggles`
+   itself. */
+.profile-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+/* Below 900 px the toggles no longer fit beside the title and wrapped
+   under it as four rows, one control a row: 199 px of a 390 px phone's
+   first screen on a waiver tier, 241 px at 320 (the maintainer,
+   2026-12-02). There the dashboard's header is a grid instead: the unit
+   switch on the title's own line, the subtitle under both, then the
+   profile's groups side by side, wrapping only when they must, with the
+   waiver's tiers on a line of their own. The two wrappers are taken out of
+   the layout (`display: contents`) so the title, the subtitle, the switch
+   and the profile's box are the grid's items. Only the dashboard's header:
+   the pages behind it share `.app-head` and hold other things. */
+@media (max-width: 899px) {
+  .app-head-dash {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 12px;
+  }
+  .app-head-dash > div:first-child,
+  .app-head-dash > .toggles {
+    display: contents;
+  }
+  .app-head-dash h1 {
+    grid-area: 1 / 1;
+    font-size: 1.35rem;
+  }
+  .app-head-dash .toggles > .unit-toggle {
+    grid-area: 1 / 2;
+  }
+  .app-head-dash .app-sub {
+    grid-area: 2 / 1 / auto / -1;
+    margin: 0;
+  }
+  .app-head-dash .profile-toggles {
+    grid-area: 3 / 1 / auto / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .app-head-dash .tier-toggle {
+    flex-basis: 100%;
+  }
+  /* Two pixels off each side of a button: with them, Licensed and its
+     four licence letters share a line at 390 px, as Student and its two
+     sources do. The buttons' height, which is what a thumb needs, stays. */
+  .app-head-dash .class-toggle button {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .app-head-dash .class-toggle-sub button {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
 .class-toggle button {
   background: var(--panel-2);
   color: var(--muted);
