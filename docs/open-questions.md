@@ -9,7 +9,7 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
-## Found 2026-12-02 by a read-through of the code: three things that disagree
+## Found 2026-12-02 by a read-through of the code: things that disagree or misprint
 
 None is fixed; each is for the maintainer or the next session here.
 
@@ -17,6 +17,7 @@ None is fixed; each is for the maintainer or the next session here.
 2. **KPMV's position is held twice and the two differ by about 0.13 mi.** `src/config/site.ts` has 40.9502, -95.9179; `.github/workflows/ceiling-data-refresh.yml` (`CEILING_SITES`) and `scripts/cloudCoverStations.ts` have 40.9484, -95.9174. Read in the files; which is the station's was not checked against a source.
 3. **The station's distance is printed as 11 mi and typed elsewhere as 12.** The cards work it from the coordinates (11.38 mi); a line in `src/config/citationsChecklist.ts` is reported to say "12 miles" and comments say "~11.5 mi" and "roughly 12 miles". Reported by the reading agent, not rechecked.
 4. **USGS puts the ground at the DZ's point 17 ft below the elevation the app holds.** Its Elevation Point Query Service gives 1,165 ft at `SITE.dz` (40.8703, -96.1085; 1 m data acquired 2020-01-05, read 2026-12-02), and `src/config/site.ts` has `elevationFt: 1182`. Not a fault on its face: the app's figure may be the airport's published elevation and not the ground at the landing area. Which the cards should use (the winds table and the density altitude both start from it) is hers to say.
+5. **The Ceiling & sky table's hover and screen-reader text prints a ceiling unrounded.** `src/components/CeilingSkyDays.tsx` (`slotTitle`) writes the NWS and NBM ceilings with `toLocaleString()` and no rounding, so a ceiling held in feet converted from metres reads "NWS ceiling 4,501.312 ft" (seen 16 times, and "7,998.688 ft" 32 times, in the fixture build's markup on 2026-12-02; the visible cells are not affected). Not checked on live data.
 
 ## 2026-12-01: `main`'s last 43 commits rewritten; the setup script's fault
 
