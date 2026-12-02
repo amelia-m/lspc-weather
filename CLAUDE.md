@@ -104,9 +104,11 @@ they were colour and text rather than flags.
   body of its own (`.aloft-observed`) headed "Observed at KPMV" in capitals,
   on a pale slate band with a bar down its edge: no flag's colour, since a
   colour on a measured wind reads as a judgement on it. A gust is a row of
-  its own from the Speed column across, and the cells across several
-  columns ask the table for no width (`.aloft-observed-span`), or the
-  forecast rows' directions wrap on a phone. Each mark carries its
+  its own, its word at the right of the Wind column and its figure under
+  the speed's, both figures set to the longer one's width so kt sits under
+  kt (`.aloft-figure`); the heading's cell across the columns asks the
+  table for no width (`.aloft-observed-span`), or the forecast rows'
+  directions wrap on a phone. Each mark carries its
   figure on the bar (limits above, wind and gust below, pushed apart when
   close, `spreadLabels`), and each limit's line names it, what it is held
   to (the caution the higher of wind and gust, the gust ceiling the gust)
