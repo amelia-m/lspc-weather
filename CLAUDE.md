@@ -583,7 +583,7 @@ a fixture build at any hour. The sandbox's font is not the runner's: here
 `system-ui` is Inter, on a GitHub runner DejaVu Sans, which is wider (the
 #249 row ran to 298 px here and 339 there); DejaVu Sans is installed here,
 so force it with `page.addStyleTag({ content: "* { font-family: 'DejaVu
-Sans' !important }" })` to measure what the runner will.
+Sans' !important }" })` to measure what the runner will. A late report on a fixture build, for the "reports overdue" lines: `page.clock.install({ time })` before the load, then `page.clock.setSystemTime(time + 45 * 60_000)` and `page.clock.runFor(61_000)`, which moves the clock on without running the two-minute refetch and ticks the page's own once (2026-12-02). Vitest hands a stylesheet imported with `?raw` back empty, so a test of the stylesheet reads it from disk (`tests/styleVariables.test.ts`, which also fails on a custom property used and never defined: three rules asked for `--fg` until that day).
 
 ## Gates
 
