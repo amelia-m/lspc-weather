@@ -111,7 +111,9 @@ describe('the Pilots tab and the jumper wind limits', () => {
     expect(app).toMatch(/forPilots: !VIEW_USES_PROFILE\[view\],/);
     expect(app).toMatch(/\{VIEW_SHOWS_WEATHER\[view\] && <AdvisoryPanel \{\.\.\.flags\} \/>\}/);
     expect(app).toMatch(/flags=\{VIEW_SHOWS_WEATHER\[view\] \? flags : null\}/);
-    const selector = app.match(/\{VIEW_USES_PROFILE\[view\] && \(\s*(<ProfileSelector\b[^>]*\/>)\s*\)\}/)?.[1] ?? '';
+    // In a box of its own since 2026-12-02 (the header's layout on a
+    // phone); the box is inside the condition, so Pilots draws neither.
+    const selector = app.match(/\{VIEW_USES_PROFILE\[view\] && \(\s*<div className="profile-toggles">\s*(<ProfileSelector\b[^>]*\/>)\s*<\/div>\s*\)\}/)?.[1] ?? '';
     expect(selector).toContain('onChange={chooseProfile}');
     expect(selector).toContain('onLicenseChange={chooseLicense}');
     // Settings likewise: one element, offered by each layout only where

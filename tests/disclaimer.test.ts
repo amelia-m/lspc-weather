@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { DashboardDisclaimer, DisclaimerFull, DisclaimerLine } from '../src/components/DashboardDisclaimer';
-import { DISCLAIMER_WORDING } from '../src/domain/disclaimerSeen';
+import { DISCLAIMER_ACK_LABEL, DISCLAIMER_RETURNS_AFTER_DAYS, DISCLAIMER_WORDING } from '../src/domain/disclaimerSeen';
 import { METAR_STATION_OFFSET, SITE } from '../src/config/site';
 import { withoutGlossaryLinks } from './support/glossaryLinks';
 
@@ -42,7 +42,7 @@ describe('the dashboard banner', () => {
   });
 });
 
-/* The maintainer, 2026-11-30: in full until the reader taps "Got it", then
+/* The maintainer, 2026-11-30: in full until the reader taps the button, then
  * one line. Which of the two shows is src/domain/disclaimerSeen.ts (its own
  * tests); these are the two forms. */
 describe('the banner in full and as one line', () => {
@@ -55,8 +55,24 @@ describe('the banner in full and as one line', () => {
     const first = renderToStaticMarkup(createElement(DashboardDisclaimer));
     expect(first).toContain('verify each against its source');
     expect(first).toContain('<details class="disclaimer-more">');
-    expect(first).toMatch(/<button type="button" class="disclaimer-button">Got it<\/button>/);
+    expect(first).toContain('<button type="button" class="disclaimer-button">Acknowledge and dismiss for 90 days</button>');
     expect(first).not.toContain('Read in full');
+  });
+
+  it('says on the button what the tap does and for how long, by the period a tap is held, and under it that one line stays', () => {
+    // The maintainer, 2026-12-02: "Got it" did not say what it did. The
+    // days on the button and in the sentence are the period itself, so a
+    // changed period cannot leave either saying the old one.
+    expect(DISCLAIMER_ACK_LABEL).toBe(`Acknowledge and dismiss for ${DISCLAIMER_RETURNS_AFTER_DAYS} days`);
+    const full = renderToStaticMarkup(createElement(DisclaimerFull, { onGotIt: noop }));
+    const act = full.slice(full.indexOf('<p class="disclaimer-act">'));
+    expect(act).toContain(`>${DISCLAIMER_ACK_LABEL}</button>`);
+    expect(act).not.toContain('Got it');
+    // "Dismiss" alone would say the note goes; a line of it stays, and it
+    // is back in full when its words change.
+    expect(act.replace(/<[^>]+>/g, '')).toContain(
+      `This shortens the note to one line in this browser. The full note returns after ${DISCLAIMER_RETURNS_AFTER_DAYS} days, or sooner if its words change.`,
+    );
   });
 
   it('keeps on the one line who has not endorsed it, that it does not decide, and where the observations are taken', () => {
@@ -68,7 +84,7 @@ describe('the banner in full and as one line', () => {
   it('puts nothing of the one line in a fold, and offers the full note from it', () => {
     expect(line).not.toContain('<details');
     expect(line).toMatch(/<button type="button" class="disclaimer-link">Read in full<\/button>/);
-    expect(line).not.toContain('Got it');
+    expect(line).not.toContain('Acknowledge');
   });
 
   it('draws the full note with no button where there is nothing to tap for', () => {
@@ -81,7 +97,7 @@ describe('the banner in full and as one line', () => {
     const { createHash } = (await import(/* @vite-ignore */ 'node:' + 'crypto')) as {
       createHash: (algorithm: string) => { update: (text: string) => { digest: (encoding: string) => string } };
     };
-    // A tap on "Got it" is a tap on these words. When they change, move
+    // A tap on the button is a tap on these words. When they change, move
     // DISCLAIMER_WORDING to the day of the change (every reader then sees
     // the note in full again) and put the new fingerprint here beside it.
     const [inView] = renderToStaticMarkup(createElement(DisclaimerFull)).split('<details');

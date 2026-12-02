@@ -10,7 +10,8 @@ import { round } from '../domain/units';
 export const fmtShortHour = (ms: number): string => shortHour(ms, SITE.timeZone);
 
 /** A report's surface wind in words, one wording for every card that prints
- *  it (Current conditions, Winds aloft): "SSW (200°) 12 kt, gusting 22 kt",
+ *  it as a phrase (Current conditions; the Winds aloft card's row takes the
+ *  same words by the cell, `windCells` below): "SSW (200°) 12 kt, gusting 22 kt",
  *  "Calm", "— (not reported)". A direction of null is "variable" only when
  *  the report says VRB; a direction the feed dropped (IEM's drct missing,
  *  NWS's failing QC) is "direction not reported", since a one-word label
@@ -27,6 +28,33 @@ export function describeWind(c: CurrentConditions, unit: SpeedUnit): string {
         : 'direction not reported';
   const g = gustKt != null ? `, gusting ${fmtSpeed(gustKt, unit)}` : '';
   return `${dir} ${fmtSpeed(speedKt, unit)}${g}`;
+}
+
+/** The same report's wind as the cells of a winds table row (the Winds
+ *  aloft card's observed row, since 2026-12-02): the direction in the Wind
+ *  column, the steady speed in Speed with the gust apart, and the bearing an
+ *  arrow can be drawn from, null where the report gives none. The words are
+ *  `describeWind`'s, for the same reasons; a missing figure is said in
+ *  words, since a dash in a marked row read as a figure. */
+export function windCells(
+  c: CurrentConditions,
+  unit: SpeedUnit,
+): { wind: string; speed: string | null; gust: string | null; fromDeg: number | null } {
+  const { directionDeg, speedKt, gustKt } = c.wind;
+  if (speedKt == null) return { wind: 'Not reported', speed: null, gust: null, fromDeg: null };
+  if (speedKt === 0) return { wind: 'Calm', speed: fmtSpeed(0, unit), gust: null, fromDeg: null };
+  const wind =
+    directionDeg != null
+      ? `${compass(directionDeg)} (${directionDeg}°)`
+      : /\bVRB\d/.test(c.raw)
+        ? 'Variable'
+        : 'Direction not reported';
+  return {
+    wind,
+    speed: fmtSpeed(speedKt, unit),
+    gust: gustKt != null ? `gusting ${fmtSpeed(gustKt, unit)}` : null,
+    fromDeg: directionDeg,
+  };
 }
 
 /** "Fri": the weekday alone, at the drop zone, for the hourly chart's axis

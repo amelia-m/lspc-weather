@@ -13,7 +13,7 @@ import { NerdStats } from './common/NerdStats';
 import { SourceLink } from './common/SourceLink';
 import { SimTerm } from './common/SimTerm';
 import { ForecastHourNav, type WindsHourNav } from './common/ForecastHourNav';
-import { describeWind, fmtClock } from './format';
+import { fmtClock, windCells } from './format';
 
 /** Altitudes (ft AGL) shown when the card is collapsed. LSPC jumps top out
  *  around 10,000 ft, so the default view stops there and keeps the low levels
@@ -73,8 +73,9 @@ export function WindsAloftPanel({
   /** The ground Mark Schulze's altitudes count from, ft MSL (useWindsHour);
    *  null where it is not known. */
   schulzeGroundFtMsl?: number | null;
-  /** KPMV's latest report, shown under the table as the one measured
-   *  figure beside the forecast (the maintainer, 2026-10-30); null until
+  /** KPMV's latest report, shown as a marked row at the foot of the table,
+   *  the one measured figure beside the forecast (the maintainer,
+   *  2026-10-30; a row since 2026-12-02); null until
    *  it has loaded, or in a test that has none. */
   observed?: CurrentConditions | null;
 }): JSX.Element {
@@ -112,6 +113,7 @@ export function WindsAloftPanel({
   const top = windsAloftTop(levels, WINDS_ALOFT_LEVELS_AGL);
   const collapsedTopFtAgl =
     collapsedLevels.length > 0 ? Math.max(...collapsedLevels.map((l) => l.altitudeFtAgl)) : null;
+  const observedCells = observed ? windCells(observed, unit) : null;
   return (
     <Panel
       title="Winds aloft"
@@ -216,21 +218,67 @@ export function WindsAloftPanel({
               </tr>
             ))}
           </tbody>
+          {/* The measurement beside the forecast (the maintainer, 2026-10-30:
+              put KPMV's observation where the forecast is read). It is the
+              one measured figure on this card, from another place and time
+              than the table's Surface row, so its heading says the station,
+              its distance from the DZ, the report's time, and that it is a
+              report. Since 2026-12-02 (her word, of a screenshot: "more
+              similar format to the rows above but separate it visually")
+              the figures sit in the table's own columns, in a body of their
+              own under a heading in capitals, on a lighter band (app.css,
+              `.aloft-observed`: no flag's colour, since a colour here would
+              read as a judgement on the wind). It was a sentence under the
+              table. The same report, with its limits, is the Surface wind
+              card. */}
+          {observed && observedCells && (
+            <tbody className="aloft-observed">
+              <tr className="aloft-observed-head">
+                <th colSpan={5} scope="rowgroup">
+                  {/* Three short lines (her word the same day, of the first
+                      version's one run of text: "Break up this text"): what
+                      it is, where and when, and the caveat. */}
+                  <span className="aloft-observed-span">
+                    <strong>Observed at {observed.station}</strong>{' '}
+                    <span className="aloft-observed-line">
+                      {Math.round(METAR_STATION_OFFSET.distanceMi)} mi {METAR_STATION_OFFSET.compass} of the DZ ·{' '}
+                      {fmtClock(observed.observedAt)} · {agoText(observed.observedAt, now)}
+                    </span>{' '}
+                    <span className="aloft-observed-line">A report, not a row of the forecast above.</span>
+                  </span>
+                </th>
+              </tr>
+              <tr>
+                <td>Surface</td>
+                <td>{observedCells.wind}</td>
+                <td>{observedCells.speed}</td>
+                <td>{observed.tempC != null ? fmtTemp(observed.tempC, tempUnit) : 'Not reported'}</td>
+                <td>
+                  {observedCells.fromDeg != null && (
+                    <span
+                      className="aloft-arrow"
+                      style={{ transform: `rotate(${(observedCells.fromDeg + 180) % 360}deg)` }}
+                      aria-hidden
+                    >
+                      ↑
+                    </span>
+                  )}
+                </td>
+              </tr>
+              {/* The gust on a row of its own, from the Speed column's edge
+                  across the rest: in the Speed cell it widened that column
+                  and wrapped every forecast row's wind on a phone. */}
+              {observedCells.gust && (
+                <tr className="aloft-observed-gust">
+                  <td colSpan={2} />
+                  <td colSpan={3}>
+                    <span className="aloft-observed-span">{observedCells.gust}</span>
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          )}
         </table>
-      )}
-      {/* The measurement beside the forecast (the maintainer, 2026-10-30:
-          put KPMV's observation where the forecast is read). It is the one
-          measured figure on this card, from another place and time than
-          the table's Surface row, so the line says the station, its
-          distance from the DZ, the report's time, and that it is a report.
-          The same report, with its limits, is the Surface wind card. */}
-      {observed && levels.length > 0 && (
-        <p className="wind-observed">
-          <strong>Observed</strong> at {observed.station} ({Math.round(METAR_STATION_OFFSET.distanceMi)} mi{' '}
-          {METAR_STATION_OFFSET.compass} of the DZ), {fmtClock(observed.observedAt)}, {agoText(observed.observedAt, now)}:{' '}
-          {describeWind(observed, unit)}.
-          A report, not a row of the forecast above.
-        </p>
       )}
       {/* An observed fact about this report, in words: the rows are absent
           because no sample covered them (see `windsAloftTop`), not folded away
