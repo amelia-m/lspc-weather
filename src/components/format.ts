@@ -40,7 +40,13 @@ export function describeWind(c: CurrentConditions, unit: SpeedUnit): string {
  *  A speed is its figure and its unit apart (the figure rounded as
  *  `fmtSpeed` rounds it), so the card can set the speed's and the gust's
  *  figures to one width and their units under each other (the maintainer,
- *  2026-12-02). */
+ *  2026-12-02).
+ *
+ *  `noGust` is a wind reported without a gust, which the card states as
+ *  "no gust reported", the Surface wind card's words. Not "no gusts": a
+ *  station reports a gust only when the wind varied by 10 knots or more
+ *  between peaks and lulls (HourlyKey.tsx cites the NWS glossary), so a
+ *  report with no gust is not a steady wind. */
 export interface SpeedParts {
   value: string;
   unit: SpeedUnit;
@@ -50,10 +56,10 @@ const speedParts = (kt: number, unit: SpeedUnit): SpeedParts => ({ value: String
 export function windCells(
   c: CurrentConditions,
   unit: SpeedUnit,
-): { wind: string; speed: SpeedParts | null; gust: SpeedParts | null; fromDeg: number | null } {
+): { wind: string; speed: SpeedParts | null; gust: SpeedParts | null; noGust: boolean; fromDeg: number | null } {
   const { directionDeg, speedKt, gustKt } = c.wind;
-  if (speedKt == null) return { wind: 'Not reported', speed: null, gust: null, fromDeg: null };
-  if (speedKt === 0) return { wind: 'Calm', speed: speedParts(0, unit), gust: null, fromDeg: null };
+  if (speedKt == null) return { wind: 'Not reported', speed: null, gust: null, noGust: false, fromDeg: null };
+  if (speedKt === 0) return { wind: 'Calm', speed: speedParts(0, unit), gust: null, noGust: false, fromDeg: null };
   const wind =
     directionDeg != null
       ? `${compass(directionDeg)} (${directionDeg}°)`
@@ -64,6 +70,10 @@ export function windCells(
     wind,
     speed: speedParts(speedKt, unit),
     gust: gustKt != null ? speedParts(gustKt, unit) : null,
+    // A wind with no gust group: said, so the row does not leave a reader
+    // to wonder whether the gust was left off (the maintainer, 2026-12-02).
+    // Not for a calm or a wind not reported, which have said it already.
+    noGust: gustKt == null,
     fromDeg: directionDeg,
   };
 }

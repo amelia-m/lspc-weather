@@ -93,6 +93,23 @@ describe('the observation at the foot of the Winds aloft table', () => {
     expect(gustRow(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 190, wspd: 12, wgst: null })))).toBeNull();
   });
 
+  it('says "no gust reported" under the speed of a wind reported without one, and not under a calm, a wind not reported or a gust', () => {
+    // The maintainer, 2026-12-02, of a live row with a speed and nothing
+    // under it. The report's fact in the Surface wind card's words; not
+    // "no gusts", since a station reports a gust only past a 10 kt swing.
+    const noGustRow = (c: ReturnType<typeof normalizeMetar> | (object & { wind: object })): string | null =>
+      /<tr class="aloft-observed-gust"><td colSpan="2"><\/td><td colSpan="3" class="aloft-observed-nogust">(.*?)<\/td><\/tr>/.exec(observedBody(card(c as never)))?.[1]?.replace(/<[^>]+>/g, '') ?? null;
+    expect(noGustRow(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 170, wspd: 9, wgst: null }))).toBe('no gust reported');
+    // A variable wind and one whose direction the feed dropped are winds too.
+    expect(noGustRow({ ...report!, wind: { directionDeg: null, speedKt: 4, gustKt: null } })).toBe('no gust reported');
+    expect(noGustRow(report)).toBeNull();
+    expect(noGustRow(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 0, wspd: 0, wgst: null }))).toBeNull();
+    expect(noGustRow({ ...report!, wind: { directionDeg: null, speedKt: null, gustKt: null } })).toBeNull();
+    // One line under the speed at most: never both.
+    expect(observedBody(card(report)).split('aloft-observed-gust"').length - 1).toBe(1);
+    expect(observedBody(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 170, wspd: 9, wgst: null }))).split('aloft-observed-gust"').length - 1).toBe(1);
+  });
+
   it('sets the speed’s and the gust’s figures to the longer one’s width, so kt sits under kt, and leaves a lone speed as the forecast rows’ are', () => {
     // The maintainer, 2026-12-02: "5 kt" over "gusting 12 kt" put one kt
     // well right of the other.

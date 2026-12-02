@@ -713,7 +713,7 @@ a {
 .advisory-overdue {
   margin: 0 0 10px;
   font-size: 0.9rem;
-  color: var(--fg);
+  color: var(--text);
 }
 .advisory-empty {
   color: var(--muted);
@@ -823,7 +823,7 @@ a.sim-term {
   color: var(--muted);
 }
 .wind-observed strong {
-  color: var(--fg);
+  color: var(--text);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-size: 0.75rem;
@@ -835,7 +835,7 @@ a.sim-term {
 .wind-overdue {
   margin: 0 0 8px;
   font-size: 0.9rem;
-  color: var(--fg);
+  color: var(--text);
 }
 .wind-readout {
   display: flex;
@@ -1200,6 +1200,11 @@ a.sim-term {
    regular weight, the figure being what the row's bold is for. */
 .aloft-table .aloft-observed-gust .aloft-observed-gust-label {
   text-align: right;
+  font-weight: 400;
+}
+/* "no gust reported", from the Speed column across: words, not a figure,
+   so regular weight under the bold speed. */
+.aloft-table .aloft-observed-gust .aloft-observed-nogust {
   font-weight: 400;
 }
 /* The speed's and the gust's figures: one width (set on the element, in
