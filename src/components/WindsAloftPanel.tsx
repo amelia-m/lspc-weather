@@ -297,6 +297,19 @@ export function WindsAloftPanel({
                   <td colSpan={2} />
                 </tr>
               )}
+              {/* A wind with no gust in the report says so, in the gust's
+                  place (the maintainer, 2026-12-02, of a live row that
+                  showed a speed and nothing under it: "this should indicate
+                  no gusts observed if that's the case"). The report's fact,
+                  in the Surface wind card's words: "no gust reported". */}
+              {observedCells.noGust && (
+                <tr className="aloft-observed-gust">
+                  <td colSpan={2} />
+                  <td colSpan={3} className="aloft-observed-nogust">
+                    <span className="aloft-observed-span">no gust reported</span>
+                  </td>
+                </tr>
+              )}
             </tbody>
           )}
         </table>

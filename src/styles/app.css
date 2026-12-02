@@ -1202,6 +1202,11 @@ a.sim-term {
   text-align: right;
   font-weight: 400;
 }
+/* "no gust reported", from the Speed column across: words, not a figure,
+   so regular weight under the bold speed. */
+.aloft-table .aloft-observed-gust .aloft-observed-nogust {
+  font-weight: 400;
+}
 /* The speed's and the gust's figures: one width (set on the element, in
    ch, from the longer of the two), right aligned, in digits of one width,
    so the units after them start at the same place. */
