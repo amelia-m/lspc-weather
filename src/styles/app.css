@@ -1164,10 +1164,15 @@ a.sim-term {
   line-height: 1.35;
 }
 .aloft-observed-head strong {
+  display: block;
   color: var(--text);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+/* Where and when, then the caveat: a line each under the heading. */
+.aloft-observed-line {
+  display: block;
 }
 /* A cell across several columns asks the table for no width of its own:
    left alone, the heading's sentence took width from the Wind column and

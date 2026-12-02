@@ -235,10 +235,16 @@ export function WindsAloftPanel({
             <tbody className="aloft-observed">
               <tr className="aloft-observed-head">
                 <th colSpan={5} scope="rowgroup">
+                  {/* Three short lines (her word the same day, of the first
+                      version's one run of text: "Break up this text"): what
+                      it is, where and when, and the caveat. */}
                   <span className="aloft-observed-span">
-                    <strong>Observed at {observed.station}</strong> ({Math.round(METAR_STATION_OFFSET.distanceMi)} mi{' '}
-                    {METAR_STATION_OFFSET.compass} of the DZ), {fmtClock(observed.observedAt)},{' '}
-                    {agoText(observed.observedAt, now)}. A report, not a row of the forecast above.
+                    <strong>Observed at {observed.station}</strong>{' '}
+                    <span className="aloft-observed-line">
+                      {Math.round(METAR_STATION_OFFSET.distanceMi)} mi {METAR_STATION_OFFSET.compass} of the DZ ·{' '}
+                      {fmtClock(observed.observedAt)} · {agoText(observed.observedAt, now)}
+                    </span>{' '}
+                    <span className="aloft-observed-line">A report, not a row of the forecast above.</span>
                   </span>
                 </th>
               </tr>

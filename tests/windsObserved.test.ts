@@ -54,10 +54,20 @@ describe('the observation at the foot of the Winds aloft table', () => {
     // Across every column, and its first words the bold ones the stylesheet
     // sets in capitals.
     expect(head).toMatch(/^<th colSpan="5" scope="rowgroup"><span class="aloft-observed-span"><strong>Observed at KPMV<\/strong>/);
-    const text = head.replace(/<[^>]+>/g, '');
-    expect(text).toContain(`Observed at KPMV (${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass} of the DZ)`);
-    expect(text).toMatch(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2}:\d{2} (AM|PM), (\d+ days ago|\d+ h( \d+ min)? ago|\d+ min ago|just now)\./);
-    expect(text).toContain('A report, not a row of the forecast above.');
+    // Three lines, each its own element (her word, 2026-12-02, of the
+    // first version's one run of text): what it is; where and when; the
+    // caveat.
+    const lines = [...head.matchAll(/<(strong|span class="aloft-observed-line")>(.*?)<\/(?:strong|span)>/g)].map((m) => m[2]!.replace(/<[^>]+>/g, ''));
+    expect(lines).toHaveLength(3);
+    expect(lines[0]).toBe('Observed at KPMV');
+    expect(lines[1]).toMatch(
+      new RegExp(
+        `^${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass} of the DZ · (Mon|Tue|Wed|Thu|Fri|Sat|Sun) \\d{1,2}:\\d{2} (AM|PM) · (\\d+ days ago|\\d+ h( \\d+ min)? ago|\\d+ min ago|just now)$`,
+      ),
+    );
+    expect(lines[2]).toBe('A report, not a row of the forecast above.');
+    // Read as text (a screen reader, a copy), the lines do not run together.
+    expect(head.replace(/<[^>]+>/g, '')).toContain(`Observed at KPMV ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi`);
   });
 
   it('prints the report’s wind, speed, temperature and drift arrow in the forecast rows’ columns and units', () => {
