@@ -6,9 +6,12 @@ import { CITATIONS, EXIT_SEPARATION_FT, JUMP_RUN_AIRSPEED_FACT, JUMP_RUN_AIRSPEE
 import { SelectField } from './common/SelectField';
 import { SourceLink } from './common/SourceLink';
 import { JumpRunMap } from './JumpRunMap';
+import { BearingDial } from './BearingDial';
 
-/** Jump-run bearings offered: every ten degrees, as a pilot gives one. */
-const BEARINGS = Array.from({ length: 36 }, (_, i) => i * 10);
+/** Jump-run bearings offered: every ten degrees, as a pilot gives one. The
+ *  list, the dial and a two-finger turn on the image all move in it. */
+const BEARING_STEP_DEG = 10;
+const BEARINGS = Array.from({ length: 360 / BEARING_STEP_DEG }, (_, i) => i * BEARING_STEP_DEG);
 /** North is 360 on a compass rose, never 0. */
 const fmtBearing = (deg: number): string => `${deg === 0 ? 360 : deg}° ${compass(deg)}`;
 const fmtFt = (ft: number): string => `${ft.toLocaleString('en-US')} ft`;
@@ -96,6 +99,8 @@ export function ExitSeparation({
             format={fmtBearing}
             onChange={setTrack}
           />
+          {/* The same bearing, by hand (the maintainer, 2026-12-02). */}
+          <BearingDial label="Jump run toward, degrees true" value={track} stepDeg={BEARING_STEP_DEG} onChange={setTrack} />
           <label>
             Airspeed on jump run (kt indicated)
             <input
@@ -110,7 +115,7 @@ export function ExitSeparation({
       )}
 
       {/* The bearing as a picture, under the box that sets it. */}
-      {wind && <JumpRunMap trackDeg={track} />}
+      {wind && <JumpRunMap trackDeg={track} onTrackChange={setTrack} trackStepDeg={BEARING_STEP_DEG} />}
 
       {/* The words in the labels, which may wrap; each figure short, on one
           line (the Wing loading card's grid): on a phone a value column of
