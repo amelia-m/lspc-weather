@@ -10,7 +10,8 @@ import { round } from '../domain/units';
 export const fmtShortHour = (ms: number): string => shortHour(ms, SITE.timeZone);
 
 /** A report's surface wind in words, one wording for every card that prints
- *  it (Current conditions, Winds aloft): "SSW (200°) 12 kt, gusting 22 kt",
+ *  it as a phrase (Current conditions; the Winds aloft card's row takes the
+ *  same words by the cell, `windCells` below): "SSW (200°) 12 kt, gusting 22 kt",
  *  "Calm", "— (not reported)". A direction of null is "variable" only when
  *  the report says VRB; a direction the feed dropped (IEM's drct missing,
  *  NWS's failing QC) is "direction not reported", since a one-word label

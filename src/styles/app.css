@@ -1088,8 +1088,12 @@ a.sim-term {
   box-shadow: inset 3px 0 0 var(--text);
   padding-left: 9px;
 }
+/* The gap above the band is the card's own background showing through a
+   clear border, whatever that background is: a border in the panel's
+   colour would be a stripe on a card of another. */
 .aloft-table .aloft-observed-head th {
-  border-top: 8px solid var(--panel);
+  border-top: 8px solid transparent;
+  background-clip: padding-box;
   border-bottom: 0;
   padding-top: 7px;
   color: var(--muted);
@@ -1103,7 +1107,7 @@ a.sim-term {
   letter-spacing: 0.04em;
 }
 /* A cell across several columns asks the table for no width of its own:
-   left to, the heading's sentence took width from the Wind column and
+   left alone, the heading's sentence took width from the Wind column and
    wrapped every forecast row's direction on a phone. It fills what the
    forecast rows' columns give it and wraps inside that. */
 .aloft-observed-span {
