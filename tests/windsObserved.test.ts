@@ -56,21 +56,22 @@ describe('the observation at the foot of the Winds aloft table', () => {
     const head = body.slice(body.indexOf('<th'), body.indexOf('</th>'));
     // Across every column, and its first words the bold ones the stylesheet
     // sets in capitals.
-    expect(head).toMatch(/^<th colSpan="5" scope="rowgroup"><span class="aloft-observed-span"><strong>Observed at KPMV<\/strong>/);
-    // Three lines, each its own element (her word, 2026-12-02, of the
-    // first version's one run of text): what it is; where and when; the
-    // caveat.
-    const lines = [...head.matchAll(/<(strong|span class="aloft-observed-line")>(.*?)<\/(?:strong|span)>/g)].map((m) => m[2]!.replace(/<[^>]+>/g, ''));
-    expect(lines).toHaveLength(3);
-    expect(lines[0]).toBe('Observed at KPMV');
+    expect(head).toMatch(/^<th colSpan="5" scope="rowgroup"><span class="aloft-observed-span"><span class="aloft-observed-line"><strong>Observed at KPMV<\/strong>/);
+    // Two lines, each its own element (her words, 2026-12-02: "Break up
+    // this text", then the caveat as "(report, not forecast)" to the right
+    // of the heading): what it is and that it is a report; where and when.
+    const lines = [...head.matchAll(/<span class="aloft-observed-line">(.*?)<\/span>(?= ?<span class="aloft-observed-line">|<\/span>$)/g)].map((m) => m[1]!);
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toBe('<strong>Observed at KPMV</strong> <span class="aloft-observed-kind">(report, not forecast)</span>');
     expect(lines[1]).toMatch(
       new RegExp(
         `^${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass} of the DZ · (Mon|Tue|Wed|Thu|Fri|Sat|Sun) \\d{1,2}:\\d{2} (AM|PM) · (\\d+ days ago|\\d+ h( \\d+ min)? ago|\\d+ min ago|just now)$`,
       ),
     );
-    expect(lines[2]).toBe('A report, not a row of the forecast above.');
+    // The longer caveat it replaced is gone, not kept beside it.
+    expect(head).not.toContain('A report, not a row');
     // Read as text (a screen reader, a copy), the lines do not run together.
-    expect(head.replace(/<[^>]+>/g, '')).toContain(`Observed at KPMV ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi`);
+    expect(head.replace(/<[^>]+>/g, '')).toContain(`Observed at KPMV (report, not forecast) ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi`);
   });
 
   it('prints the report’s wind, speed, temperature and drift arrow in the forecast rows’ columns and units', () => {
