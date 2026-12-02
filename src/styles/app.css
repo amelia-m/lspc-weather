@@ -1844,6 +1844,77 @@ a.sim-term {
   stroke-width: 2;
   stroke-linecap: round;
 }
+/* The handle on the offset's mark (JumpRunMap.tsx): a dashed ring a thumb
+   can land on, 48 px across, white on a dark shadow as the run is. Only it
+   refuses the browser a one-finger drag; the image under it still scrolls
+   the page. */
+.jumprun-handle {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+  touch-action: none;
+  cursor: grab;
+}
+.jumprun-handle:active {
+  cursor: grabbing;
+}
+.jumprun-frame {
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* The offset's boxes, under the image and its zoom buttons. */
+.jumprun-boxes {
+  margin: 8px 0;
+}
+/* The bearing dial (BearingDial.tsx), beside the list that holds the same
+   value. The rim and ticks are the page's greys and the needle its text
+   colour: nothing of a flag's, since where it points is the reader's
+   choice and not a reading. It refuses the browser every touch gesture,
+   being small enough that no scroll starts on it by accident. */
+.bearing-dial {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bearing-dial:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.bearing-dial svg {
+  display: block;
+}
+.bearing-dial-rim {
+  fill: var(--panel-2);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.bearing-dial-tick {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+.bearing-dial-north {
+  fill: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+}
+.bearing-dial-needle {
+  stroke: var(--text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.bearing-dial-tip,
+.bearing-dial-hub {
+  fill: var(--text);
+}
 .jumprun-north,
 .jumprun-scale {
   position: absolute;

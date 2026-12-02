@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { feetToPixels, jumpRunLine, jumpRunTicks, metresPerPixel, nmToPixels, offsetPixels, zoomToFit } from '../src/domain/jumpRunMap';
+import {
+  bearingOfPoint,
+  feetToPixels,
+  jumpRunLine,
+  jumpRunTicks,
+  metresPerPixel,
+  nmToPixels,
+  offsetFromPixels,
+  offsetPixels,
+  snapBearing,
+  turnedBearing,
+  zoomToFit,
+} from '../src/domain/jumpRunMap';
 import { JumpRunMap } from '../src/components/JumpRunMap';
 import { ExitSeparation } from '../src/components/ExitSeparation';
 import { DZ_IMAGERY_TILES } from '../src/config/sources';
@@ -194,6 +206,9 @@ describe('the jump run over the aerial image', () => {
     expect(html).not.toContain('translate(');
     // One box until an offset is set: a direction for no distance is nothing.
     expect(html.match(/<select/g)).toHaveLength(1);
+    // The boxes are under the image: a box that comes and goes above it
+    // would move the image under a finger dragging the mark.
+    expect(html.indexOf('Offset from the GPS point')).toBeGreaterThan(html.indexOf('class="jumprun-frame"'));
     expect(html).toContain('Offset from the GPS point (nautical miles)');
     expect(html).toContain('<option value="0" selected="">none</option>');
     expect(html).toContain('<option value="10">1.0</option>');
@@ -214,6 +229,7 @@ describe('the jump run over the aerial image', () => {
     expect(html).toContain('<circle class="jumprun-dz" r="7" cx="17.5" cy="-43.1"');
     expect(html).toContain('<path class="jumprun-pin" d="M-8,0H8M0,-8V8"');
     expect(html.match(/<select/g)).toHaveLength(2);
+    expect(html.indexOf('Offset toward')).toBeGreaterThan(html.indexOf('class="jumprun-frame"'));
     expect(html).toContain('<option value="0" selected="">north</option>');
     expect(html).toContain('<option value="225">south-west</option>');
     expect(html).toContain('with a line through a point 0.1 nm north of the GPS point on a bearing of 270° W');
@@ -269,5 +285,124 @@ describe('the jump run over the aerial image', () => {
     expect(html).toContain('GPS point on a bearing of 270° W');
     const none = renderToStaticMarkup(createElement(ExitSeparation, { levels: [level(10000)], exitFtAgl: 12500 }));
     expect(none).not.toContain('jumprun');
+  });
+});
+
+/* The image and the dial worked by hand (the maintainer, 2026-12-02): a
+ * finger's place as a bearing, a two-finger turn, and a dragged mark as an
+ * offset in the words a run is called with. */
+describe('a finger on the dial or the image, as a bearing', () => {
+  it('reads north up, east right, south down and west left, on a screen whose y grows downward', () => {
+    expect(bearingOfPoint(0, -10)).toBeCloseTo(0, 6);
+    expect(bearingOfPoint(10, 0)).toBeCloseTo(90, 6);
+    expect(bearingOfPoint(0, 10)).toBeCloseTo(180, 6);
+    expect(bearingOfPoint(-10, 0)).toBeCloseTo(270, 6);
+    expect(bearingOfPoint(-1, -10)).toBeGreaterThan(350);
+    expect(bearingOfPoint(-1, -10)).toBeLessThan(360);
+  });
+
+  it('snaps to the step, and writes a bearing that rounds up to 360 as 0', () => {
+    expect(snapBearing(274, 10)).toBe(270);
+    expect(snapBearing(275, 10)).toBe(280);
+    expect(snapBearing(356, 10)).toBe(0);
+    expect(snapBearing(-4, 10)).toBe(0);
+    expect(snapBearing(-6, 10)).toBe(350);
+    expect(snapBearing(30, 22.5)).toBe(22.5);
+  });
+});
+
+describe('a turn with two fingers', () => {
+  it('moves the bearing by as much as the line between the fingers turned, whichever way it began', () => {
+    // Fingers side by side (the line between them at 90°), turned a quarter
+    // clockwise: a run toward 270 becomes one toward 360, written 0.
+    expect(turnedBearing(270, 90, 180, 10)).toBe(0);
+    // The same turn begun with the fingers the other way round.
+    expect(turnedBearing(270, 270, 0, 10)).toBe(0);
+    // Anticlockwise, and through north.
+    expect(turnedBearing(20, 100, 60, 10)).toBe(340);
+    // Less than half a step turns nothing.
+    expect(turnedBearing(270, 90, 94, 10)).toBe(270);
+    expect(turnedBearing(270, 90, 96, 10)).toBe(280);
+  });
+});
+
+describe('a mark dragged over the image, as an offset', () => {
+  const LAT = 40.8675;
+  it('is the inverse of where an offset is drawn, for every tenth and compass point offered', () => {
+    for (const zoom of [12, 14, 16]) {
+      for (let tenths = 1; tenths <= 10; tenths++) {
+        for (let toward = 0; toward < 360; toward += 22.5) {
+          const p = offsetPixels(tenths / 10, toward, LAT, zoom);
+          expect(offsetFromPixels(p.x, p.y, LAT, zoom, 10, 22.5), `${tenths} toward ${toward} at ${zoom}`).toEqual({ tenths, towardDeg: toward });
+        }
+      }
+    }
+  });
+
+  it('takes the nearest tenth and compass point, stops at the most offered, and reads a point on the origin as no offset', () => {
+    const tenthPx = nmToPixels(0.1, LAT, 14);
+    // 0.26 nm a little east of north: 0.3 toward north.
+    expect(offsetFromPixels(tenthPx * 0.2, -tenthPx * 2.6, LAT, 14, 10, 22.5)).toEqual({ tenths: 3, towardDeg: 0 });
+    // Two miles east: the most offered, a mile.
+    expect(offsetFromPixels(tenthPx * 20, 0, LAT, 14, 10, 22.5)).toEqual({ tenths: 10, towardDeg: 90 });
+    // Under half a tenth from the point: none.
+    expect(offsetFromPixels(tenthPx * 0.4, 0, LAT, 14, 10, 22.5).tenths).toBe(0);
+    expect(offsetFromPixels(0, 0, LAT, 14, 10, 22.5).tenths).toBe(0);
+  });
+});
+
+/* The controls a hand works (the maintainer, 2026-12-02). What a tap, a
+ * drag and a two-finger turn do is the geometry above; these are the marks
+ * they are made on. The gestures themselves need a browser, and were run in
+ * one (docs/open-questions.md, the day's record). */
+describe('the handle on the image, and the dial', () => {
+  const LEVELS: WindsAloftLevel[] = [{ altitudeFtAgl: 10000, altitudeFtMsl: 11182, directionDeg: 270, speedKt: 35, tempC: -5 }];
+  const at = (html: string): { left: string; top: string } => {
+    const m = /class="jumprun-handle" aria-hidden="true" style="left:calc\(50% \+ (-?[\d.]+)px\);top:calc\(50% \+ (-?[\d.]+)px\)"/.exec(html);
+    return { left: m?.[1] ?? 'none', top: m?.[2] ?? 'none' };
+  };
+
+  it('puts the handle on the GPS point with no offset, and on the diamond with one, at the image’s scale', () => {
+    expect(at(renderToStaticMarkup(createElement(JumpRunMap, { trackDeg: 90 })))).toEqual({ left: '0.0', top: '0.0' });
+    // 0.2 nm north at zoom 14 is 51.3 px of tiles, drawn 1.15 times that.
+    const north = renderToStaticMarkup(createElement(JumpRunMap, { trackDeg: 90, initialOffset: { tenths: 2, towardDeg: 0 } }));
+    expect(at(north)).toEqual({ left: '0.0', top: (-nmToPixels(0.2, SITE.gpsPin.lat, 14) * IMAGE_SCALE).toFixed(1) });
+    const east = renderToStaticMarkup(createElement(JumpRunMap, { trackDeg: 90, initialOffset: { tenths: 2, towardDeg: 90 } }));
+    expect(at(east)).toEqual({ left: (nmToPixels(0.2, SITE.gpsPin.lat, 14) * IMAGE_SCALE).toFixed(1), top: '0.0' });
+  });
+
+  it('offers the sixteen compass points a dragged mark can land on, each in words', () => {
+    const html = renderToStaticMarkup(createElement(JumpRunMap, { trackDeg: 90, initialOffset: { tenths: 3, towardDeg: 67.5 } }));
+    const toward = html.slice(html.indexOf('Offset toward<select'));
+    const options = [...toward.slice(0, toward.indexOf('</select>')).matchAll(/<option value="([\d.]+)"[^>]*>([^<]+)<\/option>/g)].map((m) => `${m[1]} ${m[2]}`);
+    expect(options).toHaveLength(16);
+    expect(options).toContain('22.5 north-north-east');
+    expect(options).toContain('337.5 north-north-west');
+    expect(html).toContain('<option value="67.5" selected="">east-north-east</option>');
+    expect(html).toContain('Diamond: a point 0.3 nm east-north-east of the GPS point.');
+  });
+
+  it('says in the key how the run is moved by hand, and names the turn only where a turn is taken', () => {
+    const noop = (): void => {};
+    expect(renderToStaticMarkup(createElement(JumpRunMap, { trackDeg: 90, onTrackChange: noop }))).toContain(
+      'Drag the ringed cross to offset the run; two fingers on the image, or the dial, turn it. Blue cross:',
+    );
+    expect(renderToStaticMarkup(createElement(JumpRunMap, { trackDeg: 90, onTrackChange: noop, initialOffset: { tenths: 2, towardDeg: 0 } }))).toContain(
+      'Drag the ringed diamond to offset the run; two fingers on the image, or the dial, turn it. Blue cross:',
+    );
+    const alone = renderToStaticMarkup(createElement(JumpRunMap, { trackDeg: 90 }));
+    expect(alone).toContain('Drag the ringed cross to offset the run. Blue cross:');
+    expect(alone).not.toContain('two fingers');
+  });
+
+  it('draws the dial as a slider holding the card’s bearing, its needle turned to it, beside the list', () => {
+    const html = renderToStaticMarkup(createElement(ExitSeparation, { levels: LEVELS, exitFtAgl: 10000, initialTrackDeg: 270 }));
+    expect(html).toContain('class="bearing-dial" role="slider" tabindex="0" aria-label="Jump run toward, degrees true" aria-valuemin="0" aria-valuemax="350" aria-valuenow="270" aria-valuetext="270° W"');
+    expect(html).toMatch(/<g transform="rotate\(270\)"><line class="bearing-dial-needle"/);
+    // After the list that holds the same value, before the airspeed box.
+    expect(html.indexOf('bearing-dial')).toBeGreaterThan(html.indexOf('<option value="270" selected="">270° W</option>'));
+    expect(html.indexOf('bearing-dial')).toBeLessThan(html.indexOf('Airspeed on jump run'));
+    // North is spoken as 360, as the list prints it.
+    expect(renderToStaticMarkup(createElement(ExitSeparation, { levels: LEVELS, exitFtAgl: 10000, initialTrackDeg: 0 }))).toContain('aria-valuenow="0" aria-valuetext="360° N"');
   });
 });

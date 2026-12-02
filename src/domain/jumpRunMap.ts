@@ -139,3 +139,50 @@ export function jumpRunLine(trackDeg: number, halfLengthPx: number, arrowAtPx: n
     arrow: [at(arrowAtPx + arrowSizePx), at(arrowAtPx, arrowSizePx * 0.6), at(arrowAtPx, -arrowSizePx * 0.6)],
   };
 }
+
+/**
+ * The bearing of a screen vector from the origin: degrees clockwise from
+ * north, 0 up to (not including) 360. What a finger on the dial or on the
+ * image points at, and the direction of one touch from another.
+ */
+export function bearingOfPoint(x: number, y: number): number {
+  const deg = (Math.atan2(x, -y) * 180) / Math.PI;
+  return ((deg % 360) + 360) % 360;
+}
+
+/** A bearing to the nearest step, in 0 up to (not including) 360: 356° to
+ *  the nearest ten is north, written 0 as the card's own list has it. */
+export function snapBearing(deg: number, stepDeg: number): number {
+  const snapped = Math.round(deg / stepDeg) * stepDeg;
+  return ((snapped % 360) + 360) % 360;
+}
+
+/**
+ * The bearing after a turn made with two fingers on the image: the one the
+ * turn began on, moved by as much as the line between the fingers has
+ * turned since, to the nearest step. Only the change counts, so it does
+ * not matter where on the image the fingers are or which way they began.
+ */
+export function turnedBearing(startBearingDeg: number, startAngleDeg: number, nowAngleDeg: number, stepDeg: number): number {
+  return snapBearing(startBearingDeg + (nowAngleDeg - startAngleDeg), stepDeg);
+}
+
+/**
+ * The offset a point on the image stands for, as a run is called: whole
+ * tenths of a nautical mile from the origin, no more than `maxTenths`,
+ * toward the nearest of the compass points `towardStepDeg` apart. The
+ * inverse of `offsetPixels`, for a mark dragged over the image; a point
+ * nearer the origin than half a tenth is no offset.
+ */
+export function offsetFromPixels(
+  x: number,
+  y: number,
+  lat: number,
+  zoom: number,
+  maxTenths: number,
+  towardStepDeg: number,
+): { tenths: number; towardDeg: number } {
+  const nm = Math.hypot(x, y) / nmToPixels(1, lat, zoom);
+  const tenths = Math.max(0, Math.min(maxTenths, Math.round(nm * 10)));
+  return { tenths, towardDeg: snapBearing(bearingOfPoint(x, y), towardStepDeg) };
+}
