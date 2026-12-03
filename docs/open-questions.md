@@ -9,13 +9,11 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
-## Open with her, 2026-12-03: colouring the Winds aloft temperatures by a scale
+## Done 2026-12-03: the Winds aloft temperatures coloured by a scale, and the arrows beside the direction (the maintainer)
 
-She sent funjumpr's winds table and said "I like the color scaling on the temp" (not a request in so many words; nothing built). Two mock-ups were made on a scratch build and sent to her, the source untouched: **A**, cool hues below freezing, the page's text colour when mild, a pale gold when hot, with no green, red or amber; **B**, nearer funjumpr's, violet through blue and teal to green. Both are one fixed scale, so a colour is the same temperature every day, with a key under the table saying the colour is temperature only. For her to choose, or to drop:
+She sent funjumpr's winds table ("I like the color scaling on the temp"), was shown two mock-ups, and chose the one nearer theirs: "b but also let's move the wind direction arrows next to the text wind direction". Built: each temperature on the card, the observed row's too, in the colour of one fixed scale, violet through blue and teal to green (`src/domain/tempScale.ts`), with a key under the table (a bar labelled in the card's unit and "The temperatures' colour is temperature only, on one fixed scale. It marks no limit."); and the drift arrow in the Wind cell before the direction's words, the table four columns. The green was put to her with the mock-ups (the Surface wind bar's green end came off on 2026-10-10 for reading as "fine") and is her choice. The two coldest stops were lightened from the mock-up's, which read at 4.4 to 1 and under on the observed band; every colour is now at least 4.5 to 1 on both backgrounds, held by a test. The wind speeds stay uncoloured.
 
-1. Which scale, if either. B's green is the question: on the Surface wind card a green end "read as 'fine'" and was taken off (2026-10-10), and B's blue is the drift arrows' blue beside it.
-2. Whether the observed row's temperature takes the colour too (both mock-ups colour it).
-3. Not proposed: funjumpr's wind speeds run orange to red, which is the colour-as-judgement this app removed from the winds aloft; the speeds stay uncoloured unless she says otherwise.
+Measured in a browser on the fixture build, both layouts, 1280, 390 and 320 px, both units and both fonts, 24 cases: four cells a row, the observed row's columns the forecast rows', every arrow in one column, the key's labels inside the card and not overlapping, no page wider than its viewport; the speed's and gust's units still aligned in 24 of 24. Chromium only. 17 new tests, proven by nine breaks.
 
 ## Done 2026-12-02: the jump run worked by hand, a dial and two gestures on the image (the maintainer)
 

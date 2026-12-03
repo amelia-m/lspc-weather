@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { CurrentConditions, WindsAloftLevel, WindsAloftSource, WindsAloftValidity, WindsMethod } from '../domain/types';
 import { compass, fmtSpeed, fmtTemp, type SpeedUnit, type TempUnit } from '../domain/units';
 import { windsAloftTop } from '../domain/windsAloft';
+import { TEMP_SCALE_STOPS, tempColour, tempScaleGradient, tempScalePercent } from '../domain/tempScale';
 import { METAR_STATION_OFFSET, SITE, WINDS_ALOFT_LEVELS_AGL } from '../config/site';
 import { DATA_SOURCES, windsAloftSourceInUse } from '../config/sources';
 import { FallbackSources } from './common/FallbackSources';
@@ -114,6 +115,16 @@ export function WindsAloftPanel({
   const collapsedTopFtAgl =
     collapsedLevels.length > 0 ? Math.max(...collapsedLevels.map((l) => l.altitudeFtAgl)) : null;
   const observedCells = observed ? windCells(observed, unit) : null;
+  // The drift arrow, beside the direction it is drawn from (the maintainer,
+  // 2026-12-03; it had a column of its own at the row's end). The words say
+  // where the wind is from and the arrow where it pushes, as the note under
+  // the table says: the two point opposite ways on purpose.
+  const driftArrow = (fromDeg: number): JSX.Element => (
+    <span className="aloft-arrow" style={{ transform: `rotate(${(fromDeg + 180) % 360}deg)` }} aria-hidden>
+      ↑
+    </span>
+  );
+  const anyTemp = levels.some((l) => l.tempC != null) || observed?.tempC != null;
   // The speed's and the gust's figures share the wider one's width, right
   // aligned, so "5 kt" over "12 kt" still sets kt under kt (the maintainer,
   // 2026-12-02). Only where there is a gust: a lone speed stays flush left
@@ -207,7 +218,6 @@ export function WindsAloftPanel({
               <th>Wind</th>
               <th>Speed</th>
               <th>Temp</th>
-              <th aria-label="drift" />
             </tr>
           </thead>
           <tbody>
@@ -215,18 +225,16 @@ export function WindsAloftPanel({
               <tr key={l.altitudeFtAgl}>
                 <td>{l.altitudeFtAgl === 0 ? 'Surface' : `${l.altitudeFtAgl.toLocaleString()} ft`}</td>
                 <td>
-                  {compass(l.directionDeg)} ({l.directionDeg}°)
+                  <span className="aloft-wind">
+                    {driftArrow(l.directionDeg)}
+                    <span>
+                      {compass(l.directionDeg)} ({l.directionDeg}°)
+                    </span>
+                  </span>
                 </td>
                 <td>{fmtSpeed(l.speedKt, unit)}</td>
-                <td>{l.tempC != null ? fmtTemp(l.tempC, tempUnit) : '—'}</td>
-                <td>
-                  <span
-                    className="aloft-arrow"
-                    style={{ transform: `rotate(${(l.directionDeg + 180) % 360}deg)` }}
-                    aria-hidden
-                  >
-                    ↑
-                  </span>
+                <td className="aloft-temp" style={l.tempC != null ? { color: tempColour(l.tempC) } : undefined}>
+                  {l.tempC != null ? fmtTemp(l.tempC, tempUnit) : '\u2014'}
                 </td>
               </tr>
             ))}
@@ -247,7 +255,7 @@ export function WindsAloftPanel({
           {observed && observedCells && (
             <tbody className="aloft-observed">
               <tr className="aloft-observed-head">
-                <th colSpan={5} scope="rowgroup">
+                <th colSpan={4} scope="rowgroup">
                   {/* Two short lines (her words the same day: "Break up this
                       text" of the first version's one run of it, then, of
                       the caveat as a third line, "(report, not forecast)"
@@ -267,19 +275,15 @@ export function WindsAloftPanel({
               </tr>
               <tr>
                 <td>Surface</td>
-                <td>{observedCells.wind}</td>
-                <td>{observedCells.speed && figure(observedCells.speed)}</td>
-                <td>{observed.tempC != null ? fmtTemp(observed.tempC, tempUnit) : 'Not reported'}</td>
                 <td>
-                  {observedCells.fromDeg != null && (
-                    <span
-                      className="aloft-arrow"
-                      style={{ transform: `rotate(${(observedCells.fromDeg + 180) % 360}deg)` }}
-                      aria-hidden
-                    >
-                      ↑
-                    </span>
-                  )}
+                  <span className="aloft-wind">
+                    {observedCells.fromDeg != null && driftArrow(observedCells.fromDeg)}
+                    <span>{observedCells.wind}</span>
+                  </span>
+                </td>
+                <td>{observedCells.speed && figure(observedCells.speed)}</td>
+                <td className="aloft-temp" style={observed.tempC != null ? { color: tempColour(observed.tempC) } : undefined}>
+                  {observed.tempC != null ? fmtTemp(observed.tempC, tempUnit) : 'Not reported'}
                 </td>
               </tr>
               {/* The gust on a row of its own: in the Speed cell, after the
@@ -294,7 +298,7 @@ export function WindsAloftPanel({
                   <td />
                   <td className="aloft-observed-gust-label">gusting</td>
                   <td>{figure(observedCells.gust)}</td>
-                  <td colSpan={2} />
+                  <td />
                 </tr>
               )}
               {/* A wind with no gust in the report says so, in the gust's
@@ -305,7 +309,7 @@ export function WindsAloftPanel({
               {observedCells.noGust && (
                 <tr className="aloft-observed-gust">
                   <td colSpan={2} />
-                  <td colSpan={3} className="aloft-observed-nogust">
+                  <td colSpan={2} className="aloft-observed-nogust">
                     <span className="aloft-observed-span">no gust reported</span>
                   </td>
                 </tr>
@@ -314,6 +318,7 @@ export function WindsAloftPanel({
           )}
         </table>
       )}
+      {levels.length > 0 && anyTemp && <TempScaleKey unit={tempUnit} />}
       {/* An observed fact about this report, in words: the rows are absent
           because no sample covered them (see `windsAloftTop`), not folded away
           by the collapse. Both figures are derived, never typed in. */}
@@ -400,5 +405,35 @@ export function WindsAloftPanel({
         </>
       ) : null}
     </Panel>
+  );
+}
+
+/** The temperatures the key's bar is labelled at, °C: the scale's ends,
+ *  freezing, and two between, spaced so five labels fit a 320 px card. */
+const KEY_MARKS_C: readonly number[] = [TEMP_SCALE_STOPS[0]![0], -20, 0, 20, TEMP_SCALE_STOPS[TEMP_SCALE_STOPS.length - 1]![0]];
+
+/**
+ * The key to the temperatures' colour (src/domain/tempScale.ts): the whole
+ * scale as a bar, labelled in the card's unit, and a line saying what the
+ * colour is and is not. In view, not in a fold: a colour with no key reads
+ * as a verdict, and this one marks no limit.
+ */
+function TempScaleKey({ unit }: { unit: TempUnit }): JSX.Element {
+  return (
+    <div className="temp-scale">
+      <div className="temp-scale-bar" style={{ background: tempScaleGradient() }} aria-hidden="true" />
+      <div className="temp-scale-marks" aria-hidden="true">
+        {KEY_MARKS_C.map((c, i) => (
+          <span
+            key={c}
+            className={i === 0 ? 'temp-scale-first' : i === KEY_MARKS_C.length - 1 ? 'temp-scale-last' : undefined}
+            style={{ left: `${tempScalePercent(c).toFixed(1)}%` }}
+          >
+            {fmtTemp(c, unit)}
+          </span>
+        ))}
+      </div>
+      <p className="muted small">The temperatures&rsquo; colour is temperature only, on one fixed scale. It marks no limit.</p>
+    </div>
   );
 }
