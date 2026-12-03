@@ -9,6 +9,14 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
+## Open with her, 2026-12-03: colouring the Winds aloft temperatures by a scale
+
+She sent funjumpr's winds table and said "I like the color scaling on the temp" (not a request in so many words; nothing built). Two mock-ups were made on a scratch build and sent to her, the source untouched: **A**, cool hues below freezing, the page's text colour when mild, a pale gold when hot, with no green, red or amber; **B**, nearer funjumpr's, violet through blue and teal to green. Both are one fixed scale, so a colour is the same temperature every day, with a key under the table saying the colour is temperature only. For her to choose, or to drop:
+
+1. Which scale, if either. B's green is the question: on the Surface wind card a green end "read as 'fine'" and was taken off (2026-10-10), and B's blue is the drift arrows' blue beside it.
+2. Whether the observed row's temperature takes the colour too (both mock-ups colour it).
+3. Not proposed: funjumpr's wind speeds run orange to red, which is the colour-as-judgement this app removed from the winds aloft; the speeds stay uncoloured unless she says otherwise.
+
 ## Done 2026-12-02: the jump run worked by hand, a dial and two gestures on the image (the maintainer)
 
 Her words: "Make the jump run direction changeable using two fingers to rotate or one tap and drag to move the offset" and "Make the direction a dial that's clickable or draggable with tap and drag". Built on the Drift card's exit-separation section:
