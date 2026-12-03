@@ -1215,10 +1215,64 @@ a.sim-term {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+/* The drift arrow, before the direction's words in the Wind cell (it had a
+   column of its own at the row's end until 2026-12-03): one width, so the
+   words after it start at the same place in every row. */
+/* The arrow and the direction's words side by side: on a card too narrow
+   for both on a line the words wrap in their own block, and the arrow
+   stays beside them and not over them. */
+.aloft-wind {
+  display: flex;
+  align-items: center;
+}
 .aloft-arrow {
   display: inline-block;
+  flex: none;
+  width: 1.1em;
+  margin-right: 5px;
+  text-align: center;
   font-size: 1.1rem;
+  line-height: 1;
   color: var(--accent);
+}
+/* A temperature, coloured by the fixed scale in src/domain/tempScale.ts
+   (the colour is set on the cell, from its figure). Semi-bold: coloured
+   text at the table's weight reads thin on the dark card. */
+.aloft-table .aloft-temp {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* The scale's key under the table: its bar, the labels under it, each
+   centred on its place except the two at the ends, which stay inside the
+   card, and the line saying what the colour is. */
+.temp-scale {
+  margin: 10px 0 6px;
+}
+.temp-scale-bar {
+  height: 8px;
+  border-radius: 4px;
+}
+.temp-scale-marks {
+  position: relative;
+  height: 1.3em;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.temp-scale-marks span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.temp-scale-marks .temp-scale-first {
+  transform: none;
+}
+.temp-scale-marks .temp-scale-last {
+  transform: translateX(-100%);
+}
+.temp-scale p {
+  margin: 2px 0 0;
 }
 .aloft-toggle {
   margin: 8px 0 2px;

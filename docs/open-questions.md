@@ -9,6 +9,12 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
+## Done 2026-12-03: the Winds aloft temperatures coloured by a scale, and the arrows beside the direction (the maintainer)
+
+She sent funjumpr's winds table ("I like the color scaling on the temp"), was shown two mock-ups, and chose the one nearer theirs: "b but also let's move the wind direction arrows next to the text wind direction". Built: each temperature on the card, the observed row's too, in the colour of one fixed scale, violet through blue and teal to green (`src/domain/tempScale.ts`), with a key under the table (a bar labelled in the card's unit and "The temperatures' colour is temperature only, on one fixed scale. It marks no limit."); and the drift arrow in the Wind cell before the direction's words, the table four columns. The green was put to her with the mock-ups (the Surface wind bar's green end came off on 2026-10-10 for reading as "fine") and is her choice. The two coldest stops were lightened from the mock-up's, which read at 4.4 to 1 and under on the observed band; every colour is now at least 4.5 to 1 on both backgrounds, held by a test. The wind speeds stay uncoloured.
+
+Measured in a browser on the fixture build, both layouts, 1280, 390 and 320 px, both units and both fonts, 24 cases: four cells a row, the observed row's columns the forecast rows', every arrow in one column, the key's labels inside the card and not overlapping, no page wider than its viewport; the speed's and gust's units still aligned in 24 of 24. Chromium only. 17 new tests, proven by nine breaks.
+
 ## Done 2026-12-02: the jump run worked by hand, a dial and two gestures on the image (the maintainer)
 
 Her words: "Make the jump run direction changeable using two fingers to rotate or one tap and drag to move the offset" and "Make the direction a dial that's clickable or draggable with tap and drag". Built on the Drift card's exit-separation section:
@@ -20,6 +26,8 @@ Her words: "Make the jump run direction changeable using two fingers to rotate o
 Two choices that are hers to reverse. **Only the handle takes a one-finger drag**, where she said a drag: the image is 320 px of a phone's screen, and if all of it took one, a thumb scrolling past would move the run and the page would not scroll. **The offset's boxes moved under the image:** above it, a drag that made an offset brought the second box into the row, the row wrapped, the image moved down from under the finger, and 60 px of drag read as 0.4 nm where it is 0.2 (seen in a browser).
 
 Run in a browser on the fixture build at 390, 320 and 1280 px, 33 checks, all passing: the dial tapped, dragged with the finger off it and stepped by key; the handle on the cross, dragged north and east-north-east, the handle following the diamond; two touches turned 90 degrees moving the bearing 90 with the page not scrolling; one finger on the image off the handle scrolling the page and moving nothing; no page wider than its viewport. Chromium only, with touches sent through its debugging interface: not tried on a real phone, and no standing check holds the gestures (`npm test` holds the geometry and the markup, 12 tests, proven by ten breaks).
+
+Deployed (pull request #348, merge `150eb4c`, deploy run 46958693637, the live-site check passing after it) and run on the live site at 390 px with the real image, 2026-12-02: the dial tapped east moved the bearing 250 to 90 and the seconds with it; the handle dragged 60 px north read "0.2 north"; two touches turned 90 degrees moved 90 to 180; one finger on the image scrolled the page 211 px and moved nothing; eight image tiles drawn, no script error. Two earlier loads from the sandbox drew no dial: Open-Meteo answered them 429, and with no wind at exit altitude the section draws no bearing, so no dial and no image, as before this change.
 
 ## Done 2026-12-02: the dashboard's header takes less of a phone's first screen (the maintainer, of a screenshot)
 

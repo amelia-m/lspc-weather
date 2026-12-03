@@ -117,6 +117,7 @@ they were colour and text rather than flags.
   printed so they add up in mph. One fill colour: a green end read as
   "fine". Do not bring back a legend in place of the labels, or a bar per
   limit.
+- **The Winds aloft temperatures are coloured by one fixed scale, the only colour-by-value on the page** (`src/domain/tempScale.ts`; the maintainer, 2026-12-03, of funjumpr's winds table and two mock-ups: "b"). Violet through blue and teal to green: the same colour for the same temperature every day, moving evenly with no step (a test holds that a tenth of a degree never moves it far, and that every colour reads at 4.5 to 1 on the card and on the observed row's band). The key is under the table, in view, and says the colour is temperature only and marks no limit. The green is her call, made knowing the Surface wind bar's green end came off for reading as "fine". Do not colour the wind speeds (funjumpr's run orange to red, a judgement by colour of the kind removed here) and do not add a second scale. Since the same day the drift arrow is in the Wind cell, before the direction's words (four columns; `.aloft-wind` keeps it beside the words where they wrap at 320 px): the words say where the wind is from and the arrow where it pushes, as the note under the table says.
 - **The Ceiling & sky card is one table per local day** (since 2026-11-18,
   the maintainer's word after three readings: docs/ceiling-sky-layout-review.md,
   docs/data-viz-notes.md, docs/cloud-forecast-layouts-elsewhere.md): eight

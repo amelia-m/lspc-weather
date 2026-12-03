@@ -70,13 +70,13 @@ describe('temperatures in the page’s unit', () => {
     const f = cards('F');
     expect(f.metar).toContain('68°F / 59°F');
     expect(f.metar).toContain('9°F spread');
-    expect(f.winds).toContain('<td>50°F</td>');
+    expect(f.winds).toMatch(/<td class="aloft-temp"[^>]*>50°F<\/td>/);
     expect(f.daily).toContain('Hi/Lo °F');
     expect(f.da).toContain('+18.0°F');
     const c = cards('C');
     expect(c.metar).toContain('20°C / 15°C');
     expect(c.metar).toContain('5°C spread');
-    expect(c.winds).toContain('<td>10°C</td>');
+    expect(c.winds).toMatch(/<td class="aloft-temp"[^>]*>10°C<\/td>/);
     expect(c.daily).toContain('Hi/Lo °C');
     expect(c.da).toContain('+10.0°C');
   });
@@ -97,7 +97,7 @@ describe('temperatures in the page’s unit', () => {
         tempUnit: 'F',
       } as never),
     );
-    expect(winds).toContain('<td>51°F</td>');
+    expect(winds).toMatch(/<td class="aloft-temp"[^>]*>51°F<\/td>/);
   });
 
   it('gives the spread of the two figures the Temp / Dew row prints', () => {
