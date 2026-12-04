@@ -139,7 +139,15 @@ export function evaluateAdvisories(
                   ? ' (gusts at or above the edited caution)'
                   : ' (gusts at or above the caution)'
               : ''),
-          guidance: `${thresholds.windGuidance} ${windBandSentence(thresholds, unit)}`.trim(),
+          // The source's figure first, then which figure the band and flag
+          // use. With a limit edited in Settings, or the reader's own, the
+          // other way round: the flag fired on that figure and no source
+          // set it, and the list keeps a guidance's first sentence in view
+          // (guidanceParts).
+          guidance: (isOwnLimit(thresholds, 'windCautionKt') || isEdited(thresholds, 'windCautionKt')
+            ? `${windBandSentence(thresholds, unit)} ${thresholds.windGuidance}`
+            : `${thresholds.windGuidance} ${windBandSentence(thresholds, unit)}`
+          ).trim(),
           // Waiver tiers: the guidance quotes the club's numbers and then the
           // BSR-excursion rule, which is the SIM's, not the club's.
           citations: cited(thresholds.windCitation, thresholds.windSecondaryCitation),
@@ -205,6 +213,9 @@ export function evaluateAdvisories(
         metric: 'Visibility',
         value: `${fmtVisibilitySm(current.visibilitySm)} SM${under ? `, ${under}` : ''}`,
         guidance: visibilityGuidance(thresholds),
+        // The rule, and that the reading is not what the rule measures: a
+        // caveat on how the figure is read, so it stays in view with it.
+        lead: firstSentences(visibilityGuidance(thresholds), 2),
         citations: [CITATIONS.far10517],
       });
     }
@@ -259,19 +270,23 @@ export function evaluateAdvisories(
           null,
         );
       const lower = lowest != null && (base == null || lowest.baseFtAgl < base) ? lowest : null;
+      const overcastGuidance =
+        (base != null
+          ? `Overcast (OVC) layer reported at ${ft(base)} above ${SITE.metarStation.id}`
+          : `Overcast (OVC) layer reported at ${SITE.metarStation.id}, its base not measured`) +
+        (lower != null ? `; the lowest cloud reported is ${lower.cover} at ${ft(lower.baseFtAgl)}` : '') +
+        '. 14 CFR 105.17 bars parachute operations into or through a cloud, and requires staying at least ' +
+        `500 ft below cloud under 10,000 ft MSL, 1,000 ft at or above (the field is at ${ft(SITE.dz.elevationFt)} MSL).`;
       out.push({
         id: 'overcast',
         basis: 'report',
         level: OVERCAST_LEVEL,
         metric: 'Sky cover',
         value: base != null ? `Overcast at ${ft(base)} AGL` : 'Overcast, base not reported',
-        guidance:
-          (base != null
-            ? `Overcast (OVC) layer reported at ${ft(base)} above ${SITE.metarStation.id}`
-            : `Overcast (OVC) layer reported at ${SITE.metarStation.id}, its base not measured`) +
-          (lower != null ? `; the lowest cloud reported is ${lower.cover} at ${ft(lower.baseFtAgl)}` : '') +
-          '. 14 CFR 105.17 bars parachute operations into or through a cloud, and requires staying at least ' +
-          `500 ft below cloud under 10,000 ft MSL, 1,000 ft at or above (the field is at ${ft(SITE.dz.elevationFt)} MSL).`,
+        guidance: overcastGuidance,
+        // Both sentences stay in view: the first says what was reported (a
+        // lower layer than the overcast among it), the second is the rule.
+        lead: overcastGuidance,
         citations: [CITATIONS.far10517],
       });
     }
@@ -530,6 +545,41 @@ export function withNotHere(sentence: string, t: Thresholds): string {
 export function firstSentence(text: string): string {
   const m = /^.*?\.(?=\s|$)/.exec(text);
   return m ? m[0] : text;
+}
+
+/** A guidance text's first `n` sentences, as it writes them (the single
+ *  spaces between them kept), or all of it where it has fewer. */
+export function firstSentences(text: string, n: number): string {
+  let end = 0;
+  for (let i = 0; i < n && end < text.length; i++) {
+    const next = firstSentence(text.slice(end).trimStart());
+    end = text.indexOf(next, end) + next.length;
+  }
+  return text.slice(0, end);
+}
+
+/**
+ * A flag's guidance in two parts: what the list keeps in view under the
+ * flag's figure, and the rest, which opens from the flag (the maintainer,
+ * 2026-12-04, of a screenshot of four flags at 60 to 110 words each:
+ * "super wordy, let's keep the top line info with expandable sections or
+ * links for details").
+ *
+ * In view is the rule the flag rests on, in the guidance's first sentence:
+ * whose limit and what it is (the wind and visibility flags), that the
+ * flag is a forecast, that a flight category is "a label for the weather,
+ * not a jump rule". A flag whose first sentence is not that says where its
+ * lead ends (`lead`; the overcast flag opens by restating the report and
+ * gives the cloud rule second). The flag itself, its figure, the report it
+ * was read from and every source link stay in view whatever is folded: the
+ * warning is not behind a tap, the fuller account of its rule is.
+ *
+ * `lead` is used only where the guidance starts with it, so a lead that
+ * drifts from its text cannot print a sentence twice or drop one.
+ */
+export function guidanceParts(a: Pick<Advisory, 'guidance' | 'lead'>): { lead: string; rest: string } {
+  const lead = a.lead != null && a.guidance.startsWith(a.lead) ? a.lead : firstSentence(a.guidance);
+  return { lead, rest: a.guidance.slice(lead.length).trim() };
 }
 
 /** The flag's sentence: which figure it uses and, below it, what it leaves

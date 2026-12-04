@@ -350,6 +350,10 @@ export interface Advisory {
    *  (one, an optional second, an optional list) every consumer had to
    *  splice them, and the panel once dropped the second for a while. */
   citations: [Citation, ...Citation[]];
+  /** The start of `guidance` that the list keeps in view, where that is
+   *  not its first sentence (`guidanceParts`, advisories.ts). The rest of
+   *  the guidance opens from the flag. */
+  lead?: string;
 }
 
 export type JumperClass = 'student' | 'licensed';

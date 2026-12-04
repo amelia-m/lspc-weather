@@ -2534,6 +2534,17 @@ a.sim-term {
   color: var(--accent);
   margin: 8px 0 4px;
 }
+/* A flag's "Details": the rest of its guidance, under the rule's first
+   sentence (AdvisoryPanel). Close under that sentence, in the list's own
+   small type. */
+.advisory-more summary {
+  cursor: pointer;
+  color: var(--accent);
+  margin: 2px 0 4px;
+}
+.advisory-more .advisory-guidance {
+  margin-top: 2px;
+}
 .cite-export summary {
   cursor: pointer;
   color: var(--muted);
