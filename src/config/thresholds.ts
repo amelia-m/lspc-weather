@@ -957,16 +957,23 @@ function visibilityFigures(t: VisibilityThresholds): { firesSm: number; publishe
   return { firesSm, publishedSm, both };
 }
 
-/** Which of 105.17's rows a surface reading is under, for the flag's value,
- *  when the flag holds it to both rows and the figure is unedited: a plain
- *  comparison of the reading with the section's two figures, nothing more.
- *  Null when the flag uses one row, or an edited figure, whose wording names
- *  the one figure it fires at. */
+/** Which of 105.17's minimums a surface reading is under, for the flag's
+ *  value, when the flag holds it to both rows and the figure is unedited: a
+ *  plain comparison of the reading with the section's two figures, nothing
+ *  more. Each is named by its figure and the exits it is for, where it
+ *  read "under both rows" and "under the 5 SM row, at or above the 3 SM
+ *  row" until 2026-12-04 (the maintainer: "improve the 'under both rows'
+ *  language to be clearer"): a reader who has not seen the section's table
+ *  has no rows. Under 3 SM is under the minimum whatever the exit; from 3
+ *  to under 5 SM it is under the one for exits in the 5 SM row, which at
+ *  this DZ start at `EXIT_ROW_FROM_FT_AGL`. Null when the flag uses one
+ *  row, or an edited figure, whose wording names the one figure it fires
+ *  at. */
 export function visibilityRowsUnder(t: VisibilityThresholds, readingSm: number): string | null {
   const { firesSm, publishedSm, both } = visibilityFigures(t);
   if (!both || firesSm !== publishedSm) return null;
-  if (readingSm < LOW_ROW_SM) return 'under both rows';
-  if (readingSm < HIGH_ROW_SM) return `under the ${HIGH_ROW_SM} SM row, at or above the ${LOW_ROW_SM} SM row`;
+  if (readingSm < LOW_ROW_SM) return `under the ${LOW_ROW_SM} SM minimum for any exit altitude`;
+  if (readingSm < HIGH_ROW_SM) return `under the ${HIGH_ROW_SM} SM minimum for exits at or above ${EXIT_ROW_FROM_FT_AGL} ft AGL`;
   return null;
 }
 

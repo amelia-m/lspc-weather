@@ -84,8 +84,13 @@ describe('a flag’s guidance in two parts', () => {
       for (const a of flags(t)) {
         seen.add(a.id);
         const { lead, rest } = guidanceParts(a);
-        expect(rest === '' ? lead : `${lead} ${rest}`, a.id).toBe(a.guidance);
-        // The lead is whole sentences, never a cut one.
+        expect([lead, rest].filter((part) => part !== '').join(' '), a.id).toBe(a.guidance);
+        // The lead is whole sentences, never a cut one; the visibility
+        // flag's is empty, its figure line saying the comparison.
+        if (a.id === 'visibility') {
+          expect(lead, a.id).toBe('');
+          continue;
+        }
         expect(lead.endsWith('.'), `${a.id}: ${lead}`).toBe(true);
         expect(lead.length, a.id).toBeGreaterThan(20);
       }
@@ -106,21 +111,34 @@ describe('a flag’s guidance in two parts', () => {
     expect(guidanceParts(flag(OWN, 'gust-limit')).lead).toBe('Gusts are at or above the gust ceiling you set in Settings, which only you can check.');
   });
 
-  it('keeps in view the visibility rule’s two figures, and opens the rest from the flag, on every row setting', () => {
-    // The maintainer, 2026-12-04, of this card at 52 words: "too big/wordy.
-    // move some detail into expandable details. a warning that gets
-    // ignored because it's a wall of text is nearly pointless".
+  it('says the visibility comparison in the flag’s figure line and folds all of its guidance; on one row or an edited figure the rule’s sentence stays', () => {
+    // The maintainer, 2026-12-04, of the card with "under both rows" over
+    // the rule's sentence: make the value clearer, and "can probably fold
+    // the details".
+    const both = flag(STUDENT, 'visibility');
+    expect(both.value).toBe('2 1/2 SM, under the 3 SM minimum for any exit altitude');
+    expect(guidanceParts(both).lead).toBe('');
+    // All of it is a tap away: the rule, where the rows divide here, that
+    // the reading is the surface's, and how the flag holds it.
+    expect(guidanceParts(both).rest).toMatch(
+      /^14 CFR 105\.17 requires at least 3 SM flight visibility below 10,000 ft MSL, and 5 SM at or above it\. From this DZ an exit at or above 8,818 ft AGL is in the 5 SM row\. This reading is the METAR’s surface visibility; the rule is flight visibility at altitude\. This flag holds the surface reading to both rows/,
+    );
+    expect(guidanceParts(both).rest).toContain('Hop-and-pop exits at LSPC');
+    // A flag on one row, or on a figure edited in Settings, has the reading
+    // alone as its value, so the rule's sentence is still in view.
+    for (const t of [
+      { ...STUDENT, visibilityRow: 'below-10000-msl' as VisibilityRow, visibilityCautionSm: VISIBILITY_ROWS['below-10000-msl'].sm },
+      withOverrides(resolveThresholds('licensed'), { visibilityCautionSm: 4 }),
+    ]) {
+      const a = evaluateAdvisories(snapshot, t, now, 'kt').find((x) => x.id === 'visibility')!;
+      expect(a.value).toBe('2 1/2 SM');
+      expect(guidanceParts(a).lead).toBe('14 CFR 105.17 requires at least 3 SM flight visibility below 10,000 ft MSL, and 5 SM at or above it.');
+    }
+    // The wording of every row setting still opens with that sentence.
     for (const row of Object.keys(VISIBILITY_ROWS) as VisibilityRow[]) {
       const t = { ...STUDENT, visibilityRow: row, visibilityCautionSm: VISIBILITY_ROWS[row].sm };
-      const { lead, rest } = guidanceParts({ guidance: visibilityGuidance(t) });
-      expect(lead, row).toBe('14 CFR 105.17 requires at least 3 SM flight visibility below 10,000 ft MSL, and 5 SM at or above it.');
-      // Still said, a tap away: where the rows divide here, that the
-      // reading is the surface's, and how the flag holds it.
-      expect(rest, row).toMatch(/^From this DZ an exit at or above [\d,]+ ft AGL is in the 5 SM row\. This reading is the METAR’s surface visibility; the rule is flight visibility at altitude\. This flag holds the surface reading to /);
+      expect(visibilityGuidance(t), row).toMatch(/^14 CFR 105\.17 requires at least 3 SM flight visibility below 10,000 ft MSL, and 5 SM at or above it\. /);
     }
-    const { lead, rest } = guidanceParts(flag(STUDENT, 'visibility'));
-    expect(lead.split(/\s+/).length).toBeLessThanOrEqual(21);
-    expect(rest).toContain('Hop-and-pop exits at LSPC');
   });
 
   it('keeps in view, under IFR and LIFR, that the category is no jump rule and the two comparisons as figures, the students’ opening altitude beside the lowest', () => {
@@ -232,7 +250,9 @@ describe('the Conditions to note list, with each flag’s details and sources fo
       // The rest of the guidance, where there is any, and never the lead again.
       if (rest !== '') expect(text(fold), a.id).toContain(rest);
       else expect(fold, a.id).not.toContain('advisory-guidance');
-      expect(text(fold), a.id).not.toContain(lead);
+      if (lead !== '') expect(text(fold), a.id).not.toContain(lead);
+      // A flag with no lead has no sentence outside its fold.
+      else expect(drawn[i]!.replace(FOLD, ''), a.id).not.toContain('advisory-guidance');
     });
     // The list's foot says where the sources are.
     expect(text(list(STUDENT))).toContain('Each flag’s sources open from it, under “Details and sources”.');
@@ -243,9 +263,9 @@ describe('the Conditions to note list, with each flag’s details and sources fo
       for (const a of flags(t)) expect(guidanceParts(a).lead.split(/\s+/).length, `${a.id}: ${guidanceParts(a).lead}`).toBeLessThanOrEqual(40);
     }
     // The four flags of the maintainer's first screenshot, 106, 135, 55 and
-    // 45 words in view then: 21, 37, 26 and 23 now.
-    const words = (id: string): number => guidanceParts(flag(STUDENT, id)).lead.split(/\s+/).length;
-    expect([words('visibility'), words('flight-category'), words('daylight'), words('overcast')]).toEqual([21, 37, 26, 23]);
+    // 45 words in view then: none (the figure line says it), 37, 26 and 23 now.
+    const words = (id: string): number => guidanceParts(flag(STUDENT, id)).lead.split(/\s+/).filter((w) => w !== '').length;
+    expect([words('visibility'), words('flight-category'), words('daylight'), words('overcast')]).toEqual([0, 37, 26, 23]);
     expect(flag(STUDENT, 'flight-category').guidance.split(/\s+/).length).toBeGreaterThan(130);
   });
 

@@ -3,7 +3,7 @@ import type { CurrentConditions, WindsAloftLevel, WindsAloftSource, WindsAloftVa
 import { compass, fmtSpeed, fmtTemp, type SpeedUnit, type TempUnit } from '../domain/units';
 import { windsAloftTop } from '../domain/windsAloft';
 import { TEMP_SCALE_STOPS, tempColour, tempScaleGradient, tempScalePercent } from '../domain/tempScale';
-import { SPEED_BAR_FULL_KT, shortAltitude, speedBarPercent } from '../domain/aloftTable';
+import { SPEED_BAR_FULL_KT, shortAltitude, speedBarOver, speedBarPercent } from '../domain/aloftTable';
 import { METAR_STATION_OFFSET, SITE, WINDS_ALOFT_LEVELS_AGL } from '../config/site';
 import { DATA_SOURCES, windsAloftSourceInUse } from '../config/sources';
 import { FallbackSources } from './common/FallbackSources';
@@ -158,6 +158,10 @@ export function WindsAloftPanel({
           {marks.map((m) => (
             <i key={m.kind} className={`speed-tick speed-tick-${m.kind} ${m.markClass}`} style={{ left: `${speedBarPercent(m.limitKt).toFixed(1)}%` }} />
           ))}
+          {/* A wind past the bar's end: the bar is full and says so with
+              a ">" on its end, in the text's own colour (aloftTable.ts
+              has why not a "!" or another colour). */}
+          {speedBarOver(speedKt) && <b className="speed-over">&gt;</b>}
         </span>
       )}
     </td>
@@ -414,7 +418,8 @@ export function WindsAloftPanel({
               it ends, and that it marks nothing. Inside the table's wrapper,
               so it goes when a card too narrow for the bars drops them. */}
           <p className="muted small aloft-bar-key">
-            The bars are wind speed on one fixed scale: a full bar is {fmtSpeed(SPEED_BAR_FULL_KT, unit)} or more. Their length marks no limit.
+            The bars are wind speed on one fixed scale: a full bar is {fmtSpeed(SPEED_BAR_FULL_KT, unit)}, and &gt; on its end is a wind over that. Their
+            length marks no limit.
           </p>
           {/* The ticks' key: which rows carry them, each limit by the name
               and figure the Surface wind card gives it, and that a bar this

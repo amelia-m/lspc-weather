@@ -201,9 +201,13 @@ export function AdvisoryPanel({
                     From the {fmtClock(report.observedAt)} report, {agoText(report.observedAt, now)}.
                   </p>
                 )}
-                <p className="advisory-guidance">
-                  <SimTermSegments segments={guidance[2 * i]} />
-                </p>
+                {/* A flag whose figure line already says the comparison (the
+                    visibility flag's) has no sentence here. */}
+                {parts[i]!.lead !== '' && (
+                  <p className="advisory-guidance">
+                    <SimTermSegments segments={guidance[2 * i]} />
+                  </p>
+                )}
                 {/* One fold a flag: the fuller account of its rule (how the
                     flag holds the reading to it, the DZ's facts, the
                     neighbouring rules) and the links to its sources. The
