@@ -1215,15 +1215,24 @@ a.sim-term {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-/* The drift arrow, before the direction's words in the Wind cell (it had a
-   column of its own at the row's end until 2026-12-03): one width, so the
-   words after it start at the same place in every row. */
-/* The arrow and the direction's words side by side: on a card too narrow
-   for both on a line the words wrap in their own block, and the arrow
-   stays beside them and not over them. */
+/* The drift arrow, before the compass point in the Wind column's first
+   cell (it had a column of its own at the row's end until 2026-12-03):
+   one width, so the points after it start at the same place in every row. */
 .aloft-wind {
   display: flex;
   align-items: center;
+  white-space: nowrap;
+}
+/* The direction's degrees, the Wind column's second cell (the maintainer,
+   2026-12-04; they followed the point in brackets, starting wherever it
+   ended): right aligned in digits of one width, so "5°" sits under "239°"
+   by its degree sign, close after the point and clear of the speed. */
+.aloft-table .aloft-deg {
+  padding-left: 2px;
+  padding-right: 10px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .aloft-arrow {
   display: inline-block;
@@ -1241,17 +1250,18 @@ a.sim-term {
    fast and nothing about whether that is much.
 
    The column takes what the others leave, so the others are held to their
-   words: the cells' side padding is 4px here (it was 6px, 20px across the
-   five columns), the altitude, speed and forecast temperature do not wrap
-   beside a bar, and a forecast row's direction stays on one line where
-   the card is wide enough to leave the bar about 40px beside it: 295px of
-   table, a 360px phone, since the surface rows read "Sfc" and the heading
-   is on two lines (measured 2026-12-04 in the page's font: the other
-   columns take 255px in kt and 264px in mph). Under that the direction
-   wraps as it did, which leaves a 320px phone a bar of 38px; under 250px
-   there is no room for one worth reading, and the column and its key are
-   not drawn. The widths are the table's own (a container query), since
-   the card is as narrow in the wide layout's grid as on a phone. */
+   words: the cells' side padding is 4px here (it was 6px), the surface
+   rows read "Sfc", the heading is on two lines, and beside a bar nothing
+   wraps. Every row is one line since the degrees got a column of their
+   own (2026-12-04): there is no direction left to wrap, so what a narrow
+   card gives up is the bar. The other columns take 255px in kt and 263px
+   in mph in the page's font (measured that day), which leaves a bar of
+   70px on a 390px phone, 40px on a 360px one, and too little under 285px
+   of table (a 320px phone, 258px): there the column and its key are not
+   drawn, the degrees sit closer to the speed, and a figure may wrap
+   before the table is wider than its card. The widths are the table's own
+   (a container query), since the card is as narrow in the wide layout's
+   grid as on a phone. */
 .aloft-wrap {
   container-type: inline-size;
 }
@@ -1301,22 +1311,20 @@ a.sim-term {
 .aloft-tick-key {
   margin-top: 2px;
 }
-@container (min-width: 250px) {
+@container (min-width: 285px) {
   .aloft-table td:first-child,
-  .aloft-table td:nth-child(3),
+  .aloft-table .aloft-speed,
   .aloft-table tbody:not(.aloft-observed) .aloft-temp {
     white-space: nowrap;
   }
 }
-@container (min-width: 295px) {
-  .aloft-table tbody:not(.aloft-observed) .aloft-wind > span:last-child {
-    white-space: nowrap;
-  }
-}
-@container (max-width: 249.9px) {
+@container (max-width: 284.9px) {
   .aloft-table .aloft-bar-cell,
   .aloft-bar-key {
     display: none;
+  }
+  .aloft-table .aloft-deg {
+    padding-right: 4px;
   }
 }
 /* A temperature, coloured by the fixed scale in src/domain/tempScale.ts

@@ -34,21 +34,27 @@ const forecastRows = (html: string): string[] => {
 };
 
 describe('the Winds aloft table’s rows', () => {
-  it('has five columns, the fourth the speeds’ bars, and draws each row’s drift arrow in the Wind cell before the direction’s words', () => {
+  it('has six columns, the wind’s two under one heading and the fifth the speeds’ bars, and draws each row’s drift arrow before the compass point', () => {
     const html = card();
     // The altitude's unit is in its heading (the maintainer, 2026-12-04),
     // on a line of its own under the word and kept whole: on one line the
     // heading was the widest thing in its column. The bars' column has no
     // heading and is hidden from a screen reader, the figure beside it
     // saying the same.
-    expect(html).toContain('<thead><tr><th>Alt<br/>ft\u00a0AGL</th><th>Wind</th><th>Speed</th><th class="aloft-bar-cell" aria-hidden="true"></th><th>Temp</th></tr></thead>');
+    expect(html).toContain('<thead><tr><th>Alt<br/>ft\u00a0AGL</th><th colSpan="2">Wind</th><th>Speed</th><th class="aloft-bar-cell" aria-hidden="true"></th><th>Temp</th></tr></thead>');
     const rows = forecastRows(html);
     expect(rows).toHaveLength(4);
-    for (const row of rows) expect(row.match(/<td/g), row).toHaveLength(5);
-    // The top row is the highest level: from 280, so pushed toward 100.
-    expect(rows[0]).toContain('<td><span class="aloft-wind"><span class="aloft-arrow" style="transform:rotate(100deg)" aria-hidden="true">↑</span><span>W (280°)</span></span></td>');
+    for (const row of rows) expect(row.match(/<td/g), row).toHaveLength(6);
+    // The top row is the highest level: from 280, so pushed toward 100. The
+    // compass point in one cell and the degrees in the next, no brackets
+    // (the maintainer, 2026-12-04: "make the degrees a separate column so
+    // they line up and consider dropping the parentheses").
+    expect(rows[0]).toContain('<td class="aloft-dir"><span class="aloft-wind"><span class="aloft-arrow" style="transform:rotate(100deg)" aria-hidden="true">↑</span><span>W</span></span></td><td class="aloft-deg">280°</td>');
     // The surface, from 200: pushed toward 20.
-    expect(rows[3]).toContain('style="transform:rotate(20deg)" aria-hidden="true">↑</span><span>SSW (200°)</span></span></td>');
+    expect(rows[3]).toContain('style="transform:rotate(20deg)" aria-hidden="true">↑</span><span>SSW</span></span></td><td class="aloft-deg">200°</td>');
+    // Every row's degrees are in that cell and nowhere else, unbracketed.
+    for (const row of rows) expect(row.match(/<td class="aloft-deg">\d{1,3}°<\/td>/g), row).toHaveLength(1);
+    expect(html.slice(html.indexOf('<tbody>'), html.indexOf('</tbody>'))).not.toMatch(/\(\d+°\)/);
     // One arrow a row, and none left in a cell of its own.
     for (const row of rows) expect(row.match(/aloft-arrow/g)).toHaveLength(1);
     expect(html).not.toContain('aria-label="drift"');
@@ -96,7 +102,7 @@ describe('the Winds aloft table’s altitudes and speed bars', () => {
     expect(low[0]).toMatch(/^<td><span aria-hidden="true">500<\/span><span class="sr-only">500 ft<\/span><\/td>/);
   });
 
-  const bars = (html: string): string[] => forecastRows(html).map((row) => /<td>[^<]*<\/td><td class="aloft-bar-cell" aria-hidden="true"><span class="speed-bar"><span style="width:([\d.]+)%"><\/span><\/span><\/td>/.exec(row)?.[1] ?? 'none');
+  const bars = (html: string): string[] => forecastRows(html).map((row) => /<td class="aloft-speed">[^<]*<\/td><td class="aloft-bar-cell" aria-hidden="true"><span class="speed-bar"><span style="width:([\d.]+)%"><\/span><\/span><\/td>/.exec(row)?.[1] ?? 'none');
 
   it('draws each speed as a bar after its figure, its length the speed over 80 kt, the same in either unit', () => {
     // 35, 28, 20 and 9 kt, top row first.
@@ -113,7 +119,7 @@ describe('the Winds aloft table’s altitudes and speed bars', () => {
     const styles = [...html.matchAll(/<span class="speed-bar"><span style="([^"]*)">/g)].map((m) => m[1]);
     expect(styles).toEqual(['width:97.5%', 'width:2.5%']);
     // And the speeds' figures stay the text's own colour.
-    for (const row of forecastRows(html)) expect(row).toMatch(/<td>\d+ kt<\/td>/);
+    for (const row of forecastRows(html)) expect(row).toMatch(/<td class="aloft-speed">\d+ kt<\/td>/);
   });
 
   it('says under the table, in view, what a bar is, where it ends in the card’s unit, and that it marks no limit', () => {

@@ -31,9 +31,11 @@ export function describeWind(c: CurrentConditions, unit: SpeedUnit): string {
 }
 
 /** The same report's wind as the cells of a winds table row (the Winds
- *  aloft card's observed row, since 2026-12-02): the direction in the Wind
- *  column, the steady speed in Speed with the gust apart, and the bearing an
- *  arrow can be drawn from, null where the report gives none. The words are
+ *  aloft card's observed row, since 2026-12-02): the direction's words in
+ *  the Wind column (the compass point alone since 2026-12-04, its degrees
+ *  being `fromDeg`, which the card prints in a column of their own), the
+ *  steady speed in Speed with the gust apart, and the bearing an arrow can
+ *  be drawn from, null where the report gives none. The words are
  *  `describeWind`'s, for the same reasons; a missing figure is said in
  *  words, since a dash in a marked row read as a figure.
  *
@@ -62,7 +64,7 @@ export function windCells(
   if (speedKt === 0) return { wind: 'Calm', speed: speedParts(0, unit), gust: null, noGust: false, fromDeg: null };
   const wind =
     directionDeg != null
-      ? `${compass(directionDeg)} (${directionDeg}°)`
+      ? compass(directionDeg)
       : /\bVRB\d/.test(c.raw)
         ? 'Variable'
         : 'Direction not reported';

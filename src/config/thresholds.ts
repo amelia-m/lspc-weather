@@ -119,9 +119,11 @@ export const FAR_91155_ROWS =
  *  number, which is the flag's second link, and the parachute rule by what
  *  it is: under MVFR these two are the flag's only links, and 105.17's is
  *  on the visibility flag and the Ceiling & sky card. Under IFR and LIFR
- *  the comparison (`flightCategoryComparisonText`) follows it, naming
+ *  the comparison (`flightCategoryComparisonParts`) is added, naming
  *  105.17 and BSR 2-1 I by number with their links (the flag's
- *  `citations`). */
+ *  `citations`): its two sentences straight after this text's first, in
+ *  view, and what follows from them after its second, under the flag's
+ *  Details (advisories.ts, `flightCategoryGuidance`). */
 export const FLIGHT_CATEGORY_GUIDANCE =
   'FAA flight category (AIM 7-1-7) from ceiling and visibility: a label for the weather, not a jump rule. Below VFR, check the pilot’s basic VFR weather minimums, 14 CFR 91.155 (by airspace class and altitude), and the flight-visibility and cloud-clearance rule for parachute operations on the Ceiling & sky card; the call is the pilot in command’s.';
 
@@ -848,21 +850,47 @@ export function flightCategoryComparisonText(p: {
   ceiling: string | null;
   broken: boolean;
 }): string {
-  const parts: string[] = [];
+  const { inView, detail } = flightCategoryComparisonParts(p);
+  return `${inView} ${detail}`.trim();
+}
+
+/**
+ * The comparison in the two parts the list draws (guidanceParts,
+ * advisories.ts; the maintainer, 2026-12-04, after the flags' details were
+ * folded: "y" to keeping the two comparisons in view and the rest under
+ * Details, "but student opening minimum is higher").
+ *
+ * `inView` is each reported figure against the published one, a sentence
+ * apiece. The ceiling's names the lowest altitude 2-1 I lets anyone open
+ * at and, beside it, the students' and A-license holders' own, which is
+ * higher: a student reading "the lowest" alone would take 2,000 ft for
+ * theirs. `detail` is what follows from them: that 105.17's table has no
+ * airspace column, that every canopy opens above such a ceiling, 105.17's
+ * cloud rules, and a broken layer's gaps.
+ */
+export function flightCategoryComparisonParts(p: {
+  visibility: string | null;
+  ceiling: string | null;
+  broken: boolean;
+}): { inView: string; detail: string } {
+  const inView: string[] = [];
+  const detail: string[] = [];
   if (p.visibility) {
-    parts.push(
-      `${p.visibility} is under ${LOW_ROW_SM} SM, the lowest flight visibility in any row of 14 CFR 105.17’s table, which has no airspace column.`,
-    );
+    inView.push(`${p.visibility} is under ${LOW_ROW_SM} SM, the lowest row of 14 CFR 105.17’s table.`);
+    detail.push('105.17’s table has no airspace column.');
   }
   if (p.ceiling) {
-    parts.push(
-      `${p.ceiling} is under ${ftAgl(LOWEST_OPENING_ALTITUDE_FT_AGL)} ft AGL, the lowest minimum container opening altitude in BSR 2-1 I, so every canopy opens above it; 14 CFR 105.17 bars a parachute operation into or through a cloud and, in its rows below 10,000 ft MSL, requires 500 ft below any cloud.` +
+    inView.push(
+      `${p.ceiling} is under ${ftAgl(LOWEST_OPENING_ALTITUDE_FT_AGL)} ft AGL, the lowest minimum opening altitude in BSR 2-1 I (students and A-license holders: ${ftAgl(OPENING_ALTITUDES_FT_AGL.students)} ft).`,
+    );
+    detail.push(
+      'Every canopy opens above a ceiling under the lowest opening altitude; 14 CFR 105.17 bars a parachute operation into or through a cloud and, in its rows below 10,000 ft MSL, requires 500 ft below any cloud.' +
         (p.broken
           ? ' A broken ceiling has gaps; 105.17’s 2,000 ft horizontal distance holds in them, and the report does not give their size.'
           : ''),
     );
   }
-  return parts.join(' ');
+  return { inView: inView.join(' '), detail: detail.join(' ') };
 }
 
 /** Each row's figure, and A8's questions on #citations while the flag uses

@@ -513,7 +513,8 @@ describe('citations that name a regulation', () => {
     it('by visibility: the reading against the lowest row of 105.17, and 105.17 linked', () => {
       const a = fc(normalizeMetar({ ...METAR_FIXTURE[0], visib: 2 }));
       expect(a?.value).toContain('IFR');
-      expect(a?.guidance).toContain('Visibility 2 SM is under 3 SM, the lowest flight visibility in any row of 14 CFR 105.17’s table');
+      expect(a?.guidance).toContain('Visibility 2 SM is under 3 SM, the lowest row of 14 CFR 105.17’s table.');
+      expect(a?.guidance).toContain('105.17’s table has no airspace column.');
       expect(a?.guidance).not.toMatch(/opening altitude/);
       expect(a?.citations.slice(2)).toEqual([CITATIONS.far10517]);
     });
@@ -526,7 +527,11 @@ describe('citations that name a regulation', () => {
       });
       const a = fc(current);
       expect(a?.value).toContain('IFR');
-      expect(a?.guidance).toContain('The ceiling at 800 ft AGL is under 2,000 ft AGL, the lowest minimum container opening altitude in BSR 2-1 I');
+      // The lowest altitude 2-1 I lets anyone open at, and the students'
+      // own beside it (the maintainer, 2026-12-04: "student opening minimum
+      // is higher").
+      expect(a?.guidance).toContain('The ceiling at 800 ft AGL is under 2,000 ft AGL, the lowest minimum opening altitude in BSR 2-1 I (students and A-license holders: 3,000 ft).');
+      expect(a?.guidance).toContain('Every canopy opens above a ceiling under the lowest opening altitude');
       expect(a?.guidance).toContain('into or through a cloud');
       expect(a?.guidance).not.toMatch(/Visibility \d/);
       expect(a?.guidance).not.toMatch(/gaps/);

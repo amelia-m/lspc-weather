@@ -191,6 +191,23 @@ export function WindsAloftPanel({
   const gustBarTicked = limitMarks.length > 0 && observedCells?.gust != null;
   const observedTicked = (windMarks.length > 0 && observedCells?.speed != null) || gustBarTicked;
   const namedMarks = limitMarks.filter((m) => (m.kind === 'wind' ? forecastSurfaceTicked || observedTicked : gustBarTicked));
+  // A direction in two cells: the compass point, the drift arrow before it,
+  // and the degrees in a column of their own, right aligned in digits of
+  // one width so they line up down the table (the maintainer, 2026-12-04,
+  // of a screenshot: "make the degrees a separate column so they line up
+  // and consider dropping the parentheses"; it was one cell, "WSW (239°)",
+  // whose degrees started wherever the word ended).
+  const direction = (fromDeg: number): JSX.Element => (
+    <>
+      <td className="aloft-dir">
+        <span className="aloft-wind">
+          {driftArrow(fromDeg)}
+          <span>{compass(fromDeg)}</span>
+        </span>
+      </td>
+      <td className="aloft-deg">{fromDeg}°</td>
+    </>
+  );
   const anyTemp = levels.some((l) => l.tempC != null) || observed?.tempC != null;
   // The speed's and the gust's figures share the wider one's width, right
   // aligned, so "5 kt" over "12 kt" still sets kt under kt (the maintainer,
@@ -290,7 +307,7 @@ export function WindsAloftPanel({
                 <br />
                 ft{'\u00a0'}AGL
               </th>
-              <th>Wind</th>
+              <th colSpan={2}>Wind</th>
               <th>Speed</th>
               <th className="aloft-bar-cell" aria-hidden="true" />
               <th>Temp</th>
@@ -300,15 +317,8 @@ export function WindsAloftPanel({
             {[...shown].reverse().map((l) => (
               <tr key={l.altitudeFtAgl}>
                 <td>{l.altitudeFtAgl === 0 ? surface : altitude(l.altitudeFtAgl)}</td>
-                <td>
-                  <span className="aloft-wind">
-                    {driftArrow(l.directionDeg)}
-                    <span>
-                      {compass(l.directionDeg)} ({l.directionDeg}°)
-                    </span>
-                  </span>
-                </td>
-                <td>{fmtSpeed(l.speedKt, unit)}</td>
+                {direction(l.directionDeg)}
+                <td className="aloft-speed">{fmtSpeed(l.speedKt, unit)}</td>
                 {speedBar(l.speedKt, l.altitudeFtAgl === 0 && !schulzeView ? windMarks : [])}
                 <td className="aloft-temp" style={l.tempC != null ? { color: tempColour(l.tempC) } : undefined}>
                   {l.tempC != null ? fmtTemp(l.tempC, tempUnit) : '\u2014'}
@@ -332,7 +342,7 @@ export function WindsAloftPanel({
           {observed && observedCells && (
             <tbody className="aloft-observed">
               <tr className="aloft-observed-head">
-                <th colSpan={5} scope="rowgroup">
+                <th colSpan={6} scope="rowgroup">
                   {/* Two short lines (her words the same day: "Break up this
                       text" of the first version's one run of it, then, of
                       the caveat as a third line, "(report, not forecast)"
@@ -352,13 +362,15 @@ export function WindsAloftPanel({
               </tr>
               <tr>
                 <td>{surface}</td>
-                <td>
-                  <span className="aloft-wind">
-                    {observedCells.fromDeg != null && driftArrow(observedCells.fromDeg)}
-                    <span>{observedCells.wind}</span>
-                  </span>
-                </td>
-                <td>{observedCells.speed && figure(observedCells.speed)}</td>
+                {/* A direction in the forecast rows' two cells; with none
+                    (a calm, a variable wind, one not reported) the words
+                    take both. */}
+                {observedCells.fromDeg != null ? (
+                  direction(observedCells.fromDeg)
+                ) : (
+                  <td colSpan={2}>{observedCells.wind}</td>
+                )}
+                <td className="aloft-speed">{observedCells.speed && figure(observedCells.speed)}</td>
                 {speedBar(observedCells.speed ? observed.wind.speedKt : null, windMarks)}
                 <td className="aloft-temp" style={observed.tempC != null ? { color: tempColour(observed.tempC) } : undefined}>
                   {observed.tempC != null ? fmtTemp(observed.tempC, tempUnit) : 'Not reported'}
@@ -374,8 +386,10 @@ export function WindsAloftPanel({
               {observedCells.gust && (
                 <tr className="aloft-observed-gust">
                   <td />
-                  <td className="aloft-observed-gust-label">gusting</td>
-                  <td>{figure(observedCells.gust)}</td>
+                  <td colSpan={2} className="aloft-observed-gust-label">
+                    gusting
+                  </td>
+                  <td className="aloft-speed">{figure(observedCells.gust)}</td>
                   {speedBar(observed.wind.gustKt, limitMarks)}
                   <td />
                 </tr>
@@ -387,7 +401,7 @@ export function WindsAloftPanel({
                   in the Surface wind card's words: "no gust reported". */}
               {observedCells.noGust && (
                 <tr className="aloft-observed-gust">
-                  <td colSpan={2} />
+                  <td colSpan={3} />
                   <td colSpan={3} className="aloft-observed-nogust">
                     <span className="aloft-observed-span">no gust reported</span>
                   </td>
