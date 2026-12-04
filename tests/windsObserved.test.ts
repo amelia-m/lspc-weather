@@ -79,8 +79,11 @@ describe('the observation at the foot of the Winds aloft table', () => {
   it('prints the report’s drift arrow and wind, its speed and its temperature in the forecast rows’ columns and units', () => {
     // The arrow is in the Wind cell, before the direction's words, as on
     // the forecast rows (the maintainer, 2026-12-03; it had a fifth column).
-    expect(cells(observedBody(card(report)))).toEqual(['Surface', '↑ S (190°)', '12 kt', '36°F']);
-    expect(cells(observedBody(card(report, { unit: 'mph', tempUnit: 'C' })))).toEqual(['Surface', '↑ S (190°)', '14 mph', '2°C']);
+    // "Sfc" to the eye, as the forecast's surface row reads; "Surface" to a
+    // screen reader (the two spans' text, in that order).
+    expect(cells(observedBody(card(report)))).toEqual(['Sfc Surface', '↑ S (190°)', '12 kt', '36°F']);
+    expect(cells(observedBody(card(report, { unit: 'mph', tempUnit: 'C' })))).toEqual(['Sfc Surface', '↑ S (190°)', '14 mph', '2°C']);
+    expect(observedBody(card(report))).toContain('<td><span aria-hidden="true" title="Surface">Sfc</span><span class="sr-only">Surface</span></td>');
     // The arrow points where the wind pushes, as the forecast rows' do.
     expect(observedBody(card(report))).toContain('transform:rotate(10deg)');
   });

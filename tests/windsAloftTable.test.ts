@@ -37,9 +37,11 @@ describe('the Winds aloft table’s rows', () => {
   it('has five columns, the fourth the speeds’ bars, and draws each row’s drift arrow in the Wind cell before the direction’s words', () => {
     const html = card();
     // The altitude's unit is in its heading (the maintainer, 2026-12-04),
-    // "ft AGL" kept on one line; the bars' column has no heading and is
-    // hidden from a screen reader, the figure beside it saying the same.
-    expect(html).toContain('<thead><tr><th>Alt (ft\u00a0AGL)</th><th>Wind</th><th>Speed</th><th class="aloft-bar-cell" aria-hidden="true"></th><th>Temp</th></tr></thead>');
+    // on a line of its own under the word and kept whole: on one line the
+    // heading was the widest thing in its column. The bars' column has no
+    // heading and is hidden from a screen reader, the figure beside it
+    // saying the same.
+    expect(html).toContain('<thead><tr><th>Alt<br/>ft\u00a0AGL</th><th>Wind</th><th>Speed</th><th class="aloft-bar-cell" aria-hidden="true"></th><th>Temp</th></tr></thead>');
     const rows = forecastRows(html);
     expect(rows).toHaveLength(4);
     for (const row of rows) expect(row.match(/<td/g), row).toHaveLength(5);
@@ -79,13 +81,17 @@ describe('the Winds aloft table’s rows', () => {
 });
 
 describe('the Winds aloft table’s altitudes and speed bars', () => {
-  it('prints an altitude in thousands with no unit, spoken in full, and the surface as a word', () => {
+  it('prints an altitude in thousands with no unit and the surface as "Sfc", each spoken in full', () => {
     // The maintainer, 2026-12-04: "change 10,000 ft to 10k and move ft to
     // the header", to make the bars room.
     const rows = forecastRows(card());
     expect(rows[0]).toMatch(/^<td><span aria-hidden="true">10k<\/span><span class="sr-only">10,000 ft<\/span><\/td>/);
     expect(rows[1]).toMatch(/^<td><span aria-hidden="true">5k<\/span><span class="sr-only">5,000 ft<\/span><\/td>/);
-    expect(rows[3]).toMatch(/^<td>Surface<\/td>/);
+    // The maintainer, 2026-12-04: "Surface" was the column's widest word.
+    expect(rows[3]!.startsWith('<td><span aria-hidden="true" title="Surface">Sfc</span><span class="sr-only">Surface</span></td>')).toBe(true);
+    // The short form is in the table only: the notes under it say "Surface".
+    expect(card()).toContain('The Surface row is the model’s 10\u00a0m wind');
+    expect(card().match(/>Sfc</g)).toHaveLength(1);
     const low = forecastRows(card({ levels: [{ altitudeFtAgl: 500, altitudeFtMsl: 1682, directionDeg: 200, speedKt: 9, tempC: 25 }] }));
     expect(low[0]).toMatch(/^<td><span aria-hidden="true">500<\/span><span class="sr-only">500 ft<\/span><\/td>/);
   });
