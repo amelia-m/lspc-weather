@@ -223,13 +223,17 @@ export function evaluateAdvisories(
         level: 'caution',
         metric: 'Visibility',
         value: `${fmtVisibilitySm(current.visibilitySm)} SM${under ? `, ${under}` : ''}`,
-        // In view, the rule's two figures (its first sentence); where the
-        // rows divide at this DZ, that the reading is the surface's and not
-        // the flight visibility the rule measures, and how the flag holds
-        // it, open from the flag. The surface caveat was kept in view for a
-        // day; the maintainer, 2026-12-04, of the card at 52 words: "too
-        // big/wordy. move some detail into expandable details".
+        // Where the value says which minimum the reading is under, it is
+        // the flag's one line and the whole guidance opens from the flag:
+        // the rule's two figures, where the rows divide at this DZ, that
+        // the reading is the surface's and not the flight visibility the
+        // rule measures, and how the flag holds it (the maintainer,
+        // 2026-12-04, of the card with the rule's sentence under a value
+        // reading "under both rows": make the value clearer, and "can
+        // probably fold the details"). On one row or an edited figure the
+        // value is the reading alone, and the rule's sentence stays in view.
         guidance: visibilityGuidance(thresholds),
+        ...(under ? { lead: '' } : {}),
         citations: [CITATIONS.far10517],
       });
     }
@@ -602,7 +606,10 @@ export function firstSentences(text: string, n: number): string {
  * of its rule and the links are. No lead runs past 40 words (a test).
  *
  * `lead` is used only where the guidance starts with it, so a lead that
- * drifts from its text cannot print a sentence twice or drop one.
+ * drifts from its text cannot print a sentence twice or drop one. An empty
+ * lead is a flag whose figure line carries the comparison itself (the
+ * visibility flag: "2 1/2 SM, under the 3 SM minimum for any exit
+ * altitude"): nothing more is in view, and all of its guidance opens.
  */
 export function guidanceParts(a: Pick<Advisory, 'guidance' | 'lead'>): { lead: string; rest: string } {
   const lead = a.lead != null && a.guidance.startsWith(a.lead) ? a.lead : firstSentence(a.guidance);

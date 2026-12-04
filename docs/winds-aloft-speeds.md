@@ -1,6 +1,6 @@
 # How fast the wind is below jump altitude on afternoons fit to jump
 
-Asked by the maintainer on 2026-12-04, of the Winds aloft card's speed bars (a full bar was then 80 kt, `SPEED_BAR_FULL_KT`): "what is the highest we typically see when other conditions are good for jumping?" On the figures below she had the bar's end lowered the same day ("so we can better differentiate more realistic winds"): it is 60 kt, which the fastest wind below 13,000 ft reached on 21 of 576 fit afternoons and below 10,000 ft on 8.
+Asked by the maintainer on 2026-12-04, of the Winds aloft card's speed bars (a full bar was then 80 kt, `SPEED_BAR_FULL_KT`): "what is the highest we typically see when other conditions are good for jumping?" On the figures below she had the bar's end lowered the same day ("so we can better differentiate more realistic winds"), to 60 kt and then to 50 ("have it max out at 50 but with a visual indicator if winds go over"): the fastest wind below 13,000 ft was over 50 kt on 63 of 576 fit afternoons and below 10,000 ft on 27, and such a wind draws a full bar with ">" on its end.
 
 The repository's own winds logs keep differences between two tables, not speeds, so this is from measurements: the evening balloon at Omaha (KOAX, Valley NE, about 30 mi north of the drop zone; 00Z, 6 PM CST or 7 PM CDT) set against KPMV's reports of the three hours before it. Three years, 2023-12-01 to 2026-11-30: 1,052 evening soundings that reach 13,000 ft AGL.
 
@@ -26,7 +26,7 @@ To 10,000 ft AGL, LSPC's usual exit:
 
 April to October only, to 13,000 ft AGL: fit with no wind limit (341 afternoons) median 27, 95% 50, highest 71; fit and under 12 kt (161) median 25, 95% 42, highest 58.
 
-So on an afternoon fit to jump the fastest row of the table is typically about 30 kt, under 57 kt on 19 afternoons in 20, and was never 80 kt in three years. On an 80 kt bar a typical fastest row filled about two fifths; on the 60 kt bar it fills a little over half.
+So on an afternoon fit to jump the fastest row of the table is typically about 30 kt, under 57 kt on 19 afternoons in 20, and was never 80 kt in three years. On an 80 kt bar a typical fastest row filled about two fifths; on the 50 kt bar it fills two thirds.
 
 ## What "fit to jump" means here
 

@@ -1305,6 +1305,20 @@ a.sim-term {
   border-radius: 3px;
   background: rgba(179, 194, 209, 0.6);
 }
+/* A wind past the bar's end: ">" over the end of the full bar, in the
+   text's colour and bold, taller than the bar so it reads as the bar's
+   own arrowhead. No flag's colour and no "!": it says the drawing has run
+   out, at a figure the drawing chose (src/domain/aloftTable.ts). */
+.speed-over {
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-52%);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text);
+}
 .aloft-bar-key {
   margin: 6px 0 0;
 }

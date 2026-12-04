@@ -1142,13 +1142,16 @@ describe('the 105.17 row the visibility flag uses', () => {
     // figures, the guidance the standing text.
     expect(flag(5, at('both'))).toBeUndefined();
     const between = flag(4, at('both'));
-    expect(between?.value).toBe('4 SM, under the 5 SM row, at or above the 3 SM row');
+    // Each minimum by its figure and the exits it is for (the maintainer,
+    // 2026-12-04: "improve the 'under both rows' language to be clearer").
+    expect(between?.value).toBe('4 SM, under the 5 SM minimum for exits at or above 8,818 ft AGL');
     expect(between?.guidance).toBe(`${VISIBILITY_RULE} This flag ${HOLDS.both}`);
     expect(HOLDS.both).toContain(HOP_AND_POP_FACT.sentence);
-    expect(flag(2, at('both'))?.value).toBe('2 SM, under both rows');
+    expect(flag(2, at('both'))?.value).toBe('2 SM, under the 3 SM minimum for any exit altitude');
     // In the METAR's fractions, not a decimal (fmtVisibilitySm).
-    expect(flag(2.5, at('both'))?.value).toBe('2 1/2 SM, under both rows');
-    expect(flag(3, at('both'))?.value).toBe('3 SM, under the 5 SM row, at or above the 3 SM row');
+    expect(flag(2.5, at('both'))?.value).toBe('2 1/2 SM, under the 3 SM minimum for any exit altitude');
+    // Exactly 3 SM is not under the 3 SM minimum.
+    expect(flag(3, at('both'))?.value).toBe('3 SM, under the 5 SM minimum for exits at or above 8,818 ft AGL');
     // An edited figure names no row and says which rows nothing.
     expect(flag(4, at('both', 7))?.value).toBe('4 SM');
     expect(visibilityRowsUnder(at('both', 7), 2)).toBeNull();
