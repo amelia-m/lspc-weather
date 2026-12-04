@@ -103,7 +103,7 @@ export function AdvisoryPanel({
           DATA_SOURCES.computed,
         ]}
       />
-      . Guidance sources are linked on each flag above.
+      . Each flag’s sources open from it, under “Details and sources”.
     </>
   );
   // Each flag's guidance is a plain string from the domain; a glossary term
@@ -204,33 +204,39 @@ export function AdvisoryPanel({
                 <p className="advisory-guidance">
                   <SimTermSegments segments={guidance[2 * i]} />
                 </p>
-                {/* The fuller account of the rule: how the flag holds the
-                    reading to it, the DZ's facts, the neighbouring rules.
-                    The flag, its figure, its report and its sources are
-                    above and below this, in view. */}
-                {parts[i]!.rest !== '' && (
-                  <details className="advisory-more">
-                    {/* Named for a screen reader, which meets one "Details"
-                        per flag. */}
-                    <summary className="small">
-                      Details<span className="sr-only">: {a.metric}</span>
-                    </summary>
+                {/* One fold a flag: the fuller account of its rule (how the
+                    flag holds the reading to it, the DZ's facts, the
+                    neighbouring rules) and the links to its sources. The
+                    links were under the fold, in view, for a day; the
+                    maintainer, 2026-12-04: "consider moving source links
+                    into the hidden sections?", with the cards still a wall
+                    of text. The control says they are there, every flag
+                    has it, and the rule's own sentence above it names its
+                    source or its figure: the reader is one tap from the
+                    link, as from the trial layout's flag bar. */}
+                <details className="advisory-more">
+                  {/* Named for a screen reader, which meets one a flag. */}
+                  <summary className="small">
+                    {a.citations.length > 1 ? 'Details and sources' : 'Details and source'}
+                    <span className="sr-only">: {a.metric}</span>
+                  </summary>
+                  {parts[i]!.rest !== '' && (
                     <p className="advisory-guidance">
                       <SimTermSegments segments={guidance[2 * i + 1]} />
                     </p>
-                  </details>
-                )}
-                <div className="advisory-cite">
-                  {a.citations.length > 1 ? 'Sources: ' : 'Source: '}
-                  {a.citations.map((c, j) => (
-                    // Keyed by position, not URL: two citations can share one
-                    // (2-1 H backs both wind-limit claims).
-                    <span key={j}>
-                      {j > 0 && ' · '}
-                      <SourceLink citation={c} />
-                    </span>
-                  ))}
-                </div>
+                  )}
+                  <div className="advisory-cite">
+                    {a.citations.length > 1 ? 'Sources: ' : 'Source: '}
+                    {a.citations.map((c, j) => (
+                      // Keyed by position, not URL: two citations can share
+                      // one (2-1 H backs both wind-limit claims).
+                      <span key={j}>
+                        {j > 0 && ' · '}
+                        <SourceLink citation={c} />
+                      </span>
+                    ))}
+                  </div>
+                </details>
               </li>
             ))}
           </ul>
