@@ -2,7 +2,7 @@ import type { Advisory, AdvisoryLevel, Citation, CurrentConditions, HourlyPoint,
 import {
   CITATIONS,
   FLIGHT_CATEGORY_GUIDANCE,
-  flightCategoryComparisonText,
+  flightCategoryComparisonParts,
   hasWindLimit,
   isEdited,
   isOwnLimit,
@@ -29,9 +29,9 @@ import { shortHour } from './localClock';
  *  The ceiling half needs a measured ceiling (`ceilingState` known): a
  *  `BKN///` is in no band. Its layer is the lowest ceiling-making layer at
  *  the ceiling's height; broken is said as such, since gaps are the caveat
- *  (`flightCategoryComparisonText`). Null under MVFR, or when neither half
+ *  (`flightCategoryComparisonParts`). Null under MVFR, or when neither half
  *  is in the bands. */
-function flightCategoryComparison(c: CurrentConditions): { text: string; cites: Citation[] } | null {
+function flightCategoryComparison(c: CurrentConditions): { inView: string; detail: string; cites: Citation[] } | null {
   const low = (cat: FlightCategory): boolean => cat === 'IFR' || cat === 'LIFR';
   const visibility = c.visibilitySm != null && low(visibilityCategory(c.visibilitySm)) ? c.visibilitySm : null;
   const ceiling =
@@ -39,13 +39,24 @@ function flightCategoryComparison(c: CurrentConditions): { text: string; cites: 
   if (visibility == null && ceiling == null) return null;
   const layer =
     ceiling == null ? null : c.skyLayers.find((l) => CEILING_COVERS.includes(l.cover) && l.baseFtAgl === ceiling);
-  const text = flightCategoryComparisonText({
+  const parts = flightCategoryComparisonParts({
     visibility: visibility == null ? null : `Visibility ${fmtVisibilitySm(visibility)} SM`,
     ceiling: ceiling == null ? null : `The ceiling at ${ceiling.toLocaleString('en-US')} ft AGL`,
     broken: layer?.cover === 'BKN',
   });
   const cites = [CITATIONS.far10517, ...(ceiling == null ? [] : [CITATIONS.uspaOpeningAltitude])];
-  return { text, cites };
+  return { ...parts, cites };
+}
+
+/** The flight-category flag's guidance and, under IFR and LIFR, its lead.
+ *  Under MVFR there is no comparison: the guidance is the label's sentence
+ *  and the pointer to 91.155, and the lead its first sentence, by default. */
+function flightCategoryGuidance(comparison: { inView: string; detail: string } | null): Pick<Advisory, 'guidance' | 'lead'> {
+  if (!comparison) return { guidance: FLIGHT_CATEGORY_GUIDANCE };
+  const label = firstSentence(FLIGHT_CATEGORY_GUIDANCE);
+  const lead = `${label} ${comparison.inView}`;
+  const pointer = FLIGHT_CATEGORY_GUIDANCE.slice(label.length).trim();
+  return { guidance: `${lead} ${pointer} ${comparison.detail}`.trim(), lead };
 }
 
 /** A flag's citations from a required first and any optional others: the
@@ -240,10 +251,14 @@ export function evaluateAdvisories(
         // and 105.17's is on the visibility flag and the Ceiling & sky card.
         // The operating decision is sent to the PIC, who holds it; the level
         // is the app's (see #citations A9).
-        // Under IFR and LIFR the comparison follows, in the report's
+        // Under IFR and LIFR the comparison is added, in the report's
         // figures, each section it names linked (the maintainer,
-        // 2026-11-03; `flightCategoryComparisonText` says what it compares).
-        guidance: comparison ? `${FLIGHT_CATEGORY_GUIDANCE} ${comparison.text}` : FLIGHT_CATEGORY_GUIDANCE,
+        // 2026-11-03; `flightCategoryComparisonParts` says what it
+        // compares). Its two sentences come straight after the label's, and
+        // the three are the flag's lead, in view (her "y", 2026-12-04, to
+        // keeping the comparisons out of the fold); the pointer to 91.155
+        // and what follows from the comparisons open from the flag.
+        ...flightCategoryGuidance(comparison),
         citations: [CITATIONS.aimFlightCategory, CITATIONS.far91155, ...(comparison?.cites ?? [])],
       });
     }

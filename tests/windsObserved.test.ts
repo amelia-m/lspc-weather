@@ -58,7 +58,7 @@ describe('the observation at the foot of the Winds aloft table', () => {
     const head = body.slice(body.indexOf('<th'), body.indexOf('</th>'));
     // Across every column, and its first words the bold ones the stylesheet
     // sets in capitals.
-    expect(head).toMatch(/^<th colSpan="5" scope="rowgroup"><span class="aloft-observed-span"><span class="aloft-observed-line"><strong>Observed at KPMV<\/strong>/);
+    expect(head).toMatch(/^<th colSpan="6" scope="rowgroup"><span class="aloft-observed-span"><span class="aloft-observed-line"><strong>Observed at KPMV<\/strong>/);
     // Two lines, each its own element (her words, 2026-12-02: "Break up
     // this text", then the caveat as "(report, not forecast)" to the right
     // of the heading): what it is and that it is a report; where and when.
@@ -81,8 +81,11 @@ describe('the observation at the foot of the Winds aloft table', () => {
     // the forecast rows (the maintainer, 2026-12-03; it had a fifth column).
     // "Sfc" to the eye, as the forecast's surface row reads; "Surface" to a
     // screen reader (the two spans' text, in that order).
-    expect(cells(observedBody(card(report)))).toEqual(['Sfc Surface', '↑ S (190°)', '12 kt', '36°F']);
-    expect(cells(observedBody(card(report, { unit: 'mph', tempUnit: 'C' })))).toEqual(['Sfc Surface', '↑ S (190°)', '14 mph', '2°C']);
+    // The direction in the forecast rows' two cells: the compass point
+    // after its arrow, then the degrees, no brackets (2026-12-04).
+    expect(cells(observedBody(card(report)))).toEqual(['Sfc Surface', '↑ S', '190°', '12 kt', '36°F']);
+    expect(cells(observedBody(card(report, { unit: 'mph', tempUnit: 'C' })))).toEqual(['Sfc Surface', '↑ S', '190°', '14 mph', '2°C']);
+    expect(observedBody(card(report))).toContain('<span>S</span></span></td><td class="aloft-deg">190°</td>');
     expect(observedBody(card(report))).toContain('<td><span aria-hidden="true" title="Surface">Sfc</span><span class="sr-only">Surface</span></td>');
     // The arrow points where the wind pushes, as the forecast rows' do.
     expect(observedBody(card(report))).toContain('transform:rotate(10deg)');
@@ -92,7 +95,7 @@ describe('the observation at the foot of the Winds aloft table', () => {
     // In the Speed cell after the speed, the gust widened that column and
     // wrapped every forecast row's direction on a phone (2026-12-02).
     const gustRow = (html: string): string[] | null => {
-      const m = /<tr class="aloft-observed-gust"><td><\/td><td class="aloft-observed-gust-label">(.*?)<\/td><td>(.*?)<\/td><td class="aloft-bar-cell" aria-hidden="true">.*?<\/td><td><\/td><\/tr>/.exec(observedBody(html));
+      const m = /<tr class="aloft-observed-gust"><td><\/td><td colSpan="2" class="aloft-observed-gust-label">(.*?)<\/td><td class="aloft-speed">(.*?)<\/td><td class="aloft-bar-cell" aria-hidden="true">.*?<\/td><td><\/td><\/tr>/.exec(observedBody(html));
       return m ? [m[1]!, m[2]!.replace(/<[^>]+>/g, '')] : null;
     };
     expect(gustRow(card(report))).toEqual(['gusting', '22 kt']);
@@ -105,7 +108,7 @@ describe('the observation at the foot of the Winds aloft table', () => {
     // under it. The report's fact in the Surface wind card's words; not
     // "no gusts", since a station reports a gust only past a 10 kt swing.
     const noGustRow = (c: ReturnType<typeof normalizeMetar> | (object & { wind: object })): string | null =>
-      /<tr class="aloft-observed-gust"><td colSpan="2"><\/td><td colSpan="3" class="aloft-observed-nogust">(.*?)<\/td><\/tr>/.exec(observedBody(card(c as never)))?.[1]?.replace(/<[^>]+>/g, '') ?? null;
+      /<tr class="aloft-observed-gust"><td colSpan="3"><\/td><td colSpan="3" class="aloft-observed-nogust">(.*?)<\/td><\/tr>/.exec(observedBody(card(c as never)))?.[1]?.replace(/<[^>]+>/g, '') ?? null;
     expect(noGustRow(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 170, wspd: 9, wgst: null }))).toBe('no gust reported');
     // A variable wind and one whose direction the feed dropped are winds too.
     expect(noGustRow({ ...report!, wind: { directionDeg: null, speedKt: 4, gustKt: null } })).toBe('no gust reported');
@@ -130,11 +133,15 @@ describe('the observation at the foot of the Winds aloft table', () => {
     // No gust: no width set, the figure flush left like the rows above.
     const lone = observedBody(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 190, wspd: 12, wgst: null })));
     expect(lone).not.toContain('aloft-figure');
-    expect(lone).toContain('<td><span>12</span> kt</td>');
+    expect(lone).toContain('<td class="aloft-speed"><span>12</span> kt</td>');
   });
 
   it('says in words what a report does not give, and draws no arrow without a direction', () => {
-    const calm = cells(observedBody(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 0, wspd: 0, wgst: null }))));
+    // With no direction the words take both of the direction's cells.
+    const calmBody = observedBody(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 0, wspd: 0, wgst: null })));
+    expect(calmBody).toContain('<td colSpan="2">Calm</td>');
+    expect(calmBody).not.toContain('aloft-deg');
+    const calm = cells(calmBody);
     expect(calm.slice(1, 3)).toEqual(['Calm', '0 kt']);
     const variable = cells(observedBody(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 'VRB', wspd: 4, wgst: null, rawOb: 'KPMV 271320Z AUTO VRB04KT 10SM CLR 28/19 A2996' }))));
     expect(variable.slice(1, 3)).toEqual(['Variable', '4 kt']);
@@ -152,7 +159,7 @@ describe('the observation at the foot of the Winds aloft table', () => {
     const noWind = cells(observedBody(card({ ...report!, wind: { directionDeg: null, speedKt: null, gustKt: null } })));
     expect(noWind.slice(1, 3)).toEqual(['Not reported', '']);
     const noTemp = cells(observedBody(card({ ...report!, tempC: null })));
-    expect(noTemp[3]).toBe('Not reported');
+    expect(noTemp[4]).toBe('Not reported');
   });
 
   it('draws the report’s speed and its gust each as a bar on the forecast rows’ scale, and no bar for a wind not reported', () => {

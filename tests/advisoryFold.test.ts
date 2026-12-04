@@ -3,7 +3,17 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AdvisoryPanel } from '../src/components/AdvisoryPanel';
 import { evaluateAdvisories, firstSentences, guidanceParts } from '../src/domain/advisories';
-import { VISIBILITY_ROWS, resolveThresholds, visibilityGuidance, withOverrides, type Thresholds, type VisibilityRow } from '../src/config/thresholds';
+import {
+  FLIGHT_CATEGORY_GUIDANCE,
+  LOWEST_OPENING_ALTITUDE_FT_AGL,
+  OPENING_ALTITUDES_FT_AGL,
+  VISIBILITY_ROWS,
+  resolveThresholds,
+  visibilityGuidance,
+  withOverrides,
+  type Thresholds,
+  type VisibilityRow,
+} from '../src/config/thresholds';
 import { normalizeMetar } from '../src/domain/normalize';
 import { METAR_FIXTURE } from '../src/api/fixtures/metar';
 import type { Advisory, HourlyPoint, WeatherSnapshot } from '../src/domain/types';
@@ -109,9 +119,40 @@ describe('a flag’s guidance in two parts', () => {
     expect(rest).toContain('Hop-and-pop exits at LSPC');
   });
 
-  it('keeps in view that a flight category is no jump rule, that a forecast flag is the forecast, and the night rule', () => {
-    expect(guidanceParts(flag(STUDENT, 'flight-category')).lead).toBe('FAA flight category (AIM 7-1-7) from ceiling and visibility: a label for the weather, not a jump rule.');
-    expect(guidanceParts(flag(STUDENT, 'flight-category')).rest).toContain('Visibility 2 1/2 SM is under 3 SM');
+  it('keeps in view, under IFR and LIFR, the flight category’s label and its two comparisons, the students’ opening altitude beside the lowest', () => {
+    // The maintainer, 2026-12-04, of the comparison she asked for on
+    // 2026-11-03 and found under Details: "y" to the two comparisons in
+    // view and the rest folded, "but student opening minimum is higher".
+    const { lead, rest } = guidanceParts(flag(STUDENT, 'flight-category'));
+    expect(lead).toBe(
+      'FAA flight category (AIM 7-1-7) from ceiling and visibility: a label for the weather, not a jump rule. ' +
+        'Visibility 2 1/2 SM is under 3 SM, the lowest row of 14 CFR 105.17’s table. ' +
+        'The ceiling at 400 ft AGL is under 2,000 ft AGL, the lowest minimum opening altitude in BSR 2-1 I (students and A-license holders: 3,000 ft).',
+    );
+    // The figures are the table's, not typed here twice.
+    expect(OPENING_ALTITUDES_FT_AGL.students).toBe(3000);
+    expect(OPENING_ALTITUDES_FT_AGL.A).toBe(OPENING_ALTITUDES_FT_AGL.students);
+    expect(LOWEST_OPENING_ALTITUDE_FT_AGL).toBe(2000);
+    // What follows from them opens from the flag: the pointer to 91.155
+    // first, then the cloud rule.
+    expect(rest).toMatch(/^Below VFR, check the pilot’s basic VFR weather minimums, 14 CFR 91\.155/);
+    expect(rest).toContain('105.17’s table has no airspace column.');
+    expect(rest).toContain('Every canopy opens above a ceiling under the lowest opening altitude; 14 CFR 105.17 bars a parachute operation into or through a cloud');
+    // A broken ceiling's gaps qualify that sentence, and sit with it.
+    const broken = normalizeMetar({ ...METAR_FIXTURE[0], rawOb: METAR_FIXTURE[0].rawOb.replace('BKN045', 'BKN008'), clouds: [{ cover: 'BKN', base: 800 }] });
+    const ifr = evaluateAdvisories({ ...snapshot, current: broken, hourly: [] } as WeatherSnapshot, STUDENT, now, 'kt').find((a) => a.id === 'flight-category')!;
+    expect(guidanceParts(ifr).lead).toBe(
+      'FAA flight category (AIM 7-1-7) from ceiling and visibility: a label for the weather, not a jump rule. ' +
+        'The ceiling at 800 ft AGL is under 2,000 ft AGL, the lowest minimum opening altitude in BSR 2-1 I (students and A-license holders: 3,000 ft).',
+    );
+    expect(guidanceParts(ifr).rest).toContain('A broken ceiling has gaps');
+    // Under MVFR there is no comparison: the label's sentence alone.
+    const mvfr = normalizeMetar({ ...METAR_FIXTURE[0], rawOb: METAR_FIXTURE[0].rawOb.replace('BKN045', 'BKN020'), clouds: [{ cover: 'BKN', base: 2000 }] });
+    const m = evaluateAdvisories({ ...snapshot, current: mvfr, hourly: [] } as WeatherSnapshot, STUDENT, now, 'kt').find((a) => a.id === 'flight-category')!;
+    expect(guidanceParts(m)).toEqual({ lead: 'FAA flight category (AIM 7-1-7) from ceiling and visibility: a label for the weather, not a jump rule.', rest: FLIGHT_CATEGORY_GUIDANCE.slice(FLIGHT_CATEGORY_GUIDANCE.indexOf('Below VFR')) });
+  });
+
+  it('keeps in view that a forecast flag is the forecast, and the night rule', () => {
     expect(guidanceParts(flag(STUDENT, 'forecast-wind')).lead).toBe('The NWS hourly forecast for the drop zone, gusts included, is at or above 12 kt, the surface-wind caution, in these hours of the next 12.');
     expect(guidanceParts(flag(WAIVER, 'forecast-gust')).lead).toMatch(/^The NWS hourly forecast for the drop zone has gusts at or above 17\.4 kt, the LSPC waiver gust ceiling/);
     expect(guidanceParts(flag(STUDENT, 'daylight')).lead).toBe('Between sunset and sunrise, 14 CFR 105.19 requires the jumper to display a light visible for at least 3 statute miles, from open canopy until landing.');
@@ -191,10 +232,11 @@ describe('the Conditions to note list, with each flag’s details folded', () =>
     for (const t of [STUDENT, WAIVER, OWN, EDITED]) {
       for (const a of flags(t)) expect(guidanceParts(a).lead.split(/\s+/).length, a.id).toBeLessThanOrEqual(60);
     }
-    // And the longest flag of the screenshot is a fraction of what it was.
+    // And the longest flag of the screenshot is under half of what it was,
+    // its comparisons still in view.
     const fc = flag(STUDENT, 'flight-category');
-    expect(fc.guidance.split(/\s+/).length).toBeGreaterThan(100);
-    expect(guidanceParts(fc).lead.split(/\s+/).length).toBeLessThan(25);
+    expect(fc.guidance.split(/\s+/).length).toBeGreaterThan(130);
+    expect(guidanceParts(fc).lead.split(/\s+/).length).toBeLessThanOrEqual(60);
   });
 
   it('links the same glossary terms as the unfolded list did, each once, at its first use down the list', () => {
