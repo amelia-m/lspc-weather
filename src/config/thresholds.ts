@@ -125,7 +125,7 @@ export const FAR_91155_ROWS =
  *  view, and what follows from them after its second, under the flag's
  *  Details (advisories.ts, `flightCategoryGuidance`). */
 export const FLIGHT_CATEGORY_GUIDANCE =
-  'FAA flight category (AIM 7-1-7) from ceiling and visibility: a label for the weather, not a jump rule. Below VFR, check the pilot’s basic VFR weather minimums, 14 CFR 91.155 (by airspace class and altitude), and the flight-visibility and cloud-clearance rule for parachute operations on the Ceiling & sky card; the call is the pilot in command’s.';
+  'A label for the weather, not a jump rule. The category is the FAA’s (AIM 7-1-7), from ceiling and visibility. Below VFR, check the pilot’s basic VFR weather minimums, 14 CFR 91.155 (by airspace class and altitude), and the flight-visibility and cloud-clearance rule for parachute operations on the Ceiling & sky card; the call is the pilot in command’s.';
 
 /** SIM 4-7 C's ground separation between groups leaving on one pass, read
  *  at uspa.org on 2026-11-24 ("Provide at least 1,000 feet of ground
@@ -825,7 +825,7 @@ const EXIT_ROW_FROM_FT_AGL = ftAgl(10_000 - SITE.dz.elevationFt);
 
 /** What 105.17 says, the same whichever row the flag uses; the flag then
  *  says which (`visibilityGuidance`). */
-export const VISIBILITY_RULE = `14 CFR 105.17 requires at least 3 SM flight visibility below 10,000 ft MSL, and 5 SM at or above it; from this DZ an exit at or above ${EXIT_ROW_FROM_FT_AGL} ft AGL is in the 5 SM row. This reading is the METAR’s surface visibility; the rule is flight visibility at altitude.`;
+export const VISIBILITY_RULE = `14 CFR 105.17 requires at least 3 SM flight visibility below 10,000 ft MSL, and 5 SM at or above it. From this DZ an exit at or above ${EXIT_ROW_FROM_FT_AGL} ft AGL is in the 5 SM row. This reading is the METAR’s surface visibility; the rule is flight visibility at altitude.`;
 
 /** What the flight-category flag adds under IFR and LIFR, in the report's
  *  figures: the maintainer's call of 2026-11-03 ("make the flag print the
@@ -875,16 +875,21 @@ export function flightCategoryComparisonParts(p: {
 }): { inView: string; detail: string } {
   const inView: string[] = [];
   const detail: string[] = [];
+  // In view, the figures alone, a short sentence each: a warning read is
+  // worth more than a complete one skipped (the maintainer, 2026-12-04, of
+  // these cards at 52 and 60 words: "a warning that gets ignored because
+  // it's a wall of text is nearly pointless"). Whose figures they are is
+  // the first thing under Details, with the links.
   if (p.visibility) {
-    inView.push(`${p.visibility} is under ${LOW_ROW_SM} SM, the lowest row of 14 CFR 105.17’s table.`);
-    detail.push('105.17’s table has no airspace column.');
+    inView.push(`${p.visibility} is under ${LOW_ROW_SM} SM.`);
+    detail.push(`${LOW_ROW_SM} SM is the lowest row of 14 CFR 105.17’s table, which has no airspace column.`);
   }
   if (p.ceiling) {
     inView.push(
-      `${p.ceiling} is under ${ftAgl(LOWEST_OPENING_ALTITUDE_FT_AGL)} ft AGL, the lowest minimum opening altitude in BSR 2-1 I (students and A-license holders: ${ftAgl(OPENING_ALTITUDES_FT_AGL.students)} ft).`,
+      `${p.ceiling} is under ${ftAgl(LOWEST_OPENING_ALTITUDE_FT_AGL)} ft, the lowest opening altitude (students and A license: ${ftAgl(OPENING_ALTITUDES_FT_AGL.students)} ft).`,
     );
     detail.push(
-      'Every canopy opens above a ceiling under the lowest opening altitude; 14 CFR 105.17 bars a parachute operation into or through a cloud and, in its rows below 10,000 ft MSL, requires 500 ft below any cloud.' +
+      `${ftAgl(LOWEST_OPENING_ALTITUDE_FT_AGL)} ft AGL is the lowest minimum container opening altitude in BSR 2-1 I, and ${ftAgl(OPENING_ALTITUDES_FT_AGL.students)} ft its minimum for students and A-license holders. Every canopy opens above a ceiling under the lowest; 14 CFR 105.17 bars a parachute operation into or through a cloud and, in its rows below 10,000 ft MSL, requires 500 ft below any cloud.` +
         (p.broken
           ? ' A broken ceiling has gaps; 105.17’s 2,000 ft horizontal distance holds in them, and the report does not give their size.'
           : ''),

@@ -2554,6 +2554,9 @@ a.sim-term {
 .advisory-more .advisory-guidance {
   margin-top: 2px;
 }
+.advisory-more .advisory-cite {
+  margin: 2px 0 4px;
+}
 .cite-export summary {
   cursor: pointer;
   color: var(--muted);

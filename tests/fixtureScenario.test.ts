@@ -35,7 +35,7 @@ describe('the low-weather fixture', () => {
   it('draws the comparison a fair day cannot: both halves in the flight-category flag’s lead', () => {
     const lead = guidanceParts(flags.find((a) => a.id === 'flight-category')!).lead;
     expect(lead).toContain('Visibility 2 1/2 SM is under 3 SM');
-    expect(lead).toContain('The ceiling at 400 ft AGL is under 2,000 ft AGL');
+    expect(lead).toContain('The ceiling at 400 ft AGL is under 2,000 ft, the lowest opening altitude');
   });
 
   it('is not what a build shows unless asked for: the fair report by default', () => {

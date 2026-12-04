@@ -131,7 +131,8 @@ describe('forecast wind flags', () => {
   });
 
   it('words the gust ceiling as the Gust limit flag does: own, edited, and the waiver’s measure', () => {
-    expect(gust?.guidance).toContain('which the waiver sets on gusts measured over the last 30 min');
+    expect(gust?.guidance).toContain('the LSPC waiver gust ceiling for this experience tier, in these hours of the next');
+    expect(gust?.guidance).toContain('The waiver sets that ceiling on gusts measured over the last 30 min.');
     const own = forecastWindAdvisories(hourly, withOverrides(resolveThresholds('licensed'), { gustCautionKt: 20 }), now, 'kt');
     // The BSR link beside it backs the profile's guidance, which it quotes.
     expect(own.map((a) => a.id)).toEqual(['forecast-gust']);

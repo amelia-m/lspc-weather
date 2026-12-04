@@ -223,10 +223,13 @@ export function evaluateAdvisories(
         level: 'caution',
         metric: 'Visibility',
         value: `${fmtVisibilitySm(current.visibilitySm)} SM${under ? `, ${under}` : ''}`,
+        // In view, the rule's two figures (its first sentence); where the
+        // rows divide at this DZ, that the reading is the surface's and not
+        // the flight visibility the rule measures, and how the flag holds
+        // it, open from the flag. The surface caveat was kept in view for a
+        // day; the maintainer, 2026-12-04, of the card at 52 words: "too
+        // big/wordy. move some detail into expandable details".
         guidance: visibilityGuidance(thresholds),
-        // The rule, and that the reading is not what the rule measures: a
-        // caveat on how the figure is read, so it stays in view with it.
-        lead: firstSentences(visibilityGuidance(thresholds), 2),
         citations: [CITATIONS.far10517],
       });
     }
@@ -285,13 +288,19 @@ export function evaluateAdvisories(
           null,
         );
       const lower = lowest != null && (base == null || lowest.baseFtAgl < base) ? lowest : null;
+      // The rule first, in a sentence, then anything the flag's figure does
+      // not show: a layer lower than the overcast. Those are the lead. The
+      // clearances and the report's own words open from the flag (the
+      // maintainer, 2026-12-04, of this card at 45 words with nothing
+      // folded: "too big/wordy").
+      const overcastRule = '14 CFR 105.17 bars parachute operations into or through a cloud.';
+      const overcastLead =
+        overcastRule + (lower != null ? ` The lowest cloud reported is ${lower.cover} at ${ft(lower.baseFtAgl)}, under the overcast.` : '');
       const overcastGuidance =
+        `${overcastLead} It requires staying at least 500 ft below cloud under 10,000 ft MSL, 1,000 ft at or above (the field is at ${ft(SITE.dz.elevationFt)} MSL). ` +
         (base != null
-          ? `Overcast (OVC) layer reported at ${ft(base)} above ${SITE.metarStation.id}`
-          : `Overcast (OVC) layer reported at ${SITE.metarStation.id}, its base not measured`) +
-        (lower != null ? `; the lowest cloud reported is ${lower.cover} at ${ft(lower.baseFtAgl)}` : '') +
-        '. 14 CFR 105.17 bars parachute operations into or through a cloud, and requires staying at least ' +
-        `500 ft below cloud under 10,000 ft MSL, 1,000 ft at or above (the field is at ${ft(SITE.dz.elevationFt)} MSL).`;
+          ? `The overcast (OVC) layer was reported at ${ft(base)} above ${SITE.metarStation.id}.`
+          : `The overcast (OVC) layer was reported at ${SITE.metarStation.id}, its base not measured.`);
       out.push({
         id: 'overcast',
         basis: 'report',
@@ -299,9 +308,7 @@ export function evaluateAdvisories(
         metric: 'Sky cover',
         value: base != null ? `Overcast at ${ft(base)} AGL` : 'Overcast, base not reported',
         guidance: overcastGuidance,
-        // Both sentences stay in view: the first says what was reported (a
-        // lower layer than the overcast among it), the second is the rule.
-        lead: overcastGuidance,
+        lead: overcastLead,
         citations: [CITATIONS.far10517],
       });
     }
@@ -490,12 +497,12 @@ export function forecastWindAdvisories(
         ? 'the gust ceiling you set in Settings, which only you can check'
         : isEdited(t, 'gustCautionKt')
           ? 'the gust ceiling as edited in Settings'
-          : 'the LSPC waiver gust ceiling for this experience tier, which the waiver sets on gusts measured over the last 30 min';
+          : 'the LSPC waiver gust ceiling for this experience tier';
       const after = isOwnLimit(t, 'gustCautionKt')
         ? ` ${t.windGuidance}`
         : isEdited(t, 'gustCautionKt') && t.published?.gustCautionKt != null
           ? ` The LSPC waiver's ceiling for this experience tier is ${fmtLimitSpeed(t.published.gustCautionKt, unit)} (gusts measured over the last 30 min).`
-          : '';
+          : ' The waiver sets that ceiling on gusts measured over the last 30 min.';
       out.push({
         id: 'forecast-gust',
         basis: 'forecast',
@@ -575,19 +582,24 @@ export function firstSentences(text: string, n: number): string {
 
 /**
  * A flag's guidance in two parts: what the list keeps in view under the
- * flag's figure, and the rest, which opens from the flag (the maintainer,
- * 2026-12-04, of a screenshot of four flags at 60 to 110 words each:
- * "super wordy, let's keep the top line info with expandable sections or
- * links for details").
+ * flag's figure, and the rest, which opens from the flag with its source
+ * links (the maintainer, 2026-12-04, three times in a day: of four flags
+ * at 45 to 135 words, "super wordy, let's keep the top line info with
+ * expandable sections or links for details"; of the first cut, still 52
+ * and 60 words on two of them, "too big/wordy ... a warning that gets
+ * ignored because it's a wall of text is nearly pointless"; and "consider
+ * moving source links into the hidden sections?").
  *
- * In view is the rule the flag rests on, in the guidance's first sentence:
- * whose limit and what it is (the wind and visibility flags), that the
- * flag is a forecast, that a flight category is "a label for the weather,
- * not a jump rule". A flag whose first sentence is not that says where its
- * lead ends (`lead`; the overcast flag opens by restating the report and
- * gives the cloud rule second). The flag itself, its figure, the report it
- * was read from and every source link stay in view whatever is folded: the
- * warning is not behind a tap, the fuller account of its rule is.
+ * In view is the rule the flag rests on, in a sentence: whose limit and
+ * what it is (the wind and visibility flags), that the flag is a forecast,
+ * that a flight category is "a label for the weather, not a jump rule",
+ * that 105.17 bars jumping through cloud. A flag keeps more than its first
+ * sentence only for a figure the reader would otherwise not see, and says
+ * where its lead ends (`lead`): the flight-category flag's two comparisons
+ * under IFR and LIFR, the overcast flag's layer under the overcast. The
+ * flag itself, its figure and the report it was read from stay in view
+ * whatever is folded: the warning is not behind a tap, the fuller account
+ * of its rule and the links are. No lead runs past 40 words (a test).
  *
  * `lead` is used only where the guidance starts with it, so a lead that
  * drifts from its text cannot print a sentence twice or drop one.

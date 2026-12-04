@@ -106,50 +106,54 @@ describe('a flag’s guidance in two parts', () => {
     expect(guidanceParts(flag(OWN, 'gust-limit')).lead).toBe('Gusts are at or above the gust ceiling you set in Settings, which only you can check.');
   });
 
-  it('keeps in view, with the visibility rule, that the reading is the surface’s and the rule is flight visibility, on every row setting', () => {
-    // A caveat on how the figure is read: it does not go behind a tap.
+  it('keeps in view the visibility rule’s two figures, and opens the rest from the flag, on every row setting', () => {
+    // The maintainer, 2026-12-04, of this card at 52 words: "too big/wordy.
+    // move some detail into expandable details. a warning that gets
+    // ignored because it's a wall of text is nearly pointless".
     for (const row of Object.keys(VISIBILITY_ROWS) as VisibilityRow[]) {
       const t = { ...STUDENT, visibilityRow: row, visibilityCautionSm: VISIBILITY_ROWS[row].sm };
-      const { lead, rest } = guidanceParts({ guidance: visibilityGuidance(t), lead: firstSentences(visibilityGuidance(t), 2) });
-      expect(lead, row).toMatch(/^14 CFR 105\.17 requires at least 3 SM flight visibility below 10,000 ft MSL, and 5 SM at or above it; .* This reading is the METAR’s surface visibility; the rule is flight visibility at altitude\.$/);
-      expect(rest, row).toMatch(/^This flag holds the surface reading to /);
+      const { lead, rest } = guidanceParts({ guidance: visibilityGuidance(t) });
+      expect(lead, row).toBe('14 CFR 105.17 requires at least 3 SM flight visibility below 10,000 ft MSL, and 5 SM at or above it.');
+      // Still said, a tap away: where the rows divide here, that the
+      // reading is the surface's, and how the flag holds it.
+      expect(rest, row).toMatch(/^From this DZ an exit at or above [\d,]+ ft AGL is in the 5 SM row\. This reading is the METAR’s surface visibility; the rule is flight visibility at altitude\. This flag holds the surface reading to /);
     }
     const { lead, rest } = guidanceParts(flag(STUDENT, 'visibility'));
-    expect(lead).toContain('the rule is flight visibility at altitude.');
+    expect(lead.split(/\s+/).length).toBeLessThanOrEqual(21);
     expect(rest).toContain('Hop-and-pop exits at LSPC');
   });
 
-  it('keeps in view, under IFR and LIFR, the flight category’s label and its two comparisons, the students’ opening altitude beside the lowest', () => {
-    // The maintainer, 2026-12-04, of the comparison she asked for on
-    // 2026-11-03 and found under Details: "y" to the two comparisons in
-    // view and the rest folded, "but student opening minimum is higher".
+  it('keeps in view, under IFR and LIFR, that the category is no jump rule and the two comparisons as figures, the students’ opening altitude beside the lowest', () => {
+    // The maintainer, 2026-12-04: "y" to the two comparisons in view, "but
+    // student opening minimum is higher"; then, of the card at 60 words,
+    // "too big/wordy". The figures stay; whose they are opens from the flag.
     const { lead, rest } = guidanceParts(flag(STUDENT, 'flight-category'));
     expect(lead).toBe(
-      'FAA flight category (AIM 7-1-7) from ceiling and visibility: a label for the weather, not a jump rule. ' +
-        'Visibility 2 1/2 SM is under 3 SM, the lowest row of 14 CFR 105.17’s table. ' +
-        'The ceiling at 400 ft AGL is under 2,000 ft AGL, the lowest minimum opening altitude in BSR 2-1 I (students and A-license holders: 3,000 ft).',
+      'A label for the weather, not a jump rule. ' +
+        'Visibility 2 1/2 SM is under 3 SM. ' +
+        'The ceiling at 400 ft AGL is under 2,000 ft, the lowest opening altitude (students and A license: 3,000 ft).',
     );
     // The figures are the table's, not typed here twice.
     expect(OPENING_ALTITUDES_FT_AGL.students).toBe(3000);
     expect(OPENING_ALTITUDES_FT_AGL.A).toBe(OPENING_ALTITUDES_FT_AGL.students);
     expect(LOWEST_OPENING_ALTITUDE_FT_AGL).toBe(2000);
-    // What follows from them opens from the flag: the pointer to 91.155
-    // first, then the cloud rule.
-    expect(rest).toMatch(/^Below VFR, check the pilot’s basic VFR weather minimums, 14 CFR 91\.155/);
-    expect(rest).toContain('105.17’s table has no airspace column.');
-    expect(rest).toContain('Every canopy opens above a ceiling under the lowest opening altitude; 14 CFR 105.17 bars a parachute operation into or through a cloud');
-    // A broken ceiling's gaps qualify that sentence, and sit with it.
+    // Under Details: what the category is, the pointer to 91.155, whose
+    // figures the two are, and what follows from them.
+    expect(rest).toMatch(/^The category is the FAA’s \(AIM 7-1-7\), from ceiling and visibility\. Below VFR, check the pilot’s basic VFR weather minimums, 14 CFR 91\.155/);
+    expect(rest).toContain('3 SM is the lowest row of 14 CFR 105.17’s table, which has no airspace column.');
+    expect(rest).toContain('2,000 ft AGL is the lowest minimum container opening altitude in BSR 2-1 I, and 3,000 ft its minimum for students and A-license holders.');
+    expect(rest).toContain('14 CFR 105.17 bars a parachute operation into or through a cloud');
+    // A broken ceiling's gaps qualify "every canopy opens above", and sit with it.
     const broken = normalizeMetar({ ...METAR_FIXTURE[0], rawOb: METAR_FIXTURE[0].rawOb.replace('BKN045', 'BKN008'), clouds: [{ cover: 'BKN', base: 800 }] });
     const ifr = evaluateAdvisories({ ...snapshot, current: broken, hourly: [] } as WeatherSnapshot, STUDENT, now, 'kt').find((a) => a.id === 'flight-category')!;
     expect(guidanceParts(ifr).lead).toBe(
-      'FAA flight category (AIM 7-1-7) from ceiling and visibility: a label for the weather, not a jump rule. ' +
-        'The ceiling at 800 ft AGL is under 2,000 ft AGL, the lowest minimum opening altitude in BSR 2-1 I (students and A-license holders: 3,000 ft).',
+      'A label for the weather, not a jump rule. The ceiling at 800 ft AGL is under 2,000 ft, the lowest opening altitude (students and A license: 3,000 ft).',
     );
     expect(guidanceParts(ifr).rest).toContain('A broken ceiling has gaps');
     // Under MVFR there is no comparison: the label's sentence alone.
     const mvfr = normalizeMetar({ ...METAR_FIXTURE[0], rawOb: METAR_FIXTURE[0].rawOb.replace('BKN045', 'BKN020'), clouds: [{ cover: 'BKN', base: 2000 }] });
     const m = evaluateAdvisories({ ...snapshot, current: mvfr, hourly: [] } as WeatherSnapshot, STUDENT, now, 'kt').find((a) => a.id === 'flight-category')!;
-    expect(guidanceParts(m)).toEqual({ lead: 'FAA flight category (AIM 7-1-7) from ceiling and visibility: a label for the weather, not a jump rule.', rest: FLIGHT_CATEGORY_GUIDANCE.slice(FLIGHT_CATEGORY_GUIDANCE.indexOf('Below VFR')) });
+    expect(guidanceParts(m)).toEqual({ lead: 'A label for the weather, not a jump rule.', rest: FLIGHT_CATEGORY_GUIDANCE.slice(FLIGHT_CATEGORY_GUIDANCE.indexOf('The category is')) });
   });
 
   it('keeps in view that a forecast flag is the forecast, and the night rule', () => {
@@ -158,12 +162,17 @@ describe('a flag’s guidance in two parts', () => {
     expect(guidanceParts(flag(STUDENT, 'daylight')).lead).toBe('Between sunset and sunrise, 14 CFR 105.19 requires the jumper to display a light visible for at least 3 statute miles, from open canopy until landing.');
   });
 
-  it('folds nothing of the overcast flag, whose first sentence is the report and its second the rule, nor of a one-sentence flag', () => {
+  it('keeps in view the cloud rule and a layer lower than the overcast, and folds nothing of a one-sentence flag', () => {
     const overcast = guidanceParts(flag(STUDENT, 'overcast'));
-    expect(overcast.rest).toBe('');
-    // The layer under the overcast and the cloud rule, both in view.
-    expect(overcast.lead).toContain('the lowest cloud reported is FEW at 200 ft.');
-    expect(overcast.lead).toContain('14 CFR 105.17 bars parachute operations into or through a cloud');
+    // The rule in a sentence, then what the flag's figure does not show.
+    expect(overcast.lead).toBe('14 CFR 105.17 bars parachute operations into or through a cloud. The lowest cloud reported is FEW at 200 ft, under the overcast.');
+    expect(overcast.rest).toBe(
+      'It requires staying at least 500 ft below cloud under 10,000 ft MSL, 1,000 ft at or above (the field is at 1,182 ft MSL). The overcast (OVC) layer was reported at 400 ft above KPMV.',
+    );
+    // With no lower layer, the rule alone.
+    const alone = normalizeMetar({ ...METAR_FIXTURE[0], rawOb: 'KPMV 271320Z AUTO 19012G22KT 10SM OVC030 28/19 A2996', clouds: [{ cover: 'OVC', base: 3000 }] });
+    const a = evaluateAdvisories({ ...snapshot, current: alone, hourly: [] } as WeatherSnapshot, STUDENT, now, 'kt').find((x) => x.id === 'overcast')!;
+    expect(guidanceParts(a).lead).toBe('14 CFR 105.17 bars parachute operations into or through a cloud.');
     expect(guidanceParts(flag(STUDENT, 'thunderstorm')).rest).toBe('');
     expect(guidanceParts(flag(WAIVER, 'gust-limit')).rest).toBe('');
   });
@@ -178,7 +187,7 @@ describe('a flag’s guidance in two parts', () => {
   });
 });
 
-describe('the Conditions to note list, with each flag’s details folded', () => {
+describe('the Conditions to note list, with each flag’s details and sources folded', () => {
   const report = { station: 'KPMV', observedAt: now - 8 * 60_000 };
   const list = (t: Thresholds): string =>
     renderToStaticMarkup(createElement(AdvisoryPanel, { advisories: flags(t), profile: 'Student', hasWindLimit: true, report, now }));
@@ -186,7 +195,7 @@ describe('the Conditions to note list, with each flag’s details folded', () =>
   const FOLD = /<details class="advisory-more">[\s\S]*?<\/details>/g;
   const text = (html: string): string => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
 
-  it('keeps in view on every flag its level, name, figure, report, rule sentence and every source link', () => {
+  it('keeps in view on every flag its level, name, figure, report and rule sentence, and nothing else', () => {
     const all = flags(STUDENT);
     const drawn = items(list(STUDENT));
     expect(drawn).toHaveLength(all.length);
@@ -198,45 +207,46 @@ describe('the Conditions to note list, with each flag’s details folded', () =>
       expect(shown, a.id).toContain(a.value);
       expect(shown, a.id).toContain(guidanceParts(a).lead);
       if (a.basis === 'report') expect(shown, a.id).toMatch(/From the \w{3} \d{1,2}:\d{2} (AM|PM) report, 8 min ago\./);
-      // Sources are links for the details, and are not themselves folded.
-      for (const c of a.citations) expect(inView, `${a.id}: ${c.url}`).toContain(`href="${c.url.replace(/&/g, '&amp;')}"`);
+      // The fuller account and the links are a tap away, not here.
+      expect(inView, a.id).not.toContain('advisory-cite');
+      if (guidanceParts(a).rest !== '') expect(shown, a.id).not.toContain(guidanceParts(a).rest);
     });
   });
 
-  it('puts the rest of the guidance under "Details", once, and draws no fold on a flag with nothing more to say', () => {
+  it('gives every flag one fold, closed, that says it holds the sources, with the rest of the guidance and every source link in it', () => {
+    // The links were in view for a day; the maintainer, 2026-12-04:
+    // "consider moving source links into the hidden sections?"
     const all = flags(STUDENT);
     const drawn = items(list(STUDENT));
     all.forEach((a, i) => {
       const { lead, rest } = guidanceParts(a);
       const folds = drawn[i]!.match(FOLD) ?? [];
-      if (rest === '') {
-        expect(folds, a.id).toHaveLength(0);
-        return;
-      }
       expect(folds, a.id).toHaveLength(1);
-      // One "Details" per flag to the eye; named by its flag to a screen reader.
-      expect(folds[0]!.startsWith(`<details class="advisory-more"><summary class="small">Details<span class="sr-only">: ${a.metric}</span></summary>`), a.id).toBe(true);
-      expect(text(folds[0]!), a.id).toContain(rest);
-      // Closed until the reader opens it, and the lead is not said again.
-      expect(folds[0], a.id).not.toMatch(/<details[^>]* open/);
-      expect(text(folds[0]!), a.id).not.toContain(lead);
-      expect(text(drawn[i]!.replace(FOLD, '')), a.id).not.toContain(rest);
+      const fold = folds[0]!;
+      // Named for what is in it, and for its flag to a screen reader.
+      const label = a.citations.length > 1 ? 'Details and sources' : 'Details and source';
+      expect(fold.startsWith(`<details class="advisory-more"><summary class="small">${label}<span class="sr-only">: ${a.metric}</span></summary>`), a.id).toBe(true);
+      expect(fold, a.id).not.toMatch(/<details[^>]* open/);
+      for (const c of a.citations) expect(fold, `${a.id}: ${c.url}`).toContain(`href="${c.url.replace(/&/g, '&amp;')}"`);
+      expect(fold.match(/class="advisory-cite"/g), a.id).toHaveLength(1);
+      // The rest of the guidance, where there is any, and never the lead again.
+      if (rest !== '') expect(text(fold), a.id).toContain(rest);
+      else expect(fold, a.id).not.toContain('advisory-guidance');
+      expect(text(fold), a.id).not.toContain(lead);
     });
-    // The four flags of the maintainer's screenshot: three now fold.
-    const folded = all.filter((a) => guidanceParts(a).rest !== '').map((a) => a.id);
-    expect(folded).toEqual(expect.arrayContaining(['visibility', 'flight-category', 'daylight']));
-    expect(folded).not.toContain('overcast');
+    // The list's foot says where the sources are.
+    expect(text(list(STUDENT))).toContain('Each flag’s sources open from it, under “Details and sources”.');
   });
 
-  it('cuts what a reader meets without a tap: no flag’s in-view guidance runs past 60 words', () => {
+  it('cuts what a reader meets without a tap: no flag’s in-view guidance runs past 40 words', () => {
     for (const t of [STUDENT, WAIVER, OWN, EDITED]) {
-      for (const a of flags(t)) expect(guidanceParts(a).lead.split(/\s+/).length, a.id).toBeLessThanOrEqual(60);
+      for (const a of flags(t)) expect(guidanceParts(a).lead.split(/\s+/).length, `${a.id}: ${guidanceParts(a).lead}`).toBeLessThanOrEqual(40);
     }
-    // And the longest flag of the screenshot is under half of what it was,
-    // its comparisons still in view.
-    const fc = flag(STUDENT, 'flight-category');
-    expect(fc.guidance.split(/\s+/).length).toBeGreaterThan(130);
-    expect(guidanceParts(fc).lead.split(/\s+/).length).toBeLessThanOrEqual(60);
+    // The four flags of the maintainer's first screenshot, 106, 135, 55 and
+    // 45 words in view then: 21, 37, 26 and 23 now.
+    const words = (id: string): number => guidanceParts(flag(STUDENT, id)).lead.split(/\s+/).length;
+    expect([words('visibility'), words('flight-category'), words('daylight'), words('overcast')]).toEqual([21, 37, 26, 23]);
+    expect(flag(STUDENT, 'flight-category').guidance.split(/\s+/).length).toBeGreaterThan(130);
   });
 
   it('links the same glossary terms as the unfolded list did, each once, at its first use down the list', () => {

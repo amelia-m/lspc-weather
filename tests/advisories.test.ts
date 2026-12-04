@@ -513,8 +513,8 @@ describe('citations that name a regulation', () => {
     it('by visibility: the reading against the lowest row of 105.17, and 105.17 linked', () => {
       const a = fc(normalizeMetar({ ...METAR_FIXTURE[0], visib: 2 }));
       expect(a?.value).toContain('IFR');
-      expect(a?.guidance).toContain('Visibility 2 SM is under 3 SM, the lowest row of 14 CFR 105.17’s table.');
-      expect(a?.guidance).toContain('105.17’s table has no airspace column.');
+      expect(a?.guidance).toContain('Visibility 2 SM is under 3 SM.');
+      expect(a?.guidance).toContain('3 SM is the lowest row of 14 CFR 105.17’s table, which has no airspace column.');
       expect(a?.guidance).not.toMatch(/opening altitude/);
       expect(a?.citations.slice(2)).toEqual([CITATIONS.far10517]);
     });
@@ -530,8 +530,11 @@ describe('citations that name a regulation', () => {
       // The lowest altitude 2-1 I lets anyone open at, and the students'
       // own beside it (the maintainer, 2026-12-04: "student opening minimum
       // is higher").
-      expect(a?.guidance).toContain('The ceiling at 800 ft AGL is under 2,000 ft AGL, the lowest minimum opening altitude in BSR 2-1 I (students and A-license holders: 3,000 ft).');
-      expect(a?.guidance).toContain('Every canopy opens above a ceiling under the lowest opening altitude');
+      expect(a?.guidance).toContain('The ceiling at 800 ft AGL is under 2,000 ft, the lowest opening altitude (students and A license: 3,000 ft).');
+      // Whose figures they are follows, with what follows from them.
+      expect(a?.guidance).toContain(
+        '2,000 ft AGL is the lowest minimum container opening altitude in BSR 2-1 I, and 3,000 ft its minimum for students and A-license holders. Every canopy opens above a ceiling under the lowest;',
+      );
       expect(a?.guidance).toContain('into or through a cloud');
       expect(a?.guidance).not.toMatch(/Visibility \d/);
       expect(a?.guidance).not.toMatch(/gaps/);
@@ -548,7 +551,7 @@ describe('citations that name a regulation', () => {
       const a = fc(current);
       expect(a?.value).toContain('LIFR');
       expect(a?.guidance).toContain('Visibility 1/2 SM is under 3 SM');
-      expect(a?.guidance).toContain('The ceiling at 400 ft AGL is under 2,000 ft AGL');
+      expect(a?.guidance).toContain('The ceiling at 400 ft AGL is under 2,000 ft, the lowest opening altitude');
       expect(a?.guidance).toContain('A broken ceiling has gaps');
     });
 
@@ -876,8 +879,10 @@ describe('a live observation whose API decode is empty', () => {
     const g = evaluateAdvisories(snapshot({ current: overcast }), DEFAULT_THRESHOLDS.student, now).find(
       (a) => a.id === 'overcast',
     )!.guidance;
+    // The rule first (the sentence the list keeps in view), then the
+    // clearances, then the report's own words.
     expect(g).toBe(
-      'Overcast (OVC) layer reported at 2,700 ft above KPMV. 14 CFR 105.17 bars parachute operations into or through a cloud, and requires staying at least 500 ft below cloud under 10,000 ft MSL, 1,000 ft at or above (the field is at 1,182 ft MSL).',
+      '14 CFR 105.17 bars parachute operations into or through a cloud. It requires staying at least 500 ft below cloud under 10,000 ft MSL, 1,000 ft at or above (the field is at 1,182 ft MSL). The overcast (OVC) layer was reported at 2,700 ft above KPMV.',
     );
     // 105.17 is about any cloud: a lower broken layer is named beside it.
     const layered = evaluateAdvisories(
@@ -886,7 +891,8 @@ describe('a live observation whose API decode is empty', () => {
       now,
     ).find((a) => a.id === 'overcast')!;
     expect(layered.value).toBe('Overcast at 3,500 ft AGL');
-    expect(layered.guidance).toContain('Overcast (OVC) layer reported at 3,500 ft above KPMV; the lowest cloud reported is BKN at 1,500 ft.');
+    expect(layered.guidance).toContain('The lowest cloud reported is BKN at 1,500 ft, under the overcast.');
+    expect(layered.guidance).toContain('The overcast (OVC) layer was reported at 3,500 ft above KPMV.');
     expect(g).not.toMatch(/solid|no gaps/i);
     const flag = evaluateAdvisories(snapshot({ current: overcast }), DEFAULT_THRESHOLDS.student, now).find(
       (a) => a.id === 'overcast',
@@ -899,7 +905,8 @@ describe('a live observation whose API decode is empty', () => {
       now,
     ).find((a) => a.id === 'overcast');
     expect(blind?.value).toBe('Overcast, base not reported');
-    expect(blind?.guidance).toMatch(/^Overcast \(OVC\) layer reported at KPMV, its base not measured\. 14 CFR/);
+    expect(blind?.guidance).toMatch(/^14 CFR 105\.17 bars parachute operations into or through a cloud\./);
+    expect(blind?.guidance).toMatch(/The overcast \(OVC\) layer was reported at KPMV, its base not measured\.$/);
     expect(blind?.guidance).not.toMatch(/[Cc]ompare/);
   });
 

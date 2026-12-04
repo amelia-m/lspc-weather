@@ -91,8 +91,9 @@ function bar(props: Partial<Parameters<typeof FlagBar>[0]> = {}): { html: string
   const html = renderToStaticMarkup(
     createElement(FlagBar, { advisories: [wind, forecast], profile: 'Student', hasWindLimit: true, report: REPORT, now: NOW, ...props }),
   );
-  const [closed, opened] = html.split('</summary>');
-  return { html, closed, opened };
+  // The bar's own summary is the first; each flag in the list has one too.
+  const at = html.indexOf('</summary>');
+  return { html, closed: html.slice(0, at), opened: html.slice(at) };
 }
 
 describe('the flag bar', () => {
