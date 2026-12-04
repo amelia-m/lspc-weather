@@ -22,11 +22,15 @@
  * Pure.
  */
 
-/** The speed that fills a bar, in knots: her figure, 2026-12-04, of the
- *  mock-ups' 80 kt. The table tops out at 13,000 ft AGL, where the wind
- *  passes it on few days; one that does draws a full bar, and the key says
- *  "or more". */
-export const SPEED_BAR_FULL_KT = 80;
+/** The speed that fills a bar, in knots. 60 since 2026-12-04, down from
+ *  the mock-ups' 80 the same day (the maintainer, on the figures below:
+ *  "let's change the bar max so we can better differentiate more realistic
+ *  winds"). Measured at Omaha's evening balloon over three years, on
+ *  afternoons fit to jump by KPMV's reports (docs/winds-aloft-speeds.md):
+ *  the fastest wind below 13,000 ft AGL was 33 kt at the median and under
+ *  60 kt on 555 of 576, and below 10,000 ft on 568. A wind at or past the
+ *  end draws a full bar, and the key says "or more". */
+export const SPEED_BAR_FULL_KT = 60;
 
 /** How much of its bar a speed fills, 0 to 100. A speed that is not a
  *  number fills none. */

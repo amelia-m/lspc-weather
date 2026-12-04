@@ -164,13 +164,13 @@ describe('the observation at the foot of the Winds aloft table', () => {
 
   it('draws the report’s speed and its gust each as a bar on the forecast rows’ scale, and no bar for a wind not reported', () => {
     // The maintainer, 2026-12-04: "gust gets a bar too". 12 kt and 22 kt
-    // of the bar's 80.
+    // of the bar's 60.
     const bars = (html: string): string[] => [...observedBody(html).matchAll(/<td class="aloft-bar-cell" aria-hidden="true">(?:<span class="speed-bar"><span style="width:([\d.]+)%"><\/span><\/span>)?<\/td>/g)].map((m) => m[1] ?? 'none');
-    expect(bars(card(report))).toEqual(['15.0', '27.5']);
+    expect(bars(card(report))).toEqual(['20.0', '36.7']);
     // The bar is the speed's, not the unit's.
-    expect(bars(card(report, { unit: 'mph' }))).toEqual(['15.0', '27.5']);
+    expect(bars(card(report, { unit: 'mph' }))).toEqual(['20.0', '36.7']);
     // No gust: one bar, and the words under the speed reach across its column.
-    expect(bars(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 170, wspd: 9, wgst: null })))).toEqual(['11.3']);
+    expect(bars(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 170, wspd: 9, wgst: null })))).toEqual(['15.0']);
     // A calm is a speed, of nothing: an empty bar. A wind not reported has none.
     expect(bars(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 0, wspd: 0, wgst: null })))).toEqual(['0.0']);
     expect(bars(card({ ...report!, wind: { directionDeg: null, speedKt: null, gustKt: null } }))).toEqual(['none']);
@@ -184,15 +184,15 @@ describe('the observation at the foot of the Winds aloft table', () => {
       [...observedBody(html).matchAll(/<span class="speed-bar"><span style="width:[\d.]+%"><\/span>(.*?)<\/span><\/td>/g)].map((m) =>
         [...m[1]!.matchAll(/<i class="speed-tick speed-tick-(wind|gust) (band-caution|band-gust)" style="left:([\d.]+)%"><\/i>/g)].map((t) => `${t[1]} ${t[2]} at ${t[3]}`),
       );
-    // Student on the BSR: 12 kt of the bar's 80, and no gust ceiling.
-    expect(ticks(card(report, { limits: resolveThresholds('student') }))).toEqual([['wind band-caution at 15.0'], ['wind band-caution at 15.0']]);
+    // Student on the BSR: 12 kt of the bar's 60, and no gust ceiling.
+    expect(ticks(card(report, { limits: resolveThresholds('student') }))).toEqual([['wind band-caution at 20.0'], ['wind band-caution at 20.0']]);
     // A waiver tier: 15.6 kt and a 17.4 kt gust ceiling.
     expect(ticks(card(report, { limits: resolveThresholds('waiver:21+') }))).toEqual([
-      ['wind band-caution at 19.6'],
-      ['wind band-caution at 19.6', 'gust band-gust at 21.7'],
+      ['wind band-caution at 26.1'],
+      ['wind band-caution at 26.1', 'gust band-gust at 29.0'],
     ]);
     // The ticks are the limit's place, whatever the unit shown.
-    expect(ticks(card(report, { limits: resolveThresholds('student'), unit: 'mph' }))).toEqual([['wind band-caution at 15.0'], ['wind band-caution at 15.0']]);
+    expect(ticks(card(report, { limits: resolveThresholds('student'), unit: 'mph' }))).toEqual([['wind band-caution at 20.0'], ['wind band-caution at 20.0']]);
     // Licensed with no limit set, a tab that takes no profile, and a test
     // that passes none: no tick.
     expect(ticks(card(report, { limits: resolveThresholds('licensed') }))).toEqual([[], []]);
@@ -200,8 +200,8 @@ describe('the observation at the foot of the Winds aloft table', () => {
     expect(ticks(card(report))).toEqual([[], []]);
     // A licensed reader's own limits are ticked like a published one.
     expect(ticks(card(report, { limits: withOverrides(resolveThresholds('licensed'), { windCautionKt: 18, gustCautionKt: 22 }) }))).toEqual([
-      ['wind band-caution at 22.5'],
-      ['wind band-caution at 22.5', 'gust band-gust at 27.5'],
+      ['wind band-caution at 30.0'],
+      ['wind band-caution at 30.0', 'gust band-gust at 36.7'],
     ]);
   });
 
@@ -216,7 +216,7 @@ describe('the observation at the foot of the Winds aloft table', () => {
     };
     // Top row first: 1,000 ft has none, the Surface row the wind limit. No
     // gust ceiling there: a forecast row has no gust to hold it to.
-    expect(forecastTicks(card(null, { levels, limits: resolveThresholds('waiver:21+') }))).toEqual(['', 'wind at 19.6']);
+    expect(forecastTicks(card(null, { levels, limits: resolveThresholds('waiver:21+') }))).toEqual(['', 'wind at 26.1']);
     expect(forecastTicks(card(null, { levels, limits: resolveThresholds('licensed') }))).toEqual(['', '']);
     // His Surface row is a wind a couple of hundred feet up, not a ground
     // wind: no ground-wind limit is drawn on it.
