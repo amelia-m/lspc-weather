@@ -1,5 +1,5 @@
 import type { Advisory } from '../domain/types';
-import { LEVEL_LABEL } from '../domain/advisories';
+import { LEVEL_LABEL, guidanceParts } from '../domain/advisories';
 import { Panel } from './common/Panel';
 import { SourceLinks } from './common/SourceLinks';
 import { SourceLink } from './common/SourceLink';
@@ -110,11 +110,20 @@ export function AdvisoryPanel({
   // in it is linked at its first use in the list, not once per flag, and
   // never in a flag that already cites the document the term names (the
   // student wind flag's "BSR" sits beside its SIM 2-1 link).
+  //
+  // Each guidance is drawn in two parts (guidanceParts; the maintainer,
+  // 2026-12-04): its lead, the rule in a sentence, in view, and the rest
+  // under "Details". The two go through the linker one after the other, so
+  // "first use in the list" still reads top to bottom.
+  const parts = advisories.map(guidanceParts);
   const guidance = splitGlossaryTermsAcross(
-    advisories.map((a) => ({
-      text: a.guidance,
-      skip: GLOSSARY_KEYS.filter((k) => citesTerm(k, a.citations)),
-    })),
+    advisories.flatMap((a, i) => {
+      const skip = GLOSSARY_KEYS.filter((k) => citesTerm(k, a.citations));
+      return [
+        { text: parts[i]!.lead, skip },
+        { text: parts[i]!.rest, skip },
+      ];
+    }),
     GLOSSARY_KEYS,
   );
   return (
@@ -193,8 +202,24 @@ export function AdvisoryPanel({
                   </p>
                 )}
                 <p className="advisory-guidance">
-                  <SimTermSegments segments={guidance[i]} />
+                  <SimTermSegments segments={guidance[2 * i]} />
                 </p>
+                {/* The fuller account of the rule: how the flag holds the
+                    reading to it, the DZ's facts, the neighbouring rules.
+                    The flag, its figure, its report and its sources are
+                    above and below this, in view. */}
+                {parts[i]!.rest !== '' && (
+                  <details className="advisory-more">
+                    {/* Named for a screen reader, which meets one "Details"
+                        per flag. */}
+                    <summary className="small">
+                      Details<span className="sr-only">: {a.metric}</span>
+                    </summary>
+                    <p className="advisory-guidance">
+                      <SimTermSegments segments={guidance[2 * i + 1]} />
+                    </p>
+                  </details>
+                )}
                 <div className="advisory-cite">
                   {a.citations.length > 1 ? 'Sources: ' : 'Source: '}
                   {a.citations.map((c, j) => (
