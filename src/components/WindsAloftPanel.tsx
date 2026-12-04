@@ -171,6 +171,19 @@ export function WindsAloftPanel({
       <span className="sr-only">{fmtFt(ftAgl)}</span>
     </>
   );
+  // The surface, as the Alt column prints it: "Sfc" (the maintainer,
+  // 2026-12-04: it was the widest thing in the column once the altitudes
+  // were in thousands, and the bars get its room). Spoken, and shown on a
+  // pointer's hover, in full; the notes under the table still say "the
+  // Surface row", which the full word answers to.
+  const surface = (
+    <>
+      <span aria-hidden="true" title="Surface">
+        Sfc
+      </span>
+      <span className="sr-only">Surface</span>
+    </>
+  );
   // Which bars on screen carry a tick, for the key's second line: it names
   // a limit only where its tick is drawn. The gust ceiling's is on the
   // gust's bar alone, so a report with no gust has none to name.
@@ -269,7 +282,14 @@ export function WindsAloftPanel({
         <table className="aloft-table">
           <thead>
             <tr>
-              <th>Alt (ft{'\u00a0'}AGL)</th>
+              {/* Two lines, the unit under the word: on one, or as "Alt
+                  (ft AGL)", the heading was the column's widest thing and
+                  set its width over every "10k" under it. */}
+              <th>
+                Alt
+                <br />
+                ft{'\u00a0'}AGL
+              </th>
               <th>Wind</th>
               <th>Speed</th>
               <th className="aloft-bar-cell" aria-hidden="true" />
@@ -279,7 +299,7 @@ export function WindsAloftPanel({
           <tbody>
             {[...shown].reverse().map((l) => (
               <tr key={l.altitudeFtAgl}>
-                <td>{l.altitudeFtAgl === 0 ? 'Surface' : altitude(l.altitudeFtAgl)}</td>
+                <td>{l.altitudeFtAgl === 0 ? surface : altitude(l.altitudeFtAgl)}</td>
                 <td>
                   <span className="aloft-wind">
                     {driftArrow(l.directionDeg)}
@@ -331,7 +351,7 @@ export function WindsAloftPanel({
                 </th>
               </tr>
               <tr>
-                <td>Surface</td>
+                <td>{surface}</td>
                 <td>
                   <span className="aloft-wind">
                     {observedCells.fromDeg != null && driftArrow(observedCells.fromDeg)}
