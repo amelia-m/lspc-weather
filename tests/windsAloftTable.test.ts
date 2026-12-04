@@ -34,12 +34,15 @@ const forecastRows = (html: string): string[] => {
 };
 
 describe('the Winds aloft table’s rows', () => {
-  it('has four columns, and draws each row’s drift arrow in the Wind cell before the direction’s words', () => {
+  it('has five columns, the fourth the speeds’ bars, and draws each row’s drift arrow in the Wind cell before the direction’s words', () => {
     const html = card();
-    expect(html).toContain('<thead><tr><th>Alt (AGL)</th><th>Wind</th><th>Speed</th><th>Temp</th></tr></thead>');
+    // The altitude's unit is in its heading (the maintainer, 2026-12-04),
+    // "ft AGL" kept on one line; the bars' column has no heading and is
+    // hidden from a screen reader, the figure beside it saying the same.
+    expect(html).toContain('<thead><tr><th>Alt (ft\u00a0AGL)</th><th>Wind</th><th>Speed</th><th class="aloft-bar-cell" aria-hidden="true"></th><th>Temp</th></tr></thead>');
     const rows = forecastRows(html);
     expect(rows).toHaveLength(4);
-    for (const row of rows) expect(row.match(/<td/g), row).toHaveLength(4);
+    for (const row of rows) expect(row.match(/<td/g), row).toHaveLength(5);
     // The top row is the highest level: from 280, so pushed toward 100.
     expect(rows[0]).toContain('<td><span class="aloft-wind"><span class="aloft-arrow" style="transform:rotate(100deg)" aria-hidden="true">↑</span><span>W (280°)</span></span></td>');
     // The surface, from 200: pushed toward 20.
@@ -72,6 +75,54 @@ describe('the Winds aloft table’s rows', () => {
     // And a report with no temperature says so, uncoloured.
     const none = card({ observed: { ...report!, tempC: null } });
     expect(none.slice(none.indexOf('<tbody class="aloft-observed">'))).toContain('<td class="aloft-temp">Not reported</td>');
+  });
+});
+
+describe('the Winds aloft table’s altitudes and speed bars', () => {
+  it('prints an altitude in thousands with no unit, spoken in full, and the surface as a word', () => {
+    // The maintainer, 2026-12-04: "change 10,000 ft to 10k and move ft to
+    // the header", to make the bars room.
+    const rows = forecastRows(card());
+    expect(rows[0]).toMatch(/^<td><span aria-hidden="true">10k<\/span><span class="sr-only">10,000 ft<\/span><\/td>/);
+    expect(rows[1]).toMatch(/^<td><span aria-hidden="true">5k<\/span><span class="sr-only">5,000 ft<\/span><\/td>/);
+    expect(rows[3]).toMatch(/^<td>Surface<\/td>/);
+    const low = forecastRows(card({ levels: [{ altitudeFtAgl: 500, altitudeFtMsl: 1682, directionDeg: 200, speedKt: 9, tempC: 25 }] }));
+    expect(low[0]).toMatch(/^<td><span aria-hidden="true">500<\/span><span class="sr-only">500 ft<\/span><\/td>/);
+  });
+
+  const bars = (html: string): string[] => forecastRows(html).map((row) => /<td>[^<]*<\/td><td class="aloft-bar-cell" aria-hidden="true"><span class="speed-bar"><span style="width:([\d.]+)%"><\/span><\/span><\/td>/.exec(row)?.[1] ?? 'none');
+
+  it('draws each speed as a bar after its figure, its length the speed over 80 kt, the same in either unit', () => {
+    // 35, 28, 20 and 9 kt, top row first.
+    expect(bars(card())).toEqual(['43.8', '35.0', '25.0', '11.3']);
+    expect(bars(card({ unit: 'mph' }))).toEqual(['43.8', '35.0', '25.0', '11.3']);
+    // A wind past the scale's end is a full bar, not a longer one.
+    expect(bars(card({ levels: [{ ...LEVELS[3]!, speedKt: 95 }] }))).toEqual(['100.0']);
+  });
+
+  it('gives a bar a length and nothing else: no colour set by the speed, on a calm row or a fast one', () => {
+    // A colour by value is how a threshold gets in (funjumpr's speeds run
+    // orange to red). The only style on a bar is its width.
+    const html = card({ levels: [{ ...LEVELS[0]!, speedKt: 2 }, { ...LEVELS[3]!, speedKt: 78 }] });
+    const styles = [...html.matchAll(/<span class="speed-bar"><span style="([^"]*)">/g)].map((m) => m[1]);
+    expect(styles).toEqual(['width:97.5%', 'width:2.5%']);
+    // And the speeds' figures stay the text's own colour.
+    for (const row of forecastRows(html)) expect(row).toMatch(/<td>\d+ kt<\/td>/);
+  });
+
+  it('says under the table, in view, what a bar is, where it ends in the card’s unit, and that it marks no limit', () => {
+    const line = (html: string): string => /<p class="muted small aloft-bar-key">(.*?)<\/p>/.exec(html)?.[1]?.replace(/<!-- -->/g, '') ?? '';
+    const html = card();
+    expect(line(html)).toBe('The bars are wind speed on one fixed scale: a full bar is 80 kt or more. Their length marks no limit.');
+    expect(line(card({ unit: 'mph' }))).toBe('The bars are wind speed on one fixed scale: a full bar is 92 mph or more. Their length marks no limit.');
+    // After the table and not in a fold.
+    const at = html.indexOf('aloft-bar-key');
+    expect(at).toBeGreaterThan(html.indexOf('</table>'));
+    expect(html.slice(0, at).lastIndexOf('<details')).toBeLessThan(html.slice(0, at).lastIndexOf('</details>') + 1);
+    // With no temperature to colour there is still a key to the bars.
+    expect(line(card({ levels: LEVELS.map((l) => ({ ...l, tempC: null })) }))).toContain('a full bar is 80 kt or more');
+    // And none with no table.
+    expect(card({ levels: [] })).not.toContain('aloft-bar-key');
   });
 });
 

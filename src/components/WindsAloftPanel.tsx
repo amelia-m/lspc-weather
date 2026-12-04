@@ -3,10 +3,11 @@ import type { CurrentConditions, WindsAloftLevel, WindsAloftSource, WindsAloftVa
 import { compass, fmtSpeed, fmtTemp, type SpeedUnit, type TempUnit } from '../domain/units';
 import { windsAloftTop } from '../domain/windsAloft';
 import { TEMP_SCALE_STOPS, tempColour, tempScaleGradient, tempScalePercent } from '../domain/tempScale';
+import { SPEED_BAR_FULL_KT, shortAltitude, speedBarPercent } from '../domain/aloftTable';
 import { METAR_STATION_OFFSET, SITE, WINDS_ALOFT_LEVELS_AGL } from '../config/site';
 import { DATA_SOURCES, windsAloftSourceInUse } from '../config/sources';
 import { FallbackSources } from './common/FallbackSources';
-import { CITATIONS } from '../config/thresholds';
+import { CITATIONS, type Thresholds } from '../config/thresholds';
 import { agoText } from '../domain/reportAge';
 import { useNow } from '../hooks/useNow';
 import { Panel } from './common/Panel';
@@ -15,6 +16,7 @@ import { SourceLink } from './common/SourceLink';
 import { SimTerm } from './common/SimTerm';
 import { ForecastHourNav, type WindsHourNav } from './common/ForecastHourNav';
 import { fmtClock, windCells } from './format';
+import { windLimitMarks, type WindLimitMark } from './windLimitMarks';
 
 /** Altitudes (ft AGL) shown when the card is collapsed. LSPC jumps top out
  *  around 10,000 ft, so the default view stops there and keeps the low levels
@@ -48,6 +50,7 @@ export function WindsAloftPanel({
   schulzeAvailable = false,
   schulzeGroundFtMsl = null,
   observed = null,
+  limits = null,
 }: {
   levels: WindsAloftLevel[];
   source: WindsAloftSource | null | undefined;
@@ -79,6 +82,10 @@ export function WindsAloftPanel({
    *  2026-10-30; a row since 2026-12-02); null until
    *  it has loaded, or in a test that has none. */
   observed?: CurrentConditions | null;
+  /** The profile's limits, whose wind limit and gust ceiling are ticked on
+   *  the surface rows' bars (the maintainer, 2026-12-04). Null where the
+   *  tab takes no profile (Pilots), and in a test that has none. */
+  limits?: Thresholds | null;
 }): JSX.Element {
   const [expanded, setExpanded] = useState(false);
   // The table on screen is his way only when asked for AND this hour has it;
@@ -124,6 +131,53 @@ export function WindsAloftPanel({
       ↑
     </span>
   );
+  // The profile's wind limits, ticked on the bars of the rows a ground-wind
+  // limit is about (the maintainer, 2026-12-04: "the bars on the observed
+  // and surface rows should show the limits on the bar when in student
+  // mode"): the report's speed and gust, and the forecast's Surface row.
+  // The same limits, in the same words and colours, as the Surface wind
+  // card's bar. The wind limit is held to the higher of wind and gust, so
+  // it is ticked on every one of those bars; the gust ceiling is held to
+  // the gust, so on the gust's bar alone. Not on the Surface row of the "As
+  // Schulze" view: that row is his line through pressure levels read at
+  // 0 ft, a wind a couple of hundred feet up
+  // (docs/markschulze-altitude-reference.md), and a ground-wind limit is
+  // not about it.
+  const limitMarks = limits ? windLimitMarks(limits, unit) : [];
+  const windMarks = limitMarks.filter((m) => m.kind === 'wind');
+  // A wind speed as a length, in the column after its figure (the
+  // maintainer, 2026-12-04; src/domain/aloftTable.ts has why it is a
+  // neutral bar on a fixed scale and not a colour). Hidden from a screen
+  // reader with its column: the figure beside it says the same, and the
+  // limits are in words under the table and on the Surface wind card.
+  const speedBar = (speedKt: number | null | undefined, marks: readonly WindLimitMark[] = []): JSX.Element => (
+    <td className="aloft-bar-cell" aria-hidden="true">
+      {speedKt != null && (
+        <span className="speed-bar">
+          <span style={{ width: `${speedBarPercent(speedKt).toFixed(1)}%` }} />
+          {marks.map((m) => (
+            <i key={m.kind} className={`speed-tick speed-tick-${m.kind} ${m.markClass}`} style={{ left: `${speedBarPercent(m.limitKt).toFixed(1)}%` }} />
+          ))}
+        </span>
+      )}
+    </td>
+  );
+  // An altitude in thousands, "10k", its unit in the column's heading (her
+  // word the same day, to make the bars room). Spoken in full: "10k" under
+  // a heading is plain to the eye and not to a screen reader.
+  const altitude = (ftAgl: number): JSX.Element => (
+    <>
+      <span aria-hidden="true">{shortAltitude(ftAgl)}</span>
+      <span className="sr-only">{fmtFt(ftAgl)}</span>
+    </>
+  );
+  // Which bars on screen carry a tick, for the key's second line: it names
+  // a limit only where its tick is drawn. The gust ceiling's is on the
+  // gust's bar alone, so a report with no gust has none to name.
+  const forecastSurfaceTicked = !schulzeView && windMarks.length > 0 && shown.some((l) => l.altitudeFtAgl === 0);
+  const gustBarTicked = limitMarks.length > 0 && observedCells?.gust != null;
+  const observedTicked = (windMarks.length > 0 && observedCells?.speed != null) || gustBarTicked;
+  const namedMarks = limitMarks.filter((m) => (m.kind === 'wind' ? forecastSurfaceTicked || observedTicked : gustBarTicked));
   const anyTemp = levels.some((l) => l.tempC != null) || observed?.tempC != null;
   // The speed's and the gust's figures share the wider one's width, right
   // aligned, so "5 kt" over "12 kt" still sets kt under kt (the maintainer,
@@ -211,19 +265,21 @@ export function WindsAloftPanel({
           )}
         </p>
       ) : (
+        <div className="aloft-wrap">
         <table className="aloft-table">
           <thead>
             <tr>
-              <th>Alt (AGL)</th>
+              <th>Alt (ft{'\u00a0'}AGL)</th>
               <th>Wind</th>
               <th>Speed</th>
+              <th className="aloft-bar-cell" aria-hidden="true" />
               <th>Temp</th>
             </tr>
           </thead>
           <tbody>
             {[...shown].reverse().map((l) => (
               <tr key={l.altitudeFtAgl}>
-                <td>{l.altitudeFtAgl === 0 ? 'Surface' : `${l.altitudeFtAgl.toLocaleString()} ft`}</td>
+                <td>{l.altitudeFtAgl === 0 ? 'Surface' : altitude(l.altitudeFtAgl)}</td>
                 <td>
                   <span className="aloft-wind">
                     {driftArrow(l.directionDeg)}
@@ -233,6 +289,7 @@ export function WindsAloftPanel({
                   </span>
                 </td>
                 <td>{fmtSpeed(l.speedKt, unit)}</td>
+                {speedBar(l.speedKt, l.altitudeFtAgl === 0 && !schulzeView ? windMarks : [])}
                 <td className="aloft-temp" style={l.tempC != null ? { color: tempColour(l.tempC) } : undefined}>
                   {l.tempC != null ? fmtTemp(l.tempC, tempUnit) : '\u2014'}
                 </td>
@@ -255,7 +312,7 @@ export function WindsAloftPanel({
           {observed && observedCells && (
             <tbody className="aloft-observed">
               <tr className="aloft-observed-head">
-                <th colSpan={4} scope="rowgroup">
+                <th colSpan={5} scope="rowgroup">
                   {/* Two short lines (her words the same day: "Break up this
                       text" of the first version's one run of it, then, of
                       the caveat as a third line, "(report, not forecast)"
@@ -282,6 +339,7 @@ export function WindsAloftPanel({
                   </span>
                 </td>
                 <td>{observedCells.speed && figure(observedCells.speed)}</td>
+                {speedBar(observedCells.speed ? observed.wind.speedKt : null, windMarks)}
                 <td className="aloft-temp" style={observed.tempC != null ? { color: tempColour(observed.tempC) } : undefined}>
                   {observed.tempC != null ? fmtTemp(observed.tempC, tempUnit) : 'Not reported'}
                 </td>
@@ -298,6 +356,7 @@ export function WindsAloftPanel({
                   <td />
                   <td className="aloft-observed-gust-label">gusting</td>
                   <td>{figure(observedCells.gust)}</td>
+                  {speedBar(observed.wind.gustKt, limitMarks)}
                   <td />
                 </tr>
               )}
@@ -309,7 +368,7 @@ export function WindsAloftPanel({
               {observedCells.noGust && (
                 <tr className="aloft-observed-gust">
                   <td colSpan={2} />
-                  <td colSpan={2} className="aloft-observed-nogust">
+                  <td colSpan={3} className="aloft-observed-nogust">
                     <span className="aloft-observed-span">no gust reported</span>
                   </td>
                 </tr>
@@ -317,6 +376,30 @@ export function WindsAloftPanel({
             </tbody>
           )}
         </table>
+          {/* The bars' key, in view like the colours': what a bar is, where
+              it ends, and that it marks nothing. Inside the table's wrapper,
+              so it goes when a card too narrow for the bars drops them. */}
+          <p className="muted small aloft-bar-key">
+            The bars are wind speed on one fixed scale: a full bar is {fmtSpeed(SPEED_BAR_FULL_KT, unit)} or more. Their length marks no limit.
+          </p>
+          {/* The ticks' key: which rows carry them, each limit by the name
+              and figure the Surface wind card gives it, and that a bar this
+              short does not settle a knot (at 390 px a knot is two thirds
+              of a pixel), so the comparison is read there. */}
+          {namedMarks.length > 0 && (
+            <p className="muted small aloft-bar-key aloft-tick-key">
+              Ticks on the {forecastSurfaceTicked && observedTicked ? 'Surface rows' : observedTicked ? 'observed row' : 'Surface row'}:{' '}
+              {namedMarks.map((m, i) => (
+                <span key={m.kind}>
+                  {i > 0 && ', '}
+                  <span className={`${m.markClass}-text`}>{m.label}</span>
+                  {m.kind === 'gust' ? ' (on the gust)' : ''}
+                </span>
+              ))}
+              . Too coarse to read a knot from: the Surface wind card has the figures.
+            </p>
+          )}
+        </div>
       )}
       {levels.length > 0 && anyTemp && <TempScaleKey unit={tempUnit} />}
       {/* An observed fact about this report, in words: the rows are absent
