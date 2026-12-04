@@ -336,6 +336,7 @@ export default function App(): JSX.Element {
         schulzeAvailable={winds.schulzeAvailable}
         schulzeGroundFtMsl={winds.schulzeGroundFtMsl}
         observed={snapshot.current}
+        limits={VIEW_USES_PROFILE[view] ? thresholds : null}
       />
     ),
     drift: (

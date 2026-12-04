@@ -1,10 +1,11 @@
 import type { CurrentConditions } from '../domain/types';
 import { fmtLimitSpeed, fmtSpeed, round, toSpeed, type SpeedUnit } from '../domain/units';
-import { CITATIONS, EDITABLE_LIMITS, hasWindLimit, isEdited, isOwnLimit, ownLimits, type Thresholds } from '../config/thresholds';
+import { CITATIONS, EDITABLE_LIMITS, isEdited, isOwnLimit, ownLimits, type Thresholds } from '../config/thresholds';
 import { lowerLimitPublished, lowerLimitUnchecked, windBandUse, withNotHere } from '../domain/advisories';
 import { DATA_SOURCES } from '../config/sources';
 import { METAR_STATION_OFFSET, SITE } from '../config/site';
 import { fmtClock } from './format';
+import { windLimitMarks } from './windLimitMarks';
 import { agoText, overdueReportText } from '../domain/reportAge';
 import { useNow } from '../hooks/useNow';
 import { spreadLabels } from './format';
@@ -89,35 +90,20 @@ export function SurfaceWindPanel({
   // called theirs.
   const windOwn = isOwnLimit(t, 'windCautionKt');
   const gustOwn = isOwnLimit(t, 'gustCautionKt');
-  const hasWind = hasWindLimit(t);
-  // The limits drawn on the bar and checked below it, in that order.
-  const limits: CardLimit[] = [
-    ...(hasWind
-      ? [
-          {
-            label: `${windOwn ? 'Your limit' : 'Caution'} ≥ ${fmtLimitSpeed(t.windCautionKt, unit)}${windEdited ? ' (edited)' : ''}`,
-            // The caution is held to the higher of the two, as its flag is.
-            heldTo: 'wind or gust',
-            markClass: 'band-caution' as const,
-            limitKt: t.windCautionKt,
-            readingKt: speed == null ? null : gust != null ? Math.max(speed, gust) : speed,
-            readingName: 'no wind reported',
-          },
-        ]
-      : []),
-    ...(t.gustCautionKt != null
-      ? [
-          {
-            label: `${gustOwn ? 'Your gust ceiling' : 'Gust ceiling'} ${fmtLimitSpeed(t.gustCautionKt, unit)}${gustEdited ? ' (edited)' : ''}`,
-            heldTo: 'gust',
-            markClass: 'band-gust' as const,
-            limitKt: t.gustCautionKt,
-            readingKt: gust,
-            readingName: 'no gust reported',
-          },
-        ]
-      : []),
-  ];
+  // The limits drawn on the bar and checked below it, in that order: the
+  // profile's (windLimitMarks, the list the Winds aloft card's ticks read
+  // too), each with the reading it is held to.
+  const limits: CardLimit[] = windLimitMarks(t, unit).map((m) =>
+    m.kind === 'wind'
+      ? {
+          ...m,
+          // The caution is held to the higher of the two, as its flag is.
+          heldTo: 'wind or gust',
+          readingKt: speed == null ? null : gust != null ? Math.max(speed, gust) : speed,
+          readingName: 'no wind reported',
+        }
+      : { ...m, heldTo: 'gust', readingKt: gust, readingName: 'no gust reported' },
+  );
   // The note naming the reader's own limits, by the labels Settings and the
   // advisory list use. The figures go in only with no wind reading, when the
   // bar and the limit lines that print them are not shown.

@@ -1235,6 +1235,89 @@ a.sim-term {
   line-height: 1;
   color: var(--accent);
 }
+/* A wind speed as a length, in a column of its own after the figure (the
+   maintainer, 2026-12-04; src/domain/aloftTable.ts). A pale slate, the
+   observed band's own: none of a flag's colours, since the bar says how
+   fast and nothing about whether that is much.
+
+   The column takes what the others leave, so the others are held to their
+   words: the cells' side padding is 4px here (it was 6px, 20px across the
+   five columns), the altitude, speed and forecast temperature do not wrap
+   beside a bar, and a forecast row's direction stays on one line where
+   the card is wide enough to leave the bar about 40px beside it (310px of
+   table, measured 2026-12-04 in the page's font at 390px and in the wide
+   layout's 317px card). Under that the direction wraps as it did, and under 275px (a
+   320px phone) there is no room for a bar worth reading: the column and
+   its key are not drawn and the table is the four columns it was. The
+   widths are the table's own (a container query), since the card is as
+   narrow in the wide layout's grid as on a phone. */
+.aloft-wrap {
+  container-type: inline-size;
+}
+.aloft-table th,
+.aloft-table td {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.aloft-table .aloft-bar-cell {
+  width: 100%;
+  padding-left: 0;
+}
+.speed-bar {
+  display: block;
+  position: relative;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(179, 194, 209, 0.14);
+}
+/* A limit of the profile, ticked on a surface row's bar in the colour the
+   Surface wind card draws it in (.band-caution, .band-gust). The wind
+   limit's tick stands above the bar and the gust ceiling's hangs below it:
+   on a waiver tier the two are a knot or two apart, about a pixel here,
+   and side by side they would be one mark. */
+.speed-tick {
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  border-radius: 1px;
+}
+.speed-tick-wind {
+  bottom: 0;
+}
+.speed-tick-gust {
+  top: 0;
+}
+.speed-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: rgba(179, 194, 209, 0.6);
+}
+.aloft-bar-key {
+  margin: 6px 0 0;
+}
+.aloft-tick-key {
+  margin-top: 2px;
+}
+@container (min-width: 275px) {
+  .aloft-table td:first-child,
+  .aloft-table td:nth-child(3),
+  .aloft-table tbody:not(.aloft-observed) .aloft-temp {
+    white-space: nowrap;
+  }
+}
+@container (min-width: 310px) {
+  .aloft-table tbody:not(.aloft-observed) .aloft-wind > span:last-child {
+    white-space: nowrap;
+  }
+}
+@container (max-width: 274.9px) {
+  .aloft-table .aloft-bar-cell,
+  .aloft-bar-key {
+    display: none;
+  }
+}
 /* A temperature, coloured by the fixed scale in src/domain/tempScale.ts
    (the colour is set on the cell, from its figure). Semi-bold: coloured
    text at the table's weight reads thin on the dark card. */

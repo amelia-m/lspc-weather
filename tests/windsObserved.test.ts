@@ -5,6 +5,7 @@ import { WindsAloftPanel } from '../src/components/WindsAloftPanel';
 import { METAR_STATION_OFFSET } from '../src/config/site';
 import { normalizeMetar } from '../src/domain/normalize';
 import { METAR_FIXTURE } from '../src/api/fixtures/metar';
+import { resolveThresholds, withOverrides } from '../src/config/thresholds';
 
 /* KPMV's observation at the foot of the Winds aloft table (the maintainer,
  * 2026-10-30): the one measured figure on a forecast card, so it must name
@@ -30,10 +31,11 @@ const observedBody = (html: string): string => {
   const i = html.indexOf('<tbody class="aloft-observed">');
   return i < 0 ? '' : html.slice(i, html.indexOf('</tbody>', i));
 };
-/** The report's own row (the second of the body, after the heading). */
+/** The report's own row (the second of the body, after the heading): its
+ *  cells of text, the speed bar's cell left out (it has tests of its own). */
 const cells = (body: string): string[] => {
   const row = body.split('<tr')[2] ?? '';
-  return [...row.matchAll(/<td[^>]*>(.*?)<\/td>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  return [...row.matchAll(/<td(?! class="aloft-bar-cell")[^>]*>(.*?)<\/td>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
 };
 
 describe('the observation at the foot of the Winds aloft table', () => {
@@ -56,7 +58,7 @@ describe('the observation at the foot of the Winds aloft table', () => {
     const head = body.slice(body.indexOf('<th'), body.indexOf('</th>'));
     // Across every column, and its first words the bold ones the stylesheet
     // sets in capitals.
-    expect(head).toMatch(/^<th colSpan="4" scope="rowgroup"><span class="aloft-observed-span"><span class="aloft-observed-line"><strong>Observed at KPMV<\/strong>/);
+    expect(head).toMatch(/^<th colSpan="5" scope="rowgroup"><span class="aloft-observed-span"><span class="aloft-observed-line"><strong>Observed at KPMV<\/strong>/);
     // Two lines, each its own element (her words, 2026-12-02: "Break up
     // this text", then the caveat as "(report, not forecast)" to the right
     // of the heading): what it is and that it is a report; where and when.
@@ -87,7 +89,7 @@ describe('the observation at the foot of the Winds aloft table', () => {
     // In the Speed cell after the speed, the gust widened that column and
     // wrapped every forecast row's direction on a phone (2026-12-02).
     const gustRow = (html: string): string[] | null => {
-      const m = /<tr class="aloft-observed-gust"><td><\/td><td class="aloft-observed-gust-label">(.*?)<\/td><td>(.*?)<\/td><td><\/td><\/tr>/.exec(observedBody(html));
+      const m = /<tr class="aloft-observed-gust"><td><\/td><td class="aloft-observed-gust-label">(.*?)<\/td><td>(.*?)<\/td><td class="aloft-bar-cell" aria-hidden="true">.*?<\/td><td><\/td><\/tr>/.exec(observedBody(html));
       return m ? [m[1]!, m[2]!.replace(/<[^>]+>/g, '')] : null;
     };
     expect(gustRow(card(report))).toEqual(['gusting', '22 kt']);
@@ -100,7 +102,7 @@ describe('the observation at the foot of the Winds aloft table', () => {
     // under it. The report's fact in the Surface wind card's words; not
     // "no gusts", since a station reports a gust only past a 10 kt swing.
     const noGustRow = (c: ReturnType<typeof normalizeMetar> | (object & { wind: object })): string | null =>
-      /<tr class="aloft-observed-gust"><td colSpan="2"><\/td><td colSpan="2" class="aloft-observed-nogust">(.*?)<\/td><\/tr>/.exec(observedBody(card(c as never)))?.[1]?.replace(/<[^>]+>/g, '') ?? null;
+      /<tr class="aloft-observed-gust"><td colSpan="2"><\/td><td colSpan="3" class="aloft-observed-nogust">(.*?)<\/td><\/tr>/.exec(observedBody(card(c as never)))?.[1]?.replace(/<[^>]+>/g, '') ?? null;
     expect(noGustRow(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 170, wspd: 9, wgst: null }))).toBe('no gust reported');
     // A variable wind and one whose direction the feed dropped are winds too.
     expect(noGustRow({ ...report!, wind: { directionDeg: null, speedKt: 4, gustKt: null } })).toBe('no gust reported');
@@ -148,6 +150,97 @@ describe('the observation at the foot of the Winds aloft table', () => {
     expect(noWind.slice(1, 3)).toEqual(['Not reported', '']);
     const noTemp = cells(observedBody(card({ ...report!, tempC: null })));
     expect(noTemp[3]).toBe('Not reported');
+  });
+
+  it('draws the report’s speed and its gust each as a bar on the forecast rows’ scale, and no bar for a wind not reported', () => {
+    // The maintainer, 2026-12-04: "gust gets a bar too". 12 kt and 22 kt
+    // of the bar's 80.
+    const bars = (html: string): string[] => [...observedBody(html).matchAll(/<td class="aloft-bar-cell" aria-hidden="true">(?:<span class="speed-bar"><span style="width:([\d.]+)%"><\/span><\/span>)?<\/td>/g)].map((m) => m[1] ?? 'none');
+    expect(bars(card(report))).toEqual(['15.0', '27.5']);
+    // The bar is the speed's, not the unit's.
+    expect(bars(card(report, { unit: 'mph' }))).toEqual(['15.0', '27.5']);
+    // No gust: one bar, and the words under the speed reach across its column.
+    expect(bars(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 170, wspd: 9, wgst: null })))).toEqual(['11.3']);
+    // A calm is a speed, of nothing: an empty bar. A wind not reported has none.
+    expect(bars(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 0, wspd: 0, wgst: null })))).toEqual(['0.0']);
+    expect(bars(card({ ...report!, wind: { directionDeg: null, speedKt: null, gustKt: null } }))).toEqual(['none']);
+  });
+
+  it('ticks the profile’s limits on the report’s bars: the wind limit on the speed’s and the gust’s, the gust ceiling on the gust’s alone', () => {
+    // The maintainer, 2026-12-04: "the bars on the observed and surface
+    // rows should show the limits on the bar when in student mode". The
+    // caution is held to the higher of wind and gust, the ceiling to the gust.
+    const ticks = (html: string): string[][] =>
+      [...observedBody(html).matchAll(/<span class="speed-bar"><span style="width:[\d.]+%"><\/span>(.*?)<\/span><\/td>/g)].map((m) =>
+        [...m[1]!.matchAll(/<i class="speed-tick speed-tick-(wind|gust) (band-caution|band-gust)" style="left:([\d.]+)%"><\/i>/g)].map((t) => `${t[1]} ${t[2]} at ${t[3]}`),
+      );
+    // Student on the BSR: 12 kt of the bar's 80, and no gust ceiling.
+    expect(ticks(card(report, { limits: resolveThresholds('student') }))).toEqual([['wind band-caution at 15.0'], ['wind band-caution at 15.0']]);
+    // A waiver tier: 15.6 kt and a 17.4 kt gust ceiling.
+    expect(ticks(card(report, { limits: resolveThresholds('waiver:21+') }))).toEqual([
+      ['wind band-caution at 19.6'],
+      ['wind band-caution at 19.6', 'gust band-gust at 21.7'],
+    ]);
+    // The ticks are the limit's place, whatever the unit shown.
+    expect(ticks(card(report, { limits: resolveThresholds('student'), unit: 'mph' }))).toEqual([['wind band-caution at 15.0'], ['wind band-caution at 15.0']]);
+    // Licensed with no limit set, a tab that takes no profile, and a test
+    // that passes none: no tick.
+    expect(ticks(card(report, { limits: resolveThresholds('licensed') }))).toEqual([[], []]);
+    expect(ticks(card(report, { limits: null }))).toEqual([[], []]);
+    expect(ticks(card(report))).toEqual([[], []]);
+    // A licensed reader's own limits are ticked like a published one.
+    expect(ticks(card(report, { limits: withOverrides(resolveThresholds('licensed'), { windCautionKt: 18, gustCautionKt: 22 }) }))).toEqual([
+      ['wind band-caution at 22.5'],
+      ['wind band-caution at 22.5', 'gust band-gust at 27.5'],
+    ]);
+  });
+
+  it('ticks the forecast’s Surface row with the wind limit and no other row, and not at all in the As Schulze view', () => {
+    const levels = [
+      { altitudeFtAgl: 0, altitudeFtMsl: 1182, directionDeg: 200, speedKt: 9, tempC: 10 },
+      { altitudeFtAgl: 1000, altitudeFtMsl: 2182, directionDeg: 210, speedKt: 18, tempC: 8 },
+    ];
+    const forecastTicks = (html: string): string[] => {
+      const body = html.slice(html.indexOf('<tbody>'), html.indexOf('</tbody>'));
+      return body.split('<tr>').slice(1).map((row) => [...row.matchAll(/speed-tick-(wind|gust) [a-z-]+" style="left:([\d.]+)%"/g)].map((t) => `${t[1]} at ${t[2]}`).join(', '));
+    };
+    // Top row first: 1,000 ft has none, the Surface row the wind limit. No
+    // gust ceiling there: a forecast row has no gust to hold it to.
+    expect(forecastTicks(card(null, { levels, limits: resolveThresholds('waiver:21+') }))).toEqual(['', 'wind at 19.6']);
+    expect(forecastTicks(card(null, { levels, limits: resolveThresholds('licensed') }))).toEqual(['', '']);
+    // His Surface row is a wind a couple of hundred feet up, not a ground
+    // wind: no ground-wind limit is drawn on it.
+    expect(forecastTicks(card(null, { levels, limits: resolveThresholds('student'), method: 'schulze', schulzeAvailable: true }))).toEqual(['', '']);
+    // The report's bars keep theirs in that view.
+    expect(observedBody(card(report, { levels, limits: resolveThresholds('student'), method: 'schulze', schulzeAvailable: true }))).toContain('speed-tick-wind');
+  });
+
+  it('names the ticked limits under the table in the Surface wind card’s words, says which rows carry them, and sends the reader there for the figures', () => {
+    const key = (html: string): string => /<p class="muted small aloft-bar-key aloft-tick-key">(.*?)<\/p>/.exec(html)?.[1]?.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, '') ?? '';
+    expect(key(card(report, { limits: resolveThresholds('student') }))).toBe('Ticks on the Surface rows: Caution ≥ 12 kt. Too coarse to read a knot from: the Surface wind card has the figures.');
+    expect(key(card(report, { limits: resolveThresholds('waiver:21+'), unit: 'mph' }))).toBe(
+      'Ticks on the Surface rows: Caution ≥ 18 mph, Gust ceiling 20 mph (on the gust). Too coarse to read a knot from: the Surface wind card has the figures.',
+    );
+    // A reader's own limits are called theirs here too.
+    expect(key(card(report, { limits: withOverrides(resolveThresholds('licensed'), { windCautionKt: 18 }) }))).toContain('Your limit ≥ 18 kt');
+    // With no report, only the forecast's Surface row is ticked, and the
+    // gust ceiling, drawn nowhere, is not named.
+    expect(key(card(null, { limits: resolveThresholds('waiver:21+') }))).toBe('Ticks on the Surface row: Caution ≥ 15.6 kt. Too coarse to read a knot from: the Surface wind card has the figures.');
+    // In the As Schulze view, only the report's.
+    expect(key(card(report, { limits: resolveThresholds('waiver:21+'), method: 'schulze', schulzeAvailable: true }))).toContain('Ticks on the observed row: Caution ≥ 15.6 kt, Gust ceiling 17.4 kt (on the gust).');
+    // A limit is named only where its tick is drawn. A report with no gust
+    // has no gust bar, so the ceiling is not named; a reader whose only
+    // own limit is a gust ceiling has one tick, on the gust, and no other.
+    const noGust = normalizeMetar({ ...METAR_FIXTURE[0], wdir: 170, wspd: 9, wgst: null });
+    expect(key(card(noGust, { limits: resolveThresholds('waiver:21+') }))).toBe('Ticks on the Surface rows: Caution ≥ 15.6 kt. Too coarse to read a knot from: the Surface wind card has the figures.');
+    const ceilingOnly = withOverrides(resolveThresholds('licensed'), { gustCautionKt: 22 });
+    expect(key(card(report, { limits: ceilingOnly }))).toBe('Ticks on the observed row: Your gust ceiling 22 kt (on the gust). Too coarse to read a knot from: the Surface wind card has the figures.');
+    expect(card(noGust, { limits: ceilingOnly })).not.toContain('aloft-tick-key');
+    expect(card(noGust, { limits: ceilingOnly })).not.toContain('speed-tick');
+    // No limit, no line; and the limit's colour is its name's colour.
+    expect(card(report, { limits: resolveThresholds('licensed') })).not.toContain('aloft-tick-key');
+    expect(card(report)).not.toContain('aloft-tick-key');
+    expect(card(report, { limits: resolveThresholds('waiver:21+') })).toContain('<span class="band-gust-text">Gust ceiling 17.4 kt</span>');
   });
 
   it('shows nothing before the report has loaded, and the Surface-row note still points at it', () => {
