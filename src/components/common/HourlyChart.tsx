@@ -4,6 +4,7 @@ import { fmtLimitSpeed, toSpeed, type SpeedUnit } from '../../domain/units';
 import { limitLines, type Thresholds } from '../../config/thresholds';
 import { lowerLimitPublished, lowerLimitUnchecked, withNotHere } from '../../domain/advisories';
 import { SourceLink } from './SourceLink';
+import { MoreInfo } from './MoreInfo';
 import { SimTermSegments } from './SimTerm';
 import { linkableTerms, splitGlossaryTerms } from '../../config/simGlossary';
 import { fmtShortHour, fmtWeekday, localDateKey } from '../format';
@@ -341,24 +342,26 @@ export function HourlyLegend({
             ` The ${edited.map((l) => (l.kind === 'wind' ? 'wind limit' : 'gust ceiling')).join(' and ')} ${
               edited.length > 1 ? 'are' : 'is'
             } edited in Settings, so the source does not set ${edited.length > 1 ? 'them' : 'it'}; the published figures are on the Wind card.`}
-          {/* The BSR's second student figure, which no line here marks: the
-              Wind card's sentence and test (lowerLimitPublished,
-              lowerLimitUnchecked), so the two cannot disagree. */}
-          {lowerLimitUnchecked(limits) && (
-            <>
-              {' '}
-              <SimTermSegments
-                segments={splitGlossaryTerms(
-                  withNotHere(`${lowerLimitPublished(limits, unit)} The limit line is not it.`, limits),
-                  // The paragraph cites the limit lines' source, and the
-                  // sentence's figure is the caveat's: neither may sit
-                  // beside a glossary link to the document it cites.
-                  linkableTerms([limits.windLimitCitation, limits.windBandCaveat?.citation]),
-                )}
-              />
-            </>
-          )}
         </p>
+      )}
+      {/* The BSR's second student figure, which no line here marks: the
+          Wind card's sentence and test (lowerLimitPublished,
+          lowerLimitUnchecked), so the two cannot disagree. Folded with the
+          Wind card's since 2026-12-05 (MoreInfo has why). */}
+      {lines.length > 0 && limits?.windLimitCitation && lowerLimitUnchecked(limits) && (
+        <MoreInfo label="More on the limit line">
+          <p className="muted small">
+            <SimTermSegments
+              segments={splitGlossaryTerms(
+                withNotHere(`${lowerLimitPublished(limits, unit)} The limit line is not it.`, limits),
+                // The legend cites the limit lines' source, and the
+                // sentence's figure is the caveat's: neither may sit
+                // beside a glossary link to the document it cites.
+                linkableTerms([limits.windLimitCitation, limits.windBandCaveat?.citation]),
+              )}
+            />
+          </p>
+        </MoreInfo>
       )}
     </>
   );

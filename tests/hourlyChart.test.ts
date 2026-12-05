@@ -267,8 +267,18 @@ describe('HourlyChart limit lines', () => {
     expect(text(withoutGlossaryLinks(legend(resolveThresholds('student'))))).toContain(
       'A lower limit, 10 mph, is published for solo students on round reserves. The limit line is not it. No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.',
     );
+    // Folded with the Wind card's since 2026-12-05 (the maintainer: it
+    // "does not need to be visible on main page"): closed, under a name
+    // that says what it holds, with the lines' source still in view.
+    const html = legend(resolveThresholds('student'));
+    const fold = /<details class="more-info"><summary class="small">More on the limit line<\/summary>[\s\S]*?<\/details>/.exec(html)?.[0] ?? '';
+    expect(fold).toContain('round reserves');
+    const seen = html.replace(fold, '');
+    expect(seen).not.toContain('round reserves');
+    expect(seen).toContain('Limit lines: P. Source:');
     // A waiver tier has no such caveat (the club's call, A5 on #citations).
     expect(legend(resolveThresholds('waiver:0-5'))).not.toContain('round reserves');
+    expect(legend(resolveThresholds('waiver:0-5'))).not.toContain('more-info');
   });
 
   it('keeps the top limit line below the top gridline', () => {

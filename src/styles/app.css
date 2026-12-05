@@ -2617,6 +2617,7 @@ a.sim-term {
 }
 .far-rows summary,
 .reading-key summary,
+.more-info summary,
 .nerd-stats summary {
   cursor: pointer;
   color: var(--accent);

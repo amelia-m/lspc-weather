@@ -692,10 +692,11 @@ describe('an empty advisory list is not an all-clear', () => {
     }
   });
 
-  it('names the round-reserve limit the student band does not check, below the band', () => {
+  it('names the round-reserve limit the student band does not check, in the fold below the band', () => {
     // 10 kt is 11.5 mph: over the BSR's 10 mph round-reserve maximum, under
     // the 12 kt band, so no flag fires. The card is then the only place a
-    // student on a round reserve can learn the band is not their limit.
+    // student on a round reserve can learn the band is not their limit. In
+    // a fold since 2026-12-05, her word: no student rig here carries one.
     const breezy = normalizeMetar({ ...METAR_FIXTURE[0], wspd: 10, wgst: null });
     const t = DEFAULT_THRESHOLDS.student;
     expect(evaluateAdvisories(snapshot({ current: breezy }), t, now, 'kt').some((a) => a.id === 'surface-wind')).toBe(false);
