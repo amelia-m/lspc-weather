@@ -10,6 +10,7 @@ import { agoText, overdueReportText } from '../domain/reportAge';
 import { useNow } from '../hooks/useNow';
 import { spreadLabels } from './format';
 import { SourceLink } from './common/SourceLink';
+import { MoreInfo } from './common/MoreInfo';
 import { WaiverSignLink } from './common/WaiverSignLink';
 import { SimTermSegments } from './common/SimTerm';
 import { linkableTerms, splitGlossaryTerms } from '../config/simGlossary';
@@ -237,12 +238,17 @@ export function SurfaceWindObserved({
           unit from the live thresholds, and the band's half is the same
           phrase and the same test the flag uses (windBandUse,
           lowerLimitUnchecked), so the two cannot disagree. Outside the
-          reading: it is about the profile, with or without one. */}
+          reading: it is about the profile, with or without one. Folded
+          since 2026-12-05 (the maintainer: it "does not need to be visible
+          on main page"; MoreInfo has why this caveat and no other): the
+          flag still names both of the BSR's figures in view. */}
       {showCaveat && (
-        <p className="muted small">
-          <SimTermSegments segments={caveatText} />{' '}
-          <SourceLink citation={caveat.citation} />
-        </p>
+        <MoreInfo label="More on this limit">
+          <p className="muted small">
+            <SimTermSegments segments={caveatText} />{' '}
+            <SourceLink citation={caveat.citation} />
+          </p>
+        </MoreInfo>
       )}
       {/* Standing note, outside the reading above on purpose: it explains why
           this profile has no limit to draw and no flag to raise, which is true

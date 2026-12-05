@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { foldCount, folded, inView } from './support/fold';
+import { foldCount, folded, inView, moreFolded } from './support/fold';
 import { SurfaceWindObserved } from '../src/components/SurfaceWindPanel';
 import { WindsAloftPanel } from '../src/components/WindsAloftPanel';
 import { spreadLabels } from '../src/components/format';
@@ -217,8 +217,8 @@ describe('the forecast-gust note', () => {
 
   it('is behind the card’s one fold, closed, with every warning and limit still in view', () => {
     // The maintainer, 2026-11-25: "important warnings stay out. details on
-    // data-source comparisons get hidden". Student, so the round-reserve
-    // note and the caution's source are on the card.
+    // data-source comparisons get hidden". Student, so the caution and its
+    // source are on the card.
     const html = windCard(10, null, 'student');
     expect(foldCount(html)).toBe(1);
     expect(folded(html)).toMatch(/^<details class="nerd-stats"><summary class="small">Stats for nerds<\/summary>/);
@@ -228,8 +228,30 @@ describe('the forecast-gust note', () => {
     expect(seen).not.toContain('gusting hours');
     expect(seen).toContain('The latest report, not a forecast');
     expect(seen).toContain('It cannot show a wind that is changing now, or the wind at the DZ.');
-    expect(seen).toContain('on round reserves');
-    expect(seen).toContain('No student rig at LSPC carries a round reserve');
+    expect(seen).toContain('Caution ≥ 12 kt');
+    expect(seen).toContain('Caution: USPA SIM, Section 2-1 (BSR)');
+  });
+
+  it('folds the round-reserve note under the limit, closed, on the maintainer’s word, and nothing else with it', () => {
+    // The maintainer, 2026-12-05, of that note: "This does not need to be
+    // visible on main page, can it can go in a more info section?" By her
+    // dated fact no student rig here carries a round reserve.
+    const html = windCard(10, null, 'student');
+    const more = moreFolded(html);
+    expect(more).toMatch(/^<details class="more-info"><summary class="small">More on this limit<\/summary>/);
+    const said = more.replace(/<[^>]+>/g, '');
+    expect(said).toContain('A lower limit, 8.7 kt, is published for solo students on round reserves.');
+    expect(said).toContain('No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
+    // Its source is with it.
+    expect(more).toContain('USPA SIM, Section 2-1 (BSR)');
+    const seen = inView(html).replace(/<[^>]+>/g, '');
+    expect(seen).not.toContain('round reserves');
+    expect(seen).not.toContain('A lower limit');
+    // The fold holds that note alone: one paragraph.
+    expect(more.match(/<p /g)).toHaveLength(1);
+    // A profile with no such note has no such fold.
+    expect(windCard(10, null, 'waiver:21+')).not.toContain('more-info');
+    expect(windCard(10, null, 'licensed')).not.toContain('more-info');
   });
 
   it('quotes the figures the comparison doc holds, cell for cell from the latest-issuance column', () => {
