@@ -12,9 +12,17 @@ const SEEN_KEY = 'lspc:disclaimerSeen';
  *  2026-11-24: in plain view, not in a fold). "Not at the drop zone" since
  *  2026-12-04, her word, where it said "not from the field"; the distance
  *  stands without "of the drop zone", which would name it twice in one
- *  clause. */
-function stationSentence(): string {
-  return `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass}, not at the drop zone`;
+ *  clause. The phrase is bold (her word the same day, over an underline:
+ *  the note already has three underlined links, and an underlined phrase
+ *  reads as a fourth). Bold is markup, outside the words a tap
+ *  acknowledges, so it showed nobody the note again. */
+function StationSentence(): JSX.Element {
+  return (
+    <>
+      Observations are from {SITE.metarStation.id}, about {Math.round(METAR_STATION_OFFSET.distanceMi)} mi{' '}
+      {METAR_STATION_OFFSET.compass}, <strong>not at the drop zone</strong>
+    </>
+  );
 }
 
 /**
@@ -56,7 +64,9 @@ export function DisclaimerFull({
       {/* Out of the fold below (the maintainer, 2026-11-24): where the
           observations are taken is a limit on every reading on the page,
           not background on the sources. */}
-      <p>{stationSentence()}; forecasts and winds are gridded to the drop zone.</p>
+      <p>
+        <StationSentence />; forecasts and winds are gridded to the drop zone.
+      </p>
       <details className="disclaimer-more">
         <summary>About the sources</summary>
         <p>
@@ -105,7 +115,7 @@ export function DisclaimerLine({
     <div className="disclaimer disclaimer-short">
       <p>
         <strong>In development: not endorsed by USPA or LSPC.</strong> It does not decide whether it is safe
-        to jump. {stationSentence()}.{' '}
+        to jump. <StationSentence />.{' '}
         <button type="button" className="disclaimer-link" ref={buttonRef} onClick={onReadFull}>
           Read in full
         </button>
