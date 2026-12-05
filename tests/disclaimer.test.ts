@@ -36,7 +36,7 @@ describe('the dashboard banner', () => {
   });
 
   it('keeps where the observations are taken in view, not in the closed section (the maintainer, 2026-11-24)', () => {
-    const station = `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass} of the drop zone, not from the field`;
+    const station = `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass}, not at the drop zone`;
     expect(shown).toContain(station);
     expect(more).not.toContain('Observations are from');
   });
@@ -46,7 +46,7 @@ describe('the dashboard banner', () => {
  * one line. Which of the two shows is src/domain/disclaimerSeen.ts (its own
  * tests); these are the two forms. */
 describe('the banner in full and as one line', () => {
-  const station = `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass} of the drop zone, not from the field`;
+  const station = `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass}, not at the drop zone`;
   const noop = (): void => {};
   const line = renderToStaticMarkup(createElement(DisclaimerLine, { onReadFull: noop }));
 
@@ -104,8 +104,8 @@ describe('the banner in full and as one line', () => {
     const words = inView!.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     const sha = createHash('sha256').update(words).digest('hex');
     expect({ wording: DISCLAIMER_WORDING, sha }).toEqual({
-      wording: '2026-12-01',
-      sha: '8249db9e3f02d8866d835d16093de1fba2ce93138550b93cfc51c848ce5163b4',
+      wording: '2026-12-04',
+      sha: '2d07c358df3b3cf8eaf6d6be8438c831c477bac63d4f2009b9d2dd23433972c5',
     });
   });
 });
