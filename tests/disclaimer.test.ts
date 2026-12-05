@@ -6,6 +6,9 @@ import { DISCLAIMER_ACK_LABEL, DISCLAIMER_RETURNS_AFTER_DAYS, DISCLAIMER_WORDING
 import { METAR_STATION_OFFSET, SITE } from '../src/config/site';
 import { withoutGlossaryLinks } from './support/glossaryLinks';
 
+/** The words alone: tags out, React's text separators out. */
+const text = (html: string): string => html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, '');
+
 /* The banner keeps in view what every reader needs before acting, and closes
  * the provenance behind it. renderToStaticMarkup runs no CSS, so "in view"
  * here means outside the <details>, and "closed" means no open attribute. */
@@ -37,8 +40,12 @@ describe('the dashboard banner', () => {
 
   it('keeps where the observations are taken in view, not in the closed section (the maintainer, 2026-11-24)', () => {
     const station = `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass}, not at the drop zone`;
-    expect(shown).toContain(station);
+    expect(text(shown!)).toContain(station);
     expect(more).not.toContain('Observations are from');
+    // The phrase is bold (the maintainer, 2026-12-04, over an underline,
+    // which would read as a fourth link in the note).
+    expect(shown).toContain(', <strong>not at the drop zone</strong>; forecasts and winds are gridded to the drop zone.');
+    expect(shown).not.toContain('<u>');
   });
 });
 
@@ -78,7 +85,8 @@ describe('the banner in full and as one line', () => {
   it('keeps on the one line who has not endorsed it, that it does not decide, and where the observations are taken', () => {
     expect(line).toContain('In development: not endorsed by USPA or LSPC.');
     expect(line).toContain('It does not decide whether it is safe to jump.');
-    expect(line).toContain(station);
+    expect(text(line)).toContain(station);
+    expect(line).toContain(', <strong>not at the drop zone</strong>.');
   });
 
   it('puts nothing of the one line in a fold, and offers the full note from it', () => {
