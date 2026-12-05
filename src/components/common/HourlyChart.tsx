@@ -340,9 +340,9 @@ export function HourlyLegend({
           {edited.length > 0 &&
             ` The ${edited.map((l) => (l.kind === 'wind' ? 'wind limit' : 'gust ceiling')).join(' and ')} ${
               edited.length > 1 ? 'are' : 'is'
-            } edited in Settings, so the source does not set ${edited.length > 1 ? 'them' : 'it'}; the published figures are on the Surface wind card.`}
+            } edited in Settings, so the source does not set ${edited.length > 1 ? 'them' : 'it'}; the published figures are on the Wind card.`}
           {/* The BSR's second student figure, which no line here marks: the
-              Surface wind card's sentence and test (lowerLimitPublished,
+              Wind card's sentence and test (lowerLimitPublished,
               lowerLimitUnchecked), so the two cannot disagree. */}
           {lowerLimitUnchecked(limits) && (
             <>

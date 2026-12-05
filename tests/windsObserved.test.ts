@@ -105,7 +105,7 @@ describe('the observation at the foot of the Winds aloft table', () => {
 
   it('says "no gust reported" under the speed of a wind reported without one, and not under a calm, a wind not reported or a gust', () => {
     // The maintainer, 2026-12-02, of a live row with a speed and nothing
-    // under it. The report's fact in the Surface wind card's words; not
+    // under it. The report's fact in the Wind card's limit lines' words; not
     // "no gusts", since a station reports a gust only past a 10 kt swing.
     const noGustRow = (c: ReturnType<typeof normalizeMetar> | (object & { wind: object })): string | null =>
       /<tr class="aloft-observed-gust"><td colSpan="3"><\/td><td colSpan="3" class="aloft-observed-nogust">(.*?)<\/td><\/tr>/.exec(observedBody(card(c as never)))?.[1]?.replace(/<[^>]+>/g, '') ?? null;
@@ -236,26 +236,26 @@ describe('the observation at the foot of the Winds aloft table', () => {
     expect(observedBody(card(report, { levels, limits: resolveThresholds('student'), method: 'schulze', schulzeAvailable: true }))).toContain('speed-tick-wind');
   });
 
-  it('names the ticked limits under the table in the Surface wind card’s words, says which rows carry them, and sends the reader there for the figures', () => {
+  it('names the ticked limits under the table in the Wind card’s words, says which rows carry them, and sends the reader there for the figures', () => {
     const key = (html: string): string => /<p class="muted small aloft-bar-key aloft-tick-key">(.*?)<\/p>/.exec(html)?.[1]?.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, '') ?? '';
-    expect(key(card(report, { limits: resolveThresholds('student') }))).toBe('Ticks on the Surface rows: Caution ≥ 12 kt. Too coarse to read a knot from: the Surface wind card has the figures.');
+    expect(key(card(report, { limits: resolveThresholds('student') }))).toBe('Ticks on the Surface rows: Caution ≥ 12 kt. Too coarse to read a knot from: the Wind card on the Jumpers tab has the figures.');
     expect(key(card(report, { limits: resolveThresholds('waiver:21+'), unit: 'mph' }))).toBe(
-      'Ticks on the Surface rows: Caution ≥ 18 mph, Gust ceiling 20 mph (on the gust). Too coarse to read a knot from: the Surface wind card has the figures.',
+      'Ticks on the Surface rows: Caution ≥ 18 mph, Gust ceiling 20 mph (on the gust). Too coarse to read a knot from: the Wind card on the Jumpers tab has the figures.',
     );
     // A reader's own limits are called theirs here too.
     expect(key(card(report, { limits: withOverrides(resolveThresholds('licensed'), { windCautionKt: 18 }) }))).toContain('Your limit ≥ 18 kt');
     // With no report, only the forecast's Surface row is ticked, and the
     // gust ceiling, drawn nowhere, is not named.
-    expect(key(card(null, { limits: resolveThresholds('waiver:21+') }))).toBe('Ticks on the Surface row: Caution ≥ 15.6 kt. Too coarse to read a knot from: the Surface wind card has the figures.');
+    expect(key(card(null, { limits: resolveThresholds('waiver:21+') }))).toBe('Ticks on the Surface row: Caution ≥ 15.6 kt. Too coarse to read a knot from: the Wind card on the Jumpers tab has the figures.');
     // In the As Schulze view, only the report's.
     expect(key(card(report, { limits: resolveThresholds('waiver:21+'), method: 'schulze', schulzeAvailable: true }))).toContain('Ticks on the observed row: Caution ≥ 15.6 kt, Gust ceiling 17.4 kt (on the gust).');
     // A limit is named only where its tick is drawn. A report with no gust
     // has no gust bar, so the ceiling is not named; a reader whose only
     // own limit is a gust ceiling has one tick, on the gust, and no other.
     const noGust = normalizeMetar({ ...METAR_FIXTURE[0], wdir: 170, wspd: 9, wgst: null });
-    expect(key(card(noGust, { limits: resolveThresholds('waiver:21+') }))).toBe('Ticks on the Surface rows: Caution ≥ 15.6 kt. Too coarse to read a knot from: the Surface wind card has the figures.');
+    expect(key(card(noGust, { limits: resolveThresholds('waiver:21+') }))).toBe('Ticks on the Surface rows: Caution ≥ 15.6 kt. Too coarse to read a knot from: the Wind card on the Jumpers tab has the figures.');
     const ceilingOnly = withOverrides(resolveThresholds('licensed'), { gustCautionKt: 22 });
-    expect(key(card(report, { limits: ceilingOnly }))).toBe('Ticks on the observed row: Your gust ceiling 22 kt (on the gust). Too coarse to read a knot from: the Surface wind card has the figures.');
+    expect(key(card(report, { limits: ceilingOnly }))).toBe('Ticks on the observed row: Your gust ceiling 22 kt (on the gust). Too coarse to read a knot from: the Wind card on the Jumpers tab has the figures.');
     expect(card(noGust, { limits: ceilingOnly })).not.toContain('aloft-tick-key');
     expect(card(noGust, { limits: ceilingOnly })).not.toContain('speed-tick');
     // No limit, no line; and the limit's colour is its name's colour.
@@ -266,7 +266,7 @@ describe('the observation at the foot of the Winds aloft table', () => {
 
   it('shows nothing before the report has loaded, and the Surface-row note still points at it', () => {
     expect(card(null)).not.toContain('aloft-observed');
-    expect(card(report)).toContain('the observed wind is under the table and on the Surface wind card');
+    expect(card(report)).toContain('the observed wind is under the table and on the Current conditions card');
   });
 
   it('shows nothing with no table to set it beside', () => {

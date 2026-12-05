@@ -112,7 +112,7 @@ export function DriftPanel({
         <>
           {/* Only with an hour to name: an answer with no valid time has no
               hour to work from, and the note says so. The offset here is
-              not a live region; the Winds aloft card's announces the step. */}
+              not a live region; the Wind card's announces the step. */}
           {validMs != null && (
             <>
               <ForecastHourNav
@@ -124,8 +124,8 @@ export function DriftPanel({
               />
               <p className="muted small">
                 {hourNav
-                  ? 'Worked from the Winds aloft card’s hour and table (all levels, or as Schulze); the hour buttons here and there step the same hour.'
-                  : 'Worked from the same forecast hour as the Winds aloft card.'}
+                  ? 'Worked from the Wind card’s forecast hour and table (all levels, or as Schulze); the hour buttons here and there step the same hour.'
+                  : 'Worked from the same forecast hour as the Wind card.'}
               </p>
             </>
           )}
@@ -204,7 +204,7 @@ export function DriftPanel({
               The source in use has no level under that, so the last{' '}
               {drift.lowestLevelFtAgl.toLocaleString()} ft of descent carries that wind rather than a
               forecast one — the stretch where wind usually changes most. Read the ground wind off
-              the Surface wind card and treat this as the rougher half of the estimate.
+              the Wind card and treat this as the rougher half of the estimate.
             </p>
           )}
 

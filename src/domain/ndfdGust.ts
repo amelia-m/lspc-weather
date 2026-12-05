@@ -5,7 +5,7 @@
  * docs/open-questions.md, "Done: a note on the card about the forecast
  * gust": the kept forecasts' gust ran above KPMV's in 45 of 53 gusting
  * hours, by an amount that varied from day to day, and 53 hours could not
- * say how consistent that is. Its reading is now the Surface wind card's
+ * say how consistent that is. Its reading is now the Wind card's
  * standing note (src/config/forecastGustNote.ts).
  *
  * Read as the kept forecasts are (docs/kept-forecasts-vs-kpmv.md), so the two

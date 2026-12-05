@@ -69,7 +69,7 @@ export function FlagBar({
           ) : (
             !hasWindLimit && (
               <span className="flag-bar-note">
-                Surface wind is not flagged at any speed on the {profile} profile: read it on the Surface wind card.
+                Surface wind is not flagged at any speed on the {profile} profile: read it on the Wind card.
               </span>
             )
           )}

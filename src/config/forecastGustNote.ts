@@ -1,7 +1,8 @@
 /**
  * What the NWS forecast gust has done against KPMV's reports, for the
- * standing note on the Surface wind card (the maintainer's call,
- * 2026-10-28: a note, with the typical size of the difference). The
+ * note in the Wind card's fold (the maintainer's call, 2026-10-28: a
+ * note, with the typical size of the difference; on the Surface wind card
+ * until that card became the Wind card's top half, 2026-12-04). The
  * Forecast wind flag reads that gust against the published limits and the
  * reader's own, so a reader deciding whether to trust a forecast flag
  * wants to know how the gust has compared with the station, and how far.

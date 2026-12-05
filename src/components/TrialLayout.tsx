@@ -20,7 +20,7 @@ import { PlaceBar } from './PlaceBar';
  * its length: the disclaimer, the flags above the cards on every page that
  * shows weather (as a bar that names each one, FlagBar; open on Now), each
  * card as it is on the standard page, and the footer with its credit line.
- * Settings is at the foot of Now, under the Surface wind card that points
+ * Settings is at the foot of Now, under the Wind card that points
  * to it; Data health and the Refresh button are on More, the one page with
  * no card to push down.
  *

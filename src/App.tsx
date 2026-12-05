@@ -46,7 +46,7 @@ import { DriftPanel } from './components/DriftPanel';
 import { TafPanel } from './components/TafPanel';
 import { toSpeedUnit, type SpeedUnit, type TempUnit } from './domain/units';
 import type { WindsMethod } from './domain/types';
-import { SurfaceWindPanel } from './components/SurfaceWindPanel';
+import { SurfaceWindObserved } from './components/SurfaceWindPanel';
 import { WindsAloftPanel } from './components/WindsAloftPanel';
 import { DensityAltitudePanel } from './components/DensityAltitudePanel';
 import { SunPanel } from './components/SunPanel';
@@ -303,15 +303,6 @@ export default function App(): JSX.Element {
 
   const cards: Record<CardId, JSX.Element> = {
     metar: <MetarPanel current={snapshot.current} unit={unit} onUnitChange={setUnit} {...temp} />,
-    surfaceWind: (
-      <SurfaceWindPanel
-        current={snapshot.current}
-        thresholds={thresholds}
-        label={profileShortLabel(profile)}
-        unit={unit}
-        onUnitChange={setUnit}
-      />
-    ),
     ceilingSky: (
       <CeilingSkyPanel
         current={snapshot.current}
@@ -335,6 +326,21 @@ export default function App(): JSX.Element {
         onMethodChange={setWindsMethod}
         schulzeAvailable={winds.schulzeAvailable}
         schulzeGroundFtMsl={winds.schulzeGroundFtMsl}
+        /* On the Jumpers tab the observed surface wind and its limits
+           head the card, which is then the Wind card (the maintainer,
+           2026-12-04), and the card does not draw the report a second time
+           under the table. The Pilots tab leaves jumper limits off, as its
+           flag list does, and keeps the table with the report under it. */
+        surface={
+          VIEW_USES_PROFILE[view] ? (
+            <SurfaceWindObserved
+              current={snapshot.current}
+              thresholds={thresholds}
+              label={profileShortLabel(profile)}
+              unit={unit}
+            />
+          ) : null
+        }
         observed={snapshot.current}
         limits={VIEW_USES_PROFILE[view] ? thresholds : null}
       />

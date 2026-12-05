@@ -26,7 +26,6 @@ export type View = 'jumpers' | 'pilots' | 'canopy';
 
 export type CardId =
   | 'metar'
-  | 'surfaceWind'
   | 'ceilingSky'
   | 'windsAloft'
   | 'drift'
@@ -44,14 +43,15 @@ export type CardId =
   | 'canopyRisk';
 
 export const VIEW_CARDS: Readonly<Record<View, readonly CardId[]>> = {
-  // The ground wind against the limit first, at the maintainer's request
-  // (2026-10-10): the reading the day's first decision turns on. Then the
-  // hourly wind chart and the winds aloft (2026-10-08): the day's wind and
-  // the winds through the climb and freefall. Drift directly after Winds
-  // aloft: it works from the hour that card's buttons step to, and on a
-  // phone a card further down would change off screen. Then the rest of now
-  // (conditions, sky), planning (outlook, precip), daylight and radar.
-  jumpers: ['surfaceWind', 'hourly', 'windsAloft', 'drift', 'metar', 'ceilingSky', 'daily', 'precip', 'sun', 'radar'],
+  // The Wind card first (the maintainer, 2026-12-04: the Surface wind card
+  // rolled into Winds aloft, which leads): the observed ground wind against
+  // its limit, the reading the day's first decision turns on (2026-10-10),
+  // then the forecast winds through the climb and freefall. Drift directly
+  // after it: it works from the hour that card's buttons step to, and on a
+  // phone a card further down would change off screen. Then the hourly wind
+  // chart, the rest of now (conditions, sky), planning (outlook, precip),
+  // daylight and radar.
+  jumpers: ['windsAloft', 'drift', 'hourly', 'metar', 'ceilingSky', 'daily', 'precip', 'sun', 'radar'],
   // Now (conditions, sky, the airports around), then the chart and the
   // forecast for the flight (sectional, TAF), the climb and the jump run
   // (density altitude, winds aloft), then daylight, radar and the briefing

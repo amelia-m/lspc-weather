@@ -470,7 +470,7 @@ export function forecastWindAdvisories(
         metric: 'Forecast wind',
         value: `${hourRuns(over.map((h) => h.time))}, to ${fmtSpeed(peak, unit)}`,
         // The limit's own sentence from the profile (the figures and their
-        // source), then a pointer to the Surface wind card, which carries the
+        // source), then a pointer to the Wind card, which carries the
         // rest: the waiver mechanics, which of the BSR's two figures the band
         // uses and the round-reserve fact. Until 2026-11-22 the flag repeated
         // all of it directly under the observed flag that already said it
@@ -481,7 +481,7 @@ export function forecastWindAdvisories(
         guidance:
           `The NWS hourly forecast for the drop zone, gusts included, is at or above ${fmtLimitSpeed(t.windCautionKt, unit)}, ` +
           `${which}, in these hours of the next ${FORECAST_FLAG_HOURS}. ${asForecast('Surface wind')} ${firstSentence(t.windGuidance)} ` +
-          `The same ${fmtLimitSpeed(t.windCautionKt, unit)} band as the Surface wind card` +
+          `The same ${fmtLimitSpeed(t.windCautionKt, unit)} band as the Wind card` +
           (lowerLimitUnchecked(t) && t.windBandCaveat ? ', which says what it leaves unchecked.' : '.'),
         citations: cited(t.windCitation),
       });
@@ -549,7 +549,7 @@ export function lowerLimitUnchecked(t: Thresholds): boolean {
   return t.windBandCaveat != null && t.windCautionKt > Math.ceil(t.windBandCaveat.limitKt);
 }
 
-/** The lower published figure itself, in a sentence: the Surface wind card
+/** The lower published figure itself, in a sentence: the Wind card
  *  and the hourly chart's legend each say it, and each then says what of
  *  theirs does not check it. Empty where the profile has none. */
 export function lowerLimitPublished(t: Thresholds, unit: SpeedUnit): string {

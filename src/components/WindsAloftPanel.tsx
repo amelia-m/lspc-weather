@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { CurrentConditions, WindsAloftLevel, WindsAloftSource, WindsAloftValidity, WindsMethod } from '../domain/types';
 import { compass, fmtSpeed, fmtTemp, type SpeedUnit, type TempUnit } from '../domain/units';
 import { windsAloftTop } from '../domain/windsAloft';
@@ -6,6 +6,8 @@ import { TEMP_SCALE_STOPS, tempColour, tempScaleGradient, tempScalePercent } fro
 import { SPEED_BAR_FULL_KT, shortAltitude, speedBarOver, speedBarPercent } from '../domain/aloftTable';
 import { METAR_STATION_OFFSET, SITE, WINDS_ALOFT_LEVELS_AGL } from '../config/site';
 import { DATA_SOURCES, windsAloftSourceInUse } from '../config/sources';
+import { SourceLinks } from './common/SourceLinks';
+import { ForecastGustStats, WindHalfTitle } from './SurfaceWindPanel';
 import { FallbackSources } from './common/FallbackSources';
 import { CITATIONS, type Thresholds } from '../config/thresholds';
 import { agoText } from '../domain/reportAge';
@@ -49,8 +51,9 @@ export function WindsAloftPanel({
   onMethodChange,
   schulzeAvailable = false,
   schulzeGroundFtMsl = null,
-  observed = null,
+  observed: report = null,
   limits = null,
+  surface = null,
 }: {
   levels: WindsAloftLevel[];
   source: WindsAloftSource | null | undefined;
@@ -86,8 +89,21 @@ export function WindsAloftPanel({
    *  the surface rows' bars (the maintainer, 2026-12-04). Null where the
    *  tab takes no profile (Pilots), and in a test that has none. */
   limits?: Thresholds | null;
+  /** The observed surface wind with its limits (`SurfaceWindObserved`),
+   *  drawn first: since 2026-12-04 the Surface wind card is this card's
+   *  top half on the Jumpers tab, and the card is then called "Wind" (the
+   *  maintainer). With it the report is not drawn under the table,
+   *  whatever `observed` holds: the row would say the same thing a second
+   *  time, so the ticks on that row's bars are drawn only where a caller
+   *  passes `observed` and `limits` with no `surface`, which the app does
+   *  on neither tab today. Null on the Pilots tab, which keeps the table
+   *  as it was, and in a test of the table alone. */
+  surface?: ReactNode;
 }): JSX.Element {
   const [expanded, setExpanded] = useState(false);
+  // With the observed half at the card's top the report is not drawn a
+  // second time under the table, whatever is passed.
+  const observed = surface == null ? report : null;
   // The table on screen is his way only when asked for AND this hour has it;
   // otherwise useWindsHour passed the default through, and the text must say
   // so whatever the stored setting.
@@ -135,8 +151,8 @@ export function WindsAloftPanel({
   // limit is about (the maintainer, 2026-12-04: "the bars on the observed
   // and surface rows should show the limits on the bar when in student
   // mode"): the report's speed and gust, and the forecast's Surface row.
-  // The same limits, in the same words and colours, as the Surface wind
-  // card's bar. The wind limit is held to the higher of wind and gust, so
+  // The same limits, in the same words and colours, as the bar of the
+  // card's observed half. The wind limit is held to the higher of wind and gust, so
   // it is ticked on every one of those bars; the gust ceiling is held to
   // the gust, so on the gust's bar alone. Not on the Surface row of the "As
   // Schulze" view: that row is his line through pressure levels read at
@@ -149,7 +165,7 @@ export function WindsAloftPanel({
   // maintainer, 2026-12-04; src/domain/aloftTable.ts has why it is a
   // neutral bar on a fixed scale and not a colour). Hidden from a screen
   // reader with its column: the figure beside it says the same, and the
-  // limits are in words under the table and on the Surface wind card.
+  // limits are in words under the table and in the card's observed half.
   const speedBar = (speedKt: number | null | undefined, marks: readonly WindLimitMark[] = []): JSX.Element => (
     <td className="aloft-bar-cell" aria-hidden="true">
       {speedKt != null && (
@@ -180,7 +196,7 @@ export function WindsAloftPanel({
   // were in thousands, and the bars get its room). Spoken, and shown on a
   // pointer's hover, in full; the notes under the table still say "the
   // Surface row", which the full word answers to.
-  const surface = (
+  const sfcLabel = (
     <>
       <span aria-hidden="true" title="Surface">
         Sfc
@@ -228,20 +244,34 @@ export function WindsAloftPanel({
   );
   return (
     <Panel
-      title="Winds aloft"
-      subtitle="freefall drift / spot"
+      title={surface != null ? 'Wind' : 'Winds aloft'}
+      subtitle={surface != null ? 'observed at the surface, forecast aloft' : 'freefall drift / spot'}
       footer={
-        <FallbackSources
-          inUse={windsAloftSourceInUse(source)}
-          usual={[DATA_SOURCES.openMeteo]}
-          withUsual={[DATA_SOURCES.markschulze]}
-        />
+        <>
+          <FallbackSources
+            inUse={windsAloftSourceInUse(source)}
+            usual={[DATA_SOURCES.openMeteo]}
+            withUsual={[DATA_SOURCES.markschulze]}
+          />
+          {/* The observed half's sources, which were the Surface wind
+              card's Data line. */}
+          {surface != null && (
+            <>
+              {' '}
+              · observed: <SourceLinks sources={[DATA_SOURCES.iemObservation, DATA_SOURCES.nwsObservation]} />
+            </>
+          )}
+        </>
       }
       unit={unit}
       onUnitChange={onUnitChange}
       tempUnit={tempUnit}
       onTempUnitChange={onTempUnitChange}
     >
+      {surface}
+      {/* Under the observed half, the forecast says it is one on its
+          heading, outside the band the observation stands in. */}
+      {surface != null && <WindHalfTitle title="Winds aloft" kind="forecast" note="freefall drift / spot" />}
       {levels.length > 0 && (
         <>
           {validMs != null ? (
@@ -320,7 +350,7 @@ export function WindsAloftPanel({
           <tbody>
             {[...shown].reverse().map((l) => (
               <tr key={l.altitudeFtAgl}>
-                <td>{l.altitudeFtAgl === 0 ? surface : altitude(l.altitudeFtAgl)}</td>
+                <td>{l.altitudeFtAgl === 0 ? sfcLabel : altitude(l.altitudeFtAgl)}</td>
                 {direction(l.directionDeg)}
                 <td className="aloft-speed">{fmtSpeed(l.speedKt, unit)}</td>
                 {speedBar(l.speedKt, l.altitudeFtAgl === 0 && !schulzeView ? windMarks : [])}
@@ -341,8 +371,9 @@ export function WindsAloftPanel({
               own under a heading in capitals, on a lighter band (app.css,
               `.aloft-observed`: no flag's colour, since a colour here would
               read as a judgement on the wind). It was a sentence under the
-              table. The same report, with its limits, is the Surface wind
-              card. */}
+              table. On the Jumpers tab the report, with its limits, is the
+              card's top half instead (`surface`), and this body is not
+              drawn. */}
           {observed && observedCells && (
             <tbody className="aloft-observed">
               <tr className="aloft-observed-head">
@@ -365,7 +396,7 @@ export function WindsAloftPanel({
                 </th>
               </tr>
               <tr>
-                <td>{surface}</td>
+                <td>{sfcLabel}</td>
                 {/* A direction in the forecast rows' two cells; with none
                     (a calm, a variable wind, one not reported) the words
                     take both. */}
@@ -402,7 +433,7 @@ export function WindsAloftPanel({
                   place (the maintainer, 2026-12-02, of a live row that
                   showed a speed and nothing under it: "this should indicate
                   no gusts observed if that's the case"). The report's fact,
-                  in the Surface wind card's words: "no gust reported". */}
+                  in the limit lines' words: "no gust reported". */}
               {observedCells.noGust && (
                 <tr className="aloft-observed-gust">
                   <td colSpan={3} />
@@ -422,7 +453,7 @@ export function WindsAloftPanel({
             length marks no limit.
           </p>
           {/* The ticks' key: which rows carry them, each limit by the name
-              and figure the Surface wind card gives it, and that a bar this
+              and figure the card's observed half gives it, and that a bar this
               short does not settle a knot (at 390 px a knot is two thirds
               of a pixel), so the comparison is read there. */}
           {namedMarks.length > 0 && (
@@ -435,7 +466,7 @@ export function WindsAloftPanel({
                   {m.kind === 'gust' ? ' (on the gust)' : ''}
                 </span>
               ))}
-              . Too coarse to read a knot from: the Surface wind card has the figures.
+              . Too coarse to read a knot from: {surface != null ? 'the limit lines at the top of this card have' : 'the Wind card on the Jumpers tab has'} the figures.
             </p>
           )}
         </div>
@@ -478,27 +509,37 @@ export function WindsAloftPanel({
           level up to {fmtFt(top.highestFtAgl)}.
         </p>
       )}
-      {levels.length > 0 ? (
-        /* What a reader needs to read the numbers right stays out, in one
-           line: that they are a forecast and what the Surface row is. How
-           the table differs from Mark Schulze's (its samples, its hour, the
-           ground his altitudes count from) is a comparison of two tools,
-           behind the fold since 2026-11-25 with the link to #winds-method,
-           the page that has the why of each. The missing-levels note under
-           the table is about this report and stays out too. */
-        <>
+      {/* What a reader needs to read the numbers right stays out, in one
+          line: that they are a forecast and what the Surface row is. How
+          the table differs from Mark Schulze's (its samples, its hour, the
+          ground his altitudes count from) is a comparison of two tools,
+          behind the fold since 2026-11-25 with the link to #winds-method,
+          the page that has the why of each. The missing-levels note under
+          the table is about this report and stays out too. */}
+      {levels.length > 0 && (
           <p className="muted small">
             A model <strong>forecast</strong> for the DZ, not a measurement.
             {source === 'open-meteo' && (
               <>
                 {' '}
                 {schulzeView
-                  ? 'In this view the Surface row is built his way, not the model’s 10\u00a0m wind; the observed wind is under the table and on the Surface wind card.'
-                  : 'The Surface row is the model’s 10\u00a0m wind; the observed wind is under the table and on the Surface wind card.'}
+                  ? 'In this view the Surface row is built his way, not the model’s 10\u00a0m wind;'
+                  : 'The Surface row is the model’s 10\u00a0m wind;'}{' '}
+                {surface != null
+                  ? 'the observed wind is at the top of this card.'
+                  : 'the observed wind is under the table and on the Current conditions card.'}
               </>
             )}
           </p>
+      )}
+      {/* The card's one fold (one to a card): with the observed half, the
+          forecast gust's comparison, which was the Surface wind card's
+          fold; with a table, how it differs from Mark Schulze's. */}
+      {(levels.length > 0 || surface != null) && (
           <NerdStats>
+            {surface != null && <ForecastGustStats />}
+            {levels.length > 0 && (
+            <>
             <p className="muted small">
               Mark Schulze&rsquo;s tool reads the same data;{' '}
               {schulzeView
@@ -523,9 +564,10 @@ export function WindsAloftPanel({
               )}
               <a href="#winds-method">How this table is built, and how it compares with Mark Schulze&rsquo;s tool</a>.
             </p>
+            </>
+            )}
           </NerdStats>
-        </>
-      ) : null}
+      )}
     </Panel>
   );
 }

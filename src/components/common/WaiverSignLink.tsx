@@ -6,7 +6,7 @@ export const WAIVER_SIGN_PHOTO = `${import.meta.env.BASE_URL}lspc-waiver-sign.jp
 
 /**
  * A link to the photo of the sign, where the tiers read off it are cited:
- * beside the Surface wind card's source for a tier's limit, and on
+ * beside the Wind card's source for a tier's limit, and on
  * `#citations` beside the request to confirm the transcription (the
  * maintainer, 2026-11-30: "move it"; it sat under the tier buttons in the
  * header from 2026-10-09). The club citation itself links the typed

@@ -18,7 +18,7 @@ export interface WindLimitMark {
  * limit where a published source sets one or the reader set their own
  * (`hasWindLimit`), then the gust ceiling where there is one.
  *
- * One list for the Surface wind card's bar and the Winds aloft card's
+ * One list for the Wind card's bar and the Winds aloft card's
  * ticks (the maintainer, 2026-12-04), so the two name a limit in the same
  * words: the reader's own is always called theirs, and an edited figure
  * says so. A profile with no limit (Licensed, none set) gives none.

@@ -45,7 +45,7 @@ export function describeWind(c: CurrentConditions, unit: SpeedUnit): string {
  *  2026-12-02).
  *
  *  `noGust` is a wind reported without a gust, which the card states as
- *  "no gust reported", the Surface wind card's words. Not "no gusts": a
+ *  "no gust reported", the Wind card's words. Not "no gusts": a
  *  station reports a gust only when the wind varied by 10 knots or more
  *  between peaks and lulls (HourlyKey.tsx cites the NWS glossary), so a
  *  report with no gust is not a steady wind. */

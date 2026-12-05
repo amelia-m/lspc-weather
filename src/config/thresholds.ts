@@ -541,7 +541,7 @@ export interface Thresholds {
    * here (`windLimitCitation`), or the reader set their own on Licensed
    * (`own`). Otherwise (licensed jumpers with none set) no flag fires and the
    * card draws no band; the value then survives only as the upper bound the
-   * surface-wind card scales its bar against.
+   * Wind card scales its bar against, where it draws one.
    */
   windCautionKt: number;
   /** Absolute gust ceiling, knots (LSPC waiver). undefined = no absolute rule. */
@@ -578,7 +578,7 @@ export interface Thresholds {
    */
   windLimitCitation: Citation | null;
   /** A lower published ground-wind maximum this profile's band does not
-   *  check, for the Surface wind card to name at any speed (and the surface
+   *  check, for the Wind card to name at any speed (and the surface
    *  wind flag when it fires, and the hourly chart's legend under its limit
    *  line) so silence below the band is not read as covering it. Each builds
    *  its sentence from these and the profile's live
@@ -747,7 +747,7 @@ export function editedLimits(t: Thresholds): EditableLimit[] {
 
 /** The reference lines a chart draws for a profile: its wind limit where a
  *  published source sets one or the reader set their own (`hasWindLimit`,
- *  the same switch the Surface wind card's band and the wind flag use), and
+ *  the same switch the Wind card's band and the wind flag use), and
  *  its gust ceiling where it has one, each marked when the figure was edited
  *  in Settings or is the reader's own. */
 export function limitLines(
@@ -1013,10 +1013,12 @@ export function visibilityGuidance(t: VisibilityThresholds, opts: { onCitationsP
 const STUDENT_WIND_KT = 12; // BSR 2-1 H: 14 mph, rounded to whole knots
 
 /** Licensed profile: nobody publishes a surface-wind limit for licensed
- *  jumpers, so no band is drawn and no flag fires. This number is NOT a limit —
- *  it is only the upper bound the surface-wind card scales its bar against, so
- *  a 12 kt reading does not render as a full bar. It was previously this
- *  dashboard's own 25 kt caution band, which fired a flag nobody could check. */
+ *  jumpers, so no band is drawn and no flag fires. This number is NOT a limit:
+ *  it is only the upper bound the Wind card scales its bar against where the
+ *  reader has set a gust ceiling of their own and no wind limit (with no
+ *  limit at all the card draws no bar, since 2026-12-04; with a wind limit
+ *  of their own the bar scales to that). It was previously this dashboard's
+ *  own 25 kt caution band, which fired a flag nobody could check. */
 const LICENSED_BAR_SCALE_KT = 25;
 
 /** The indicated airspeed LSPC's planes fly on jump run, kt: the
@@ -1105,7 +1107,7 @@ const STUDENT: Thresholds = {
  * removing the flag must not remove it too: it names no number, so it is
  * checkable exactly as written (the BSR in `windCitation` is cited for the
  * absence, and the takeoff question is referred to the PIC, who holds it). It
- * therefore stands on the surface-wind card at any speed rather than waiting
+ * therefore stands on the Wind card's observed half at any speed rather than waiting
  * for a trigger this profile no longer has — the treatment the winds-aloft and
  * density-altitude guidance got when their invented triggers were removed. A
  * licensed jumper in 60 kt of wind reads it there; nothing in this app flags
@@ -1238,7 +1240,7 @@ export function profileLabel(id: WindProfileId): string {
   return tier ? `Student · LSPC waiver · ${tier.label}` : 'Student · USPA BSR';
 }
 
-/** The profile in as few words as name it, for the Surface wind card's
+/** The profile in as few words as name it, for the Wind card's
  *  subtitle beside the unit toggle: "Student · LSPC waiver 21+". "LSPC"
  *  stays: a bare "waiver" beside a student profile reads as a SIM 2-2
  *  waiver of the BSR, which the club's posted one may or may not be (open

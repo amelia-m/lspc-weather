@@ -62,8 +62,9 @@ describe('the five places', () => {
   });
 
   it('keep the two cards that share an hour on one page', () => {
-    // The Drift card works from the hour the Winds aloft card's buttons step to.
-    expect(trialCards('aloft')).toEqual(['windsAloft', 'drift']);
+    // The Drift card works from the hour the Wind card's buttons step to;
+    // both lead Now since 2026-12-04.
+    expect(trialCards('now').slice(0, 2)).toEqual(['windsAloft', 'drift']);
   });
 
   it('give Pilots and Canopy their tabs’ whole lists', () => {
@@ -172,7 +173,7 @@ describe('the trial’s bar and menu', () => {
     expect(html).toContain('<a href="#"><svg');
     expect(html).toContain('<a href="#aloft" aria-current="page">');
     expect(html).toContain('<a href="#more">');
-    for (const label of ['Now', 'Aloft', 'Sky', 'Outlook', 'More']) expect(html).toContain(`</svg>${label}</a>`);
+    for (const label of ['Now', 'Hourly', 'Sky', 'Outlook', 'More']) expect(html).toContain(`</svg>${label}</a>`);
   });
 
   it('lists the two tabs and every page behind the dashboard, each with what it is', () => {
@@ -210,18 +211,18 @@ describe('a trial page', () => {
   it('Now: the flags open, its three cards, and Settings at its foot', () => {
     const html = page('now');
     expect(html).toContain('<details class="flag-bar" open="">');
-    expect(shown(html)).toEqual(['surfaceWind', 'hourly', 'metar']);
+    expect(shown(html)).toEqual(['windsAloft', 'drift', 'metar']);
     expect(html).toContain('SETTINGS');
     expect(html).not.toContain('HEALTH');
     expect(html).toContain('<a href="#" aria-current="page">');
     expect(html).toContain('<a href="/lspc-weather/">The standard layout</a>');
   });
 
-  it('Aloft: the flags closed above its two cards, no Settings', () => {
+  it('Hourly (#aloft): the flags closed above its card, no Settings', () => {
     const html = page('aloft');
     expect(html).toContain('<details class="flag-bar">');
     expect(html.indexOf('flag-bar')).toBeLessThan(html.indexOf('data-test-card'));
-    expect(shown(html)).toEqual(['windsAloft', 'drift']);
+    expect(shown(html)).toEqual(['hourly']);
     expect(html).not.toContain('SETTINGS');
   });
 

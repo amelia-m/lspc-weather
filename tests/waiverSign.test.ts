@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { CitationsPage } from '../src/components/CitationsPage';
 import { ProfileSelector } from '../src/components/ProfileSelector';
-import { SurfaceWindPanel } from '../src/components/SurfaceWindPanel';
+import { SurfaceWindObserved } from '../src/components/SurfaceWindPanel';
 import { METAR_FIXTURE } from '../src/api/fixtures/metar';
 import {
   profileShortLabel,
@@ -25,12 +25,11 @@ const LINK =
 
 const card = (profile: WindProfileId | Thresholds) =>
   renderToStaticMarkup(
-    createElement(SurfaceWindPanel, {
+    createElement(SurfaceWindObserved, {
       current: normalizeMetar({ ...METAR_FIXTURE[0], wspd: 10, wgst: null }),
       thresholds: typeof profile === 'string' ? resolveThresholds(profile) : profile,
       label: typeof profile === 'string' ? profileShortLabel(profile) : 'test',
       unit: 'kt',
-      onUnitChange: () => {},
     }),
   );
 

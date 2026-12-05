@@ -155,7 +155,7 @@ export function AdvisoryPanel({
                 in either state of the list, or a steady wind with no gust
                 group reads as covered beside any other flag. */}
             {!hasWindLimit &&
-              ' You have set no wind limit, so the sustained wind is not flagged at any speed: read it on the Surface wind card.'}
+              ' You have set no wind limit, so the sustained wind is not flagged at any speed: read it on the Wind card.'}
           </p>
         )}
         {forPilots && (
@@ -181,7 +181,7 @@ export function AdvisoryPanel({
             {!forPilots && !hasWindLimit && ownLimits.length === 0 && (
               <>
                 Surface wind is never flagged on the {profile} profile (no published source sets a
-                limit) unless you set your own in Settings: read the speed on the Surface wind card.{' '}
+                limit) unless you set your own in Settings: read the speed on the Wind card.{' '}
               </>
             )}
             {forPilots ? (
