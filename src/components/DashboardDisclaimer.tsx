@@ -9,9 +9,12 @@ const SEEN_KEY = 'lspc:disclaimerSeen';
 
 /** Where the observations are taken: a limit on every reading on the page,
  *  so the full note and the short line both carry it (the maintainer,
- *  2026-11-24: in plain view, not in a fold). */
+ *  2026-11-24: in plain view, not in a fold). "Not at the drop zone" since
+ *  2026-12-04, her word, where it said "not from the field"; the distance
+ *  stands without "of the drop zone", which would name it twice in one
+ *  clause. */
 function stationSentence(): string {
-  return `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass} of the drop zone, not from the field`;
+  return `Observations are from ${SITE.metarStation.id}, about ${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass}, not at the drop zone`;
 }
 
 /**
@@ -86,7 +89,7 @@ export function DisclaimerFull({
  * phone against the full note's dozen), in the full note's own type and
  * colours. It keeps the three things the page cannot be read without: the
  * club and USPA have not endorsed it, it does not decide, and the
- * observations are not from the field. The rest (no instructor's or S&TA's
+ * observations are not taken at the drop zone. The rest (no instructor's or S&TA's
  * approval either, that the limits are readings to verify, who to confirm
  * with, the sources) is a tap away, and comes back unasked when the words
  * change or the period runs out (src/domain/disclaimerSeen.ts).
