@@ -79,7 +79,7 @@ describe('the section bar', () => {
     const html = renderToStaticMarkup(createElement(SectionBar, { sections: VIEW_SECTIONS.jumpers }));
     expect(html).toMatch(/^<nav class="section-bar" aria-label="Jump to a section">/);
     const buttons = [...html.matchAll(/<button type="button"([^>]*)><svg viewBox="0 0 24 24" aria-hidden="true"><path d="[^"]+"><\/path><\/svg>([^<]+)<\/button>/g)];
-    expect(buttons.map((m) => m[2])).toEqual(['Wind', 'Aloft', 'Sky', 'Outlook', 'Radar']);
+    expect(buttons.map((m) => m[2])).toEqual(['Wind', 'Hourly', 'Sky', 'Outlook', 'Radar']);
     expect(buttons.map((m) => m[1].includes('aria-current="true"'))).toEqual([true, false, false, false, false]);
     expect(html).not.toContain('disabled');
   });

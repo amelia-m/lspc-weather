@@ -116,7 +116,7 @@ describe('Winds aloft explanatory text', () => {
     // the Surface row is. Why Schulze's table can look different is a
     // comparison of two tools, behind the fold since 2026-11-25.
     expect(inView(html)).toContain('A model <strong>forecast</strong> for the DZ, not a measurement.');
-    expect(inView(html)).toContain('The Surface row is the model’s 10\u00a0m wind; the observed wind is under the table and on the Surface wind card.');
+    expect(inView(html)).toContain('The Surface row is the model’s 10\u00a0m wind; the observed wind is under the table and on the Current conditions card.');
     expect(inView(html)).toContain('Strong upper winds increase freefall drift');
     expect(inView(html)).not.toContain('Mark Schulze’s tool reads the same data');
     expect(foldCount(html)).toBe(1);
@@ -161,7 +161,7 @@ describe('Drift card follows the hour', () => {
 
   it('says the estimate is the Winds aloft card\'s hour, and that the buttons move both', () => {
     const html = drift(ahead(), nav());
-    expect(html).toContain('Worked from the Winds aloft card’s hour and table (all levels, or as Schulze); the hour buttons here and there step the same hour.');
+    expect(html).toContain('Worked from the Wind card’s forecast hour and table (all levels, or as Schulze); the hour buttons here and there step the same hour.');
   });
 
   it('names its buttons apart from the Winds aloft card\'s, and announces nothing twice', () => {
@@ -186,7 +186,7 @@ describe('Drift card follows the hour', () => {
     const html = drift(ahead(), null, 'open-meteo');
     expect(html).not.toContain('fc-step');
     expect(html).toContain('ahead of now</strong>');
-    expect(html).toContain('Worked from the same forecast hour as the Winds aloft card.');
+    expect(html).toContain('Worked from the same forecast hour as the Wind card.');
     expect(html).not.toContain('hour selected on');
   });
 

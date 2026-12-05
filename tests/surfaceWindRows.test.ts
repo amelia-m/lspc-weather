@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { foldCount, folded, inView } from './support/fold';
-import { SurfaceWindPanel } from '../src/components/SurfaceWindPanel';
+import { SurfaceWindObserved } from '../src/components/SurfaceWindPanel';
+import { WindsAloftPanel } from '../src/components/WindsAloftPanel';
 import { spreadLabels } from '../src/components/format';
 import { profileShortLabel, resolveThresholds, WIND_PROFILE_IDS, withOverrides, type Thresholds, type WindProfileId } from '../src/config/thresholds';
 import { normalizeMetar } from '../src/domain/normalize';
@@ -23,12 +24,28 @@ const card = (
   unit: 'kt' | 'mph' = 'kt',
 ) =>
   renderToStaticMarkup(
-    createElement(SurfaceWindPanel, {
+    createElement(SurfaceWindObserved, {
       current: normalizeMetar({ ...METAR_FIXTURE[0], wspd, wgst }),
       thresholds: typeof profile === 'string' ? resolveThresholds(profile) : profile,
       label: typeof profile === 'string' ? profileShortLabel(profile) : 'test',
       unit,
+    }),
+  );
+/** The whole Wind card the observed half heads (since 2026-12-04), with no
+ *  forecast table: what is in view and what is folded is the card's. */
+const windCard = (wspd: number, wgst: number | null, profile: WindProfileId = 'waiver:21+') =>
+  renderToStaticMarkup(
+    createElement(WindsAloftPanel, {
+      levels: [],
+      source: null,
+      unit: 'kt',
       onUnitChange: () => {},
+      surface: createElement(SurfaceWindObserved, {
+        current: normalizeMetar({ ...METAR_FIXTURE[0], wspd, wgst }),
+        thresholds: resolveThresholds(profile),
+        label: profileShortLabel(profile),
+        unit: 'kt',
+      }),
     }),
   );
 /** Each limit line as "label · held to | status [over]". */
@@ -123,10 +140,13 @@ describe('Surface wind card', () => {
     expect(lefts[0]).toBeLessThan(97);
   });
 
-  it('on Licensed with no limit, draws the bar and its figures and lists nothing', () => {
+  it('on Licensed with no limit, draws no bar and lists nothing, with the reading in the observed line', () => {
+    // 2026-12-04: a bar with no mark on it says nothing the line does not.
     const html = card(25, 35, 'licensed');
     expect(html).not.toContain('wind-checks');
-    expect(barLabels(html).map((l) => l.text)).toEqual(['25', '35']);
+    expect(html).not.toContain('wind-scale');
+    const line = html.slice(html.indexOf('<p class="wind-observed">'), html.indexOf('</p>'));
+    expect(line).toMatch(/<strong class="wind-observed-reading">[^<]*25 kt, gusting 35 kt<\/strong>/);
   });
 
   it('with a gust ceiling alone, still draws the steady wind and names the ceiling as the reader’s', () => {
@@ -156,14 +176,25 @@ describe('the observed line', () => {
     const html = card(10, null);
     const i = html.indexOf('<p class="wind-observed">');
     expect(i).toBeGreaterThan(-1);
-    expect(i).toBeLessThan(html.indexOf('wind-readout'));
+    expect(i).toBeLessThan(html.indexOf('wind-report-limit'));
     const line = html.slice(i, html.indexOf('</p>', i));
     expect(line).toContain(
       `<strong>Observed</strong> at KPMV (${Math.round(METAR_STATION_OFFSET.distanceMi)} mi ${METAR_STATION_OFFSET.compass} of the DZ)`,
     );
     expect(Math.round(METAR_STATION_OFFSET.distanceMi)).toBe(11);
     expect(line).toMatch(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2}:\d{2} (AM|PM)\b/);
-    expect(line).toContain('the latest report, not a forecast');
+    expect(line).toContain('The latest report, not a forecast');
+  });
+
+  it('carries the reading itself, with its direction, in the card’s unit', () => {
+    // The card's big figure went with the Surface wind card (2026-12-04);
+    // the direction was only ever on the row under the Winds aloft table,
+    // which the Jumpers tab no longer draws.
+    const reading = (html: string): string | undefined => html.match(/<strong class="wind-observed-reading">([^<]*)<\/strong>/)?.[1];
+    // The fixture's wind is from 190 degrees.
+    expect(reading(card(12, 22))).toBe('S (190°) 12 kt, gusting 22 kt');
+    expect(reading(card(12, 22, 'waiver:21+', 'mph'))).toBe('S (190°) 14 mph, gusting 25 mph');
+    expect(reading(card(0, null))).toBe('Calm');
   });
 });
 
@@ -173,7 +204,7 @@ describe('the forecast-gust note', () => {
 
   it('is on the card for every profile, with its counts and no warning colour', () => {
     for (const profile of WIND_PROFILE_IDS) {
-      const html = card(10, null, profile);
+      const html = windCard(10, null, profile);
       const note = html.match(/<p class="muted small forecast-gust-note">([\s\S]*?)<\/p>/);
       expect(note, profile).not.toBeNull();
       expect(note![1]).toContain(`${FORECAST_GUST_NOTE.gustingHours.toLocaleString('en-US')} gusting hours`);
@@ -188,14 +219,14 @@ describe('the forecast-gust note', () => {
     // The maintainer, 2026-11-25: "important warnings stay out. details on
     // data-source comparisons get hidden". Student, so the round-reserve
     // note and the caution's source are on the card.
-    const html = card(10, null, 'student');
+    const html = windCard(10, null, 'student');
     expect(foldCount(html)).toBe(1);
     expect(folded(html)).toMatch(/^<details class="nerd-stats"><summary class="small">Stats for nerds<\/summary>/);
     expect(folded(html)).toContain('forecast-gust-note');
     // Text only: the glossary links split a sentence's markup.
     const seen = inView(html).replace(/<[^>]+>/g, '');
     expect(seen).not.toContain('gusting hours');
-    expect(seen).toContain('the latest report, not a forecast');
+    expect(seen).toContain('The latest report, not a forecast');
     expect(seen).toContain('It cannot show a wind that is changing now, or the wind at the DZ.');
     expect(seen).toContain('on round reserves');
     expect(seen).toContain('No student rig at LSPC carries a round reserve');

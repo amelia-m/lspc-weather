@@ -19,7 +19,7 @@ import { densityAltitude } from '../src/domain/densityAltitude';
 import { METAR_FIXTURE } from '../src/api/fixtures/metar';
 import { DashboardDisclaimer } from '../src/components/DashboardDisclaimer';
 import { AdvisoryPanel } from '../src/components/AdvisoryPanel';
-import { SurfaceWindPanel } from '../src/components/SurfaceWindPanel';
+import { SurfaceWindObserved } from '../src/components/SurfaceWindPanel';
 import { DriftPanel } from '../src/components/DriftPanel';
 import { DensityAltitudePanel } from '../src/components/DensityAltitudePanel';
 import { CeilingSkyPanel } from '../src/components/CeilingSkyPanel';
@@ -159,7 +159,7 @@ const flags: Advisory[] = [
 ];
 const r = (el: Parameters<typeof renderToStaticMarkup>[0]): string => renderToStaticMarkup(el);
 const surface = (id: Parameters<typeof resolveThresholds>[0]) =>
-  r(createElement(SurfaceWindPanel, { current, thresholds: resolveThresholds(id), label: 'x', unit: 'kt', onUnitChange: noop }));
+  r(createElement(SurfaceWindObserved, { current, thresholds: resolveThresholds(id), label: 'x', unit: 'kt' }));
 
 /** Each card, and the terms its prose links: each once. */
 const CARDS: [string, () => string, GlossaryKey[]][] = [

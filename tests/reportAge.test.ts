@@ -7,7 +7,7 @@ import { evaluateAdvisories, forecastWindAdvisories } from '../src/domain/adviso
 import { AdvisoryPanel } from '../src/components/AdvisoryPanel';
 import { DataFreshness } from '../src/components/DataFreshness';
 import { MetarPanel } from '../src/components/MetarPanel';
-import { SurfaceWindPanel } from '../src/components/SurfaceWindPanel';
+import { SurfaceWindObserved } from '../src/components/SurfaceWindPanel';
 import { DEFAULT_THRESHOLDS, resolveThresholds } from '../src/config/thresholds';
 import { SITE } from '../src/config/site';
 import { normalizeMetar } from '../src/domain/normalize';
@@ -58,15 +58,14 @@ describe('reports overdue, by the station’s own cadence', () => {
   });
 });
 
-describe('the Surface wind card', () => {
+describe('the Wind card’s observed half', () => {
   const card = (now: number, current: typeof report | null = report) =>
     renderToStaticMarkup(
-      createElement(SurfaceWindPanel, {
+      createElement(SurfaceWindObserved, {
         current,
         thresholds: resolveThresholds('student'),
         label: 'Student',
         unit: 'kt',
-        onUnitChange: () => {},
         now,
       }),
     );
@@ -76,15 +75,19 @@ describe('the Surface wind card', () => {
   };
 
   it('prints the report’s age beside its time on the first line', () => {
-    expect(observed(card(at + 12 * MIN))).toMatch(/ (AM|PM), 12 min ago: the latest report, not a forecast\./);
-    expect(observed(card(at + 100 * MIN))).toContain(', 1 h 40 min ago: the latest');
+    // The reading is in the line since 2026-12-04, after the age.
+    expect(observed(card(at + 12 * MIN))).toMatch(
+      / (AM|PM), 12 min ago: <strong class="wind-observed-reading">[^<]+<\/strong>\. The latest report, not a forecast\./,
+    );
+    expect(observed(card(at + 100 * MIN))).toContain(', 1 h 40 min ago: <strong class="wind-observed-reading">');
   });
 
-  it('says in the card’s own type, before the reading, what a report cannot show', () => {
+  it('says in the card’s own type, before the bar and the limits, what a report cannot show', () => {
     const html = card(at + 12 * MIN);
     const i = html.indexOf('<p class="wind-report-limit">');
     expect(i).toBeGreaterThan(html.indexOf('<p class="wind-observed">'));
-    expect(i).toBeLessThan(html.indexOf('wind-readout'));
+    expect(i).toBeLessThan(html.indexOf('wind-scale'));
+    expect(html.indexOf('wind-scale')).toBeGreaterThan(-1);
     expect(html.slice(i, html.indexOf('</p>', i))).toContain(
       'A report is the wind at KPMV when it was taken. It cannot show a wind that is changing now, or the wind at the DZ.',
     );
@@ -92,6 +95,8 @@ describe('the Surface wind card', () => {
     const empty = card(at, null);
     expect(empty).toContain('A report is the wind at KPMV when it was taken.');
     expect(observed(empty)).not.toMatch(/ago|just now/);
+    expect(observed(empty)).toContain('): the latest report, not a forecast.');
+    expect(observed(empty)).not.toContain('wind-observed-reading');
   });
 
   it('says when reports are overdue, and not before', () => {
@@ -101,7 +106,8 @@ describe('the Surface wind card', () => {
       `<p class="wind-overdue">KPMV usually reports every ${interval} minutes. The newest report here is 1 h 40 min old, so at least one later report has not arrived.</p>`,
     );
     // Still the reading the page has, drawn as before.
-    expect(late).toContain('wind-readout');
+    expect(late).toContain('wind-observed-reading');
+    expect(late).toContain('wind-scale');
   });
 });
 

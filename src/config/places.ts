@@ -9,11 +9,11 @@ import { VIEW_CARDS, type CardId } from './views';
  * nothing on the standard page is missing from the trial.
  *
  * How they are grouped:
- * - Now: the ground wind against the limit, the day's wind, and the report
- *   itself. The flags open above them.
- * - Aloft: the winds through the climb and freefall, and the drift worked
- *   from the same hour: the two cards share an hour stepper, so they stay
- *   on one page.
+ * - Now: the Wind card (the ground wind against the limit, then the winds
+ *   through the climb and freefall), the drift worked from the same hour
+ *   (the two cards share an hour stepper, so they stay on one page), and
+ *   the report itself. The flags open above them.
+ * - Hourly: the day's wind, as the hourly chart.
  * - Sky: cloud, rain and radar.
  * - Outlook: the days ahead and the daylight left.
  * - More: no cards; a menu of what is not today's weather.
@@ -26,8 +26,12 @@ export interface Place {
 }
 
 export const PLACES: readonly Place[] = [
-  { id: 'now', label: 'Now', icon: 'now', cards: ['surfaceWind', 'hourly', 'metar'] },
-  { id: 'aloft', label: 'Aloft', icon: 'aloft', cards: ['windsAloft', 'drift'] },
+  // The Wind card leads Now since 2026-12-04 (the maintainer: the Surface
+  // wind card rolled into Winds aloft), with Drift, which shares its hour.
+  // The second place is the hourly chart; its id and address stay
+  // `aloft`/#aloft, so a saved link still opens a page.
+  { id: 'now', label: 'Now', icon: 'now', cards: ['windsAloft', 'drift', 'metar'] },
+  { id: 'aloft', label: 'Hourly', icon: 'chart', cards: ['hourly'] },
   { id: 'sky', label: 'Sky', icon: 'sky', cards: ['ceilingSky', 'precip', 'radar'] },
   { id: 'outlook', label: 'Outlook', icon: 'outlook', cards: ['daily', 'sun'] },
   { id: 'more', label: 'More', icon: 'more', cards: [] },

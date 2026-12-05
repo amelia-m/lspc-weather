@@ -13,7 +13,7 @@
   --accent-2: #d65db1;
   --caution: #ff5d5d;
   --watch: #ffb454;
-  /* The gust ceiling's mark: the Surface wind card's band and the hourly
+  /* The gust ceiling's mark: the Wind card's band and the hourly
      chart's line and key. */
   --gust-ceiling: #c879ff;
   --info: #4aa8ff;
@@ -830,6 +830,59 @@ a.sim-term {
   font-size: 0.75rem;
 }
 
+/* The Wind card's two halves (SurfaceWindPanel.tsx, WindsAloftPanel.tsx;
+   the maintainer, 2026-12-04: "just make the observed visually distinct
+   from the forcast"). The observed surface wind stands in a band: the pale
+   slate and the edge bar in the text's own colour that the observed row of
+   the Winds aloft table has had since 2026-12-02, none of a flag's colours,
+   since a colour on a measured wind would read as a judgement on it. The
+   forecast under it is on the card's plain ground. Each half's heading
+   says which it is on a chip, the observed one filled and the forecast's
+   an outline, so the two differ by more than a word. */
+.surface-observed {
+  background: rgba(179, 194, 209, 0.13);
+  box-shadow: inset 3px 0 0 var(--text);
+  border-radius: 6px;
+  padding: 10px 12px 6px 14px;
+  margin: 0 0 16px;
+}
+.surface-observed > :last-child {
+  margin-bottom: 4px;
+}
+.wind-half-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+.wind-half-kind {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.wind-half-observed {
+  background: var(--text);
+  color: var(--panel);
+}
+.wind-half-forecast {
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+}
+.wind-half-note {
+  margin-left: auto;
+}
+/* The bar's track is the card's ground inside the band, so it still reads
+   as a track on the band's lighter colour. */
+.surface-observed .wind-bar {
+  background: var(--panel);
+}
+
 /* Surface wind */
 .wind-observed {
   margin: 0 0 6px;
@@ -841,6 +894,14 @@ a.sim-term {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-size: 0.75rem;
+}
+/* The reading itself, in the line since the Wind card took the Surface
+   wind card in (2026-12-04): the card's own colour, larger than the line,
+   not the label's small capitals. */
+.wind-observed strong.wind-observed-reading {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 1.1rem;
 }
 /* What a report cannot show, and the line when reports are overdue: the
    card's own type and colour, not a note's small grey, and no warning
@@ -856,23 +917,8 @@ a.sim-term {
   align-items: baseline;
   gap: 6px;
 }
-.wind-big {
-  font-size: 2.2rem;
-  font-weight: 700;
-}
 .wind-unit {
   color: var(--muted);
-}
-.wind-mph {
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-/* The gust readout in the gust's own colour, the one its tick on the bar,
-   its figure under the bar and the hourly chart's gust line share. */
-.wind-gust {
-  margin-left: auto;
-  font-size: 0.85rem;
-  color: var(--watch);
 }
 .wind-bar {
   position: relative;
@@ -1296,7 +1342,7 @@ a.sim-term {
   background: rgba(179, 194, 209, 0.14);
 }
 /* A limit of the profile, ticked on a surface row's bar in the colour the
-   Surface wind card draws it in (.band-caution, .band-gust). The wind
+   Wind card draws it in (.band-caution, .band-gust). The wind
    limit's tick stands above the bar and the gust ceiling's hangs below it:
    on a waiver tier the two are a knot or two apart, about a pixel here,
    and side by side they would be one mark. */
@@ -1739,7 +1785,7 @@ a.sim-term {
 .hc-precip {
   fill: var(--hc-precip);
 }
-/* A profile's limits on the hourly chart, in the Surface wind card's band
+/* A profile's limits on the hourly chart, in the Wind card's band
    colours (.band-caution, .band-gust). The wind limit dotted, the gust
    ceiling dot-dot: neither has the dashes of the gust forecast line, and
    the two differ by more than colour. */

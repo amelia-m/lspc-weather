@@ -5,7 +5,7 @@ import { evaluateAdvisories } from '../src/domain/advisories';
 import { AdvisoryPanel } from '../src/components/AdvisoryPanel';
 import { CeilingSkyPanel } from '../src/components/CeilingSkyPanel';
 import { MetarPanel } from '../src/components/MetarPanel';
-import { SurfaceWindPanel } from '../src/components/SurfaceWindPanel';
+import { SurfaceWindObserved } from '../src/components/SurfaceWindPanel';
 import { SettingsPanel } from '../src/components/SettingsPanel';
 import {
   CITATIONS,
@@ -445,7 +445,7 @@ describe('flags whose trigger no published source sets', () => {
  * no USPA limit binds a licensed jumper, and both bands it used to fire on
  * (17 kt watch, 25 kt caution) were this dashboard's own. Nothing published
  * sets a surface-wind trigger for licensed jumpers, so no surface-wind flag
- * fires for them at any speed. The Surface wind card still prints the reading
+ * fires for them at any speed. The Wind card still prints the reading
  * and says it has no sourced limit to draw — the reader judges it. */
 describe('surface wind where no published limit exists (licensed)', () => {
   const winds: Array<[number | null, number | null]> = [
@@ -615,12 +615,11 @@ const markup = (el: Parameters<typeof renderToStaticMarkup>[0]): string =>
 
 const windPanel = (t: Thresholds, label: string, unit: SpeedUnit, current: unknown): string =>
   markup(
-    createElement(SurfaceWindPanel, {
+    createElement(SurfaceWindObserved, {
       current: current as never,
       thresholds: t,
       label,
       unit,
-      onUnitChange: () => {},
     }),
   );
 
@@ -652,7 +651,7 @@ describe('an empty advisory list is not an all-clear', () => {
     // The clause that keeps the empty state a statement about the app rather
     // than about the weather, plus where the reader goes for the number.
     expect(html).toContain('Surface wind is never flagged on the Licensed profile');
-    expect(html).toContain('Surface wind card');
+    expect(html).toContain('read the speed on the Wind card');
     expect(html).toContain('not clearance to jump');
     // Who decides, after that (the maintainer, 2026-12-04): a licensed
     // jumper is sent to their own judgment, not to an instructor.
@@ -732,7 +731,7 @@ describe('an empty advisory list is not an all-clear', () => {
 
   it('says on Licensed that no published limit is drawn, and names a sourced profile alone', () => {
     const licensed = windPanel(DEFAULT_THRESHOLDS.licensed, 'Licensed', 'kt', gale);
-    expect(licensed).toContain('Licensed — no published limit');
+    expect(licensed).toContain('Licensed, no published limit');
     // A sourced profile's subtitle is its name; its source is on the
     // citation line.
     const student = windPanel(DEFAULT_THRESHOLDS.student, 'Student · USPA BSR', 'kt', gale);
@@ -1012,7 +1011,7 @@ describe('a limit edited in Settings is not presented as the published one', () 
     );
   });
 
-  it('marks an edited figure on the Surface wind card and names the published ones beside the link', () => {
+  it('marks an edited figure on the Wind card and names the published ones beside the link', () => {
     const tier = resolveThresholds('waiver:0-5');
     const plain = windPanel(withOverrides(tier), 'Waiver', 'kt', windy);
     expect(plain).not.toContain('edited');

@@ -8,7 +8,7 @@
  * figure can be taken again as the logs grow (scripts/surfaceRows.ts).
  *
  * Counts, biases and mean errors only. Neither row is the observation, and
- * the Surface wind card reads the observation; this says how far each
+ * the Wind card reads the observation; this says how far each
  * forecast row sat from it, not which a jumper should use.
  */
 import { groundKt, localHour, median, validHourOf, type SchulzeRecord } from './paritySummary';

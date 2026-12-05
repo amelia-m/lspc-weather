@@ -26,7 +26,7 @@ export function WindsMethodPage(): JSX.Element {
         <div>
           <h1>How the winds aloft table is built</h1>
           <p className="app-sub">
-            The Winds aloft card&rsquo;s method, and how it compares with Mark Schulze&rsquo;s tool ·{' '}
+            The winds aloft table&rsquo;s method, and how it compares with Mark Schulze&rsquo;s tool ·{' '}
             <a href="#">back to the dashboard</a>
           </p>
         </div>
@@ -57,7 +57,7 @@ export function WindsMethodPage(): JSX.Element {
         <p className="muted small">
           The two tables&rsquo; Surface rows are different winds. The card&rsquo;s is the model&rsquo;s
           forecast wind at 10&nbsp;m (33&nbsp;ft), the height an airport sensor measures; the measured wind
-          is under the table and on the Surface wind card. His is a straight line between two of the
+          is on the same card, at its top on the Jumpers tab and under the table on the Pilots tab. His is a straight line between two of the
           model&rsquo;s pressure levels (one below the ground here, the next up) read at ground level:
           nearer the wind a couple of hundred feet up, so it often shows more wind than the 10&nbsp;m row,
           most of all at night, when the air near the ground goes calm while the air above keeps moving.

@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { evaluateAdvisories } from '../src/domain/advisories';
 import { AdvisoryPanel } from '../src/components/AdvisoryPanel';
-import { SurfaceWindPanel } from '../src/components/SurfaceWindPanel';
+import { SurfaceWindObserved } from '../src/components/SurfaceWindPanel';
 import { SettingsPanel } from '../src/components/SettingsPanel';
 import { HourlyLegend } from '../src/components/common/HourlyChart';
 import { VISIBILITY_ROW, VISIBILITY_ROWS,
@@ -84,17 +84,17 @@ describe('own limits on Licensed', () => {
   });
 
   const card = (t: Thresholds) =>
-    html(createElement(SurfaceWindPanel, { current: at(18, 22).current, thresholds: t, label: 'Licensed', unit: 'kt', onUnitChange: () => {} }));
+    html(createElement(SurfaceWindObserved, { current: at(18, 22).current, thresholds: t, label: 'Licensed', unit: 'kt' }));
   /** The card's note on what this dashboard does, the paragraph before the
    *  BSR's guidance. */
   const ownNote = (h: string) => /<p class="muted small"><strong>No published limit for this profile[\s\S]*?<\/p>/.exec(h)?.[0] ?? '';
 
-  it('draws the band and names it as theirs on the Surface wind card, with no link for the figure', () => {
+  it('draws the band and names it as theirs on the Wind card, with no link for the figure', () => {
     const set = card(own({ windCautionKt: 15, gustCautionKt: 20 }));
     expect(set).toContain('band-caution');
     expect(set).toContain('Your limit ≥ 15 kt');
     expect(set).toContain('Your gust ceiling 20 kt');
-    expect(set).toContain('Licensed — your own limits');
+    expect(set).toContain('Licensed, your own limits');
     const note = ownNote(set);
     expect(note).toContain('Your wind limit and your gust ceiling come from Settings, not a published source, and only you can check them');
     expect(note).not.toContain('No wind limit is set');
@@ -106,7 +106,7 @@ describe('own limits on Licensed', () => {
 
   it('names the figures in the note even with no wind reading', () => {
     const noWind = html(
-      createElement(SurfaceWindPanel, { current: null, thresholds: own({ windCautionKt: 15 }), label: 'Licensed', unit: 'kt', onUnitChange: () => {} }),
+      createElement(SurfaceWindObserved, { current: null, thresholds: own({ windCautionKt: 15 }), label: 'Licensed', unit: 'kt' }),
     );
     expect(ownNote(noWind)).toContain('Your wind limit (15 kt) comes from Settings, not a published source');
   });
@@ -164,7 +164,7 @@ describe('the Set your own thresholds panel', () => {
 
   it('on Licensed, offers an empty wind limit and gust ceiling and says where they appear', () => {
     const p = panel(withOverrides(licensed), licensed);
-    expect(p).toContain('is drawn on the charts and the Surface wind card and flagged under');
+    expect(p).toContain('is drawn on the charts and the Wind card and flagged under');
     expect(p).toContain('Your wind limit');
     expect(p).toContain('Your gust ceiling');
     expect(p.match(/placeholder="none" value=""/g)).toHaveLength(2);

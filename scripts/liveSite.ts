@@ -59,7 +59,7 @@ const PAGES: { name: string; path: string }[] = [
   // the page at beta/, which Pages serves only if the file is there. Its
   // first page, and the one whose two cards share an hour.
   { name: 'Trial: Now', path: 'beta/' },
-  { name: 'Trial: Aloft', path: 'beta/#aloft' },
+  { name: 'Trial: Hourly', path: 'beta/#aloft' },
   { name: 'Citations', path: '#citations' },
   { name: 'Parity', path: '#parity' },
   { name: 'Wind errors', path: '#wind-errors' },
@@ -291,7 +291,7 @@ async function observe(
       ok: seen.flagBar != null && seen.flagBar.text.length > 0 && seen.flagBar.open === (here === 'Now'),
       detail: seen.flagBar ? `${seen.flagBar.open ? 'open' : 'closed'}: ${seen.flagBar.text.slice(0, 60)}` : 'no flag bar',
     });
-    const want = here === 'Now' ? 'surfaceWind' : 'windsAloft';
+    const want = here === 'Now' ? 'windsAloft' : 'hourly';
     o.checks.push({ name: 'the trial page drew its cards', ok: seen.cardIds[0] === want, detail: seen.cardIds.join(', ') || 'no cards' });
   } else if (page.name !== 'Talk' && page.name !== 'Ceiling errors') {
     // The standard layout carries none of the trial's pieces.
