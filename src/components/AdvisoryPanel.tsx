@@ -1,4 +1,5 @@
 import type { Advisory } from '../domain/types';
+import { whoDecides } from './flagWords';
 import { LEVEL_LABEL, guidanceParts } from '../domain/advisories';
 import { Panel } from './common/Panel';
 import { SourceLinks } from './common/SourceLinks';
@@ -13,7 +14,8 @@ import { fmtClock } from './format';
 
 
 /**
- * "Conditions to note" — the headline panel. It lists flagged conditions with
+ * "Flags" (named "Conditions to note" until 2026-12-04, the maintainer's
+ * word), the headline panel. It lists flagged conditions with
  * the value and its source: those on the latest report, then those the
  * forecast reaches (`forecast`, the wind and gust limits only). It deliberately renders NO overall go/no-go
  * verdict: the jumper / S&TA / PIC decides.
@@ -52,6 +54,7 @@ import { fmtClock } from './format';
 export function AdvisoryPanel({
   advisories,
   profile,
+  student = false,
   hasWindLimit,
   editedLimits = [],
   ownLimits = [],
@@ -62,6 +65,9 @@ export function AdvisoryPanel({
   advisories: Advisory[];
   /** Active wind-limit profile, as shown on the header control ("Licensed"). */
   profile: string;
+  /** A student profile (the BSR's or a waiver tier): the empty list then
+   *  sends the reader to their instructor (`whoDecides`). */
+  student?: boolean;
   /** Whether the profile has a surface-wind limit, published or the
    *  reader's own (`hasWindLimit` in thresholds.ts) — i.e. whether a
    *  surface-wind flag can appear in this list at all. */
@@ -129,8 +135,8 @@ export function AdvisoryPanel({
   return (
     <Panel
       className="advisory-panel"
-      title="Conditions to note"
-      subtitle="Flags only — not a go/no-go call. You decide."
+      title="Flags"
+      subtitle="Not a go/no-go call. You decide."
       footer={footer}
     >
       <>
@@ -169,7 +175,7 @@ export function AdvisoryPanel({
         )}
         {advisories.length === 0 ? (
           <p className="advisory-empty">
-            No conditions flagged from the available data.{' '}
+            No flags from the available data.{' '}
             {/* With an own gust ceiling, the note above already says the
                 steady wind goes unflagged. */}
             {!forPilots && !hasWindLimit && ownLimits.length === 0 && (
@@ -183,7 +189,7 @@ export function AdvisoryPanel({
             ) : (
               <>
                 This is not clearance to jump: confirm winds, clouds and the spot yourself and with the{' '}
-                <SimTerm term="sta">S&amp;TA</SimTerm>.
+                <SimTerm term="sta">S&amp;TA</SimTerm>. {whoDecides(student)}
               </>
             )}
           </p>

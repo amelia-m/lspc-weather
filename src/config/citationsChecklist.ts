@@ -134,7 +134,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     title: 'Night jumps',
     claim:
       'Between sunset and sunrise, 14 CFR 105.19 requires the jumper to display a light visible for at least 3 statute miles, from open canopy until landing. USPA counts any jump between official sunset and sunrise as a night jump, and says participants should meet USPA B-licence requirements — see SIM 5-3.',
-    where: 'Conditions to note, between sunset and sunrise',
+    where: 'Flags, between sunset and sunrise',
     sources: [CITATIONS.far10519, CITATIONS.uspaNightJumps],
     citesNote: '105.19 for the light; SIM 5-3 for the USPA sentence',
     found: {
@@ -195,7 +195,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     id: 'A6',
     title: 'General weather guidance',
     claim: 'Thunderstorms reported at the station — convective hazard for aircraft and canopies.',
-    where: 'Thunderstorm flag (observed) in Conditions to note',
+    where: 'Thunderstorm flag (observed) in Flags',
     sources: [CITATIONS.uspaWeather],
     found: {
       read: SIM_READ,
@@ -284,7 +284,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     ),
     value: visibilityRowValue(VISIBILITY_ROW),
     where:
-      'Visibility flag in Conditions to note; the overcast flag, which gives the reported bases and the 105.17 rows below cloud; and the note under the flight category on the Ceiling & sky card, which prints both altitude rows.',
+      'Visibility flag in Flags; the overcast flag, which gives the reported bases and the 105.17 rows below cloud; and the note under the flight category on the Ceiling & sky card, which prints both altitude rows.',
     sources: [CITATIONS.far10517],
     found: {
       read: 'the eCFR (Title 14 current as of 2026-10-30), 2026-11-03',
@@ -313,7 +313,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     )} (The last sentence only when the ceiling layer is broken.)`,
     value: 'MVFR is a watch; IFR and LIFR a caution',
     where:
-      'Flight-category flag in Conditions to note, the category pill on the Ceiling & sky card, and that card’s note below VFR, which prints 105.17’s rows and every row of 91.155’s table.',
+      'Flight-category flag in Flags, the category pill on the Ceiling & sky card, and that card’s note below VFR, which prints 105.17’s rows and every row of 91.155’s table.',
     sources: [CITATIONS.aimFlightCategory, CITATIONS.far91155, CITATIONS.far10517],
     citesNote:
       'the AIM for the categories, 91.155 for the pilot’s minimums the second sentence names, 105.17 for the comparison’s rows. The opening altitude the comparison holds the ceiling to is A2’s figure (BSR 2-1 I), which the flag links beside these; the level (watch or caution) cites nothing, since no source grades the categories.',
@@ -402,7 +402,7 @@ export const JUDGEMENTS: ChecklistEntry[] = [
     claim: `The Flight-category flag is ${badge(FLIGHT_CATEGORY_LEVEL.MVFR)} under MVFR and ${ifrLifr}. The Sky cover flag, on a reported overcast layer, is ${badge(OVERCAST_LEVEL)} at any height. Every other flag that fires on the latest report is a Caution, and a flag on the hourly forecast is a Forecast.`,
     value: `${LEVEL_LABEL[FLIGHT_CATEGORY_LEVEL.MVFR]} and ${LEVEL_LABEL[FLIGHT_CATEGORY_LEVEL.IFR]}: two words and two badge colours, the app’s own`,
     where:
-      'Conditions to note, on the Jumpers tab: the badge at the head of each flag and its colour. The flight-category flag is A9; the overcast flag cites 105.17 (A8) and fires on the layer alone.',
+      'Flags, on the Jumpers tab: the badge at the head of each flag and its colour. The flight-category flag is A9; the overcast flag cites 105.17 (A8) and fires on the layer alone.',
     sources: [],
     asks: [
       `No source grades the categories: AIM 7-1-7 defines them and attaches no severity, and 105.17 sets rows, not grades. The split, MVFR ${badge(FLIGHT_CATEGORY_LEVEL.MVFR)} and IFR or LIFR ${badge(FLIGHT_CATEGORY_LEVEL.IFR)}, is the app’s own reading that the IFR bands are the worse case. Should the flag carry one level at every category instead, and leave the weight to the figures it prints?`,

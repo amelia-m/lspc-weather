@@ -205,7 +205,7 @@ describe('a flag’s guidance in two parts', () => {
   });
 });
 
-describe('the Conditions to note list, with each flag’s details and sources folded', () => {
+describe('the Flags list, with each flag’s details and sources folded', () => {
   const report = { station: 'KPMV', observedAt: now - 8 * 60_000 };
   const list = (t: Thresholds): string =>
     renderToStaticMarkup(createElement(AdvisoryPanel, { advisories: flags(t), profile: 'Student', hasWindLimit: true, report, now }));

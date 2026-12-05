@@ -167,7 +167,7 @@ describe('forecast wind flags', () => {
     );
     expect(html).toContain('badge-forecast');
     expect(html).toContain('>Forecast<');
-    expect(html).not.toContain('No conditions flagged');
+    expect(html).not.toContain('No flags from the available data');
   });
 });
 

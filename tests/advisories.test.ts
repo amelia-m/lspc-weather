@@ -648,12 +648,16 @@ describe('an empty advisory list is not an all-clear', () => {
         hasWindLimit: false,
       }),
     );
-    expect(html).toContain('No conditions flagged');
+    expect(html).toContain('No flags from the available data');
     // The clause that keeps the empty state a statement about the app rather
     // than about the weather, plus where the reader goes for the number.
     expect(html).toContain('Surface wind is never flagged on the Licensed profile');
     expect(html).toContain('Surface wind card');
     expect(html).toContain('not clearance to jump');
+    // Who decides, after that (the maintainer, 2026-12-04): a licensed
+    // jumper is sent to their own judgment, not to an instructor.
+    expect(html).toContain('Use your own judgment, and follow the drop zone’s guidance and USPA’s Basic Safety Requirements.');
+    expect(html).not.toContain('Check with your instructor');
   });
 
   it('adds the clause only where no published limit exists', () => {
@@ -663,12 +667,15 @@ describe('an empty advisory list is not an all-clear', () => {
       createElement(AdvisoryPanel, {
         advisories: [],
         profile: 'Student',
+        student: true,
         hasWindLimit: true,
       }),
     );
-    expect(html).toContain('No conditions flagged');
+    expect(html).toContain('No flags from the available data');
     expect(html).not.toContain('never flagged');
     expect(html).toContain('not clearance to jump');
+    expect(html).toContain('Check with your instructor, and follow the drop zone’s guidance and USPA’s Basic Safety Requirements.');
+    expect(html).not.toContain('Use your own judgment');
   });
 
   it('carries the licensed profile’s sourced guidance on the surface-wind card at any speed', () => {

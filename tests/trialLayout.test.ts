@@ -100,7 +100,7 @@ describe('the flag bar', () => {
   it('closed, names every flag with its level and figure: never a bare count', () => {
     const { html, closed } = bar();
     expect(html.startsWith('<details class="flag-bar">')).toBe(true);
-    expect(closed).toContain('2 conditions to note');
+    expect(closed).toContain('2 flags');
     expect(closed).toContain('<span class="advisory-badge badge-caution">Caution</span>');
     expect(closed).toContain('Surface wind');
     expect(closed).toContain('12 kt (14 mph), gusting 22 kt');
@@ -112,7 +112,7 @@ describe('the flag bar', () => {
 
   it('opens onto the list itself, with the rule and the source of each flag', () => {
     const { closed, opened } = bar();
-    expect(opened).toContain('Conditions to note');
+    expect(opened).toContain('Not a go/no-go call. You decide.');
     expect(opened).toContain('USPA BSR maximum ground winds for solo students: 14 mph.');
     expect(opened).toContain(`href="${CITATIONS.uspaStudentWinds.url}"`);
     // The rule is behind the tap; the flag is not.
@@ -126,12 +126,19 @@ describe('the flag bar', () => {
 
   it('with nothing firing, still says closed that the list is not clearance and what it cannot cover', () => {
     const licensed = bar({ advisories: [], profile: 'Licensed', hasWindLimit: false }).closed;
-    expect(licensed).toContain('No conditions flagged from the available data');
+    expect(licensed).toContain('No flags from the available data');
     expect(licensed).toContain('Surface wind is not flagged at any speed on the Licensed profile');
-    expect(licensed).toContain('This is not clearance to jump.');
-    // A profile with a limit has no such gap to name.
-    const student = bar({ advisories: [] }).closed;
-    expect(student).toContain('This is not clearance to jump.');
+    expect(licensed).toContain('This is not clearance to jump. Use your own judgment, and follow the drop zone’s guidance and USPA’s Basic Safety Requirements.');
+    expect(licensed).not.toContain('instructor');
+    // A profile with a limit has no such gap to name. A student is sent to
+    // their instructor (the maintainer, 2026-12-04).
+    const student = bar({ advisories: [], student: true }).closed;
+    expect(student).toContain('This is not clearance to jump. Check with your instructor, and follow the drop zone’s guidance and USPA’s Basic Safety Requirements.');
+    // The Pilots list sends nobody to an instructor or their own judgment:
+    // the pilot in command decides, as its own sentence says.
+    const pilots = bar({ advisories: [], forPilots: true }).closed;
+    expect(pilots).toContain('This is not clearance to fly the load.');
+    expect(pilots).not.toContain('Basic Safety Requirements');
     expect(student).not.toContain('is not flagged at any speed');
   });
 

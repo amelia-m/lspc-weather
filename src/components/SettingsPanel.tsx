@@ -70,7 +70,7 @@ export function SettingsPanel({
           <>
             <p className="muted small">
               What you set here is drawn on the charts and the Surface wind card and flagged under
-              &ldquo;Conditions to note&rdquo;, each marked as yours. No published source sets a
+              &ldquo;Flags&rdquo;, each marked as yours. No published source sets a
               ground-wind limit or gust ceiling for licensed jumpers; empty means none. Visibility,
               unedited, is 14 CFR 105.17&rsquo;s {base.visibilityCautionSm} SM
               row{base.visibilityRow === 'both' && ', the higher of the two the flag holds the reading to'}.

@@ -47,7 +47,7 @@ ground-wind limit, a jumper can set their own wind limit and gust ceiling,
 and edit the visibility caution. What they set appears on the Surface wind
 card, the charts' limit lines and the flags, each marked as theirs.
 
-- ⚠️ **Conditions to note** — the flagged conditions, each with the source it
+- ⚠️ **Flags**: the flagged conditions, each with the source it
   relates to: surface wind, the LSPC waiver gust ceiling, visibility, FAA flight
   category, overcast sky, a thunderstorm reported in the METAR, and parachute
   ops after sunset. Every one fires either on a **published limit** (USPA / the
