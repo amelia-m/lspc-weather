@@ -428,6 +428,7 @@ export default function App(): JSX.Element {
   const flags = {
     advisories: advisoriesFor(view, advisories),
     profile: profileLabel(profile),
+    student: profile !== 'licensed',
     /* Not "is the wind high": whether there is a limit to flag it
        against: a published one, or the reader's own on Licensed. With
        neither the Jumpers list cannot carry the sustained wind at any

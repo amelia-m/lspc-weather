@@ -4,6 +4,7 @@ import { agoText, overdueReportText } from '../domain/reportAge';
 import { SITE } from '../config/site';
 import { useNow } from '../hooks/useNow';
 import { AdvisoryPanel } from './AdvisoryPanel';
+import { whoDecides } from './flagWords';
 import { fmtClock } from './format';
 
 /**
@@ -33,7 +34,7 @@ export function FlagBar({
    *  came for. */
   defaultOpen?: boolean;
 }): JSX.Element {
-  const { advisories, profile, hasWindLimit, editedLimits = [], forPilots = false, report = null } = list;
+  const { advisories, profile, student = false, hasWindLimit, editedLimits = [], forPilots = false, report = null } = list;
   // Ticks each minute, as the list's own age does.
   const tick = useNow(60_000);
   const now = list.now ?? tick;
@@ -45,7 +46,7 @@ export function FlagBar({
     <details className="flag-bar" open={defaultOpen}>
       <summary>
         <span className="flag-bar-head">
-          {n === 0 ? 'No conditions flagged from the available data' : `${n} ${n === 1 ? 'condition' : 'conditions'} to note`}
+          {n === 0 ? 'No flags from the available data' : `${n} ${n === 1 ? 'flag' : 'flags'}`}
         </span>
         {/* Everything below is what the bar says while it is closed; open,
             the list under it says each in full, so these are hidden then
@@ -74,7 +75,7 @@ export function FlagBar({
           )}
           {n === 0 && (
             <span className="flag-bar-note">
-              {forPilots ? 'This is not clearance to fly the load.' : 'This is not clearance to jump.'}
+              {forPilots ? 'This is not clearance to fly the load.' : `This is not clearance to jump. ${whoDecides(student)}`}
             </span>
           )}
           <span className="flag-bar-note muted">

@@ -67,7 +67,7 @@ const cited = (first: Citation, ...rest: (Citation | undefined)[]): [Citation, .
   ...rest.filter((c): c is Citation => c != null),
 ];
 
-/** The badge's word for each level, as Conditions to note prints it and
+/** The badge's word for each level, as the Flags list prints it and
  *  as `#citations` B2 quotes it. `info` is the neutral badge: no flag uses
  *  it today, which B2 asks about. */
 export const LEVEL_LABEL: Record<AdvisoryLevel, string> = {

@@ -131,11 +131,24 @@ a {
     border-top: 0;
     border-right: 1px solid var(--border);
     padding: 16px 0 0;
+    background: var(--panel-2);
   }
   .section-bar button,
   .section-bar a {
     flex: none;
     min-height: 62px;
+    /* On a wide screen the rail sits far from the cards and was easy to
+       miss, grey words on the cards' colour (the maintainer, 2026-12-04, of a
+       copy of this dashboard): the rail takes the raised card colour, its
+       words the page's text, and the current section a bar beside it. */
+    color: var(--text);
+    font-size: 0.75rem;
+    border-left: 3px solid transparent;
+  }
+  .section-bar button[aria-current='true'],
+  .section-bar a[aria-current='page'] {
+    border-left-color: var(--accent);
+    background: var(--panel);
   }
   /* The page keeps its width and stands clear of the rail. */
   .app.has-section-bar {
@@ -625,9 +638,10 @@ a {
 }
 
 /* Advisories */
-.advisory-panel {
-  border-left: 3px solid var(--accent);
-}
+/* No accent stripe on the list (the maintainer, 2026-12-04: "the blue
+   sidebar is potentially misleading", as a level for the whole list): each
+   flag carries its own level's stripe, and the list the plain border every
+   card has. */
 .advisory-list {
   list-style: none;
   margin: 0;
@@ -2280,7 +2294,6 @@ a.sim-term {
   cursor: pointer;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
   border-radius: var(--radius);
   padding: 10px 14px;
   list-style: none;
@@ -2328,6 +2341,12 @@ a.sim-term {
 }
 .flag-bar .panel {
   margin-bottom: 0;
+}
+/* Open, the bar's own line ("2 flags") heads the list, so the list's
+   heading is not said a second time (2026-12-04); its line "Not a go/no-go
+   call. You decide." stays. */
+.flag-bar .advisory-panel .panel-head h2 {
+  display: none;
 }
 .more-menu {
   margin: 0;

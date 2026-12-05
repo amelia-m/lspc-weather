@@ -270,7 +270,7 @@ export function SurfaceWindPanel({
             ) : (
               <>
                 <strong>No published limit for this profile</strong>: no band, and no surface-wind flag
-                appears under &ldquo;Conditions to note&rdquo; at any speed. Judging the reading is yours;
+                appears under &ldquo;Flags&rdquo; at any speed. Judging the reading is yours;
                 set your own limit in Settings (foot of the page) to draw one.
               </>
             )}
