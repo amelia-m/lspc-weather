@@ -33,7 +33,7 @@ Her word: "Use Oxford commas anywhere applicable". 36 lists of three or more in 
 
 Deployed and checked 2026-12-06 (#365, f96a37b; GitHub's deploy and live-site check passed): on the deployed site the pop-up reads "Confirm with the drop zone's staff, the S&TA, and the pilot in command."
 
-Not swept, hers to ask for: code comments (about 340 candidate lines), `docs/*.md`, the older entries of CLAUDE.md and this file, `scripts/` (their printed reports and the figures' descriptions), and the talk (`public/talk/index.html`, built from `docs/talks/`). Not checked: lists the finder cannot see, where an item holds a comma or a full stop.
+Scope settled 2026-12-06 (her "B" to three options): reader-facing text only, here and in a copy of this dashboard, whose sweep was done the same day on its own branch; comments, docs, scripts, and the talk stay as they are. Not swept: code comments (about 340 candidate lines), `docs/*.md`, the older entries of CLAUDE.md and this file, `scripts/` (their printed reports and the figures' descriptions), and the talk (`public/talk/index.html`, built from `docs/talks/`). Not checked: lists the finder cannot see, where an item holds a comma or a full stop.
 
 Seen in passing, not changed: the About page's Open-Meteo credit says the cards "name the fallback that answered, if one did" (src/components/OpenMeteoCredit.tsx). The winds have had no fallback since 2026-11-23; whether the sentence still holds for the 10-day outlook and the cloud figure was not checked.
 
