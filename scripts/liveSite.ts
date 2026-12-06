@@ -49,7 +49,8 @@ import { SITE, SITE_URL } from '../src/config/site';
 import { SHARE_QR_ROWS } from '../src/config/shareQrRows';
 import { qrDarkRuns } from '../src/domain/qrPath';
 import { DISCLAIMER_ACK_LABEL } from '../src/domain/disclaimerSeen';
-import { openMeteoLoadCost, stubOpenMeteo } from './openMeteoStub';
+import { OPEN_METEO_ROUTE, openMeteoLoadCost, stubOpenMeteo } from './openMeteoStub';
+import { openMeteoCallWeight } from '../src/domain/openMeteoUsage';
 
 // `||`, not `??`: the workflow sets both from a matrix expression that is
 // the empty string on the live leg.
@@ -66,6 +67,11 @@ if (OPEN_METEO_MODE !== 'stub' && OPEN_METEO_MODE !== 'live') {
 }
 const STUB_OPEN_METEO = OPEN_METEO_MODE === 'stub';
 let openMeteoStubbed = 0;
+// What a live run sent, counted from the pages' own requests: a fixture
+// build (the late-evening leg) sends none, whatever this script expects.
+let openMeteoSent = 0;
+let openMeteoSentCalls = 0;
+const OPEN_METEO_API = OPEN_METEO_ROUTE.replace('**', '');
 const PAGES: { name: string; path: string }[] = [
   { name: 'Jumpers', path: '' },
   { name: 'Pilots', path: '#pilots' },
@@ -136,6 +142,12 @@ async function load(page: { name: string; path: string }, width: number): Promis
   const own = (url: string) => url.startsWith(siteOrigin);
   const short = (url: string) => url.replace(/\?.*$/, '?…').slice(0, 120);
   p.on('pageerror', (e: Error) => o.pageErrors.push(e.message.slice(0, 200)));
+  if (!stub)
+    p.on('request', (r: { url(): string }) => {
+      if (!r.url().startsWith(OPEN_METEO_API)) return;
+      openMeteoSent += 1;
+      openMeteoSentCalls += openMeteoCallWeight(r.url());
+    });
   p.on('console', (m: { type(): string; text(): string }) => {
     if (m.type() === 'error') o.consoleErrors.push(m.text().slice(0, 160));
   });
@@ -376,7 +388,7 @@ console.log(`Checking ${BASE}${CLOCK ? ` with the clock at ${CLOCK.toISOString()
 // 2026-12-06), and a page failing its first load is loaded again.
 const live = STUB_OPEN_METEO
   ? 'Open-Meteo is answered from the repo\u2019s test data: its own answer is not checked by this run.'
-  : `Open-Meteo is asked live: about ${Math.round(PAGES.length * WIDTHS.length * openMeteoLoadCost())} of its calls for every page at every width.`;
+  : `Open-Meteo is asked live where the site asks it: on live data, about ${Math.round(PAGES.length * WIDTHS.length * openMeteoLoadCost())} of its calls for every page at every width; a fixture build asks nothing.`;
 console.log(live);
 let failed = 0;
 // LIVE_PAGES names the pages to check, by name, comma-separated: for trying
@@ -405,6 +417,10 @@ for (const page of ONLY ? PAGES.filter((p) => ONLY.includes(p.name)) : PAGES) {
   }
 }
 await browser.close();
-if (STUB_OPEN_METEO) console.log(`${openMeteoStubbed} Open-Meteo requests answered from test data, none sent.`);
+console.log(
+  STUB_OPEN_METEO
+    ? `${openMeteoStubbed} Open-Meteo requests answered from test data, none sent.`
+    : `${openMeteoSent} Open-Meteo requests sent, about ${Math.round(openMeteoSentCalls)} of its calls.`,
+);
 console.log(failed ? `${failed} page and width combinations failed on both loads.` : 'Every page passed at every width.');
 process.exit(failed ? 1 : 0);
