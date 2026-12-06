@@ -14,6 +14,16 @@ import { DzLinks } from './DzLinks';
  * that says what each page behind the dashboard is, and who makes the site
  * and how. Nothing here is a limit or a reading of the weather.
  */
+/** Who the maintainer is to the sport, said on this page and nowhere else
+ *  (her word, 2026-12-06, after "note that maintainer is a shiny new
+ *  A-license?" and "just add my license # ... instead of date?" on a copy
+ *  of this dashboard, About only, not the banner): a reader weighing the
+ *  site should know its facts about the drop zone come from a new jumper,
+ *  not from someone who instructs or holds a rating. The licence number is
+ *  hers to publish: "It's not a secret." */
+const MAINTAINER_STANDING =
+  'The maintainer is a newly licensed skydiver (USPA A-126055), not an instructor, S&TA or coach.';
+
 export function AboutPage(): JSX.Element {
   return (
     <div className="app">
@@ -69,7 +79,7 @@ export function AboutPage(): JSX.Element {
           maintainer&rsquo;s direction. She sets what it should do, decides what ships, and supplies the facts
           about the drop zone, which the cards date and attribute to her. The cited rules were read at their
           sources by the agents; no instructor or S&amp;TA has reviewed them, and the{' '}
-          <a href="#citations">citations page</a> asks one to.
+          <a href="#citations">citations page</a> asks one to. {MAINTAINER_STANDING}
         </p>
       </Panel>
 

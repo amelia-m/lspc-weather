@@ -92,10 +92,14 @@ describe('the NBM hourly bulletin’s base on the day tables', () => {
     // The tables' key is behind "How to read this", closed, and is not
     // filed under the comparisons.
     expect(keyFolded(html)).toMatch(/^<details class="reading-key"><summary class="small">How to read this<\/summary>/);
-    expect(keyFolded(html)).toContain('Each day across, every 3 h');
-    expect(keyFolded(html)).toContain('a blank cell is a slot that forecast does not cover');
-    expect(inView(html)).not.toContain('Each day across');
-    expect(folded(html)).not.toContain('Each day across');
+    expect(keyFolded(html)).toContain('<strong>Columns:</strong> each day across, every 3 hours');
+    expect(keyFolded(html)).toContain('<strong>Blank cell:</strong> that forecast does not cover the slot');
+    // One item per thing to read (the maintainer, 2026-12-06: "break up
+    // this text to make it more readable"), not one paragraph.
+    expect(keyFolded(html).match(/<li>/g)).toHaveLength(7);
+    expect(keyFolded(html)).not.toContain('<p');
+    expect(inView(html)).not.toContain('each day across');
+    expect(folded(html)).not.toContain('each day across');
     // In view: what the rows are, and that a second forecast can disagree
     // and raises no flag. Behind the fold: which bulletins, and how.
     expect(inView(html)).toContain(
@@ -181,7 +185,7 @@ describe('the NBM three-hourly bulletin on the day tables', () => {
     expect(nightFlags).toEqual([true, true, false, false, false, false, true, true]);
     // Each hour label in both forms; the stylesheet shows one.
     expect(head).toContain('<th class="night" scope="col"><span class="csd-tl">12am</span><span class="csd-ts">12a</span></th>');
-    expect(html).toContain('the dark columns are night there, sunset to sunrise, the same times the night flag uses');
+    expect(html).toContain('<strong>Dark columns:</strong> night there, sunset to sunrise, the same times the night flag uses');
     expect(html).toMatch(/title="[^"]*· night"/);
   });
 
@@ -197,7 +201,7 @@ describe('the NBM three-hourly bulletin on the day tables', () => {
     const fri = dayBlock(html, 2);
     expect(fri).toContain('>NWS %</th>');
     expect(fri).not.toContain('>NWS ceil</th>');
-    expect(html).toContain('a row is left out of a day it has no figure in');
+    expect(html).toContain('A row with no figure on a day is left out of that day');
   });
 
   it('opens today’s hourly detail with its hour count and leaves the other days’ closed, and names once, day and hour, where the NWS ceiling forecast ends', () => {
@@ -230,7 +234,7 @@ describe('the NBM three-hourly bulletin on the day tables', () => {
     // only its three hours of forecast: the rule is the clock's, not the forecast's reach.
     expect(dayBlock(card({ nbm, nbs, now: Date.UTC(2026, 10, 19, 0, 30) }), 0)).not.toContain('<table class="csd-table">');
     expect(dayBlock(card({ nbm, nbs, n: 3, now: Date.UTC(2026, 10, 18, 21, 30) }), 0)).toContain('<table class="csd-table">');
-    expect(html).toContain('today is its hours alone when two slots or fewer remain');
+    expect(html).toContain('Today shows its hours alone when two slots or fewer remain');
   });
 
   it('is a picture of the figures in the muted colour: no warning class in the tables', () => {

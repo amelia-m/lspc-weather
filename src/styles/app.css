@@ -2615,7 +2615,22 @@ a.sim-term {
   margin-top: 8px;
   font-size: 0.85rem;
 }
+/* Two notes of the Ceiling & sky card as lists (CeilingSkyPanel,
+   2026-12-06): its key and the ceiling note's fold. One item per thing to
+   read, spaced so each starts a fresh line on a phone, no bullets, the
+   bold label leading. */
+.csd-key,
+.ceil-rules-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.csd-key li + li,
+.ceil-rules-list li + li {
+  margin-top: 6px;
+}
 .far-rows summary,
+.ceil-rules summary,
 .reading-key summary,
 .more-info summary,
 .nerd-stats summary {
