@@ -383,12 +383,15 @@ const relayServesOrigin = TAF_RELAY_SET && RELAY_ORIGINS.includes(new URL(BASE).
 console.log(`Checking ${BASE}${CLOCK ? ` with the clock at ${CLOCK.toISOString()} (${SITE.timeZone})` : ''}`);
 // Which way Open-Meteo is answered, said before anything is spent. The
 // cost is each load's two requests as Open-Meteo weighs them, for every
-// page loaded once: every page of the app asks both, the pages behind the
+// page of the app loaded once: each asks both, the pages behind the
 // dashboard included (24 requests in 12 loads of four pages, counted
-// 2026-12-06), and a page failing its first load is loaded again.
+// 2026-12-06), and a page failing its first load is loaded again. The two
+// static pages (the ceiling errors and the talk) are not the app and ask
+// nothing: a runner's full run sent 66 requests, about 350 calls.
+const APP_PAGES = PAGES.filter((p) => !p.path.endsWith('.html')).length;
 const live = STUB_OPEN_METEO
   ? 'Open-Meteo is answered from the repo\u2019s test data: its own answer is not checked by this run.'
-  : `Open-Meteo is asked live where the site asks it: on live data, about ${Math.round(PAGES.length * WIDTHS.length * openMeteoLoadCost())} of its calls for every page at every width; a fixture build asks nothing.`;
+  : `Open-Meteo is asked live where the site asks it: on live data, about ${Math.round(APP_PAGES * WIDTHS.length * openMeteoLoadCost())} of its calls for every page at every width; a fixture build asks nothing.`;
 console.log(live);
 let failed = 0;
 // LIVE_PAGES names the pages to check, by name, comma-separated: for trying
