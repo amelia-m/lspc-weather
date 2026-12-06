@@ -9,6 +9,14 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
+## Done 2026-12-06: no Open-Meteo requests from the sandbox by default (the maintainer)
+
+Her word, after the eighth daily refusal: "let's be more intentional about rate of requests". The rule is in CLAUDE.md ("Open-Meteo from the sandbox: none by default"). `scripts/openMeteoStub.ts` answers a page's Open-Meteo requests from the repo's test data and counts them (tests/openMeteoStub.test.ts holds its answers to the app's own readers; proven by breaking it two ways); `scripts/liveSite.ts` uses it whenever it runs from the sandbox, says so before it starts, and takes `LIVE_OPEN_METEO=live` for the other. Tried 2026-12-06 on the deployed site, four pages at three widths: every page passed, 24 requests answered from test data, none sent. What things cost, by Open-Meteo's weights: one load 10.6 calls, a full live-site run about 410. This session's own use, from its record (upper bounds): about 2,000 calls on 2026-11-25 (five live-site runs on the live site), under 1,000 on 2026-12-06; the limit is 10,000 a day for the whole shared address. Not settled by this: the refusals themselves, which came on six days with nothing of this repo running; a paid key is still her call.
+
+**Found by the count, open with her:** every page of the app asks Open-Meteo for the winds and the outlook, including Canopy, `#citations`, and `#about`, which show no weather (2 requests in each of 12 loads). A reader's browser pays 10.6 of its own calls a visit to a page that draws none of it. Skipping the weather fetch where a page shows no weather is a small change to `App`; not made, hers to ask for.
+
+**Seen the same hour, the sandbox's and not the site's:** IEM reset every connection from here (the proxy's tunnel closed), so the page fell back to api.weather.gov's slower copy and showed KPMV's report as 48 to 63 minutes old while NOAA's raw file had the 20:15Z report at 20:27Z. GitHub's runner passed the same check.
+
 ## Done 2026-12-06: the observed row back under the Jumpers table, and a phone header sized to the screen (the maintainer)
 
 **The observed row.** Her word, of the Wind card: "Observed row at bottom for easy comparison". The report is a row under the forecast table on the Jumpers tab again, a line under the forecast's Surface row, with the profile's limits ticked on its bars; the card's top half is unchanged, and the note under the table says where both are (`WindsAloftPanel`, tests/windCard.test.ts, proven by putting the old behaviour back). Measured on a fixture build at 320, 360, and 390 px in Inter and DejaVu Sans: the table inside its card, every forecast row one line (27 to 30 px), the bars dropped at 320 px as before.

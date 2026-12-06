@@ -371,12 +371,12 @@ const relayServesOrigin = TAF_RELAY_SET && RELAY_ORIGINS.includes(new URL(BASE).
 console.log(`Checking ${BASE}${CLOCK ? ` with the clock at ${CLOCK.toISOString()} (${SITE.timeZone})` : ''}`);
 // Which way Open-Meteo is answered, said before anything is spent. The
 // cost is each load's two requests as Open-Meteo weighs them, for every
-// page the run will load once (a page failing its first load is loaded
-// again, and the pages behind the dashboard ask Open-Meteo nothing, so the
-// figure is an upper bound).
+// page loaded once: every page of the app asks both, the pages behind the
+// dashboard included (24 requests in 12 loads of four pages, counted
+// 2026-12-06), and a page failing its first load is loaded again.
 const live = STUB_OPEN_METEO
   ? 'Open-Meteo is answered from the repo\u2019s test data: its own answer is not checked by this run.'
-  : `Open-Meteo is asked live: up to about ${Math.round(PAGES.length * WIDTHS.length * openMeteoLoadCost())} of its calls for every page at every width.`;
+  : `Open-Meteo is asked live: about ${Math.round(PAGES.length * WIDTHS.length * openMeteoLoadCost())} of its calls for every page at every width.`;
 console.log(live);
 let failed = 0;
 // LIVE_PAGES names the pages to check, by name, comma-separated: for trying
