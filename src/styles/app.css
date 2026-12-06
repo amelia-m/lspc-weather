@@ -249,6 +249,39 @@ a {
     padding-right: 8px;
   }
 }
+/* Under 390 px the profile's rows still wrapped: at 320 px a waiver tier's
+   header was three rows of buttons, and Licensed put its licence letters on
+   a line of their own (the maintainer, 2026-12-06: "The 320px is still
+   wrapping more than I'd like. Can we have display-dependent sizing?", and
+   "Go" to the mock-up). So there the subtitle's and the buttons' type and
+   the buttons' side padding follow the screen's width: what they are now
+   at 390 px, down evenly to 11 to 11.5 px of type at 320 px. Each clamp's
+   upper end is the size the rule above it gives, so nothing steps at
+   390 px. The buttons keep their height (the min-heights are what the
+   larger type gave them): the height is what a thumb needs. */
+@media (max-width: 389px) {
+  .app-head-dash .app-sub {
+    font-size: clamp(11.5px, 3.49vw, 13.6px);
+  }
+  .app-head-dash .class-toggle button {
+    font-size: clamp(11.5px, 3.42vw, 13.33px);
+    padding-left: clamp(5px, calc(7.14vw - 17.9px), 10px);
+    padding-right: clamp(5px, calc(7.14vw - 17.9px), 10px);
+    min-height: 29px;
+  }
+  .app-head-dash .class-toggle-sub button {
+    font-size: clamp(11.5px, 3.49vw, 13.6px);
+    padding-left: clamp(4px, calc(5.71vw - 14.3px), 8px);
+    padding-right: clamp(4px, calc(5.71vw - 14.3px), 8px);
+    min-height: 25px;
+  }
+  .app-head-dash .tier-toggle button {
+    font-size: clamp(11px, 3.2vw, 12.48px);
+    padding-left: clamp(4px, calc(5.71vw - 14.3px), 8px);
+    padding-right: clamp(4px, calc(5.71vw - 14.3px), 8px);
+    min-height: 22px;
+  }
+}
 .class-toggle button {
   background: var(--panel-2);
   color: var(--muted);

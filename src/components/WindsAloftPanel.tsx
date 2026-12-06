@@ -51,7 +51,7 @@ export function WindsAloftPanel({
   onMethodChange,
   schulzeAvailable = false,
   schulzeGroundFtMsl = null,
-  observed: report = null,
+  observed = null,
   limits = null,
   surface = null,
 }: {
@@ -83,7 +83,12 @@ export function WindsAloftPanel({
   /** KPMV's latest report, shown as a marked row at the foot of the table,
    *  the one measured figure beside the forecast (the maintainer,
    *  2026-10-30; a row since 2026-12-02); null until
-   *  it has loaded, or in a test that has none. */
+   *  it has loaded, or in a test that has none. On both tabs: the Jumpers
+   *  tab's card has the report at its top as well (`surface`), and from
+   *  2026-12-04 to 12-06 drew no row for that reason, until her word of
+   *  that card: "Observed row at bottom for easy comparison". The row
+   *  sits one line under the forecast's Surface row, which the top half
+   *  does not. */
   observed?: CurrentConditions | null;
   /** The profile's limits, whose wind limit and gust ceiling are ticked on
    *  the surface rows' bars (the maintainer, 2026-12-04). Null where the
@@ -92,18 +97,13 @@ export function WindsAloftPanel({
   /** The observed surface wind with its limits (`SurfaceWindObserved`),
    *  drawn first: since 2026-12-04 the Surface wind card is this card's
    *  top half on the Jumpers tab, and the card is then called "Wind" (the
-   *  maintainer). With it the report is not drawn under the table,
-   *  whatever `observed` holds: the row would say the same thing a second
-   *  time, so the ticks on that row's bars are drawn only where a caller
-   *  passes `observed` and `limits` with no `surface`, which the app does
-   *  on neither tab today. Null on the Pilots tab, which keeps the table
-   *  as it was, and in a test of the table alone. */
+   *  maintainer). The report is still a row under the table where
+   *  `observed` is passed, with the limits ticked on its bars. Null on the
+   *  Pilots tab, which keeps the table as it was, and in a test of the
+   *  table alone. */
   surface?: ReactNode;
 }): JSX.Element {
   const [expanded, setExpanded] = useState(false);
-  // With the observed half at the card's top the report is not drawn a
-  // second time under the table, whatever is passed.
-  const observed = surface == null ? report : null;
   // The table on screen is his way only when asked for AND this hour has it;
   // otherwise useWindsHour passed the default through, and the text must say
   // so whatever the stored setting.
@@ -372,8 +372,8 @@ export function WindsAloftPanel({
               `.aloft-observed`: no flag's colour, since a colour here would
               read as a judgement on the wind). It was a sentence under the
               table. On the Jumpers tab the report, with its limits, is the
-              card's top half instead (`surface`), and this body is not
-              drawn. */}
+              card's top half as well (`surface`); this row is there to be
+              read against the forecast's Surface row, a line above it. */}
           {observed && observedCells && (
             <tbody className="aloft-observed">
               <tr className="aloft-observed-head">
@@ -525,9 +525,11 @@ export function WindsAloftPanel({
                 {schulzeView
                   ? 'In this view the Surface row is built his way, not the model’s 10\u00a0m wind;'
                   : 'The Surface row is the model’s 10\u00a0m wind;'}{' '}
-                {surface != null
-                  ? 'the observed wind is at the top of this card.'
-                  : 'the observed wind is under the table and on the Current conditions card.'}
+                {surface == null
+                  ? 'the observed wind is under the table and on the Current conditions card.'
+                  : observed
+                    ? 'the observed wind is the row under it, and at the top of this card with its limits.'
+                    : 'the observed wind is at the top of this card.'}
               </>
             )}
           </p>
