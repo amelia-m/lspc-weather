@@ -262,7 +262,7 @@ export function WindErrorsPage({ data, state }: { data: WindErrorsData | null; s
           intro={
             <p className="muted small">
               A sample taken every seventeen minutes (every five until 2026-10-30): each KPMV report once, against each forecast as it stood
-              while that report was the newest. Open-Meteo&rsquo;s hourly, 15-minute and current 10 m wind,
+              while that report was the newest. Open-Meteo&rsquo;s hourly, 15-minute, and current 10 m wind,
               then the NWS hour on the same reports for reference
               {sample.rows.some((r) => r.label === RRFS_SAMPLE_LABEL) && (
                 <>

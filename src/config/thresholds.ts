@@ -344,7 +344,7 @@ export const CITATIONS = {
    *  named in the note and quoted on #citations (A13). */
   nwsDensityAltitude: {
     source: 'NWS Density Altitude calculator',
-    ref: 'National Weather Service, WFO El Paso, wxcalc: density altitude from station pressure, temperature and dew point (virtual temperature)',
+    ref: 'National Weather Service, WFO El Paso, wxcalc: density altitude from station pressure, temperature, and dew point (virtual temperature)',
     url: 'https://www.weather.gov/epz/wxcalc_densityaltitude',
     note: 'Read on 2026-10-09: the calculator page’s script and the formula sheet it links (weather.gov/media/epz/wxcalc/densityAltitude.pdf), and the same office’s Station Pressure and Pressure Altitude calculators (wxcalc_stationpressure, wxcalc_pressurealtitude) with their sheets, for the station pressure and pressure altitude rows.',
   },
@@ -1116,7 +1116,7 @@ const STUDENT: Thresholds = {
 const LICENSED: Thresholds = {
   windCautionKt: LICENSED_BAR_SCALE_KT,
   windGuidance:
-    'No USPA ground-wind limit for licensed jumpers: the BSR sets maximum ground winds for solo students and says for licensed skydivers they "are unlimited". Judge it on your canopy, currency and the conditions, with the S&TA. ' +
+    'No USPA ground-wind limit for licensed jumpers: the BSR sets maximum ground winds for solo students and says for licensed skydivers they "are unlimited". Judge it on your canopy, currency, and the conditions, with the S&TA. ' +
     'Whether the load flies is the pilot in command’s call under the aircraft’s operating limitations, not USPA’s: ask the pilot.',
   // Cites the BSR for the absence of a limit, not the student limit: a reader
   // who follows the link should land on the section that shows the wind rule is

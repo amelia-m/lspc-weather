@@ -34,7 +34,7 @@ export function OpenMeteoCredit({
   );
   if (scope === 'surface') {
     const archive = 'the 10\u00a0m wind in the archived forecasts\u2019 charts';
-    const sample = 'the hourly, 15-minute and current 10\u00a0m wind in the surface-wind sample\u2019s charts';
+    const sample = 'the hourly, 15-minute, and current 10\u00a0m wind in the surface-wind sample\u2019s charts';
     const what = [surface.archive && archive, surface.sample && sample].filter(Boolean).join(' and ');
     return (
       <>
@@ -64,7 +64,7 @@ export function OpenMeteoCredit({
   }
   return (
     <>
-      {credit}: the winds aloft, the drift estimate, the 10-day outlook&rsquo;s day rows and the
+      {credit}: the winds aloft, the drift estimate, the 10-day outlook&rsquo;s day rows, and the
       second cloud-cover figure on the Ceiling &amp; sky card, unless it is unreachable, when those
       cards name the fallback that answered, if one did, and the cloud-cover figure is left out. This dashboard reworks it: winds and
       temperatures interpolated from fixed heights and pressure levels to heights above the drop zone, a drift

@@ -468,7 +468,7 @@ describe('Data health shows the server’s own count', () => {
     const out = html(summarizeUsage([rec(T0 - 30_000, 9.6)], T0, q));
     expect(out).toContain('Open-Meteo’s own count for this address');
     expect(out).toContain('577.4 of 600 calls left this minute, every browser on the address included; that request cost 9.6.');
-    expect(out).toContain('names whichever of its minute, hour and day windows has the least left');
+    expect(out).toContain('names whichever of its minute, hour, and day windows has the least left');
     // The day window, when the server names it, and no cost when it sent none.
     const day = html(summarizeUsage([rec(T0 - 30_000, 9.6)], T0, { ...q, window: 86400, limit: 10_000, remaining: 412, cost: null }));
     expect(day).toContain('412 of 10,000 calls left today, every browser on the address included.');

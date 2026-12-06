@@ -261,13 +261,13 @@ export const CHECKLIST: ChecklistEntry[] = [
     found: {
       read: 'the maintainer’s transcription of PD’s chart (text and a screenshot that agree), 2026-10-08; and CN-0089 Rev. 0 as performancedesigns.com served it, 2026-10-08',
       says: [
-        'Navigator Wing Loading Chart, TABLE-0122 Rev.A: for each size (200 to 300 sq ft), a figure in pounds and kilograms for Student, Novice, Intermediate, Advanced, Expert and Max. Footnote: “Numbers are the Recommended Maximum Exit Weight in pounds / (KG) for that skillset”.',
+        'Navigator Wing Loading Chart, TABLE-0122 Rev.A: for each size (200 to 300 sq ft), a figure in pounds and kilograms for Student, Novice, Intermediate, Advanced, Expert, and Max. Footnote: “Numbers are the Recommended Maximum Exit Weight in pounds / (KG) for that skillset”.',
         'Student column, lb: 200 → 140, 220 → 176, 240 → 216, 260 → 255, 280 → 270, 300 → 290.',
         'CN-0089: “The weights listed in the sizing charts are the maximum exit weights for each category, not the recommended weights.” On Student: “These jumpers rely on their instructors to choose the appropriate canopy for them, so the sizing information we provide for this category is mainly to help instructors make those decisions.” Max is the “never exceed” limit, and “VLC” means “varies with landing conditions”.',
       ],
     },
     asks: [
-      'Are the club’s student canopies all Navigators, and in which sizes (the card offers 200, 220, 260 and 280)?',
+      'Are the club’s student canopies all Navigators, and in which sizes (the card offers 200, 220, 260, and 280)?',
       'Is 32 lb, one Navigator 260 rig weighed, close enough for every student rig until a table of rig weights replaces it?',
       'Does the club hold students to PD’s Student column, or to a figure of its own?',
     ],
@@ -327,7 +327,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     },
     asks: [
       'The app’s bands: a 3,000 ft ceiling or exactly 5 SM is MVFR; 1,000 ft or 3 SM is MVFR rather than IFR; the overall category is the worse of the two. Do those match the definitions above?',
-      'A report with no sky group, or a broken layer with no measured height (BKN///), gets no VFR label: visibility alone can make it MVFR, IFR or LIFR, but VFR needs a ceiling. Does that read correctly to a pilot?',
+      'A report with no sky group, or a broken layer with no measured height (BKN///), gets no VFR label: visibility alone can make it MVFR, IFR, or LIFR, but VFR needs a ceiling. Does that read correctly to a pilot?',
       'The comparison the flag prints under IFR or LIFR is the app’s reading of the figures in A8 and A2, not a source’s: a visibility in those bands against the lowest row of 105.17’s table, a ceiling in them against the lowest opening altitude in BSR 2-1 I and 105.17’s cloud rules, with a broken layer’s gaps as the caveat. Is that reading right, and is the broken-layer sentence the right caveat? Read together, do the two leave any jump open under an IFR or LIFR reading?',
       'Which rows of 91.155 apply to the climb and the jump run depends on the airspace over the DZ, which the app does not read; the sectional on the Pilots tab shows it. Which class is the jump plane in from the surface to exit altitude, and does any surface area of controlled airspace (91.155 (c) and (d)) reach the DZ?',
     ],
@@ -358,12 +358,12 @@ export const CHECKLIST: ChecklistEntry[] = [
     title: 'Density altitude arithmetic',
     claim:
       'Both density-altitude figures are worked with the National Weather Service calculators’ formulas: the altimeter setting reduced to the station pressure at the field, the pressure altitude from that station pressure, then the density altitude from the station pressure and the temperature (the headline) or the virtual temperature (the With humidity row).',
-    where: 'Density altitude card: the headline and its Pressure altitude, Station pressure and With humidity rows.',
+    where: 'Density altitude card: the headline and its Pressure altitude, Station pressure, and With humidity rows.',
     sources: [CITATIONS.nwsDensityAltitude],
     found: {
-      read: 'the NWS Density Altitude, Station Pressure and Pressure Altitude calculator pages (weather.gov/epz/wxcalc_densityaltitude, wxcalc_stationpressure, wxcalc_pressurealtitude) and the formula sheets they link, 2026-10-09',
+      read: 'the NWS Density Altitude, Station Pressure, and Pressure Altitude calculator pages (weather.gov/epz/wxcalc_densityaltitude, wxcalc_stationpressure, wxcalc_pressurealtitude) and the formula sheets they link, 2026-10-09',
       says: [
-        'The Density Altitude page asks for an air temperature, a station pressure and a dew point, and computes the vapour pressure as e = 6.11 × 10^(7.5 × Td / (237.3 + Td)), the virtual temperature as Tv = T / (1 − (e / P_mb) × (1 − 0.622)), and the density altitude as 145366 × (1 − (17.326 × P_inHg / Tv)^0.235), with Tv in degrees Rankine.',
+        'The Density Altitude page asks for an air temperature, a station pressure, and a dew point, and computes the vapour pressure as e = 6.11 × 10^(7.5 × Td / (237.3 + Td)), the virtual temperature as Tv = T / (1 − (e / P_mb) × (1 − 0.622)), and the density altitude as 145366 × (1 − (17.326 × P_inHg / Tv)^0.235), with Tv in degrees Rankine.',
         'It has no input for leaving the dew point out.',
         'The Station Pressure page computes the station pressure from an altimeter setting and a station elevation h in metres as altimeter × ((288 − 0.0065 × h) / 288)^5.2561.',
         'The Pressure Altitude page computes (1 − (P_mb / 1013.25)^0.190284) × 145366.45 feet from a station pressure.',

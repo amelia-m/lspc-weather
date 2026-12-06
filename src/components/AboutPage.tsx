@@ -22,7 +22,7 @@ import { DzLinks } from './DzLinks';
  *  not from someone who instructs or holds a rating. The licence number is
  *  hers to publish: "It's not a secret." */
 const MAINTAINER_STANDING =
-  'The maintainer is a newly licensed skydiver (USPA A-126055), not an instructor, S&TA or coach.';
+  'The maintainer is a newly licensed skydiver (USPA A-126055), not an instructor, S&TA, or coach.';
 
 export function AboutPage(): JSX.Element {
   return (

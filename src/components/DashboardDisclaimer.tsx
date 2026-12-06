@@ -60,7 +60,7 @@ export function DisclaimerFull({
         <strong>Not endorsed by USPA, LSPC, or by any instructor or S&amp;TA</strong>, and no instructor has
         signed off its cited rules (the <a href="#citations">citations page</a> lists them). It flags
         conditions; it does not decide whether it is safe to jump. Confirm with the drop zone&rsquo;s
-        staff, the <SimTerm term="sta">S&amp;TA</SimTerm> and the pilot in command.
+        staff, the <SimTerm term="sta">S&amp;TA</SimTerm>, and the pilot in command.
       </p>
       {/* Out of the fold below (the maintainer, 2026-11-24): where the
           observations are taken is a limit on every reading on the page,
@@ -71,7 +71,7 @@ export function DisclaimerFull({
       <details className="disclaimer-more">
         <summary>About the sources</summary>
         <p>
-          The citations to the USPA SIM, the CFRs and the FAA began as AI recollections and were
+          The citations to the USPA SIM, the CFRs, and the FAA began as AI recollections and were
           read at their sources on 2026-09-22 and 2026-09-23 (every cited SIM part again on {SIM_LAST_READ}); the club wind tiers are transcribed
           from an undated photo of the posted sign. The citations page records what each source
           says, what a reading could not settle, and when each source was last read.

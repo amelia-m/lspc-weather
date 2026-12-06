@@ -27,7 +27,7 @@ describe('the dashboard banner', () => {
     // (the maintainer, 2026-12-06: "reduce redundancy").
     expect(text(shown!)).toContain('and no instructor has signed off its cited rules (the citations page lists them).');
     expect(shown).toContain('href="#citations"');
-    expect(text(withoutGlossaryLinks(shown!))).toContain('Confirm with the drop zone’s staff, the S&amp;TA and the pilot in command.');
+    expect(text(withoutGlossaryLinks(shown!))).toContain('Confirm with the drop zone’s staff, the S&amp;TA, and the pilot in command.');
     // What the shorter note dropped stays dropped.
     for (const gone of ['In development', 'Advisory only', 'verify each against its source']) expect(html).not.toContain(gone);
   });
@@ -124,7 +124,7 @@ describe('the banner in full and as one line', () => {
     const sha = createHash('sha256').update(words).digest('hex');
     expect({ wording: DISCLAIMER_WORDING, sha }).toEqual({
       wording: '2026-12-06',
-      sha: '3a4be0ef8fd6010f56a5b43c547b4f893741f4fed5df335f22bcbcf3988330e9',
+      sha: '49bc44253fc78a1bb466aa10c02e4255216f0a9d8a5113843f25c3cf396cfcf6',
     });
   });
 });

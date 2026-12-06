@@ -479,8 +479,8 @@ function SchulzePanel({ s }: { s: ParitySummary }): JSX.Element {
       )}
       <p className="muted small">
         Same valid hour on both sides, row by row: how far apart the two tables were, as the
-        average, median, 90th-percentile, smallest and largest absolute difference across runs.
-        Since Oct 8 the table takes Open-Meteo&rsquo;s 80, 120 and 180&nbsp;m winds and seven
+        average, median, 90th-percentile, smallest, and largest absolute difference across runs.
+        Since Oct 8 the table takes Open-Meteo&rsquo;s 80, 120, and 180&nbsp;m winds and seven
         pressure levels his does not, so from then these spreads include what those add.{' '}
         {w.unreadable > 0 && `${w.unreadable} runs could not read one side.`}
       </p>
@@ -1097,8 +1097,8 @@ function UsairnetPanel({ s }: { s: ParitySummary }): JSX.Element {
               Some rows count only runs since the comparison or the app was corrected. Temperature
               and clouds count from Sep 30: before then usairnet&rsquo;s page was misread for rain or
               fog in its heading and for every overcast layer, which it writes &ldquo;Solid
-              Overcast&rdquo;. Wind direction, visibility, sunrise and sunset count from Oct 3: before
-              then gusting winds, fractional visibility and 360&deg; against the page&rsquo;s 0&deg;
+              Overcast&rdquo;. Wind direction, visibility, sunrise, and sunset count from Oct 3: before
+              then gusting winds, fractional visibility, and 360&deg; against the page&rsquo;s 0&deg;
               were misread, and this app&rsquo;s own sunrise and sunset ran up to 3 minutes late.
             </p>
           )}

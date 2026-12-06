@@ -45,7 +45,7 @@ export function HourlyKey({ unit }: { unit: SpeedUnit }): JSX.Element {
           A category describes ceiling and visibility; it is not a go/no-go. A dash means no category
           could be given: the NWS forecasts ceiling and visibility only about a day and a half ahead,
           and the table marks the hour they stop. Where only one of the two is forecast, it can still
-          give MVFR, IFR or LIFR, never VFR, which needs both.
+          give MVFR, IFR, or LIFR, never VFR, which needs both.
         </dd>
         <dt>Ceiling</dt>
         <dd>

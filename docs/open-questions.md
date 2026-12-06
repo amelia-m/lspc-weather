@@ -9,6 +9,14 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
+## Done 2026-12-06: Oxford commas in the site's text and the README (the maintainer)
+
+Her word: "Use Oxford commas anywhere applicable". 36 lists of three or more in the site's own text (33 in `src/`, across 20 files, and 3 in `public/ceiling-errors/index.html`) and 31 in `README.md` took the comma; the rule is in CLAUDE.md, Conventions. Left as written: every quoted source (the SIM, the CFR, the AIM, the FAA pamphlet, the club's sign) and her own quoted words. The disclaimer's in-view sentence changed ("the S&TA, and the pilot in command"), so its fingerprint moved (tests/disclaimer.test.ts); `DISCLAIMER_WORDING` stays 2026-12-06, the day the pop-up shipped, so a reader who tapped earlier that day is not shown it again for a comma.
+
+Not swept, hers to ask for: code comments (about 340 candidate lines), `docs/*.md`, the older entries of CLAUDE.md and this file, `scripts/` (their printed reports and the figures' descriptions), and the talk (`public/talk/index.html`, built from `docs/talks/`). Not checked: lists the finder cannot see, where an item holds a comma or a full stop.
+
+Seen in passing, not changed: the About page's Open-Meteo credit says the cards "name the fallback that answered, if one did" (src/components/OpenMeteoCredit.tsx). The winds have had no fallback since 2026-11-23; whether the sentence still holds for the 10-day outlook and the cloud figure was not checked.
+
 ## Done 2026-12-03: the Winds aloft temperatures coloured by a scale, and the arrows beside the direction (the maintainer)
 
 She sent funjumpr's winds table ("I like the color scaling on the temp"), was shown two mock-ups, and chose the one nearer theirs: "b but also let's move the wind direction arrows next to the text wind direction". Built: each temperature on the card, the observed row's too, in the colour of one fixed scale, violet through blue and teal to green (`src/domain/tempScale.ts`), with a key under the table (a bar labelled in the card's unit and "The temperatures' colour is temperature only, on one fixed scale. It marks no limit."); and the drift arrow in the Wind cell before the direction's words, the table four columns. The green was put to her with the mock-ups (the Surface wind bar's green end came off on 2026-10-10 for reading as "fine") and is her choice. The two coldest stops were lightened from the mock-up's, which read at 4.4 to 1 and under on the observed band; every colour is now at least 4.5 to 1 on both backgrounds, held by a test. The wind speeds stay uncoloured.
