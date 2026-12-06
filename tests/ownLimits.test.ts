@@ -101,7 +101,10 @@ describe('own limits on Licensed', () => {
     expect(note).not.toContain('<a ');
     const unset = card(withOverrides(licensed));
     expect(unset).not.toContain('band-caution');
-    expect(ownNote(unset)).toContain('set your own limit in Settings (foot of the page) to draw one');
+    // In view: that nothing is flagged. Where to set a limit is in the
+    // card's fold with what USPA says (tests/surfaceWindRows.test.ts).
+    expect(ownNote(unset)).toContain('no surface-wind flag appears under “Flags” at any speed');
+    expect(unset).toContain('set your own limit in Settings (foot of the page) to draw one');
   });
 
   it('names the figures in the note even with no wind reading', () => {

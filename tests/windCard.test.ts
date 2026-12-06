@@ -39,7 +39,7 @@ describe('the Wind card on the Jumpers tab', () => {
   });
 
   it('puts the observed surface wind first, in a band of its own, and the forecast under a heading outside it', () => {
-    const band = html.indexOf('<section class="surface-observed" aria-label="Surface wind, observed">');
+    const band = html.indexOf('<section class="surface-observed" aria-label="Surface wind, observed nearby">');
     const bandEnd = html.indexOf('</section>', band);
     const forecast = html.indexOf('<h3 class="wind-half-title">Winds aloft');
     expect(band).toBeGreaterThan(-1);
@@ -54,7 +54,7 @@ describe('the Wind card on the Jumpers tab', () => {
   });
 
   it('says on each half’s heading which it is, on chips that differ by more than the word', () => {
-    expect(html).toContain('<h3 class="wind-half-title">Surface wind <span class="wind-half-kind wind-half-observed">observed</span>');
+    expect(html).toContain('<h3 class="wind-half-title">Surface wind <span class="wind-half-kind wind-half-observed">observed nearby</span>');
     expect(html).toContain('<h3 class="wind-half-title">Winds aloft <span class="wind-half-kind wind-half-forecast">forecast</span>');
     // Whose limits the observed half draws stays on its heading.
     expect(html).toContain('<span class="wind-half-note muted small">Student · USPA BSR</span>');

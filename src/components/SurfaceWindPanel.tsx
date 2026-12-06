@@ -136,7 +136,7 @@ export function SurfaceWindObserved({
       : `${label}, no published limit`;
 
   return (
-    <section className="surface-observed" aria-label="Surface wind, observed">
+    <section className="surface-observed" aria-label="Surface wind, observed nearby">
       <WindHalfTitle title="Surface wind" kind="observed" note={whose} />
       {/* What the card is, said first (the maintainer, 2026-10-30: make it
           very clear): KPMV's latest METAR, a measurement at the station
@@ -275,14 +275,27 @@ export function SurfaceWindObserved({
             ) : (
               <>
                 <strong>No published limit for this profile</strong>: no surface-wind flag appears under
-                &ldquo;Flags&rdquo; at any speed. Judging the reading is yours; set your own limit in
-                Settings (foot of the page) to draw one.
+                &ldquo;Flags&rdquo; at any speed.
               </>
             )}
           </p>
-          <p className="muted small">
-            <SimTermSegments segments={guidanceText} /> Source: <SourceLink citation={t.windCitation} />
-          </p>
+          {/* The rest behind a fold since 2026-12-06 (the maintainer, of the
+              Licensed card: "way too long for a default view. Much of that
+              should be collapsed"). In view stays the line above, which is
+              what keeps this profile's silence from reading as an
+              all-clear, and with an own limit the lines about the reader's
+              own figures. Folded: that the judgement is the reader's and
+              where to set a limit, and what USPA says with its source. */}
+          <MoreInfo label="Why no limit, and what USPA says">
+            {!(windOwn || gustOwn) && (
+              <p className="muted small">
+                Judging the reading is yours; set your own limit in Settings (foot of the page) to draw one.
+              </p>
+            )}
+            <p className="muted small">
+              <SimTermSegments segments={guidanceText} /> Source: <SourceLink citation={t.windCitation} />
+            </p>
+          </MoreInfo>
         </>
       )}
     </section>
@@ -308,7 +321,11 @@ export function WindHalfTitle({
 }): JSX.Element {
   return (
     <h3 className="wind-half-title">
-      {title} <span className={`wind-half-kind wind-half-${kind}`}>{kind}</span>
+      {/* "observed nearby", not "observed" (the maintainer, 2026-12-06):
+          the station is 11 miles from the drop zone, and the chip is the
+          first thing read beside the figure. The line under it gives the
+          distance. */}
+      {title} <span className={`wind-half-kind wind-half-${kind}`}>{kind === 'observed' ? 'observed nearby' : kind}</span>
       {note != null && <span className="wind-half-note muted small">{note}</span>}
     </h3>
   );

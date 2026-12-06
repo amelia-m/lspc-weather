@@ -104,3 +104,24 @@ export const fmtSpeed = (kt: number, u: SpeedUnit, digits = 0): string =>
  */
 export const fmtLimitSpeed = (kt: number, u: SpeedUnit): string =>
   fmtSpeed(kt, u, u === 'kt' ? 1 : 0);
+
+/**
+ * A sentence's speeds in the reader's unit and no other (the maintainer,
+ * 2026-12-06, of the wind flags: they "should only show either miles per
+ * hour or knots based on what is selected via the app-wide toggle").
+ *
+ * The profiles' guidance is written in the unit its source uses, miles per
+ * hour: the BSR's 14 and 10 mph, the club's posted tiers. A flag prints it
+ * under a reading in the reader's unit, and until then carried both ("14 mph
+ * (~12 kt)") or only the source's. Each "N mph" here becomes the same speed
+ * as a limit prints it (`fmtLimitSpeed`: a tenth of a knot, so the tiers' 19
+ * and 20 mph stay apart), and a bracket that gave the rounded other unit
+ * goes. In mph the figure is the source's own. The source's wording, with
+ * its unit, is a tap away on the citation and on #citations, which print
+ * the guidance as written.
+ */
+export function speedsInUnit(text: string, unit: SpeedUnit): string {
+  return text.replace(/(\d+(?:\.\d+)?) mph(?: \(~\d+(?:\.\d+)? kt\))?/g, (_, mph: string) =>
+    unit === 'mph' ? `${mph} mph` : fmtLimitSpeed(mphToKt(Number(mph)), 'kt'),
+  );
+}

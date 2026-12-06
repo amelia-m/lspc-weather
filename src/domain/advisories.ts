@@ -10,7 +10,7 @@ import {
   visibilityRowsUnder,
   type Thresholds,
 } from '../config/thresholds';
-import { fmtLimitSpeed, fmtSpeed, type SpeedUnit, fmtVisibilitySm } from './units';
+import { fmtLimitSpeed, fmtSpeed, speedsInUnit, type SpeedUnit, fmtVisibilitySm } from './units';
 import { observedFlightCategory, ceilingCategory, visibilityCategory, CATEGORY_LABEL, type FlightCategory } from './flightCategory';
 import { CEILING_COVERS, ceilingState } from './normalize';
 import { SITE } from '../config/site';
@@ -162,8 +162,8 @@ export function evaluateAdvisories(
           // set it, and the list keeps a guidance's first sentence in view
           // (guidanceParts).
           guidance: (isOwnLimit(thresholds, 'windCautionKt') || isEdited(thresholds, 'windCautionKt')
-            ? `${windBandSentence(thresholds, unit)} ${thresholds.windGuidance}`
-            : `${thresholds.windGuidance} ${windBandSentence(thresholds, unit)}`
+            ? `${windBandSentence(thresholds, unit)} ${speedsInUnit(thresholds.windGuidance, unit)}`
+            : `${speedsInUnit(thresholds.windGuidance, unit)} ${windBandSentence(thresholds, unit)}`
           ).trim(),
           // Waiver tiers: the guidance quotes the club's numbers and then the
           // BSR-excursion rule, which is the SIM's, not the club's.
@@ -199,7 +199,7 @@ export function evaluateAdvisories(
             ? `gusting ${fmtSpeed(gustKt, unit)}, ceiling ${fmtLimitSpeed(thresholds.gustCautionKt, unit)} (edited in Settings)`
             : `gusting ${fmtSpeed(gustKt, unit)}, waiver ceiling ${fmtLimitSpeed(thresholds.gustCautionKt, unit)}`,
         guidance: isOwnLimit(thresholds, 'gustCautionKt')
-          ? `Gusts are at or above the gust ceiling you set in Settings, which only you can check. ${thresholds.windGuidance}`
+          ? `Gusts are at or above the gust ceiling you set in Settings, which only you can check. ${speedsInUnit(thresholds.windGuidance, unit)}`
           : isEdited(thresholds, 'gustCautionKt') && thresholds.published?.gustCautionKt != null
             ? `Gusts are at or above the gust ceiling edited in Settings; the LSPC waiver's ceiling for this experience tier is ${fmtLimitSpeed(thresholds.published.gustCautionKt, unit)} (gusts measured over the last 30 min).`
             : 'Gusts are at or above the LSPC waiver gust ceiling for this experience tier (gusts measured over the last 30 min).',
@@ -483,7 +483,7 @@ export function forecastWindAdvisories(
         // waiver rule) went with the waiver sentence.
         guidance:
           `The NWS hourly forecast for the drop zone, gusts included, is at or above ${fmtLimitSpeed(t.windCautionKt, unit)}, ` +
-          `${which}, in these hours of the next ${FORECAST_FLAG_HOURS}. ${asForecast('Surface wind')} ${firstSentence(t.windGuidance)} ` +
+          `${which}, in these hours of the next ${FORECAST_FLAG_HOURS}. ${asForecast('Surface wind')} ${firstSentence(speedsInUnit(t.windGuidance, unit))} ` +
           `The same ${fmtLimitSpeed(t.windCautionKt, unit)} band as the Wind card` +
           (lowerLimitUnchecked(t) && t.windBandCaveat ? ', which says what it leaves unchecked.' : '.'),
         citations: cited(t.windCitation),
@@ -506,7 +506,7 @@ export function forecastWindAdvisories(
           ? 'the gust ceiling as edited in Settings'
           : 'the LSPC waiver gust ceiling for this experience tier';
       const after = isOwnLimit(t, 'gustCautionKt')
-        ? ` ${t.windGuidance}`
+        ? ` ${speedsInUnit(t.windGuidance, unit)}`
         : isEdited(t, 'gustCautionKt') && t.published?.gustCautionKt != null
           ? ` The LSPC waiver's ceiling for this experience tier is ${fmtLimitSpeed(t.published.gustCautionKt, unit)} (gusts measured over the last 30 min).`
           : ' The waiver sets that ceiling on gusts measured over the last 30 min.';
@@ -541,7 +541,7 @@ export function windBandUse(t: Thresholds, unit: SpeedUnit): string {
   if (isEdited(t, 'windCautionKt')) {
     return `The band and flag use ${figure}, as edited in Settings, not a published figure`;
   }
-  return t.windBandCaveat ? `The band and flag use ${figure}, ${t.windBandCaveat.bandIs}` : '';
+  return t.windBandCaveat ? `The band and flag use ${figure}, ${t.windBandCaveat.bandIs[unit]}` : '';
 }
 
 /** Whether the profile's lower published limit (`windBandCaveat`) goes

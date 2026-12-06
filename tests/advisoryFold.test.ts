@@ -105,14 +105,14 @@ describe('a flag’s guidance in two parts', () => {
   it('keeps the round-reserve figure out of view on the student wind flag, and says it and that nothing checks it under Details', () => {
     const parts = guidanceParts(flag(STUDENT, 'surface-wind'));
     expect(parts.lead).not.toMatch(/round reserve/i);
-    expect(parts.rest).toContain('On round reserves the maximum is 10 mph.');
+    expect(parts.rest).toContain('On round reserves the maximum is 8.7 kt.');
     expect(parts.rest).toContain('nothing on this page flags the lower limit for solo students on round reserves');
     expect(parts.rest).toContain('No student rig at LSPC carries a round reserve');
   });
 
   it('keeps in view whose limit the wind flag rests on, and on an edited or own limit the figure it fired at', () => {
-    expect(guidanceParts(flag(STUDENT, 'surface-wind')).lead).toBe('USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies.');
-    expect(guidanceParts(flag(WAIVER, 'surface-wind')).lead).toBe('LSPC waivered limit (students, 21+ jumps): max wind 18 mph, gusts under 20 mph.');
+    expect(guidanceParts(flag(STUDENT, 'surface-wind')).lead).toBe('USPA BSR maximum ground winds for solo students: 12.2 kt on ram-air canopies.');
+    expect(guidanceParts(flag(WAIVER, 'surface-wind')).lead).toBe('LSPC waivered limit (students, 21+ jumps): max wind 15.6 kt, gusts under 17.4 kt.');
     // No source set these figures, so the sentence saying which figure the
     // flag used comes first: the source's own would read as its cause.
     expect(guidanceParts(flag(EDITED, 'surface-wind')).lead).toBe('The band and flag use 14 kt, as edited in Settings, not a published figure.');

@@ -251,7 +251,22 @@ describe('the forecast-gust note', () => {
     expect(more.match(/<p /g)).toHaveLength(1);
     // A profile with no such note has no such fold.
     expect(windCard(10, null, 'waiver:21+')).not.toContain('more-info');
-    expect(windCard(10, null, 'licensed')).not.toContain('more-info');
+  });
+
+  // The maintainer, 2026-12-06, of the Licensed card: "way too long for a
+  // default view. Much of that should be collapsed".
+  it('keeps one line of the Licensed note in view and folds the rest, closed, with its source', () => {
+    const html = windCard(10, null, 'licensed');
+    const more = moreFolded(html);
+    expect(more).toMatch(/^<details class="more-info"><summary class="small">Why no limit, and what USPA says<\/summary>/);
+    const seen = inView(html).replace(/<[^>]+>/g, '');
+    // What keeps this profile's silence from reading as an all-clear.
+    expect(seen).toContain('No published limit for this profile: no surface-wind flag appears under “Flags” at any speed.');
+    for (const folded of ['Judging the reading is yours', 'No USPA ground-wind limit for licensed jumpers', 'ask the pilot']) {
+      expect(seen, folded).not.toContain(folded);
+      expect(more.replace(/<[^>]+>/g, ''), folded).toContain(folded);
+    }
+    expect(more).toContain('USPA SIM, Section 2-1 (BSR)');
   });
 
   it('quotes the figures the comparison doc holds, cell for cell from the latest-issuance column', () => {
