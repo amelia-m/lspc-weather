@@ -188,7 +188,7 @@ export function AdvisoryPanel({
               'This is not clearance to fly the load: the pilot in command decides.'
             ) : (
               <>
-                This is not clearance to jump: confirm winds, clouds and the spot yourself and with the{' '}
+                This is not clearance to jump: confirm winds, clouds, and the spot yourself and with the{' '}
                 <SimTerm term="sta">S&amp;TA</SimTerm>. {whoDecides(student)}
               </>
             )}

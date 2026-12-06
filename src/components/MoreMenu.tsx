@@ -19,7 +19,7 @@ export function MoreMenu(): JSX.Element {
         <ul className="more-menu">
           <li>
             <a href={VIEW_HASH.pilots}>{VIEW_LABEL.pilots}</a>
-            <span className="muted small">: the TAF, the sectional, density altitude and the briefing links.</span>
+            <span className="muted small">: the TAF, the sectional, density altitude, and the briefing links.</span>
           </li>
           <li>
             <a href={VIEW_HASH.canopy}>{VIEW_LABEL.canopy}</a>

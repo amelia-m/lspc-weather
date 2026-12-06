@@ -12,7 +12,7 @@ export function CanopyRiskPanel(): JSX.Element {
   return (
     <Panel title="Canopy Risk Quotient" subtitle="USPA’s self-assessment">
       <p>
-        A questionnaire on experience, currency, the canopy and training, scored on USPA&rsquo;s page. This site
+        A questionnaire on experience, currency, the canopy, and training, scored on USPA&rsquo;s page. This site
         works none of it.
       </p>
       <p>

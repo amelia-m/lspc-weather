@@ -85,7 +85,7 @@ export function DensityAltitudePanel({
             <p className="muted small">
               Both figures are worked with the National Weather Service calculators’ formulas: the
               altimeter setting reduced to the station pressure at the field, the pressure altitude
-              from it, then the density altitude. Given the station pressure, temperature and dew point
+              from it, then the density altitude. Given the station pressure, temperature, and dew point
               above, the NWS calculator gives the humidity row to within about ten feet (the rows are
               rounded); the headline is its formula with the temperature in place of the virtual
               temperature. Source:{' '}

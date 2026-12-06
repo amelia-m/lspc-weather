@@ -170,7 +170,7 @@ export function DataFreshness({
                 {fmtAgo(openMeteoUsage.server.at)}: {fmtQuota(openMeteoUsage.server)}, every browser on the address
                 included
                 {openMeteoUsage.server.cost != null && `; that request cost ${fmtCalls(openMeteoUsage.server.cost)}`}. The server
-                names whichever of its minute, hour and day windows has the least left.
+                names whichever of its minute, hour, and day windows has the least left.
               </p>
             )}
             <details className="om-usage-days">

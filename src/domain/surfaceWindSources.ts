@@ -1054,7 +1054,7 @@ export function defaultModelNotice(days: readonly DefaultModelDay[], today: stri
     description: 'Open-Meteo\'s default model for the drop zone looks to have changed',
     title: `Open-Meteo's default model here looks to have changed (${since})`,
     body: [
-      `On ${since} (UTC) the surface-wind sampler's default request stopped matching the HRRR asked for by name, began matching the RRFS, or the HRRR could no longer be had by name, in most of its runs. The dashboard's winds aloft, drift, Surface row and second cloud figure come from that default, so they changed with it.`,
+      `On ${since} (UTC) the surface-wind sampler's default request stopped matching the HRRR asked for by name, began matching the RRFS, or the HRRR could no longer be had by name, in most of its runs. The dashboard's winds aloft, drift, Surface row, and second cloud figure come from that default, so they changed with it.`,
       '',
       '| UTC day | differed from the HRRR | same as the RRFS | HRRR request failed |',
       '|---|---|---|---|',

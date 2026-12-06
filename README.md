@@ -12,10 +12,10 @@ freefall drift and **density altitude** for jump-plane climb performance.
 > or S&TA.**
 >
 > **Advisory only.** This dashboard *flags conditions and cites guidance* — it
-> does **not** decide whether it's safe to jump. Every USPA, CFR and FAA
+> does **not** decide whether it's safe to jump. Every USPA, CFR, and FAA
 > citation here began as an AI recollection. Each has since been read at its
 > source — the **USPA SIM** at uspa.org on 2026-09-22 and every cited part
-> again on 2026-10-08, the **CFR sections, AIM 7-1-7 and FAA-P-8740-2** on
+> again on 2026-10-08, the **CFR sections, AIM 7-1-7, and FAA-P-8740-2** on
 > 2026-09-23 — and the claims corrected against them. When each cited
 > section was last read, and how, is `src/config/readingLog.ts`, shown at
 > the end of `#citations`. The club's wind-limit tiers are different in kind: a transcription of an
@@ -26,13 +26,13 @@ freefall drift and **density altitude** for jump-plane climb performance.
 
 ## 🤖 Built with AI
 
-Nearly all of this repository was written by AI coding agents at the maintainer's direction: the application code, the tests, the workflows, the relay, the comparison scripts and the documents under `docs/`, this README included. The agent is Anthropic's Claude Code. Of the 700 commits on `main` to 2026-11-23 (counted from the GitHub API that day), 580 have the agent as author, each with a `Co-Authored-By:` trailer naming the model that wrote it (Claude Opus 4.8, Opus 5, Opus 5.5, Fable 5.1 and Haiku 4.5 so far); 103 are scheduled workflows committing data; 15 are under the maintainer's name, seven of them carrying an agent's trailer; and two, one pull request of 2026-10-01 that fixed a TAF comparison, were written by OpenAI's Codex agent.
+Nearly all of this repository was written by AI coding agents at the maintainer's direction: the application code, the tests, the workflows, the relay, the comparison scripts, and the documents under `docs/`, this README included. The agent is Anthropic's Claude Code. Of the 700 commits on `main` to 2026-11-23 (counted from the GitHub API that day), 580 have the agent as author, each with a `Co-Authored-By:` trailer naming the model that wrote it (Claude Opus 4.8, Opus 5, Opus 5.5, Fable 5.1 and Haiku 4.5 so far); 103 are scheduled workflows committing data; 15 are under the maintainer's name, seven of them carrying an agent's trailer; and two, one pull request of 2026-10-01 that fixed a TAF comparison, were written by OpenAI's Codex agent.
 
 The maintainer sets what the dashboard should do, decides what ships, and supplies the facts about the drop zone, which the cards date and attribute to her. The cited rules were read at their sources by the agents (Citations, below); no instructor or S&TA has reviewed them, as the notice above says. How the work was done is the subject of the maintainer's talk, **How this was built**, linked from the site's footer.
 
 ## 🌤️ What it shows
 
-The dashboard has three tabs. **Jumpers** (the plain address) has the wind limits, drift and the day's planning. **Pilots** (`#pilots`) has the nearby airports' METARs, the sectional, the TAF, density altitude, winds aloft and briefing links. **Canopy** (`#canopy`) has the exit weight and wing loading card and a pointer to USPA's Canopy Risk Quotient, and no weather. Conditions now, the sky, daylight, radar and the advisories show on Jumpers and Pilots. Which cards each tab
+The dashboard has three tabs. **Jumpers** (the plain address) has the wind limits, drift, and the day's planning. **Pilots** (`#pilots`) has the nearby airports' METARs, the sectional, the TAF, density altitude, winds aloft, and briefing links. **Canopy** (`#canopy`) has the exit weight and wing loading card and a pointer to USPA's Canopy Risk Quotient, and no weather. Conditions now, the sky, daylight, radar, and the advisories show on Jumpers and Pilots. Which cards each tab
 shows is `src/config/views.ts`. The jumper wind-limit profile (Student,
 Licensed and its license, the waiver tiers) and "Set your own thresholds" are on Jumpers only:
 the Pilots advisory list leaves out the jumper wind flags (surface wind
@@ -45,7 +45,7 @@ Licensed only: a student's limits are the BSR's or the club waiver's posted
 tier, which the profile selector picks. On Licensed, where nobody publishes a
 ground-wind limit, a jumper can set their own wind limit and gust ceiling,
 and edit the visibility caution. What they set appears on the Wind
-card, the charts' limit lines and the flags, each marked as theirs.
+card, the charts' limit lines, and the flags, each marked as theirs.
 
 - ⚠️ **Flags**: the flagged conditions, each with the source it
   relates to: surface wind, the LSPC waiver gust ceiling, visibility, FAA flight
@@ -58,10 +58,10 @@ card, the charts' limit lines and the flags, each marked as theirs.
   against the NWS hourly forecast for the next 12 hours: a **Forecast** flag
   names the hours the forecast reaches the same limit, and ranks below every
   flag on a report.
-- 💨 **Wind**: the first card on the Jumpers tab, in two halves. On top, in a band of its own and marked "observed", the surface wind: the observation, not a forecast. It says so first, with KPMV's distance, the report's time and age and the reading with its direction, then that a report cannot show a wind that is changing now or the wind at the DZ, and, when KPMV's reports are overdue by its own usual 20 minutes, that too. Where the profile has a limit: one bar with every mark labelled by its figure, and a line per limit saying which reading it is held to (the caution takes the higher of wind and gust, the gust ceiling the gust) and how far over or under the limit that is. The limits follow the profile in the header: Student or Licensed, then for a student USPA BSR or the LSPC waiver, then the waiver's jump-count tier. A band is drawn only where a published source sets it (the USPA ground-wind figure for a student on the USPA BSR limits, the posted club policy for a student on an LSPC waiver tier) and is labelled with that source. The Licensed profile draws no band and says so: nobody publishes a surface-wind limit for licensed jumpers. A licensed jumper who sets their own limit gets a band labelled as theirs. Under it, marked "forecast", the winds aloft table (next entry). Behind the card's one fold, a note gives how the NWS forecast gust, which the Forecast flag reads, compared with KPMV's reports over six months, side and typical size ([docs/nws-gust-archive.md](docs/nws-gust-archive.md)); counts, not a correction.
+- 💨 **Wind**: the first card on the Jumpers tab, in two halves. On top, in a band of its own and marked "observed", the surface wind: the observation, not a forecast. It says so first, with KPMV's distance, the report's time and age, and the reading with its direction, then that a report cannot show a wind that is changing now or the wind at the DZ, and, when KPMV's reports are overdue by its own usual 20 minutes, that too. Where the profile has a limit: one bar with every mark labelled by its figure, and a line per limit saying which reading it is held to (the caution takes the higher of wind and gust, the gust ceiling the gust) and how far over or under the limit that is. The limits follow the profile in the header: Student or Licensed, then for a student USPA BSR or the LSPC waiver, then the waiver's jump-count tier. A band is drawn only where a published source sets it (the USPA ground-wind figure for a student on the USPA BSR limits, the posted club policy for a student on an LSPC waiver tier) and is labelled with that source. The Licensed profile draws no band and says so: nobody publishes a surface-wind limit for licensed jumpers. A licensed jumper who sets their own limit gets a band labelled as theirs. Under it, marked "forecast", the winds aloft table (next entry). Behind the card's one fold, a note gives how the NWS forecast gust, which the Forecast flag reads, compared with KPMV's reports over six months, side and typical size ([docs/nws-gust-archive.md](docs/nws-gust-archive.md)); counts, not a correction.
 - 🌬️ **Winds aloft**, the Wind card's lower half and a card of its own on the Pilots tab: speed/direction/temperature at the surface, 500 ft (pattern
   altitude), then 1,000-ft steps to 13,000 ft AGL, interpolated from
-  Open-Meteo's 10 m, 80, 120 and 180 m winds and its pressure levels, with
+  Open-Meteo's 10 m, 80, 120, and 180 m winds and its pressure levels, with
   an "As Schulze" view that rebuilds the hour from his pressure levels
   only, and with the
   spot/exit-separation note standing under the table at any wind speed. It
@@ -71,10 +71,10 @@ card, the charts' limit lines and the flags, each marked as theirs.
   is under the table, labelled as the observation it is; on the Jumpers
   tab it is the card's top half.
 - ⚖️ **Exit weight & wing loading**: body weight plus gear (32 lb, one student rig weighed) over a Navigator 200/220/260/280, against Performance Designs' maximum exit weight for a Student on that size. The chart is the maintainer's transcription, not yet checked against PD's own copy here, and the canopy model and sizes are theirs to confirm (`#citations`, A12). On the Canopy tab, beside a card that links USPA's own self-assessment for canopy choice, the Canopy Risk Quotient, and works none of it.
-- 🎯 **Freefall drift / spot**: Schulze-style drift estimate with editable exit, deploy, and fall-rate inputs, worked from whichever hour the winds card shows, with the same hour readout and −1 h / +1 h buttons: stepping either card moves both. Deploy opens on the BSR minimum opening altitude for the profile: 3,000 ft for a student, and under Licensed for the license chosen in the header (3,000 ft for A, 2,500 ft for B, C and D). Under the spot, **exit separation on jump run**: the seconds between exits for the two ground distances SIM 4-7 C gives (at least 1,000 ft between solo jumpers, 1,500 ft between small groups), worked from a jump-run bearing and an indicated airspeed the reader can change (it opens on 75 kt, the low end of what the club's Cessna 182s fly, on the maintainer's word) and the forecast wind at exit altitude, with the bearing drawn through the drop zone's GPS point over USGS's aerial image of the field, the landing area marked beside it; the line can be offset from the GPS point in tenths of a nautical mile, and is ticked every 0.1 nm. The bearing can also be set on a compass dial or turned with two fingers on the image, and the offset's mark dragged.
+- 🎯 **Freefall drift / spot**: Schulze-style drift estimate with editable exit, deploy, and fall-rate inputs, worked from whichever hour the winds card shows, with the same hour readout and −1 h / +1 h buttons: stepping either card moves both. Deploy opens on the BSR minimum opening altitude for the profile: 3,000 ft for a student, and under Licensed for the license chosen in the header (3,000 ft for A, 2,500 ft for B, C, and D). Under the spot, **exit separation on jump run**: the seconds between exits for the two ground distances SIM 4-7 C gives (at least 1,000 ft between solo jumpers, 1,500 ft between small groups), worked from a jump-run bearing and an indicated airspeed the reader can change (it opens on 75 kt, the low end of what the club's Cessna 182s fly, on the maintainer's word) and the forecast wind at exit altitude, with the bearing drawn through the drop zone's GPS point over USGS's aerial image of the field, the landing area marked beside it; the line can be offset from the GPS point in tenths of a nautical mile, and is ticked every 0.1 nm. The bearing can also be set on a compass dial or turned with two fingers on the image, and the offset's mark dragged.
 - 🌡️ **Current conditions** — decoded KPMV METAR (raw text included).
 - 📈 **Hourly wind** — wind/gust chart with precip-probability bars and the
-  hours from sunset to sunrise shaded, over a selectable 18 h, 36 h, 72 h, 5 d
+  hours from sunset to sunrise shaded, over a selectable 18 h, 36 h, 72 h, 5 d,
   or 7 d horizon (18 h by default; each longer one appears once the NWS
   forecast runs past the one before it, and past 72 h the axis names days).
 - 📅 **10-day outlook** — daily sky, high/low, max wind/gust, dominant wind direction, precip chance; tap a
@@ -87,7 +87,7 @@ card, the charts' limit lines and the flags, each marked as theirs.
   National Blend of Models' two bulletins for KPMV, read through the relay
   ([docs/nbm-lowest-cloud-base.md](docs/nbm-lowest-cloud-base.md)): the
   hourly NBH's lowest cloud base (on the card since 2026-10-27) and the
-  three-hourly NBS's sky cover, ceiling and base (6 to 72 hours ahead,
+  three-hourly NBS's sky cover, ceiling, and base (6 to 72 hours ahead,
   the bulletin usairnet's three-day table reads, through the relay's third
   path since 2026-11-12). The cloud heights are drawn as a band the right
   way up, the day's NWS hours open under each table, a blank cell is a
@@ -102,20 +102,20 @@ card, the charts' limit lines and the flags, each marked as theirs.
   bars, a time under every third hour).
 - 📡 **Radar** — KOAX (Omaha) loop with a link to the interactive viewer.
 - 🛬 **Nearby METARs** (Pilots tab) — the latest report at KPMV, Offutt,
-  Eppley, Millard, Lincoln and Nebraska City, nearest first: distance and
-  bearing from the DZ, wind, visibility, sky, FAA flight category and the
+  Eppley, Millard, Lincoln, and Nebraska City, nearest first: distance and
+  bearing from the DZ, wind, visibility, sky, FAA flight category, and the
   report's age, with the raw METARs a tap away. One request to IEM's
   Nebraska network, every five minutes while the card is on screen.
 - 🧭 **Pilot briefing links** (Pilots tab) — FAA NOTAM Search, TFRs, nearby
-  METARs, PIREPs, the GFA, SIGMETs and the Chart Supplement. Links only: this
+  METARs, PIREPs, the GFA, SIGMETs, and the Chart Supplement. Links only: this
   site cannot read NOTAMs or TFRs, and a briefing is the pilot in command's.
 - 🗺️ **Sectional chart** — FAA's VFR sectional around the drop zone, from FAA's own tile service, with a ring on the DZ and a zoom step; tap it for SkyVector's sectional on the same spot, or follow its links to live air traffic over the same chart on adsb.lol or adsb.fi.
-- 📝 **TAF** — nearest available TAF, raw text plus a decoded table: one row per period (prevailing, FM, TEMPO, BECMG, PROB) with wind, visibility, sky, weather in words and the FAA flight category (see cross-references below).
+- 📝 **TAF**: nearest available TAF, raw text plus a decoded table: one row per period (prevailing, FM, TEMPO, BECMG, PROB) with wind, visibility, sky, weather in words, and the FAA flight category (see cross-references below).
 - 🏔️ **Density altitude** — DA, pressure altitude, ISA deviation (C-182 note).
   The headline is the dry figure, FAA-P-8740-2's "pressure altitude corrected
   for nonstandard temperature variations"; a row under it gives the figure
   with the dew point folded in. Both by the NWS calculators' formulas, and
-  the card prints the station pressure, temperature and dew point they were
+  the card prints the station pressure, temperature, and dew point they were
   worked from, so a reader can put them into the NWS calculator.
 - 🌅 **Daylight** — sunrise, sunset, and time remaining until sunset. Sunset is
   where the 14 CFR 105.19 night-ops flag fires; there is no earlier "last load"
@@ -144,21 +144,21 @@ card, the charts' limit lines and the flags, each marked as theirs.
 |---|---|
 | [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (IEM) | the current KPMV observation (raw METAR + decoded), read first; the Nearby METARs card's six stations, from its Nebraska ASOS network |
 | [NWS api.weather.gov](https://www.weather.gov/documentation/services-web-api) | gridded hourly ceiling/sky/visibility/wind/precip for the DZ (its view of the NDFD, below), the current KPMV observation as the backup to IEM's, and the Omaha and Lincoln TAFs. Until 2026-11-23 it also served NOAA's FD winds-aloft bulletin as the winds card's fallback; NCEP discontinued that bulletin with the NAM model on 2026-11-03 (NWS Service Change Notice 26-47), so the fallback was dropped and the winds card has one source |
-| [Open-Meteo](https://open-meteo.com/) | winds aloft (pressure levels), the 10-day daily outlook and the second cloud-cover figure on Ceiling & sky; on `#parity` and `#wind-errors`, its winds set against other sources. Weather data by Open-Meteo.com under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The dashboard reworks it: winds and temperatures interpolated from pressure levels to heights above the drop zone, a drift estimate worked from those winds, the outlook's weather codes grouped into its own labels, and on the two pages differences from other sources. The outlook's hourly detail is the NWS gridpoint's. The repository's comparison docs and the archives under [`data/parity/`](data/parity/README.md) hold Open-Meteo data too, under the same licence; what this app does to meet Open-Meteo's terms is in [docs/open-meteo-terms.md](docs/open-meteo-terms.md) |
+| [Open-Meteo](https://open-meteo.com/) | winds aloft (pressure levels), the 10-day daily outlook, and the second cloud-cover figure on Ceiling & sky; on `#parity` and `#wind-errors`, its winds set against other sources. Weather data by Open-Meteo.com under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The dashboard reworks it: winds and temperatures interpolated from pressure levels to heights above the drop zone, a drift estimate worked from those winds, the outlook's weather codes grouped into its own labels, and on the two pages differences from other sources. The outlook's hourly detail is the NWS gridpoint's. The repository's comparison docs and the archives under [`data/parity/`](data/parity/README.md) hold Open-Meteo data too, under the same licence; what this app does to meet Open-Meteo's terms is in [docs/open-meteo-terms.md](docs/open-meteo-terms.md) |
 | The TAF relay ([`relay/`](relay/), a Cloudflare Worker of the maintainer's, deployed 2026-10-27; [docs/taf-relay.md](docs/taf-relay.md)) | three fixed things a browser cannot fetch itself: Offutt's USAF-issued TAF from aviationweather.gov, KPMV's block of the NWS National Blend of Models' hourly bulletin from NOAA's open-data bucket, for the Ceiling & sky card's "base" row ([docs/nbm-lowest-cloud-base.md](docs/nbm-lowest-cloud-base.md)), and since 2026-11-12 its block of the three-hourly bulletin (NBS) from the same bucket, for the card's day tables |
 | [NWS radar](https://radar.weather.gov/) | KOAX radar loop (image embed, no API) |
 | [FAA VFR sectional](https://faa.maps.arcgis.com/home/item.html?id=6ab79dc5de5743adb3e3b6e3c803aa59) | Sectional chart tiles (image embed, no API) |
-| [GoatCounter](https://www.goatcounter.com/) | page counts, on the deployed site only: one image request per page shown, carrying the page's path and title, the referrer, the screen width and the query string; no cookies, and nothing from browsers opted out or under automation ([docs/page-counts.md](docs/page-counts.md)) |
+| [GoatCounter](https://www.goatcounter.com/) | page counts, on the deployed site only: one image request per page shown, carrying the page's path and title, the referrer, the screen width, and the query string; no cookies, and nothing from browsers opted out or under automation ([docs/page-counts.md](docs/page-counts.md)) |
 | Computed locally | sunrise and sunset by NOAA's Solar Calculator method ([`src/domain/sun.ts`](src/domain/sun.ts)), density altitude by the NWS calculators' formulas |
 
 **What only the comparisons read**: the workflows, the scripts under
-`scripts/` and the pages `#parity`, `#wind-errors` and
+`scripts/`, and the pages `#parity`, `#wind-errors`, and
 [`ceiling-errors/`](public/ceiling-errors/) set the dashboard against other
 sources and its own past. Nothing on the cards comes from these.
 
 | Source | Used for |
 |---|---|
-| NOAA's [NDFD archive](https://noaa-ndfd-pds.s3.amazonaws.com/) | the NWS gridpoint's past: every issued grid of ceiling, sky cover, wind, gust and direction back to April, set against KPMV's reports ([docs/ceiling-heights.md](docs/ceiling-heights.md), [docs/nws-gust-archive.md](docs/nws-gust-archive.md)) |
+| NOAA's [NDFD archive](https://noaa-ndfd-pds.s3.amazonaws.com/) | the NWS gridpoint's past: every issued grid of ceiling, sky cover, wind, gust, and direction back to April, set against KPMV's reports ([docs/ceiling-heights.md](docs/ceiling-heights.md), [docs/nws-gust-archive.md](docs/nws-gust-archive.md)) |
 | Open-Meteo's Historical Forecast and Previous Runs APIs | its past cloud cover and 10 m wind, the same way ([docs/cloud-cover-sources.md](docs/cloud-cover-sources.md), [docs/surface-wind-sources.md](docs/surface-wind-sources.md)) |
 | [usairnet's KPMV page](https://www.usairnet.com/cgi-bin/launch/code.cgi?state=NE&sta=KPMV) | a second decode of the same METAR, every field the page shows ([docs/usairnet-parity.md](docs/usairnet-parity.md)) |
 | [Mark Schulze's Winds Aloft](https://www.markschulze.net/winds/?lat=40.8703&lon=-96.1085) | the winds-aloft table beside his for the same hour ([docs/markschulze-altitude-reference.md](docs/markschulze-altitude-reference.md), [docs/run-split.md](docs/run-split.md)) |
@@ -235,7 +235,7 @@ pilots meet elsewhere. In the order they tend to come up:
 | **FD** | NOAA's winds-and-temperatures-aloft forecast (the "FD" or "FB" bulletin), the winds card's fallback until 2026-11-23; no longer issued for the contiguous US since 2026-11-03 |
 | **IEM** | the Iowa Environmental Mesonet, Iowa State University's archive and live feed of observations |
 | **AWC** | the Aviation Weather Center, aviationweather.gov |
-| **GFA**, **PIREP**, **SIGMET**, **NOTAM**, **TFR** | the briefing links on the Pilots tab: the Graphical Forecasts for Aviation, pilot reports, significant-weather advisories, notices to air missions and temporary flight restrictions |
+| **GFA**, **PIREP**, **SIGMET**, **NOTAM**, **TFR** | the briefing links on the Pilots tab: the Graphical Forecasts for Aviation, pilot reports, significant-weather advisories, notices to air missions, and temporary flight restrictions |
 | **DA**, **ISA**, **QNH** | density altitude, the International Standard Atmosphere it is measured against, and the altimeter setting |
 | **UTC**, **Z** | Coordinated Universal Time, which every aviation product is stamped in ("Z"); the cards show the drop zone's local time |
 | **TS** | thunderstorm, as coded in a METAR or TAF |
@@ -320,11 +320,11 @@ citations: they back no flag and no figure, they are styled apart from the
 citation links (the text's own colour, a thin muted dotted underline), and a
 term is left plain in a flag or note that already cites the document it names,
 so "BSR" beside a SIM 2-1 link is not a link. The entries, the day the glossary
-was read (2026-10-09), and why "waiver", "night jump" and "density altitude"
+was read (2026-10-09), and why "waiver", "night jump", and "density altitude"
 are left unlinked are in [`src/config/simGlossary.ts`](src/config/simGlossary.ts).
 
 A page, **How far the wind forecasts were from KPMV** (`#wind-errors`), draws
-forecast minus reported surface wind as histograms: speed, gust and
+forecast minus reported surface wind as histograms: speed, gust, and
 direction, for the NWS forecasts kept hourly (by how far ahead they were
 made), for the same NWS forecast since April from NOAA's archive of it,
 for Open-Meteo's own archive of its 10 m wind since April (the start of
@@ -339,14 +339,14 @@ A page, **About this site** (`#about`), holds what the footer used to: the full 
 
 A page, **Share this site** (`#share`, since 2026-11-30), shows the site's address as a QR code with the address printed under it, for showing to someone at the drop zone. The code is made beforehand by `scripts/shareQr.ts` and committed (`src/config/shareQrRows.ts`), so the site ships no QR library; it carries a tag, `?ref=qr`, that lets the page counts tell a visit that began with a scan (docs/page-counts.md). Every page of the app links it from its footer; the two static pages (the ceiling-error charts and the talk) do not.
 
-A page, **How the winds aloft table is built** (`#winds-method`), explains the Winds aloft card's levels, its Surface row and how the table compares with Mark Schulze's tool; the card links it in place of a folded note (since 2026-11-22).
+A page, **How the winds aloft table is built** (`#winds-method`), explains the Winds aloft card's levels, its Surface row, and how the table compares with Mark Schulze's tool; the card links it in place of a folded note (since 2026-11-22).
 
 A second page, **How different from other sources** (`#parity`), shows what
 the scheduled comparison logs add up to: the winds-aloft table against Mark
 Schulze's Winds Aloft at the same valid hour, row by row, and the dashboard's
 decode of the latest KPMV observation against usairnet's, field by field. It
 reports counts and spreads across runs — average, median, 90th percentile,
-smallest and largest gap; how often any row was more than 10° apart; how often
+smallest, and largest gap; how often any row was more than 10° apart; how often
 the two pages showed different hours; the two ground rows by time of day and by
 day; the observation fields grouped, with the known reasons a field differs;
 how long usairnet's page has gone unreadable; and, dated, the checks made by
@@ -374,7 +374,7 @@ AI agents, a page of the site (`public/talk/index.html`, rendered by
 [`docs/talks/lincoln-ai-meetup/talk.qmd`](docs/talks/lincoln-ai-meetup/)),
 which the live-site check loads like any other page.
 
-Every USPA, CFR and FAA citation here began as an AI recollection; the club's
+Every USPA, CFR, and FAA citation here began as an AI recollection; the club's
 posted wind-limit tiers did not — they are a transcription of an undated photo
 of the sign, and stay that. On 2026-09-22 the USPA SIM sections were fetched
 from uspa.org and read: two claims were wrong and were
@@ -398,16 +398,16 @@ Pushing to `main` runs
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): lint, tests,
 build, the GitHub Pages publish, then a dispatch of
 [`.github/workflows/live-site.yml`](.github/workflows/live-site.yml), which
-loads every page of the deployed site at 1280, 390 and 320 px on live data
+loads every page of the deployed site at 1280, 390, and 320 px on live data
 and opens a `live-site` issue on a fault. Pull requests run lint, typecheck,
-tests and build via [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+tests, and build via [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 without deploying. The deploy workflow enables Pages itself
 (`configure-pages` with `enablement: true`); no repo-settings step is
 needed. The other workflows are measurement, not gates: `comparisons.yml`
 (eight runs a day against usairnet and Mark Schulze's tool, feeding
 `#parity`), `parity-summary.yml` (daily; combines them, archives every
 record under `data/parity/`), `sky-parity.yml` (daily; the METAR and TAF
-decoders, the pilot links and the SIM text, an issue per failed check), `forecast-keep.yml` (hourly
+decoders, the pilot links, and the SIM text, an issue per failed check), `forecast-keep.yml` (hourly
 snapshots of the forecasts to the `forecast-archive` branch),
 `ceiling-data-refresh.yml` (Mondays; the ceiling page's and `#wind-errors`'
 data), `cloud-cover-fetch.yml` (by hand) and `surface-wind-sample.yml`

@@ -281,7 +281,7 @@ export function pilotLinks(now: number): PilotLink[] {
     {
       label: 'Graphical Forecasts for Aviation (aviationweather.gov)',
       url: `https://aviationweather.gov/gfa/?tab=gairmet&center=${lat},${lon}&zoom=8`,
-      note: 'G-AIRMETs (icing, turbulence, low ceilings) on a map centred on the drop zone; its tabs switch to clouds, winds and the rest.',
+      note: 'G-AIRMETs (icing, turbulence, low ceilings) on a map centred on the drop zone; its tabs switch to clouds, winds, and the rest.',
     },
     {
       label: 'SIGMETs (aviationweather.gov)',

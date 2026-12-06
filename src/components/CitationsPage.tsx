@@ -139,7 +139,7 @@ export function CitationsPage(): JSX.Element {
         <strong>Each entry below is a claim the dashboard makes, what its source says, and the
         questions a reader is asked to settle.</strong>{' '}
         The USPA SIM sections were read at uspa.org (the {SIM_EDITION}) on {SIM_LAST_READ}; 14 CFR
-        105.17 and 105.19, AIM 7-1-7 and FAA-P-8740-2 on 2026-09-23. The list at the end gives
+        105.17 and 105.19, AIM 7-1-7, and FAA-P-8740-2 on 2026-09-23. The list at the end gives
         each source&rsquo;s last reading. The club&rsquo;s posted wind-limit tiers are a
         transcription of an undated photo of the sign. A reading is each source as served on one
         day, not an instructor&rsquo;s or S&amp;TA&rsquo;s sign-off, and knowing a rule is not knowing how

@@ -84,7 +84,7 @@ export function WindsMethodPage(): JSX.Element {
       <Panel title="How each level is worked out" sources={[DATA_SOURCES.openMeteo]}>
         <p className="muted small">
           <strong>All levels</strong>, the card&rsquo;s default: every sample this app takes, the
-          model&rsquo;s winds at 10, 80, 120 and 180&nbsp;m above its ground and at pressure surfaces every
+          model&rsquo;s winds at 10, 80, 120, and 180&nbsp;m above its ground and at pressure surfaces every
           25&nbsp;hPa through the table&rsquo;s altitudes, seven of them between the ones his tool samples.
           Each level is <strong>linearly interpolated</strong> between the samples either side of it; a
           pressure surface comes with its geopotential height, converted to ft MSL and then to the
