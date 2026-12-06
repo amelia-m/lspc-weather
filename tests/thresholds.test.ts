@@ -342,7 +342,7 @@ describe('no citation is defined and then left unreachable', () => {
     expect(tier).toContain('Under SIM 2-2, a waiver of the student ground-wind BSR (marked [S]) is filed by an S&TA or Examiner, in writing.');
     expect(tier).not.toMatch(/requires on-site approval|consult the S&TA\./);
     const student = resolveThresholds('student').windGuidance;
-    expect(student).toContain('An S&TA or Examiner may waive it, by a written waiver.');
+    expect(student).toContain('An S&TA or Examiner may waive the requirement, by a written waiver.');
     expect(student).not.toContain('on site');
   });
 
@@ -394,7 +394,7 @@ describe('guidance says only what its own citation carries', () => {
    * card advertising a limit nothing checks. */
   it('names the round-reserve limit and says the flag does not use it', () => {
     const t = resolveThresholds('student');
-    expect(t.windGuidance).toMatch(/10 mph on round reserves/);
+    expect(t.windGuidance).toMatch(/On round reserves the maximum is 10 mph\./);
     // Which figure the band uses is built from these, by the card and the
     // flag (windBandSentence), so an edited caution can be named as such.
     expect(t.windBandCaveat?.appliesTo).toBe('solo students on round reserves');

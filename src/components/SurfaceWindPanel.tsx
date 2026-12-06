@@ -240,8 +240,8 @@ export function SurfaceWindObserved({
           lowerLimitUnchecked), so the two cannot disagree. Outside the
           reading: it is about the profile, with or without one. Folded
           since 2026-12-05 (the maintainer: it "does not need to be visible
-          on main page"; MoreInfo has why this caveat and no other): the
-          flag still names both of the BSR's figures in view. */}
+          on main page"; MoreInfo has why this caveat and no other); the
+          flag folds the round-reserve figure too since 2026-12-06. */}
       {showCaveat && (
         <MoreInfo label="More on this limit">
           <p className="muted small">

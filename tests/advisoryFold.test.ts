@@ -98,8 +98,20 @@ describe('a flag’s guidance in two parts', () => {
     expect([...seen].sort()).toEqual([...ALL_IDS].sort());
   });
 
+  // The maintainer, 2026-12-06, of a screenshot of the flag: the round
+  // reserves line goes under Details, as it went into a fold on the Wind
+  // card and the hourly chart the day before. By her dated fact it binds
+  // no student here; the figure and that nothing checks it are still said.
+  it('keeps the round-reserve figure out of view on the student wind flag, and says it and that nothing checks it under Details', () => {
+    const parts = guidanceParts(flag(STUDENT, 'surface-wind'));
+    expect(parts.lead).not.toMatch(/round reserve/i);
+    expect(parts.rest).toContain('On round reserves the maximum is 10 mph.');
+    expect(parts.rest).toContain('nothing on this page flags the lower limit for solo students on round reserves');
+    expect(parts.rest).toContain('No student rig at LSPC carries a round reserve');
+  });
+
   it('keeps in view whose limit the wind flag rests on, and on an edited or own limit the figure it fired at', () => {
-    expect(guidanceParts(flag(STUDENT, 'surface-wind')).lead).toBe('USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies, 10 mph on round reserves.');
+    expect(guidanceParts(flag(STUDENT, 'surface-wind')).lead).toBe('USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies.');
     expect(guidanceParts(flag(WAIVER, 'surface-wind')).lead).toBe('LSPC waivered limit (students, 21+ jumps): max wind 18 mph, gusts under 20 mph.');
     // No source set these figures, so the sentence saying which figure the
     // flag used comes first: the source's own would read as its cause.

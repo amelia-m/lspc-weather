@@ -137,19 +137,25 @@ export function evaluateAdvisories(
           basis: 'report',
           level: 'caution',
           metric: 'Surface wind',
-          // Says what the comparison is (at or above), and not "limit": the
-          // Student band is 14 mph rounded down, so a gust can reach it
-          // without exceeding the BSR, and an edited band is the reader's
-          // own. A one-word label asserts as much as a sentence.
+          // The reading, then the comparison with its figure, as the
+          // visibility flag's value does ("2 1/2 SM, under the 3 SM minimum
+          // ..."): which of the two reached the band, and the band in the
+          // reading's own unit. Until 2026-12-06 it read "13 mph (11 kt),
+          // gusting 20 mph (gusts at or above the caution)": the other unit
+          // on the wind and not the gust, and a bracket that named no figure
+          // (the maintainer, of a screenshot: the reading's wording). The
+          // other unit is in the guidance's first line, under it. "At or
+          // above", and "caution", not "limit": the Student band is 14 mph
+          // rounded down to whole knots, so a gust can reach it without
+          // exceeding the BSR, and an edited band is the reader's own. A
+          // one-word label asserts as much as a sentence.
           value:
-            formatWind(speedKt, gustKt, unit) +
-            (gustDriven
-              ? isOwnLimit(thresholds, 'windCautionKt')
-                ? ' (gusts at or above your limit)'
-                : isEdited(thresholds, 'windCautionKt')
-                  ? ' (gusts at or above the edited caution)'
-                  : ' (gusts at or above the caution)'
-              : ''),
+            `${formatWind(speedKt, gustKt, unit)}: ${gustDriven ? 'gust' : 'wind'} at or above ` +
+            (isOwnLimit(thresholds, 'windCautionKt')
+              ? `your ${fmtLimitSpeed(limitKt, unit)} limit`
+              : isEdited(thresholds, 'windCautionKt')
+                ? `the edited ${fmtLimitSpeed(limitKt, unit)} caution`
+                : `the ${fmtLimitSpeed(limitKt, unit)} caution`),
           // The source's figure first, then which figure the band and flag
           // use. With a limit edited in Settings, or the reader's own, the
           // other way round: the flag fired on that figure and no source
@@ -389,14 +395,11 @@ export function evaluateAdvisories(
   return out.sort((a, b) => severityRank(b.level) - severityRank(a.level));
 }
 
-/** Surface-wind headline: primary in the selected unit, with the other unit in
- *  parens so the reader can cross-check against BSR limits (stated in mph). */
+/** Surface-wind headline, in the selected unit: "13 mph, gusting 20 mph". */
 function formatWind(speedKt: number | null, gustKt: number | null, unit: SpeedUnit): string {
-  const other: SpeedUnit = unit === 'kt' ? 'mph' : 'kt';
   const gust = gustKt != null ? `gusting ${fmtSpeed(gustKt, unit)}` : null;
   if (speedKt == null) return gust ?? 'unreported';
-  const base = `${fmtSpeed(speedKt, unit)} (${fmtSpeed(speedKt, other)})`;
-  return gust != null ? `${base}, ${gust}` : base;
+  return gust != null ? `${fmtSpeed(speedKt, unit)}, ${gust}` : fmtSpeed(speedKt, unit);
 }
 
 function severityRank(level: AdvisoryLevel): number {

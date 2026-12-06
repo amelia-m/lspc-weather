@@ -313,7 +313,21 @@ describe('evaluateAdvisories', () => {
     const out = evaluateAdvisories(snapshot({ current }), DEFAULT_THRESHOLDS.student, now);
     const wind = out.find((a) => a.id === 'surface-wind');
     expect(wind?.level).toBe('caution');
-    expect(wind?.value).toContain('(gusts at or above the caution)');
+    expect(wind?.value).toBe('7 kt, gusting 14 kt: gust at or above the 12 kt caution');
+  });
+
+  // The maintainer, 2026-12-06, of a screenshot that read "13 mph (11 kt),
+  // gusting 20 mph (gusts at or above the caution)": the reading, then
+  // which of the two reached the band and the band's figure, in one unit.
+  it('words the wind flag as the reading and what it reached, in the reader’s unit', () => {
+    const value = (wspd: number, wgst: number | null, unit: 'kt' | 'mph') =>
+      evaluateAdvisories(snapshot({ current: normalizeMetar({ ...METAR_FIXTURE[0], wspd, wgst }) }), DEFAULT_THRESHOLDS.student, now, unit).find(
+        (a) => a.id === 'surface-wind',
+      )?.value;
+    expect(value(11, 17, 'mph')).toBe('13 mph, gusting 20 mph: gust at or above the 14 mph caution');
+    // The steady wind at the band: it is the wind that is named, gust or no gust.
+    expect(value(15, null, 'kt')).toBe('15 kt: wind at or above the 12 kt caution');
+    expect(value(13, 20, 'kt')).toBe('13 kt, gusting 20 kt: wind at or above the 12 kt caution');
   });
 
   it('sustained speed alone still raises the advisory when no gust is reported', () => {
@@ -971,7 +985,7 @@ describe('a limit edited in Settings is not presented as the published one', () 
 
   it('says which figure the student flag uses, and what it leaves unchecked below the band', () => {
     const g = wind(withOverrides(DEFAULT_THRESHOLDS.student))?.guidance ?? '';
-    expect(g).toContain('10 mph on round reserves');
+    expect(g).toContain('On round reserves the maximum is 10 mph.');
     expect(g).toContain(
       'The band and flag use 12 kt, the 14 mph ram-air figure rounded down to whole knots; nothing on this page flags the lower limit for solo students on round reserves. No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.',
     );
@@ -1044,7 +1058,7 @@ describe('a limit edited in Settings is not presented as the published one', () 
     const value = (t: Thresholds) =>
       evaluateAdvisories(snapshot({ current: gustOnly }), t, now, 'kt').find((a) => a.id === 'surface-wind')?.value;
     expect(value(withOverrides(DEFAULT_THRESHOLDS.student, { windCautionKt: 10 }))).toContain(
-      '(gusts at or above the edited caution)',
+      'gust at or above the edited 10 kt caution',
     );
     expect(value(withOverrides(resolveThresholds('waiver:0-5'), { windCautionKt: 10 }))).not.toContain('limit');
   });

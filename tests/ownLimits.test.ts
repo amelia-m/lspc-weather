@@ -70,7 +70,7 @@ describe('own limits on Licensed', () => {
     expect(flag(withOverrides(licensed), 18, null, 'surface-wind')).toBeUndefined();
     const f = flag(own({ windCautionKt: 15 }), 18, null, 'surface-wind');
     expect(f?.guidance).toContain('The band and flag use 15 kt, your own limit from Settings; no published source sets one for this profile.');
-    expect(flag(own({ windCautionKt: 15 }), 12, 17, 'surface-wind')?.value).toContain('(gusts at or above your limit)');
+    expect(flag(own({ windCautionKt: 15 }), 12, 17, 'surface-wind')?.value).toContain('gust at or above your 15 kt limit');
   });
 
   it('flags gusts at the reader’s own ceiling, not as a waiver ceiling', () => {

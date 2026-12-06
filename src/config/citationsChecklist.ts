@@ -93,7 +93,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     id: 'A1',
     title: 'Student ground-wind limit',
     claim:
-      'USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies, 10 mph on round reserves. An S&TA or Examiner may waive it, by a written waiver.',
+      'USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies. On round reserves the maximum is 10 mph. An S&TA or Examiner may waive the requirement, by a written waiver.',
     value: '14 mph, stored as 12 kt — the caution band',
     where: 'Wind card, and the Surface wind flag, with Student selected',
     sources: [CITATIONS.uspaStudentWinds, CITATIONS.uspaWaivers],

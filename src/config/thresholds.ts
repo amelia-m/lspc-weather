@@ -1074,7 +1074,7 @@ const STUDENT: Thresholds = {
   // built. An instructor's confirmation is still asked for on #citations
   // (A1).
   windGuidance:
-    'USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies, 10 mph on round reserves. An S&TA or Examiner may waive it, by a written waiver.',
+    'USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies. On round reserves the maximum is 10 mph. An S&TA or Examiner may waive the requirement, by a written waiver.',
   windCitation: CITATIONS.uspaStudentWinds,
   // The guidance's last clause — that an S&TA or Examiner may waive it — is
   // 2-2's rule, not 2-1's. 2-1 carries the [S] marker; 2-2 B is what says the
