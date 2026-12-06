@@ -452,6 +452,8 @@ Which NDFD elements match the API value for value is in
 docs/open-questions.md, "Forecasts kept for later": search the docs before
 calling anything there unchecked.
 
+**Open-Meteo from the sandbox: none by default** (the maintainer, 2026-12-06: "let's be more intentional about rate of requests"). A browser look at the site from here, deployed or local, answers the page's Open-Meteo requests from the test data (`scripts/openMeteoStub.ts`, `stubOpenMeteo(page)`; `scripts/liveSite.ts` does it whenever `LIVE_USE_PROXY` is set, unless `LIVE_OPEN_METEO=live`), and the report of such a look says Open-Meteo's own answer was not checked. A live call from here is for a question about Open-Meteo's answer and nothing else: say first how many requests it is and what they weigh (one dashboard load 10.6 calls, the winds request 9.6 of them; a full live-site run up to about 410), read `X-RateLimit-Remaining` on the first answer, and stop at a daily or hourly 429 without retrying. Anything over about 100 calls runs as a workflow on a runner, which has its own address. What this buys: this repo stops adding to a count it shares and its checks stop depending on it. It does not stop the refusals: the first six came with nothing of this repo running. This session's own share, from its record (upper bounds): five live-site runs on the live site on 2026-11-25, about 2,000 calls, a fifth of that day's limit; on 2026-12-06 under 1,000.
+
 Open-Meteo's daily request limit is per address, and the sandbox leaves by a
 pool of shared addresses (eight seen in 160.79.106.0/24 on 2026-11-19 via
 Cloudflare's `/cdn-cgi/trace` on an allowlisted host it fronts), so it
