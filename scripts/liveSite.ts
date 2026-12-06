@@ -73,6 +73,9 @@ let openMeteoStubbed = 0;
 let openMeteoSent = 0;
 let openMeteoSentCalls = 0;
 const OPEN_METEO_API = OPEN_METEO_ROUTE.replace('**', '');
+let openMeteoRefused = 0;
+let openMeteoRefusal: string | null = null;
+let openMeteoRefusalRead: Promise<void> = Promise.resolve();
 const PAGES: { name: string; path: string }[] = [
   { name: 'Jumpers', path: '' },
   { name: 'Pilots', path: '#pilots' },
@@ -152,8 +155,23 @@ async function load(page: { name: string; path: string }, width: number): Promis
   p.on('console', (m: { type(): string; text(): string }) => {
     if (m.type() === 'error') o.consoleErrors.push(m.text().slice(0, 160));
   });
-  p.on('response', (r: { status(): number; url(): string }) => {
+  p.on('response', (r: { status(): number; url(): string; text(): Promise<string> }) => {
     if (r.status() >= 400) (own(r.url()) ? o.ownFailures : o.otherFailures).push(`${r.status()} ${short(r.url())}`);
+    // Which of Open-Meteo's limits refused the runner's address (a minute's,
+    // an hour's, a day's): its answer says, and the status alone does not.
+    // Two runs were refused on 2026-12-06 and the logs kept only "429".
+    if (r.status() === 429 && r.url().startsWith(OPEN_METEO_API)) {
+      openMeteoRefused += 1;
+      if (openMeteoRefusal === null) {
+        openMeteoRefusal = '';
+        openMeteoRefusalRead = r
+          .text()
+          .then((body) => {
+            openMeteoRefusal = body.replace(/\s+/g, ' ').slice(0, 200);
+          })
+          .catch(() => undefined);
+      }
+    }
   });
   p.on('requestfailed', (r: { url(): string; failure(): { errorText: string } | null }) => {
     // A request the page itself abandoned (a navigation, an aborted retry)
@@ -420,7 +438,9 @@ for (const page of ONLY ? PAGES.filter((p) => ONLY.includes(p.name)) : PAGES) {
     });
   }
 }
+await openMeteoRefusalRead;
 await browser.close();
+if (openMeteoRefused > 0) console.log(`Open-Meteo refused ${openMeteoRefused} requests (429). Its answer: ${openMeteoRefusal || 'not read'}`);
 console.log(
   STUB_OPEN_METEO
     ? `${openMeteoStubbed} Open-Meteo requests answered from test data, none sent.`

@@ -114,7 +114,7 @@ describe('forecast wind flags', () => {
   it('carries the limit’s own sentence and points to the Wind card for the rest, instead of repeating the observed flag', () => {
     const flag = forecastWindAdvisories(hourly, resolveThresholds('student'), now, 'kt').find((a) => a.id === 'forecast-wind');
     // The figures and their source, in the profile's words.
-    expect(flag?.guidance).toContain('14 mph (~12 kt) on ram-air canopies.');
+    expect(flag?.guidance).toContain('12.2 kt on ram-air canopies.');
     // The pointer names the band, so the flag stands alone on a calm morning.
     expect(flag?.guidance).toContain('The same 12 kt band as the Wind card, which says what it leaves unchecked.');
     // What the observed flag and the card already say is not said again here.
@@ -176,5 +176,48 @@ describe('hourRuns', () => {
     const t = (h: number) => Date.parse('2026-10-10T00:00:00Z') + h * H;
     expect(hourRuns([t(15), t(16), t(17)])).toBe('10am–1pm');
     expect(hourRuns([t(19), t(15), t(16)])).toBe('10am–12pm, 2pm–3pm');
+  });
+});
+
+/* The maintainer, 2026-12-06, of the Surface wind flag: "This and similar
+ * flags should only show either miles per hour or knots based on what is
+ * selected via the app-wide toggle". The guidance is written in its
+ * sources' unit, miles per hour, and was printed as written under a
+ * reading in the reader's unit. */
+describe('the wind flags name one unit, the reader’s', () => {
+  const windy = normalizeMetar({ ...METAR_FIXTURE[0], wspd: 18, wgst: 26 });
+  const licensed = resolveThresholds('licensed');
+  const profiles = {
+    student: resolveThresholds('student'),
+    'student, caution edited': withOverrides(resolveThresholds('student'), { windCautionKt: 14 }),
+    'waiver, 0–5 jumps': resolveThresholds('waiver:0-5'),
+    'waiver, 21+ jumps': waiver21,
+    'waiver, ceiling edited': withOverrides(waiver21, { gustCautionKt: 15 }),
+    'licensed, own limits': withOverrides(licensed, { windCautionKt: 15, gustCautionKt: 20 }),
+  };
+  const WIND_FLAGS = ['surface-wind', 'gust-limit', 'forecast-wind', 'forecast-gust'];
+
+  for (const [name, t] of Object.entries(profiles)) {
+    for (const unit of ['kt', 'mph'] as const) {
+      it(`${name}, in ${unit}`, () => {
+        const flags = evaluateAdvisories(snap({ current: windy }), t, now, unit).filter((a) => WIND_FLAGS.includes(a.id));
+        // Every profile here has a wind limit and the report and forecast
+        // are over it, so each has flags to read.
+        expect(flags.length).toBeGreaterThanOrEqual(2);
+        const other = unit === 'kt' ? /\bmph\b|miles per hour/ : /\bkt\b|\bknots?\b/;
+        for (const f of flags) expect(`${f.metric}: ${f.value} ${f.guidance}`, f.id).not.toMatch(other);
+      });
+    }
+  }
+
+  it('gives the BSR’s and the club’s figures as each unit prints a limit', () => {
+    const lead = (t: typeof licensed, unit: 'kt' | 'mph') =>
+      evaluateAdvisories(snap({ current: windy }), t, now, unit).find((a) => a.id === 'surface-wind')?.guidance ?? '';
+    expect(lead(profiles.student, 'mph')).toContain('14 mph on ram-air canopies. On round reserves the maximum is 10 mph.');
+    expect(lead(profiles.student, 'kt')).toContain('12.2 kt on ram-air canopies. On round reserves the maximum is 8.7 kt.');
+    // The tiers' 19 and 20 mph stay apart in knots.
+    expect(lead(waiver21, 'kt')).toContain('max wind 15.6 kt, gusts under 17.4 kt.');
+    expect(lead(resolveThresholds('waiver:10-20'), 'kt')).toContain('gusts under 16.5 kt.');
+    expect(lead(waiver21, 'mph')).toContain('max wind 18 mph, gusts under 20 mph.');
   });
 });

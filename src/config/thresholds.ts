@@ -1,5 +1,5 @@
 import type { Citation, JumperClass } from '../domain/types';
-import { mphToKt } from '../domain/units';
+import { mphToKt, type SpeedUnit } from '../domain/units';
 import { repoDoc, SITE } from './site';
 import { SIM_EDITION, SIM_LAST_READ } from './readingLog';
 
@@ -590,8 +590,10 @@ export interface Thresholds {
     limitKt: number;
     appliesTo: string;
     /** What the unedited band figure is, after "The band and flag use
-     *  12 kt, ". */
-    bandIs: string;
+     *  12 kt, ", in each unit's own words: the rounding to whole knots
+     *  shows only in knots (12 kt is 13.8 mph, which prints as 14), and a
+     *  flag names one unit. */
+    bandIs: Readonly<Record<SpeedUnit, string>>;
     citation: Citation;
     /** A fact about this drop zone that makes the lower limit bind nobody
      *  here, as a sentence with its source and date. The Surface wind
@@ -1089,7 +1091,7 @@ const STUDENT: Thresholds = {
   windBandCaveat: {
     limitKt: mphToKt(10),
     appliesTo: 'solo students on round reserves',
-    bandIs: 'the 14 mph ram-air figure rounded down to whole knots',
+    bandIs: { kt: 'the ram-air figure rounded down to whole knots', mph: 'the ram-air figure' },
     citation: CITATIONS.uspaStudentWinds,
     notHere: STUDENT_ROUND_RESERVE_FACT.sentence,
   },

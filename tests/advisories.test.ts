@@ -720,7 +720,7 @@ describe('an empty advisory list is not an all-clear', () => {
       expect(kt).toContain('A lower limit, 8.7 kt, is published for solo students on round reserves.');
       // The figure is the BSR's; that it binds nobody here is the club's
       // fact, dated, after what the band leaves unchecked.
-      expect(kt).toContain('The band and flag use 12 kt, the 14 mph ram-air figure rounded down to whole knots, so neither checks it. No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
+      expect(kt).toContain('The band and flag use 12 kt, the ram-air figure rounded down to whole knots, so neither checks it. No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
       expect(kt).toContain(CITATIONS.uspaStudentWinds.url);
       expect(note(windPanel(t, 'Student', 'mph', current))).toContain('A lower limit, 10 mph,');
     }
@@ -985,9 +985,9 @@ describe('a limit edited in Settings is not presented as the published one', () 
 
   it('says which figure the student flag uses, and what it leaves unchecked below the band', () => {
     const g = wind(withOverrides(DEFAULT_THRESHOLDS.student))?.guidance ?? '';
-    expect(g).toContain('On round reserves the maximum is 10 mph.');
+    expect(g).toContain('On round reserves the maximum is 8.7 kt.');
     expect(g).toContain(
-      'The band and flag use 12 kt, the 14 mph ram-air figure rounded down to whole knots; nothing on this page flags the lower limit for solo students on round reserves. No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.',
+      'The band and flag use 12 kt, the ram-air figure rounded down to whole knots; nothing on this page flags the lower limit for solo students on round reserves. No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.',
     );
   });
 
@@ -1006,14 +1006,14 @@ describe('a limit edited in Settings is not presented as the published one', () 
     // guidance still quotes the BSR's two figures).
     expect(low).not.toContain('binds no student');
     // The source's own figures stay: they are what the link vouches for.
-    expect(g).toContain('14 mph (~12 kt) on ram-air canopies');
+    expect(g).toContain('12.2 kt on ram-air canopies');
   });
 
   it('does the same for a waiver tier', () => {
     const tier = resolveThresholds('waiver:0-5');
     expect(wind(withOverrides(tier, { windCautionKt: 14 }))?.guidance).toContain('as edited in Settings');
     expect(wind(withOverrides(tier, { windCautionKt: 12 }))?.guidance).toContain('as edited in Settings');
-    expect(wind(withOverrides(tier, { windCautionKt: 12 }))?.guidance).toContain('max wind 15 mph');
+    expect(wind(withOverrides(tier, { windCautionKt: 12 }))?.guidance).toContain('max wind 13 kt');
     expect(wind(withOverrides(tier, { windCautionKt: tier.windCautionKt }))?.guidance).not.toContain('edited');
   });
 
@@ -1097,7 +1097,7 @@ describe('a limit edited in Settings is not presented as the published one', () 
 
   it('treats an override equal to the published value as unedited', () => {
     const t = withOverrides(DEFAULT_THRESHOLDS.student, { windCautionKt: 12 });
-    expect(wind(t)?.guidance).toContain('the 14 mph ram-air figure');
+    expect(wind(t)?.guidance).toContain('the ram-air figure rounded down to whole knots');
   });
 });
 
