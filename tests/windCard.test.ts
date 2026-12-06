@@ -106,7 +106,7 @@ describe('the Wind card on the Jumpers tab', () => {
     const seen = text(inView(html));
     expect(seen).not.toContain('gusting hours');
     expect(seen).toContain('The latest report, not a forecast.');
-    expect(seen).toContain('It cannot show a wind that is changing now, or the wind at the DZ.');
+    expect(seen).toContain('not the wind now, and not the wind at the DZ.');
     expect(seen).toContain('A model forecast for the DZ, not a measurement.');
   });
 

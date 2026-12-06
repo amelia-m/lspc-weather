@@ -3,7 +3,7 @@ import type { CurrentConditions, WindsAloftLevel, WindsAloftSource, WindsAloftVa
 import { compass, fmtSpeed, fmtTemp, type SpeedUnit, type TempUnit } from '../domain/units';
 import { windsAloftTop } from '../domain/windsAloft';
 import { TEMP_SCALE_STOPS, tempColour, tempScaleGradient, tempScalePercent } from '../domain/tempScale';
-import { SPEED_BAR_FULL_KT, shortAltitude, speedBarOver, speedBarPercent } from '../domain/aloftTable';
+import { SPEED_BAR_FULL_KT, arrowOpacity, arrowSize, shortAltitude, speedBarOver, speedBarPercent } from '../domain/aloftTable';
 import { METAR_STATION_OFFSET, SITE, WINDS_ALOFT_LEVELS_AGL } from '../config/site';
 import { DATA_SOURCES, windsAloftSourceInUse } from '../config/sources';
 import { SourceLinks } from './common/SourceLinks';
@@ -142,8 +142,18 @@ export function WindsAloftPanel({
   // 2026-12-03; it had a column of its own at the row's end). The words say
   // where the wind is from and the arrow where it pushes, as the note under
   // the table says: the two point opposite ways on purpose.
-  const driftArrow = (fromDeg: number): JSX.Element => (
-    <span className="aloft-arrow" style={{ transform: `rotate(${(fromDeg + 180) % 360}deg)` }} aria-hidden>
+  // Larger and brighter with the row's speed, on the bars' scale
+  // (aloftTable.ts has why it is size and not colour). Scaled in the
+  // transform, so the arrow's box, and the compass point after it, stay put.
+  const driftArrow = (fromDeg: number, speedKt: number): JSX.Element => (
+    <span
+      className="aloft-arrow"
+      style={{
+        transform: `rotate(${(fromDeg + 180) % 360}deg) scale(${arrowSize(speedKt).toFixed(2)})`,
+        opacity: Number(arrowOpacity(speedKt).toFixed(2)),
+      }}
+      aria-hidden
+    >
       ↑
     </span>
   );
@@ -217,11 +227,11 @@ export function WindsAloftPanel({
   // of a screenshot: "make the degrees a separate column so they line up
   // and consider dropping the parentheses"; it was one cell, "WSW (239°)",
   // whose degrees started wherever the word ended).
-  const direction = (fromDeg: number): JSX.Element => (
+  const direction = (fromDeg: number, speedKt: number): JSX.Element => (
     <>
       <td className="aloft-dir">
         <span className="aloft-wind">
-          {driftArrow(fromDeg)}
+          {driftArrow(fromDeg, speedKt)}
           <span>{compass(fromDeg)}</span>
         </span>
       </td>
@@ -351,7 +361,7 @@ export function WindsAloftPanel({
             {[...shown].reverse().map((l) => (
               <tr key={l.altitudeFtAgl}>
                 <td>{l.altitudeFtAgl === 0 ? sfcLabel : altitude(l.altitudeFtAgl)}</td>
-                {direction(l.directionDeg)}
+                {direction(l.directionDeg, l.speedKt)}
                 <td className="aloft-speed">{fmtSpeed(l.speedKt, unit)}</td>
                 {speedBar(l.speedKt, l.altitudeFtAgl === 0 && !schulzeView ? windMarks : [])}
                 <td className="aloft-temp" style={l.tempC != null ? { color: tempColour(l.tempC) } : undefined}>
@@ -401,7 +411,7 @@ export function WindsAloftPanel({
                     (a calm, a variable wind, one not reported) the words
                     take both. */}
                 {observedCells.fromDeg != null ? (
-                  direction(observedCells.fromDeg)
+                  direction(observedCells.fromDeg, observed.wind.speedKt ?? 0)
                 ) : (
                   <td colSpan={2}>{observedCells.wind}</td>
                 )}
@@ -493,7 +503,10 @@ export function WindsAloftPanel({
             : `Show more altitudes (more increments, up to ${fmtFt(top.highestFtAgl)})`}
         </button>
       )}
-      <p className="muted small">Arrow shows drift direction (where wind pushes you).</p>
+      <p className="muted small">
+        Arrow shows drift direction (where wind pushes you). A larger, brighter arrow is a faster wind, on the bars&rsquo;
+        scale; its size marks no limit.
+      </p>
       {/* This used to reach the reader as a flag that fired at 20/30 kt — numbers
           nobody published. The guidance is real practice, so it stands here for
           any wind rather than appearing only once an invented threshold is

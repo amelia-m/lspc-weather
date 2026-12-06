@@ -7,7 +7,7 @@ import { radarImageFraction, type RadarImageGeoref } from '../domain/radarGeo';
  *
  * The drop zone operates from Brown's Airport (NE69) in Weeping Water, NE.
  * The nearest official reporting station (METAR/TAF) is Plattsmouth
- * Municipal (KPMV), roughly 12 miles to the east-northeast — so surface
+ * Municipal (KPMV), about 11 miles to the east-northeast, so surface
  * observations are a proxy, while gridded forecasts use the actual DZ
  * coordinates.
  */
@@ -235,7 +235,7 @@ export function offsetFromDz(lat: number, lon: number): DzOffset {
   };
 }
 
-/** Offset of the METAR station (KPMV) from the DZ — ~11.5 mi ENE. Surface
+/** Offset of the METAR station (KPMV) from the DZ : about 11 mi ENE. Surface
  *  observations are a proxy from there, so the UI states the gap. */
 export const METAR_STATION_OFFSET: DzOffset = offsetFromDz(
   SITE.metarStation.lat,

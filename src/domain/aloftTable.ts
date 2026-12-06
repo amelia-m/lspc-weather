@@ -66,3 +66,30 @@ export function shortAltitude(ft: number): string {
   if (ft % 100 === 0) return `${ft / 1000}k`;
   return ft.toLocaleString('en-US');
 }
+
+/**
+ * How large and how bright a row's drift arrow is drawn, for its wind speed
+ * (the maintainer, 2026-12-06: "Build bolder arrows", of her question of
+ * 2026-12-04, "maybe color scale the arrows by wind intensity? or make them
+ * more bold/less bold?"). Not a colour scale: a hue on a wind reads as a
+ * judgement on it, and the table has one colour scale, the temperatures'.
+ * The arrow keeps its one blue and grows and brightens with the speed on
+ * the bars' own scale, evenly, with no step: a full bar's wind is the
+ * largest arrow, and a wind past it is drawn the same. It says what the
+ * bar says, for the phone too narrow to draw the bars, and marks no limit.
+ */
+export const ARROW_SIZE = { calm: 0.75, full: 1.35 } as const;
+export const ARROW_OPACITY = { calm: 0.55, full: 1 } as const;
+
+/** The speed as a share of a full bar, 0 to 1. */
+const arrowStrength = (speedKt: number): number => Math.min(1, Math.max(0, speedKt) / SPEED_BAR_FULL_KT);
+
+/** The arrow's size as a multiple of its drawn size. */
+export function arrowSize(speedKt: number): number {
+  return ARROW_SIZE.calm + (ARROW_SIZE.full - ARROW_SIZE.calm) * arrowStrength(speedKt);
+}
+
+/** The arrow's opacity, 0 to 1. */
+export function arrowOpacity(speedKt: number): number {
+  return ARROW_OPACITY.calm + (ARROW_OPACITY.full - ARROW_OPACITY.calm) * arrowStrength(speedKt);
+}

@@ -75,11 +75,9 @@ describe('the Wind card’s observed half', () => {
   };
 
   it('prints the report’s age beside its time on the first line', () => {
-    // The reading is in the line since 2026-12-04, after the age.
-    expect(observed(card(at + 12 * MIN))).toMatch(
-      / (AM|PM), 12 min ago: <strong class="wind-observed-reading">[^<]+<\/strong>\. The latest report, not a forecast\./,
-    );
-    expect(observed(card(at + 100 * MIN))).toContain(', 1 h 40 min ago: <strong class="wind-observed-reading">');
+    // The reading is a figure of its own above the line since 2026-12-06.
+    expect(observed(card(at + 12 * MIN))).toMatch(/ (AM|PM), 12 min ago\. The latest report, not a forecast\./);
+    expect(observed(card(at + 100 * MIN))).toContain(', 1 h 40 min ago. The latest report, not a forecast.');
   });
 
   it('says in the card’s own type, before the bar and the limits, what a report cannot show', () => {
@@ -89,14 +87,14 @@ describe('the Wind card’s observed half', () => {
     expect(i).toBeLessThan(html.indexOf('wind-scale'));
     expect(html.indexOf('wind-scale')).toBeGreaterThan(-1);
     expect(html.slice(i, html.indexOf('</p>', i))).toContain(
-      'A report is the wind at KPMV when it was taken. It cannot show a wind that is changing now, or the wind at the DZ.',
+      'KPMV’s wind when the report was taken: not the wind now, and not the wind at the DZ.',
     );
     // Before a report has loaded the sentence still stands, and no age is invented.
     const empty = card(at, null);
-    expect(empty).toContain('A report is the wind at KPMV when it was taken.');
+    expect(empty).toContain('KPMV’s wind when the report was taken: not the wind now');
     expect(observed(empty)).not.toMatch(/ago|just now/);
-    expect(observed(empty)).toContain('): the latest report, not a forecast.');
-    expect(observed(empty)).not.toContain('wind-observed-reading');
+    expect(observed(empty)).toContain('). The latest report, not a forecast.');
+    expect(empty).not.toContain('wind-figure');
   });
 
   it('says when reports are overdue, and not before', () => {
@@ -106,7 +104,7 @@ describe('the Wind card’s observed half', () => {
       `<p class="wind-overdue">KPMV usually reports every ${interval} minutes. The newest report here is 1 h 40 min old, so at least one later report has not arrived.</p>`,
     );
     // Still the reading the page has, drawn as before.
-    expect(late).toContain('wind-observed-reading');
+    expect(late).toContain('wind-figure');
     expect(late).toContain('wind-scale');
   });
 });

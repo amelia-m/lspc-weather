@@ -4,7 +4,7 @@ import { fmtLimitSpeed, fmtSpeed, round, toSpeed, type SpeedUnit } from '../doma
 import { CITATIONS, EDITABLE_LIMITS, isEdited, isOwnLimit, ownLimits, type Thresholds } from '../config/thresholds';
 import { lowerLimitPublished, lowerLimitUnchecked, windBandUse, withNotHere } from '../domain/advisories';
 import { METAR_STATION_OFFSET, SITE } from '../config/site';
-import { describeWind, fmtClock } from './format';
+import { describeWind, fmtClock, windCells } from './format';
 import { windLimitMarks } from './windLimitMarks';
 import { agoText, overdueReportText } from '../domain/reportAge';
 import { useNow } from '../hooks/useNow';
@@ -76,6 +76,7 @@ export function SurfaceWindObserved({
     ? overdueReportText(station, current.observedAt, now, SITE.metarStation.reportIntervalMin)
     : null;
   const speed = current?.wind.speedKt ?? null;
+  const cells = current ? windCells(current, unit) : null;
   const gust = current?.wind.gustKt ?? null;
   // Room past the highest mark, so a gust or limit at the top of the scale
   // draws inside the bar rather than on its right edge, where a 22 kt gust's
@@ -146,27 +147,54 @@ export function SurfaceWindObserved({
           Surface row is a forecast too and says so there. Outside the reading below on
           purpose: with no wind reported the line still says what the card
           would show. */}
+      {/* The reading, large, first under the heading (the maintainer,
+          2026-12-06, of two mock-ups: "A: figure first"): the number is
+          what a jumper scans for, and the chip beside the heading has said
+          what it is. The old card's big figure went on 2026-12-04, when
+          the reading moved into the sentence below; that sentence keeps
+          the station, the time and the age. In the text's own colour: a
+          colour on a measured wind reads as a judgement on it. A screen
+          reader gets the reading as the one phrase the sentence used to
+          carry; the pieces are for the eye. */}
+      {current && speed != null && cells && (
+        <p className="wind-figure">
+          <span className="sr-only">Observed wind: {describeWind(current, unit)}.</span>
+          {speed === 0 ? (
+            <span className="wind-figure-speed" aria-hidden="true">
+              Calm
+            </span>
+          ) : (
+            <>
+              <span className="wind-figure-dir" aria-hidden="true">
+                {cells.fromDeg != null ? `${cells.wind} ${cells.fromDeg}°` : cells.wind}
+              </span>
+              {cells.speed && (
+                <span className="wind-figure-speed" aria-hidden="true">
+                  {cells.speed.value} <small>{cells.speed.unit}</small>
+                </span>
+              )}
+              {cells.gust && (
+                <span className="wind-figure-gust" aria-hidden="true">
+                  gusting {cells.gust.value} <small>{cells.gust.unit}</small>
+                </span>
+              )}
+            </>
+          )}
+        </p>
+      )}
       <p className="wind-observed">
         <strong>Observed</strong> at {station} (
         {Math.round(METAR_STATION_OFFSET.distanceMi)} mi {METAR_STATION_OFFSET.compass} of the DZ)
-        {current ? `, ${fmtClock(current.observedAt)}, ${agoText(current.observedAt, now)}` : ''}:{' '}
-        {/* The reading itself, in the line since the card's big figure went
-            (2026-12-04): with its direction, which the old card left to the
-            row under the Winds aloft table. */}
-        {current && speed != null && (
-          <>
-            <strong className="wind-observed-reading">{describeWind(current, unit)}</strong>.{' '}
-          </>
-        )}
-        {current && speed != null ? 'The' : 'the'} latest report, not a forecast.
+        {current ? `, ${fmtClock(current.observedAt)}, ${agoText(current.observedAt, now)}` : ''}. The latest report, not a
+        forecast.
       </p>
       {/* What a report cannot do, in the card's ordinary type and not the
           small grey of a note (the maintainer, 2026-11-24, after AXIS's
           page said the like in red): it is one moment at another place.
-          A caveat about the data, at any wind; no threshold, no verdict. */}
+          A caveat about the data, at any wind; no threshold, no verdict.
+          One line since 2026-12-06 (her "Shorten"): it was two sentences. */}
       <p className="wind-report-limit">
-        A report is the wind at {station} when it was taken. It cannot show a wind that is changing now, or
-        the wind at the DZ.
+        {station}&rsquo;s wind when the report was taken: not the wind now, and not the wind at the DZ.
       </p>
       {/* The station's own cadence against the report's age, stated and
           left there (reportAge.ts): no colour, and the reading below is

@@ -49,9 +49,9 @@ describe('the Winds aloft table’s rows', () => {
     // compass point in one cell and the degrees in the next, no brackets
     // (the maintainer, 2026-12-04: "make the degrees a separate column so
     // they line up and consider dropping the parentheses").
-    expect(rows[0]).toContain('<td class="aloft-dir"><span class="aloft-wind"><span class="aloft-arrow" style="transform:rotate(100deg)" aria-hidden="true">↑</span><span>W</span></span></td><td class="aloft-deg">280°</td>');
+    expect(rows[0]).toContain('<td class="aloft-dir"><span class="aloft-wind"><span class="aloft-arrow" style="transform:rotate(100deg) scale(1.17);opacity:0.86" aria-hidden="true">↑</span><span>W</span></span></td><td class="aloft-deg">280°</td>');
     // The surface, from 200: pushed toward 20.
-    expect(rows[3]).toContain('style="transform:rotate(20deg)" aria-hidden="true">↑</span><span>SSW</span></span></td><td class="aloft-deg">200°</td>');
+    expect(rows[3]).toContain('style="transform:rotate(20deg) scale(0.86);opacity:0.63" aria-hidden="true">↑</span><span>SSW</span></span></td><td class="aloft-deg">200°</td>');
     // Every row's degrees are in that cell and nowhere else, unbracketed.
     for (const row of rows) expect(row.match(/<td class="aloft-deg">\d{1,3}°<\/td>/g), row).toHaveLength(1);
     expect(html.slice(html.indexOf('<tbody>'), html.indexOf('</tbody>'))).not.toMatch(/\(\d+°\)/);
