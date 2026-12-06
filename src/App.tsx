@@ -35,6 +35,8 @@ import {
   VIEW_CARDS,
   VIEW_HASH,
   VIEW_SHOWS_WEATHER,
+  routeOf,
+  routeShowsWeather,
   VIEW_LABEL,
   VIEW_USES_PROFILE,
   type CardId,
@@ -106,8 +108,6 @@ function toWindProfileId(raw: string | null): WindProfileId {
  *  app is a single page served from a GitHub Pages subpath, and `#citations`,
  *  `#parity`, `#wind-errors`, `#winds-method`, `#about`, `#share`, `#pilots` or `#canopy` needs no server rewrite, no dependency, and
  *  survives a reload and a shared link. No hash is the Jumpers tab. */
-type Route = 'citations' | 'parity' | 'wind-errors' | 'winds-method' | 'about' | 'share' | 'pilots' | 'canopy';
-
 /** The address's `#` part, kept current. */
 function useHash(): string {
   const [hash, setHash] = useState(() => window.location.hash);
@@ -117,18 +117,6 @@ function useHash(): string {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
   return hash;
-}
-
-function routeOf(hash: string): Route | null {
-  if (hash === '#citations') return 'citations';
-  if (hash === '#parity') return 'parity';
-  if (hash === '#wind-errors') return 'wind-errors';
-  if (hash === '#winds-method') return 'winds-method';
-  if (hash === '#about') return 'about';
-  if (hash === '#share') return 'share';
-  if (hash === VIEW_HASH.pilots) return 'pilots';
-  if (hash === VIEW_HASH.canopy) return 'canopy';
-  return null;
 }
 
 /** The parity page with its data: the summary the parity-summary workflow
@@ -272,7 +260,7 @@ export default function App(): JSX.Element {
   // pilot sees, from a control the pilot cannot see. (The profile itself
   // only sets the jumper wind flags, which that tab leaves off.)
   const advisoryThresholds = VIEW_USES_PROFILE[view] ? thresholds : base;
-  const { snapshot, advisories, status, lastUpdated, refresh } = useWeatherData(advisoryThresholds, unit);
+  const { snapshot, advisories, status, lastUpdated, refresh } = useWeatherData(advisoryThresholds, unit, routeShowsWeather(route));
   // This browser's Open-Meteo calls, summed on each source status change
   // (any source's poll or pending flip, several times per Open-Meteo poll)
   // rather than on every render: an Open-Meteo fetch ends in a status
@@ -292,8 +280,10 @@ export default function App(): JSX.Element {
   const provenance = useMemo(() => deriveProvenance(snapshot, TAF_RELAY_SET), [snapshot]);
 
   // Every hook above runs in both views, so switching routes cannot change hook
-  // order. The weather polling keeps running behind the citations page, which is
-  // what you want when someone ducks in to check a reference and comes back.
+  // order. The weather is not fetched on a page that shows none (these, and
+  // the Canopy tab: `routeShowsWeather`); what was fetched before is kept, so
+  // someone who ducks in to check a reference comes back to the page as they
+  // left it, and the polls resume on their own intervals.
   if (route === 'citations') return <CitationsPage />;
   if (route === 'parity') return <ParityRoute />;
   if (route === 'wind-errors') return <WindErrorsRoute />;

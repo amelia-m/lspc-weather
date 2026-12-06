@@ -78,7 +78,11 @@ const EMPTY_SNAPSHOT: WeatherSnapshot = {
   taf: null,
 };
 
-export function useWeatherData(thresholds: Thresholds, unit: SpeedUnit = 'kt'): WeatherData {
+/** `enabled` false asks for nothing and schedules nothing: a page that
+ *  shows no weather (Canopy, the pages behind the dashboard) does not fetch
+ *  it. What was fetched before stays in the snapshot for a reader who comes
+ *  back, and the polls pick up where their intervals left off (`usePolling`). */
+export function useWeatherData(thresholds: Thresholds, unit: SpeedUnit = 'kt', enabled = true): WeatherData {
   const [snapshot, setSnapshot] = useState<WeatherSnapshot>(EMPTY_SNAPSHOT);
   const [status, setStatus] = useState<Record<SourceKey, SourceStatus>>({
     metar: idleStatus(),
@@ -97,6 +101,8 @@ export function useWeatherData(thresholds: Thresholds, unit: SpeedUnit = 'kt'): 
   // ~45 s instead of waiting out the 10-minute poll — without tightening the
   // poll loop against an API that is actually down.
   const refreshRef = useRef<() => void>(() => {});
+  const enabledRef = useRef(enabled);
+  enabledRef.current = enabled;
   const quickRetryUsed = useRef(false);
   const quickRetryTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // Each refresh's number, and the number of the refresh whose answer each
@@ -383,13 +389,17 @@ export function useWeatherData(thresholds: Thresholds, unit: SpeedUnit = 'kt'): 
         quickRetryUsed.current = false;
       } else if (!quickRetryUsed.current) {
         quickRetryUsed.current = true;
-        quickRetryTimer.current = setTimeout(() => refreshRef.current(), QUICK_RETRY_MS);
+        quickRetryTimer.current = setTimeout(() => {
+          // Not on a page that shows no weather: the retry was armed before
+          // the reader left the dashboard.
+          if (enabledRef.current) refreshRef.current();
+        }, QUICK_RETRY_MS);
       }
     });
   }, [refreshObservation, setStale, updateSource]);
   refreshRef.current = refresh;
 
-  usePolling(refresh, REFRESH_MS);
+  usePolling(refresh, REFRESH_MS, enabled);
 
   // The observation's own faster loop. Declared after the full refresh so its
   // immediate first call finds the refresh's request just made and skips it.
@@ -399,7 +409,7 @@ export function useWeatherData(thresholds: Thresholds, unit: SpeedUnit = 'kt'): 
     if (Date.now() - lastObservationAsk.current < OBSERVATION_REFRESH_MS / 2) return;
     void refreshObservation((e) => setStale('metar', e));
   }, [refreshObservation, setStale]);
-  usePolling(pollObservation, OBSERVATION_REFRESH_MS);
+  usePolling(pollObservation, OBSERVATION_REFRESH_MS, enabled);
 
   // Ticks every minute so time-based advisories (sunset countdowns, "after
   // sunset") stay current between the 10-minute data polls.

@@ -7,8 +7,9 @@
  * shares with other tenants, so the day's allowance is often gone before
  * this repo asks for anything (CLAUDE.md, "Open-Meteo from the sandbox").
  * One load of the dashboard is charged 10.6 calls (the winds request weighs
- * 9.6, the 10-day outlook 1), and the live-site check loads its 13 pages at
- * three widths, each asking both: about 410 calls a run. Most looks from the sandbox are at the page's layout or
+ * 9.6, the 10-day outlook 1), and the live-site check loads the four pages
+ * that show weather at three widths: about 130 calls a run (350 until
+ * 2026-12-06, when every page of the app asked). Most looks from the sandbox are at the page's layout or
  * words, which the test data shows as well as a live answer does. So here
  * the stub is the default (the maintainer, 2026-12-06: "let's be more
  * intentional about rate of requests") and a live call is asked for by

@@ -107,7 +107,7 @@ describe('the Pilots tab and the jumper wind limits', () => {
     const app = fs.readFileSync(decodeURIComponent(new URL('../src/App.tsx', import.meta.url).pathname), 'utf8');
     expect(VIEW_USES_PROFILE).toEqual({ jumpers: true, pilots: false, canopy: false });
     expect(app).toMatch(/const advisoryThresholds = VIEW_USES_PROFILE\[view\] \? thresholds : base;/);
-    expect(app).toMatch(/useWeatherData\(advisoryThresholds, unit\)/);
+    expect(app).toMatch(/useWeatherData\(advisoryThresholds, unit, routeShowsWeather\(route\)\)/);
     // The flag list's props are built once (`flags`) and handed to both
     // layouts, the standard page and the trial at beta/.
     expect(app).toMatch(/advisories: advisoriesFor\(view, advisories\),/);
