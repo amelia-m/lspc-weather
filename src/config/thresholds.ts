@@ -944,13 +944,13 @@ export const VISIBILITY_ROW: VisibilityRow = 'both';
 /** The thresholds the visibility wording is read from: the profile's
  *  published figure, or one edited in Settings on Licensed (`published`
  *  is recorded by `withOverrides`; absent, nothing is edited). */
-type VisibilityThresholds = Pick<Thresholds, 'visibilityCautionSm' | 'published'> & { visibilityRow?: VisibilityRow };
+export type VisibilityThresholds = Pick<Thresholds, 'visibilityCautionSm' | 'published'> & { visibilityRow?: VisibilityRow };
 
 /** The figure the flag fires at, the figure the profile publishes, and
  *  whether the flag holds the reading to both rows unedited: one reading
  *  of the thresholds for the flag's value and its wording, so the two
  *  cannot disagree about whether the figure is edited. */
-function visibilityFigures(t: VisibilityThresholds): { firesSm: number; publishedSm: number; both: boolean } {
+export function visibilityFigures(t: VisibilityThresholds): { firesSm: number; publishedSm: number; both: boolean } {
   const firesSm = t.visibilityCautionSm;
   const publishedSm = t.published?.visibilityCautionSm ?? firesSm;
   const both = t.visibilityRow === 'both' && publishedSm === VISIBILITY_ROWS.both.sm;

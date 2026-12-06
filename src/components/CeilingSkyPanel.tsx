@@ -2,7 +2,7 @@ import type { CurrentConditions, HourlyPoint, NbmForecast, OpenMeteoCloudHour } 
 import { observedFlightCategory } from '../domain/flightCategory';
 import { ceilingState, type CeilingState } from '../domain/normalize';
 import { DATA_SOURCES } from '../config/sources';
-import { CITATIONS, FAR_91155_ROWS, visibilityFigure, type Thresholds } from '../config/thresholds';
+import { CITATIONS, FAR_91155_ROWS, visibilityFigure, visibilityFigures, type Thresholds, type VisibilityThresholds } from '../config/thresholds';
 import { METAR_STATION_OFFSET, SITE, repoDoc } from '../config/site';
 import { CLOUD_COMPARISON } from '../config/cloudComparison';
 import { CEILING_EIGHTHS } from '../domain/cloudCoverSources';
@@ -14,6 +14,13 @@ import { buildDayBlocks, nwsCeilingForecastEnd } from '../domain/skyDays';
 import { FlightCategoryPill } from './common/FlightCategoryPill';
 import { SourceLink } from './common/SourceLink';
 import { fmtShortHour, fmtWeekday } from './format';
+
+/** Whether the reader edited the visibility in Settings, so the flag fires
+ *  at their figure and not the regulation's: said in view, never folded. */
+const visibilityEdited = (t: VisibilityThresholds): boolean => {
+  const { firesSm, publishedSm } = visibilityFigures(t);
+  return firesSm !== publishedSm;
+};
 
 /** What the Ceiling line says when no ceiling height could be computed. */
 const CEILING_LABEL: Record<CeilingState, string> = {
@@ -135,23 +142,51 @@ export function CeilingSkyPanel({
         // once (docs/card-wording-review-2026-11-21.md, C4): the rows stay in
         // the HTML, closed, so the card's tests and the citation's ref read
         // them as before.
+        // Since 2026-12-06 one line in view and the rest in a fold, as the
+        // flags were cut on 2026-12-04 (the maintainer, of a phone
+        // screenshot of this paragraph: "another wall of text that at
+        // minimum needs to be broken up but also should probably be
+        // collapsed", and "go" here once told the fold holds 105.17's rows
+        // and their source). In view: the rule, that it has figures, and,
+        // where the reader edited the visibility in Settings, that the flag
+        // fires at their figure, which no fold may hide. In the fold, one
+        // item each: 105.17's two rows, how the visibility flag reads them,
+        // the pilot's 91.155 and the sectional, and 91.155's rows. The words
+        // are the paragraph's, split; each source sits in the fold beside
+        // what it backs.
         <>
-          <p className="muted small">
-            14 CFR 105.17 bars parachute ops into or through cloud and sets flight visibility and
-            distance from cloud: below 10,000 ft MSL, 3 SM and 500 ft below / 1,000 ft above / 2,000 ft
-            horizontal; at or above 10,000 ft MSL, 5 SM and 1,000 ft below / 1,000 ft above / 1 mile
-            horizontal.{' '}
-            {thresholds && `The visibility flag ${visibilityFigure(thresholds)} `}
-            Source:{' '}
-            <SourceLink citation={CITATIONS.far10517} />. The pilot&rsquo;s basic VFR weather minimums
-            are 14 CFR 91.155, by airspace class and altitude (every row below); 105.17&rsquo;s table has
-            no airspace column, so the Class G figures do not loosen the parachute operation. Which
-            airspace is over the DZ is on the sectional chart (Pilots tab). Source:{' '}
-            <SourceLink citation={CITATIONS.far91155} />
+          <p className="muted small ceil-rules-lead">
+            14 CFR 105.17 bars parachute ops into or through cloud and sets flight visibility and distance
+            from cloud.
+            {thresholds && visibilityEdited(thresholds) && ` The visibility flag ${visibilityFigure(thresholds)}`}
           </p>
-          <details className="far-rows">
-            <summary className="small">14 CFR 91.155&rsquo;s rows, for aircraft other than helicopters</summary>
-            <p className="muted small">{FAR_91155_ROWS}</p>
+          <details className="ceil-rules">
+            <summary className="small">The figures and their sources</summary>
+            <ul className="muted small ceil-rules-list">
+              <li>
+                <strong>Below 10,000 ft MSL:</strong> 3 SM visibility; 500 ft below, 1,000 ft above and 2,000 ft
+                horizontal from cloud.
+              </li>
+              <li>
+                <strong>At or above 10,000 ft MSL:</strong> 5 SM visibility; 1,000 ft below, 1,000 ft above and 1
+                mile horizontal from cloud. Source: <SourceLink citation={CITATIONS.far10517} />
+              </li>
+              {thresholds && !visibilityEdited(thresholds) && (
+                <li>
+                  <strong>The visibility flag</strong> {visibilityFigure(thresholds)}
+                </li>
+              )}
+              <li>
+                <strong>The pilot:</strong> the basic VFR weather minimums are 14 CFR 91.155, by airspace class and
+                altitude (every row below). 105.17&rsquo;s table has no airspace column, so the Class G figures do
+                not loosen the parachute operation. Which airspace is over the DZ is on the sectional chart (Pilots
+                tab). Source: <SourceLink citation={CITATIONS.far91155} />
+              </li>
+            </ul>
+            <details className="far-rows">
+              <summary className="small">14 CFR 91.155&rsquo;s rows, for aircraft other than helicopters</summary>
+              <p className="muted small">{FAR_91155_ROWS}</p>
+            </details>
           </details>
         </>
       )}
@@ -168,21 +203,42 @@ export function CeilingSkyPanel({
           NWS ceiling forecast ends {fmtWeekday(ceilingEnds)} {fmtShortHour(ceilingEnds)}; its sky row runs on.
         </p>
       )}
-      {/* The tables' key, folded since 2026-11-25 (ReadingKey): the longest
-          block on the page, 182 words. */}
+      {/* The tables' key, folded since 2026-11-25 (ReadingKey). One item per
+          thing to read since 2026-12-06: as one paragraph of 182 words it
+          read as a wall on a phone (the maintainer, of a screenshot: "Let's
+          break up this text to make it more readable"). The words are the
+          paragraph's, split, not new claims. */}
       <ReadingKey>
-        <p className="muted small">
-          Each day across, every 3 h, in the drop zone&rsquo;s time; the dark columns are night there, sunset to
-          sunrise, the same times the night flag uses, a three-hour slot going by its greater part. Sky cover
-          % as a bar and a figure: the NWS forecast&rsquo;s{showOm && ', Open-Meteo\u2019s cloud cover (OM) as a figure beside it,'} and
-          the NBM&rsquo;s. Heights in thousands of ft AGL; &ldquo;no&rdquo; = no broken/overcast layer (ceiling)
-          or no layer at all (base); a blank cell is a slot that forecast does not cover or gives no figure for, and a
-          row is left out of a day it has no figure in. The band is the heights, ground to 12,000 ft: the NBM&rsquo;s
-          lowest base a short bar at its height, its ceiling as cloud above it, the NWS ceiling a line across the
-          column while that forecast runs; a mark on the top edge is a height at or above 12,000 ft, the row has the
-          figure. &ldquo;hourly&rdquo; opens the day&rsquo;s NWS hours, scrolling sideways; today is its hours alone
-          when two slots or fewer remain.
-        </p>
+        <ul className="muted small csd-key">
+          <li>
+            <strong>Columns:</strong> each day across, every 3 hours, in the drop zone&rsquo;s time.
+          </li>
+          <li>
+            <strong>Dark columns:</strong> night there, sunset to sunrise, the same times the night flag uses. A
+            slot counts as night when most of it is.
+          </li>
+          <li>
+            <strong>Sky %:</strong> sky cover as a bar and a figure, from the NWS forecast
+            {showOm && <>; OM is Open-Meteo&rsquo;s cloud cover, a figure beside it</>}; and the NBM&rsquo;s.
+          </li>
+          <li>
+            <strong>Heights:</strong> thousands of ft AGL. &ldquo;no&rdquo; means no broken or overcast layer
+            (ceiling row) or no layer at all (base row).
+          </li>
+          <li>
+            <strong>Blank cell:</strong> that forecast does not cover the slot or gives no figure for it. A row with no
+            figure on a day is left out of that day.
+          </li>
+          <li>
+            <strong>The band:</strong> the heights, ground to 12,000 ft. The NBM&rsquo;s lowest base is a short bar at
+            its height, its ceiling cloud above it; the NWS ceiling is a line across the column while that forecast
+            runs. A mark on the top edge is a height at or above 12,000 ft; the row has the figure.
+          </li>
+          <li>
+            <strong>&ldquo;hourly&rdquo;:</strong> opens the day&rsquo;s NWS hours, scrolling sideways. Today shows
+            its hours alone when two slots or fewer remain.
+          </li>
+        </ul>
       </ReadingKey>
       {(showBase || nbsShown) && (nbm || nbs) && (
         <p className="muted small">

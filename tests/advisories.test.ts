@@ -838,16 +838,32 @@ describe('guidance matches the section as read', () => {
     expect(html).toMatch(/no airspace column/);
     // And how the visibility flag holds the reading, in the flag's words,
     // for a card (not the citations page's wording of the fact).
-    expect(html.replace(/<!-- -->/g, '')).toContain(`The visibility flag ${HOLDS[VISIBILITY_ROW]} `);
+    const plain = (h: string): string => h.replace(/<!-- -->/g, '').replace(/<\/?strong>/g, '');
+    expect(plain(html)).toContain(`The visibility flag ${HOLDS[VISIBILITY_ROW]}`);
     expect(html).not.toContain('this page asks');
+    // One line in view, the figures and their sources in a fold, closed (the
+    // maintainer, 2026-12-06: "at minimum needs to be broken up but also
+    // should probably be collapsed", and "go" once told what the fold holds).
+    const lead = html.indexOf('14 CFR 105.17 bars parachute ops into or through cloud and sets flight visibility and distance from cloud.');
+    const fold = html.indexOf('<details class="ceil-rules"><summary class="small">The figures and their sources</summary>');
+    expect(lead).toBeGreaterThan(-1);
+    expect(fold).toBeGreaterThan(lead);
+    for (const after of ['3 SM visibility', '5 SM visibility', CITATIONS.far10517.url, CITATIONS.far91155.url, 'The visibility flag', 'no airspace column', 'Class E below 10,000 ft MSL']) {
+      expect(html.indexOf(after), after).toBeGreaterThan(fold);
+    }
+    // Four items: 105.17's two rows, the visibility flag, the pilot.
+    expect(html.slice(fold, html.indexOf('</ul>', fold)).match(/<li>/g)).toHaveLength(4);
     // A figure edited in Settings is named as one, as the flag names it; and
     // with no thresholds given the card names no figure rather than guess.
     const row = VISIBILITY_ROWS[VISIBILITY_ROW].sm;
     const edited = withOverrides(DEFAULT_THRESHOLDS.licensed, { visibilityCautionSm: row + 1 });
     const editedHtml = markup(createElement(CeilingSkyPanel, { current, hourly: [], thresholds: edited }));
-    expect(editedHtml.replace(/<!-- -->/g, '')).toContain(
-      `The visibility flag fires below ${row + 1} SM, as edited in Settings, in place of ${IN_PLACE_OF[VISIBILITY_ROW]}.`,
-    );
+    const editedLine = `The visibility flag fires below ${row + 1} SM, as edited in Settings, in place of ${IN_PLACE_OF[VISIBILITY_ROW]}.`;
+    expect(plain(editedHtml)).toContain(editedLine);
+    // An edited figure stays in view, before the fold, and is not said a
+    // second time inside it.
+    expect(plain(editedHtml).indexOf(editedLine)).toBeLessThan(plain(editedHtml).indexOf('<details class="ceil-rules">'));
+    expect(plain(editedHtml).split('The visibility flag')).toHaveLength(2);
     expect(editedHtml).not.toContain('hop-and-pop');
     expect(markup(createElement(CeilingSkyPanel, { current, hourly: [] }))).not.toContain('The visibility flag');
   });
