@@ -99,6 +99,19 @@ describe('judgeLoad', () => {
     expect(judgeLoad(taf('fallback KOMA · KOFF TAF ended'), { relayServesOrigin: true })).toEqual({ faults: [], notes: [] });
   });
 
+  // The maintainer, 2026-12-06: "Note, run passes". Three of five runs on
+  // GitHub that evening were refused for the runner's shared address.
+  it('counts Open-Meteo refusing the checker’s address as a note, and any other winds error as a fault', () => {
+    const winds = (meta: string) => judgeLoad({ ...clean, sources: [{ name: 'Winds aloft', state: 'error' as const, meta }] });
+    const refused = winds('error: HTTP 429 for api.open-meteo.com');
+    expect(refused.faults).toEqual([]);
+    expect(refused.notes).toEqual(['Winds aloft: error: HTTP 429 for api.open-meteo.com (Open-Meteo refused this address; its limit, not the site)']);
+    expect(winds('error: HTTP 500 for api.open-meteo.com').faults).toHaveLength(1);
+    expect(winds('error: Failed to fetch').faults).toHaveLength(1);
+    // Another host's 429 is that host's, and still a fault.
+    expect(winds('error: HTTP 429 for api.weather.gov').faults).toHaveLength(1);
+  });
+
   it('notes NOAA’s bucket failing behind the relay on the NBM row, and counts any other failure of the row', () => {
     const row = (meta: string) => ({ ...clean, sources: [{ name: 'NBM cloud base', state: 'error' as const, meta }] });
     expect(judgeLoad(row("error: NOAA's NBM bucket failed behind the relay (relay answered 502)"))).toEqual({

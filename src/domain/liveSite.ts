@@ -136,6 +136,15 @@ export function judgeLoad(o: LoadObservation, opts: JudgeOptions = {}): LoadVerd
     // another host's, a note, as aviationweather.gov's is on the TAF row;
     // anything else on the row is the relay's or the site's, a fault.
     if (s.state === 'error' && s.name.startsWith('NBM') && /NBM bucket/.test(s.meta)) notes.push(`${s.name}: ${s.meta}`);
+    // Open-Meteo refusing the address the check runs from (HTTP 429) is a
+    // note too, since 2026-12-06 (the maintainer: "Note, run passes"). The
+    // free limit is counted by address and a GitHub runner's is shared:
+    // three of five runs were refused that evening while another runner's
+    // job was answered, each one failing the check and commenting on the
+    // issue, and none saying anything about the site or about a reader's
+    // own address. Any other error on the row, a 500 or a parse failure,
+    // is still a fault.
+    else if (s.state === 'error' && isOpenMeteoRefusal(s.meta)) notes.push(`${s.name}: ${s.meta} (Open-Meteo refused this address; its limit, not the site)`);
     else if (s.state === 'error') faults.push(`${s.name}: ${s.meta}`);
     else if (s.state === 'pending') faults.push(`${s.name}: still loading when the check stopped waiting`);
     // A stale or idle source can be the station or the forecast office
@@ -163,6 +172,10 @@ export function judgeLoad(o: LoadObservation, opts: JudgeOptions = {}): LoadVerd
   for (const e of o.consoleErrors) notes.push(`console: ${e}`);
   return { faults, notes };
 }
+
+/** A Data health row's error text that is Open-Meteo answering 429, as
+ *  `fetchJson` words it ("error: HTTP 429 for api.open-meteo.com"). */
+export const isOpenMeteoRefusal = (meta: string): boolean => /\bHTTP 429\b.*\bopen-meteo\.com\b/.test(meta);
 
 /** A page at a width passes when any of its loads had no fault: the check
  *  loads a failing page once more before counting it, so one dropped
