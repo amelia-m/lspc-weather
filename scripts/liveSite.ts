@@ -16,6 +16,13 @@
  *   CHROMIUM_PATH=/opt/pw-browsers/chromium-1194/chrome-linux/chrome
  * A GitHub runner needs none of that.
  *
+ * From the sandbox (LIVE_USE_PROXY set) the pages' Open-Meteo requests are
+ * answered from the repo's test data unless LIVE_OPEN_METEO=live is given:
+ * its limit is counted by address, the sandbox shares its addresses, and a
+ * full run is about 410 of the day's 10,000 calls (scripts/openMeteoStub.ts).
+ * A run made that way says so, and has not checked Open-Meteo's own answer.
+ * LIVE_OPEN_METEO=stub does the same anywhere; a runner sets neither.
+ *
  * LIVE_PAGES names the pages to check ("Jumpers,Parity"); unset, all.
  * LIVE_SITE_URL names another site to check, such as a local build served
  * over http. LIVE_CLOCK (an ISO instant) pins the browser's clock, in the
@@ -42,6 +49,7 @@ import { SITE, SITE_URL } from '../src/config/site';
 import { SHARE_QR_ROWS } from '../src/config/shareQrRows';
 import { qrDarkRuns } from '../src/domain/qrPath';
 import { DISCLAIMER_ACK_LABEL } from '../src/domain/disclaimerSeen';
+import { openMeteoLoadCost, stubOpenMeteo } from './openMeteoStub';
 
 // `||`, not `??`: the workflow sets both from a matrix expression that is
 // the empty string on the live leg.
@@ -51,6 +59,13 @@ if (CLOCK && Number.isNaN(CLOCK.getTime())) {
   console.error(`LIVE_CLOCK is not an ISO instant: ${process.env.LIVE_CLOCK}`);
   process.exit(2);
 }
+const OPEN_METEO_MODE = process.env.LIVE_OPEN_METEO || (process.env.LIVE_USE_PROXY ? 'stub' : 'live');
+if (OPEN_METEO_MODE !== 'stub' && OPEN_METEO_MODE !== 'live') {
+  console.error(`LIVE_OPEN_METEO is "stub" or "live", not: ${process.env.LIVE_OPEN_METEO}`);
+  process.exit(2);
+}
+const STUB_OPEN_METEO = OPEN_METEO_MODE === 'stub';
+let openMeteoStubbed = 0;
 const PAGES: { name: string; path: string }[] = [
   { name: 'Jumpers', path: '' },
   { name: 'Pilots', path: '#pilots' },
@@ -103,6 +118,7 @@ async function load(page: { name: string; path: string }, width: number): Promis
   // Date.now() at import) and the hour chosen as nearest the clock both
   // see the pinned time; the clock runs on from it.
   if (CLOCK) await ctx.clock.install({ time: CLOCK });
+  const stub = STUB_OPEN_METEO ? await stubOpenMeteo(ctx) : null;
   const p = await ctx.newPage();
   const o: LoadObservation = {
     page: page.name,
@@ -142,6 +158,7 @@ async function load(page: { name: string; path: string }, width: number): Promis
   } catch (e) {
     o.pageErrors.push(`the check could not read the page: ${(e as Error).message.split('\n')[0]}`);
   } finally {
+    if (stub) openMeteoStubbed += stub.answered();
     await ctx.close().catch(() => undefined);
   }
   return o;
@@ -352,6 +369,15 @@ async function observe(
 const relayServesOrigin = TAF_RELAY_SET && RELAY_ORIGINS.includes(new URL(BASE).origin);
 
 console.log(`Checking ${BASE}${CLOCK ? ` with the clock at ${CLOCK.toISOString()} (${SITE.timeZone})` : ''}`);
+// Which way Open-Meteo is answered, said before anything is spent. The
+// cost is each load's two requests as Open-Meteo weighs them, for every
+// page loaded once: every page of the app asks both, the pages behind the
+// dashboard included (24 requests in 12 loads of four pages, counted
+// 2026-12-06), and a page failing its first load is loaded again.
+const live = STUB_OPEN_METEO
+  ? 'Open-Meteo is answered from the repo\u2019s test data: its own answer is not checked by this run.'
+  : `Open-Meteo is asked live: about ${Math.round(PAGES.length * WIDTHS.length * openMeteoLoadCost())} of its calls for every page at every width.`;
+console.log(live);
 let failed = 0;
 // LIVE_PAGES names the pages to check, by name, comma-separated: for trying
 // a check on one page from the sandbox. The workflow never sets it, so it
@@ -379,5 +405,6 @@ for (const page of ONLY ? PAGES.filter((p) => ONLY.includes(p.name)) : PAGES) {
   }
 }
 await browser.close();
+if (STUB_OPEN_METEO) console.log(`${openMeteoStubbed} Open-Meteo requests answered from test data, none sent.`);
 console.log(failed ? `${failed} page and width combinations failed on both loads.` : 'Every page passed at every width.');
 process.exit(failed ? 1 : 0);

@@ -452,11 +452,13 @@ Which NDFD elements match the API value for value is in
 docs/open-questions.md, "Forecasts kept for later": search the docs before
 calling anything there unchecked.
 
+**Open-Meteo from the sandbox: none by default** (the maintainer, 2026-12-06: "let's be more intentional about rate of requests"). A browser look at the site from here, deployed or local, answers the page's Open-Meteo requests from the test data (`scripts/openMeteoStub.ts`, `stubOpenMeteo(page)`; `scripts/liveSite.ts` does it whenever `LIVE_USE_PROXY` is set, unless `LIVE_OPEN_METEO=live`), and the report of such a look says Open-Meteo's own answer was not checked. A live call from here is for a question about Open-Meteo's answer and nothing else: say first how many requests it is and what they weigh (one dashboard load 10.6 calls, the winds request 9.6 of them; a full live-site run about 410, since every page asks both requests, the pages behind the dashboard included), read `X-RateLimit-Remaining` on the first answer, and stop at a daily or hourly 429 without retrying. Anything over about 100 calls runs as a workflow on a runner, which has its own address. What this buys: this repo stops adding to a count it shares and its checks stop depending on it. It does not stop the refusals: the first six came with nothing of this repo running. This session's own share, from its record (upper bounds): five live-site runs on the live site on 2026-11-25, about 2,000 calls, a fifth of that day's limit; on 2026-12-06 under 1,000.
+
 Open-Meteo's daily request limit is per address, and the sandbox leaves by a
 pool of shared addresses (eight seen in 160.79.106.0/24 on 2026-11-19 via
 Cloudflare's `/cdn-cgi/trace` on an allowlisted host it fronts), so it
 can be refused for a day by other tenants: "Daily API request limit
-exceeded." Seven times so far (2026-09-23, 10-10, 11-12, 11-13, 11-19, 11-25, 12-04; and on 2026-12-05 at 00:38Z the hourly limit instead, "Hourly API request limit exceeded", `X-RateLimit-Limit: 5000` in a 3,600 s window with none remaining, reset 01:00:15Z), the first six
+exceeded." Eight times so far (2026-09-23, 10-10, 11-12, 11-13, 11-19, 11-25, 12-04, 12-06; and on 2026-12-05 at 00:38Z the hourly limit instead, "Hourly API request limit exceeded", `X-RateLimit-Limit: 5000` in a 3,600 s window with none remaining, reset 01:00:15Z), the first six
 with `X-RateLimit-Remaining: 0.0` of 10,000 and a reset moments after
 midnight UTC, when nothing of this repo was running
 (docs/open-questions.md, "How the sandbox hits the limit"). A key on
