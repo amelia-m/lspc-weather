@@ -16,17 +16,20 @@ describe('the dashboard banner', () => {
   const html = renderToStaticMarkup(createElement(DashboardDisclaimer));
   const [shown, more] = html.split('<details');
 
-  it('keeps who has not endorsed it, that it decides nothing, that its limits are readings and not a sign-off, and who decides outside the closed section', () => {
-    expect(shown).toContain('not endorsed or approved by USPA, LSPC, or any instructor or S&amp;TA.');
+  it('keeps who has not endorsed it, that no instructor has signed off its rules, that it decides nothing, and who decides outside the closed section', () => {
+    expect(shown).toContain('<strong>Not endorsed by USPA, LSPC, or by any instructor or S&amp;TA</strong>');
     // Not "licensed professional" (the maintainer, 2026-11-30): a licensed
     // skydiver is not who the note means.
     expect(html).not.toMatch(/licensed professional/i);
     expect(shown).toContain('it does not decide whether it is safe to jump');
     // A reading is not a sign-off, and CLAUDE.md says the difference is not a
-    // detail to smooth over: it stays in view.
-    expect(shown).toContain('not an instructor’s or S&amp;TA’s sign-off: verify each against its source');
+    // detail to smooth over: it stays in view, in the shorter note's words
+    // (the maintainer, 2026-12-06: "reduce redundancy").
+    expect(text(shown!)).toContain('and no instructor has signed off its cited rules (the citations page lists them).');
     expect(shown).toContain('href="#citations"');
-    expect(withoutGlossaryLinks(shown)).toContain('the S&amp;TA, and the pilot in command');
+    expect(text(withoutGlossaryLinks(shown!))).toContain('Confirm with the drop zone’s staff, the S&amp;TA and the pilot in command.');
+    // What the shorter note dropped stays dropped.
+    for (const gone of ['In development', 'Advisory only', 'verify each against its source']) expect(html).not.toContain(gone);
   });
 
   it('moves the reading dates and the photo of the sign into a section closed by default', () => {
@@ -57,33 +60,41 @@ describe('the banner in full and as one line', () => {
   const noop = (): void => {};
   const line = renderToStaticMarkup(createElement(DisclaimerLine, { onReadFull: noop }));
 
-  it('shows a reader with nothing stored the note in full, with the button that shortens it', () => {
+  it('shows a reader with nothing stored the note in full, as a pop-up over the page, with the button that closes it', () => {
     // Node has no localStorage, which is the browser that refuses storage.
     const first = renderToStaticMarkup(createElement(DashboardDisclaimer));
-    expect(first).toContain('verify each against its source');
+    // The maintainer, 2026-12-06: a pop-up is noticed as a piece apart from
+    // the page. A dialog, modal, named, holding the whole note.
+    expect(first).toMatch(/^<div class="disclaimer-modal" role="dialog" aria-modal="true" aria-label="About this page"><div class="disclaimer">/);
+    expect(first).toContain('no instructor has signed off its cited rules');
     expect(first).toContain('<details class="disclaimer-more">');
-    expect(first).toContain('<button type="button" class="disclaimer-button">Acknowledge and dismiss for 90 days</button>');
+    expect(first).toContain('<button type="button" class="disclaimer-button">Got it, hide notice for 90 days</button>');
     expect(first).not.toContain('Read in full');
+    // Only that button closes it: no close mark, no second button.
+    expect(first.match(/<button/g)).toHaveLength(1);
   });
 
-  it('says on the button what the tap does and for how long, by the period a tap is held, and under it that one line stays', () => {
-    // The maintainer, 2026-12-02: "Got it" did not say what it did. The
-    // days on the button and in the sentence are the period itself, so a
-    // changed period cannot leave either saying the old one.
-    expect(DISCLAIMER_ACK_LABEL).toBe(`Acknowledge and dismiss for ${DISCLAIMER_RETURNS_AFTER_DAYS} days`);
+  it('leaves the one line in the page, not in a pop-up', () => {
+    expect(line).toMatch(/^<div class="disclaimer disclaimer-short">/);
+    expect(line).not.toContain('disclaimer-modal');
+    expect(line).not.toContain('role="dialog"');
+  });
+
+  it('says on the button what the tap does and for how long, by the period a tap is held, and nothing under it', () => {
+    // The maintainer, 2026-12-02: "Got it" alone did not say what it did;
+    // 2026-12-06, her words for the pop-up's button. The days on it are the
+    // period itself, so a changed period cannot leave it saying the old one.
+    expect(DISCLAIMER_ACK_LABEL).toBe(`Got it, hide notice for ${DISCLAIMER_RETURNS_AFTER_DAYS} days`);
     const full = renderToStaticMarkup(createElement(DisclaimerFull, { onGotIt: noop }));
     const act = full.slice(full.indexOf('<p class="disclaimer-act">'));
     expect(act).toContain(`>${DISCLAIMER_ACK_LABEL}</button>`);
-    expect(act).not.toContain('Got it');
-    // "Dismiss" alone would say the note goes; a line of it stays, and it
-    // is back in full when its words change.
-    expect(act.replace(/<[^>]+>/g, '')).toContain(
-      `This shortens the note to one line in this browser. The full note returns after ${DISCLAIMER_RETURNS_AFTER_DAYS} days, or sooner if its words change.`,
-    );
+    expect(act).not.toContain('Acknowledge');
+    // The sentence that stood under the button went with the banner.
+    expect(act.replace(/<[^>]+>/g, '')).toBe(DISCLAIMER_ACK_LABEL);
   });
 
   it('keeps on the one line who has not endorsed it, that it does not decide, and where the observations are taken', () => {
-    expect(line).toContain('In development: not endorsed by USPA or LSPC.');
+    expect(line).toContain('<strong>Not endorsed by USPA, LSPC, or by any instructor or S&amp;TA.</strong>');
     expect(line).toContain('It does not decide whether it is safe to jump.');
     expect(text(line)).toContain(station);
     expect(line).toContain(', <strong>not at the drop zone</strong>.');
@@ -92,7 +103,7 @@ describe('the banner in full and as one line', () => {
   it('puts nothing of the one line in a fold, and offers the full note from it', () => {
     expect(line).not.toContain('<details');
     expect(line).toMatch(/<button type="button" class="disclaimer-link">Read in full<\/button>/);
-    expect(line).not.toContain('Acknowledge');
+    expect(line).not.toContain('Got it');
   });
 
   it('draws the full note with no button where there is nothing to tap for', () => {
@@ -112,8 +123,8 @@ describe('the banner in full and as one line', () => {
     const words = inView!.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     const sha = createHash('sha256').update(words).digest('hex');
     expect({ wording: DISCLAIMER_WORDING, sha }).toEqual({
-      wording: '2026-12-04',
-      sha: '2d07c358df3b3cf8eaf6d6be8438c831c477bac63d4f2009b9d2dd23433972c5',
+      wording: '2026-12-06',
+      sha: '3a4be0ef8fd6010f56a5b43c547b4f893741f4fed5df335f22bcbcf3988330e9',
     });
   });
 });
