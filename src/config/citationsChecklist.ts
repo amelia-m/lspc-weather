@@ -15,6 +15,7 @@ import {
   type VisibilityRow,
 } from './thresholds';
 import { SIM_EDITION, SIM_LAST_READ } from './readingLog';
+import { METAR_STATION_OFFSET } from './site';
 
 /** Where and when the SIM parts quoted below were read: every quote of the
  *  SIM on this page was checked against the online text on that date
@@ -371,7 +372,9 @@ export const CHECKLIST: ChecklistEntry[] = [
     },
     asks: [
       'The pressure altitude is the standard atmosphere’s altitude for the station pressure, the reading of an altimeter set to 29.92, not the 1,000 ft per inch rule, which drifts from it away from 29.92 (at this field 54 ft at 30.50, 105 ft at 31.00). Is that the figure the pilot in command would start from?',
-      'KPMV’s altimeter setting is reduced to the drop zone’s 1,182 ft, not KPMV’s own 1,204 ft. Is that right for a field 12 miles from the station?',
+      // The distance as the cards print it, worked from the two points: it
+      // was typed here as 12 miles while the cards said 11 (found 2026-12-02).
+      `KPMV’s altimeter setting is reduced to the drop zone’s 1,182 ft, not KPMV’s own 1,204 ft. Is that right for a field ${Math.round(METAR_STATION_OFFSET.distanceMi)} miles from the station?`,
     ],
   },
 ];

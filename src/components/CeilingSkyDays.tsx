@@ -111,16 +111,22 @@ function Band({ slots }: { slots: DaySlot[] }): JSX.Element {
   );
 }
 
+/** A height as whole feet with its thousands separator. The NWS ceiling is
+ *  held in feet converted from metres, and printed as held it read "NWS
+ *  ceiling 4,501.312 ft" in the hover and screen-reader text (found
+ *  2026-12-02; the cells round, and so does this). */
+const wholeFt = (ft: number): string => Math.round(ft).toLocaleString('en-US');
+
 function slotTitle(s: DaySlot): string | undefined {
   if (s.time == null) return undefined;
   const parts = [fmtTime(s.time)];
   if (s.nws?.skyCoverPct != null) parts.push(`NWS ${round(s.nws.skyCoverPct)}% cover`);
   if (s.om?.totalPct != null) parts.push(`Open-Meteo ${round(s.om.totalPct)}% cover`);
   if (s.nbs?.skyCoverPct != null) parts.push(`NBM ${round(s.nbs.skyCoverPct)}% cover`);
-  if (s.nws?.ceilingForecast) parts.push(s.nws.ceilingFtAgl != null ? `NWS ceiling ${s.nws.ceilingFtAgl.toLocaleString()} ft` : 'NWS: no ceiling');
-  if (s.nbs?.ceilingFtAgl !== undefined) parts.push(s.nbs?.ceilingFtAgl != null ? `NBM ceiling ${s.nbs.ceilingFtAgl.toLocaleString()} ft` : 'NBM: no ceiling');
+  if (s.nws?.ceilingForecast) parts.push(s.nws.ceilingFtAgl != null ? `NWS ceiling ${wholeFt(s.nws.ceilingFtAgl)} ft` : 'NWS: no ceiling');
+  if (s.nbs?.ceilingFtAgl !== undefined) parts.push(s.nbs?.ceilingFtAgl != null ? `NBM ceiling ${wholeFt(s.nbs.ceilingFtAgl)} ft` : 'NBM: no ceiling');
   const base = slotBase(s);
-  if (base) parts.push(base.ft != null ? `NBM base ${base.ft.toLocaleString()} ft` : 'NBM: no layer');
+  if (base) parts.push(base.ft != null ? `NBM base ${wholeFt(base.ft)} ft` : 'NBM: no layer');
   if (s.night) parts.push('night');
   return parts.join(' · ');
 }
@@ -324,9 +330,9 @@ function describeHour(h: HourlyPoint, om: OpenMeteoCloudHour | null, nbh: NbmHou
     ].filter(Boolean);
     parts.push(`Open-Meteo ${round(om.totalPct)}% cover${bands.length ? ` (${bands.join(', ')})` : ''}`);
   }
-  if (h.ceilingFtAgl != null) parts.push(`ceiling ${h.ceilingFtAgl.toLocaleString()} ft`);
+  if (h.ceilingFtAgl != null) parts.push(`ceiling ${wholeFt(h.ceilingFtAgl)} ft`);
   else if (!h.ceilingForecast) parts.push('ceiling not forecast');
-  if (nbh?.lowestBaseFtAgl != null) parts.push(`NBM base ${nbh.lowestBaseFtAgl.toLocaleString()} ft`);
+  if (nbh?.lowestBaseFtAgl != null) parts.push(`NBM base ${wholeFt(nbh.lowestBaseFtAgl)} ft`);
   if (h.precipProbPct != null) parts.push(`${round(h.precipProbPct)}% precip`);
   return parts.join(' · ');
 }

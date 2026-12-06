@@ -951,13 +951,36 @@ a.sim-term {
   letter-spacing: 0.04em;
   font-size: 0.75rem;
 }
-/* The reading itself, in the line since the Wind card took the Surface
-   wind card in (2026-12-04): the card's own colour, larger than the line,
-   not the label's small capitals. */
-.wind-observed strong.wind-observed-reading {
-  text-transform: none;
-  letter-spacing: normal;
-  font-size: 1.1rem;
+/* The reading as a figure on its own line, first under the heading (the
+   maintainer, 2026-12-06): the speed largest, the direction and the gust
+   beside it, wrapping as whole pieces on a narrow phone. The text's own
+   colour, never a flag's. */
+.wind-figure {
+  /* Holds its screen-reader phrase, which is positioned. */
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin: 6px 0 4px;
+  color: var(--text);
+}
+.wind-figure-dir {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.wind-figure-speed {
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.wind-figure-gust {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.wind-figure small {
+  font-size: 0.55em;
+  font-weight: 600;
 }
 /* What a report cannot show, and the line when reports are overdue: the
    card's own type and colour, not a note's small grey, and no warning

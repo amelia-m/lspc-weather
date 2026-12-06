@@ -242,3 +242,16 @@ describe('the NBM three-hourly bulletin on the day tables', () => {
     expect(tables).not.toMatch(/warn|caution|danger|alert|ok\b/);
   });
 });
+
+/* Found 2026-12-02: the NWS ceiling is held in feet converted from metres,
+ * and the hover and screen-reader text printed it as held, "NWS ceiling
+ * 4,501.312 ft". The cells round; so does the text. */
+describe('a height in the sky table’s hover and screen-reader text', () => {
+  it('is whole feet, however the forecast holds it', () => {
+    const hourly = hours(48).map((h) => ({ ...h, ceilingFtAgl: 4501.312, ceilingForecast: true }));
+    const html = renderToStaticMarkup(createElement(CeilingSkyPanel, { current: null, hourly, omClouds: null, nbm: null, nbs: null, now: NOW }));
+    expect(html).toContain('ceiling 4,501 ft');
+    expect(html).not.toMatch(/4,501\.\d/);
+    expect(html).not.toContain('4501.312');
+  });
+});

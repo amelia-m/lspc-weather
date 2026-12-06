@@ -65,8 +65,9 @@ export function OpenMeteoCredit({
   return (
     <>
       {credit}: the winds aloft, the drift estimate, the 10-day outlook&rsquo;s day rows, and the
-      second cloud-cover figure on the Ceiling &amp; sky card, unless it is unreachable, when those
-      cards name the fallback that answered, if one did, and the cloud-cover figure is left out. This dashboard reworks it: winds and
+      second cloud-cover figure on the Ceiling &amp; sky card. When it is unreachable the outlook comes
+      from the NWS forecast and says so, the winds aloft and the drift keep their last answer, marked stale,
+      and the cloud-cover figure is left out. This dashboard reworks it: winds and
       temperatures interpolated from fixed heights and pressure levels to heights above the drop zone, a drift
       estimate worked from those winds, and the day rows&rsquo; weather codes grouped into its own
       labels; the cloud cover is shown as served.

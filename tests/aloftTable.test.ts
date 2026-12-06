@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SPEED_BAR_FULL_KT, shortAltitude, speedBarOver, speedBarPercent } from '../src/domain/aloftTable';
+import { ARROW_OPACITY, ARROW_SIZE, SPEED_BAR_FULL_KT, arrowOpacity, arrowSize, shortAltitude, speedBarOver, speedBarPercent } from '../src/domain/aloftTable';
 
 /* The Winds aloft table's speed bars and short altitudes (the maintainer,
  * 2026-12-04): a bar is the speed as a length on one fixed scale, and an
@@ -59,5 +59,36 @@ describe('an altitude as the Alt column prints it', () => {
     expect(shortAltitude(10050)).toBe('10,050');
     const back = (s: string): number => (s.endsWith('k') ? Math.round(Number(s.slice(0, -1)) * 1000) : Number(s.replace(/,/g, '')));
     for (let ft = 0; ft <= 18000; ft += 50) expect(back(shortAltitude(ft)), shortAltitude(ft)).toBe(ft);
+  });
+});
+
+/* The maintainer, 2026-12-06: "Build bolder arrows". The drift arrow grows
+ * and brightens with its row's wind, on the bars' scale, with no step: a
+ * step would be a threshold the drawing chose. */
+describe('the drift arrow’s size and brightness for a wind speed', () => {
+  it('is smallest and faintest in a calm and largest and full at a full bar’s wind', () => {
+    expect(arrowSize(0)).toBe(ARROW_SIZE.calm);
+    expect(arrowOpacity(0)).toBe(ARROW_OPACITY.calm);
+    expect(arrowSize(SPEED_BAR_FULL_KT)).toBe(ARROW_SIZE.full);
+    expect(arrowOpacity(SPEED_BAR_FULL_KT)).toBe(ARROW_OPACITY.full);
+  });
+
+  it('draws a wind past the bar’s end as it draws a full bar’s, with nothing more', () => {
+    expect(arrowSize(80)).toBe(ARROW_SIZE.full);
+    expect(arrowOpacity(80)).toBe(ARROW_OPACITY.full);
+  });
+
+  it('moves evenly: every knot adds the same, and no knot adds a visible jump', () => {
+    const step = (ARROW_SIZE.full - ARROW_SIZE.calm) / SPEED_BAR_FULL_KT;
+    for (let kt = 0; kt < SPEED_BAR_FULL_KT; kt++) {
+      expect(arrowSize(kt + 1) - arrowSize(kt)).toBeCloseTo(step, 10);
+      expect(arrowOpacity(kt + 1)).toBeGreaterThan(arrowOpacity(kt));
+    }
+    // A knot is about one hundredth of the arrow's size.
+    expect(step).toBeLessThan(0.02);
+  });
+
+  it('never draws the arrow too faint to read as an arrow', () => {
+    expect(ARROW_OPACITY.calm).toBeGreaterThanOrEqual(0.5);
   });
 });

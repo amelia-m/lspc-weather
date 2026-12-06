@@ -140,13 +140,12 @@ describe('Surface wind card', () => {
     expect(lefts[0]).toBeLessThan(97);
   });
 
-  it('on Licensed with no limit, draws no bar and lists nothing, with the reading in the observed line', () => {
+  it('on Licensed with no limit, draws no bar and lists nothing, with the reading as the figure above the line', () => {
     // 2026-12-04: a bar with no mark on it says nothing the line does not.
     const html = card(25, 35, 'licensed');
     expect(html).not.toContain('wind-checks');
     expect(html).not.toContain('wind-scale');
-    const line = html.slice(html.indexOf('<p class="wind-observed">'), html.indexOf('</p>'));
-    expect(line).toMatch(/<strong class="wind-observed-reading">[^<]*25 kt, gusting 35 kt<\/strong>/);
+    expect(html.replace(/<!-- -->/g, '')).toContain('<span class="sr-only">Observed wind: S (190°) 25 kt, gusting 35 kt.</span>');
   });
 
   it('with a gust ceiling alone, still draws the steady wind and names the ceiling as the reader’s', () => {
@@ -186,15 +185,28 @@ describe('the observed line', () => {
     expect(line).toContain('The latest report, not a forecast');
   });
 
-  it('carries the reading itself, with its direction, in the card’s unit', () => {
-    // The card's big figure went with the Surface wind card (2026-12-04);
-    // the direction was only ever on the row under the Winds aloft table,
-    // which the Jumpers tab no longer draws.
-    const reading = (html: string): string | undefined => html.match(/<strong class="wind-observed-reading">([^<]*)<\/strong>/)?.[1];
+  // The maintainer, 2026-12-06, of two mock-ups: "A: figure first". The
+  // card's big figure had gone on 2026-12-04, when the reading moved into
+  // the sentence.
+  it('carries the reading as a large figure, first under the heading, with its direction, in the card’s unit', () => {
+    // What a screen reader is given, then what the eye is.
+    const figure = (html: string) => /<p class="wind-figure"><span class="sr-only">Observed wind: ([^<]*)\.<\/span>([\s\S]*?)<\/p>/.exec(html.replace(/<!-- -->/g, ''));
+    const shown = (html: string) => (figure(html)?.[2] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const html = card(12, 22);
     // The fixture's wind is from 190 degrees.
-    expect(reading(card(12, 22))).toBe('S (190°) 12 kt, gusting 22 kt');
-    expect(reading(card(12, 22, 'waiver:21+', 'mph'))).toBe('S (190°) 14 mph, gusting 25 mph');
-    expect(reading(card(0, null))).toBe('Calm');
+    expect(figure(html)?.[1]).toBe('S (190°) 12 kt, gusting 22 kt');
+    expect(shown(html)).toBe('S 190° 12 kt gusting 22 kt');
+    // Under the heading and above the sentence that says where and when.
+    expect(html.indexOf('wind-figure')).toBeGreaterThan(html.indexOf('wind-half-title'));
+    expect(html.indexOf('wind-figure')).toBeLessThan(html.indexOf('<p class="wind-observed">'));
+    // The speed is the large piece; the direction and the gust are beside it.
+    expect(html.replace(/<!-- -->/g, '')).toContain('<span class="wind-figure-speed" aria-hidden="true">12 <small>kt</small></span>');
+    expect(shown(card(12, 22, 'waiver:21+', 'mph'))).toBe('S 190° 14 mph gusting 25 mph');
+    expect(shown(card(10, null))).toBe('S 190° 10 kt');
+    expect(shown(card(0, null))).toBe('Calm');
+    // The sentence no longer repeats it.
+    const line = html.slice(html.indexOf('<p class="wind-observed">'), html.indexOf('</p>', html.indexOf('<p class="wind-observed">')));
+    expect(line).not.toContain('12 kt');
   });
 });
 
@@ -227,7 +239,7 @@ describe('the forecast-gust note', () => {
     const seen = inView(html).replace(/<[^>]+>/g, '');
     expect(seen).not.toContain('gusting hours');
     expect(seen).toContain('The latest report, not a forecast');
-    expect(seen).toContain('It cannot show a wind that is changing now, or the wind at the DZ.');
+    expect(seen).toContain('not the wind now, and not the wind at the DZ.');
     expect(seen).toContain('Caution ≥ 12 kt');
     expect(seen).toContain('Caution: USPA SIM, Section 2-1 (BSR)');
   });

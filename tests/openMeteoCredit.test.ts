@@ -124,7 +124,7 @@ describe('the Open-Meteo credit', () => {
     expect(html).toContain('second cloud-cover figure on the Ceiling &amp; sky card');
     expect(html).toContain('interpolated from fixed heights and pressure levels to heights above the drop zone');
     expect(html).toContain('weather codes grouped into its own labels');
-    expect(html).toContain('unless it is unreachable, when those cards name the fallback that answered, if one did');
+    expect(html).toContain('When it is unreachable the outlook comes from the NWS forecast and says so, the winds aloft and the drift keep their last answer, marked stale');
   });
 
   it('keeps the sign-off out of the sources line, last in the footer', () => {
