@@ -115,6 +115,41 @@ export const VIEW_SHOWS_WEATHER: Readonly<Record<View, boolean>> = {
   canopy: false,
 };
 
+/** A page of the app by its address: the dashboard's Pilots and Canopy tabs
+ *  and the pages behind the dashboard. The Jumpers tab is the plain
+ *  address and has no route. */
+export type Route = 'citations' | 'parity' | 'wind-errors' | 'winds-method' | 'about' | 'share' | 'pilots' | 'canopy';
+
+/** The route an address's `#` part names; null for the plain address and
+ *  for any hash that is not a page (a card's anchor, a place of the trial
+ *  layout), which is the Jumpers tab. */
+export function routeOf(hash: string): Route | null {
+  if (hash === '#citations') return 'citations';
+  if (hash === '#parity') return 'parity';
+  if (hash === '#wind-errors') return 'wind-errors';
+  if (hash === '#winds-method') return 'winds-method';
+  if (hash === '#about') return 'about';
+  if (hash === '#share') return 'share';
+  if (hash === VIEW_HASH.pilots) return 'pilots';
+  if (hash === VIEW_HASH.canopy) return 'canopy';
+  return null;
+}
+
+/** Whether the page at a route draws anything from the weather feeds, and so
+ *  whether the app fetches them there (the maintainer, 2026-12-06: "yes" to
+ *  skipping the fetch on pages that show none). The dashboard's tabs answer
+ *  by `VIEW_SHOWS_WEATHER`; `null` is the plain address, the Jumpers tab (and
+ *  every page of the trial layout but its Pilots and Canopy). Any other
+ *  route is a page behind the dashboard (#citations, #parity, #wind-errors,
+ *  #winds-method, #about, #share), which reads files of its own and no
+ *  weather. Until then every page asked for all of it: 10.6 of the reader's
+ *  Open-Meteo calls a visit, and 66 requests in a live-site run where 24
+ *  were for pages that showed the answer. */
+export function routeShowsWeather(route: string | null): boolean {
+  if (route === null) return VIEW_SHOWS_WEATHER.jumpers;
+  return Object.prototype.hasOwnProperty.call(VIEW_SHOWS_WEATHER, route) && VIEW_SHOWS_WEATHER[route as View];
+}
+
 /** The advisories that are jumper limits: the ground wind against the
  *  profile's limit (the BSR's student figure or the club waiver's) and the
  *  waiver's gust ceiling, and the same two against the forecast. Not aircraft limits, so off the Pilots tab, which
