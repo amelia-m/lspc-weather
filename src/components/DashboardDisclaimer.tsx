@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type Ref } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type Ref } from 'react';
 import { METAR_STATION_OFFSET, SITE } from '../config/site';
 import { SIM_LAST_READ } from '../config/readingLog';
 import { safeLocalGet, safeLocalSet } from '../api/safeStorage';
-import { DISCLAIMER_ACK_LABEL, DISCLAIMER_RETURNS_AFTER_DAYS, disclaimerAck, disclaimerIsShort } from '../domain/disclaimerSeen';
+import { DISCLAIMER_ACK_LABEL, disclaimerAck, disclaimerIsShort } from '../domain/disclaimerSeen';
 import { SimTerm } from './common/SimTerm';
 
 const SEEN_KEY = 'lspc:disclaimerSeen';
@@ -39,6 +39,11 @@ function StationSentence(): JSX.Element {
  * for a reader checking a value, and printed in full it pushed the
  * advisories down a phone screen.
  *
+ * Shorter since 2026-12-06 (the maintainer, of a copy of this dashboard:
+ * "reduce redundancy", and she dropped "check each limit against its
+ * source"): it says once that nobody has endorsed it and no instructor has
+ * signed off its rules, that it decides nothing, and who does decide.
+ *
  * `onGotIt` draws the button that shortens it; without one (a browser that
  * cannot be asked, a test) the note is simply in full.
  */
@@ -52,14 +57,10 @@ export function DisclaimerFull({
   return (
     <div className="disclaimer">
       <p>
-        <strong>
-          In development: not endorsed or approved by USPA, LSPC, or any instructor or S&amp;TA.
-        </strong>{' '}
-        Advisory only. This dashboard flags conditions and cites guidance; it does not decide
-        whether it is safe to jump. Its cited limits are readings of the sources, not an
-        instructor&rsquo;s or S&amp;TA&rsquo;s sign-off: verify each against its source before relying on it (the{' '}
-        <a href="#citations">citations page</a> lists them). Always confirm conditions with current
-        official sources, the <SimTerm term="sta">S&amp;TA</SimTerm>, and the pilot in command.
+        <strong>Not endorsed by USPA, LSPC, or by any instructor or S&amp;TA</strong>, and no instructor has
+        signed off its cited rules (the <a href="#citations">citations page</a> lists them). It flags
+        conditions; it does not decide whether it is safe to jump. Confirm with the drop zone&rsquo;s
+        staff, the <SimTerm term="sta">S&amp;TA</SimTerm> and the pilot in command.
       </p>
       {/* Out of the fold below (the maintainer, 2026-11-24): where the
           observations are taken is a limit on every reading on the page,
@@ -81,13 +82,6 @@ export function DisclaimerFull({
           <button type="button" className="disclaimer-button" ref={buttonRef} onClick={onGotIt}>
             {DISCLAIMER_ACK_LABEL}
           </button>
-          {/* "Dismiss" on the button is not the whole of it: one line
-              stays, and the note is back when its words change. Said here,
-              under the button, in the note's own type. */}
-          <span className="disclaimer-act-note">
-            This shortens the note to one line in this browser. The full note returns after{' '}
-            {DISCLAIMER_RETURNS_AFTER_DAYS} days, or sooner if its words change.
-          </span>
         </p>
       )}
     </div>
@@ -114,8 +108,8 @@ export function DisclaimerLine({
   return (
     <div className="disclaimer disclaimer-short">
       <p>
-        <strong>In development: not endorsed by USPA or LSPC.</strong> It does not decide whether it is safe
-        to jump. <StationSentence />.{' '}
+        <strong>Not endorsed by USPA, LSPC, or by any instructor or S&amp;TA.</strong> It does not decide
+        whether it is safe to jump. <StationSentence />.{' '}
         <button type="button" className="disclaimer-link" ref={buttonRef} onClick={onReadFull}>
           Read in full
         </button>
@@ -125,11 +119,16 @@ export function DisclaimerLine({
 }
 
 /**
- * The banner above the advisories on every tab, in both layouts: in full
- * until the reader taps its button, then one line (the maintainer,
- * 2026-11-30; the button read "Got it" until 2026-12-02). The tap is kept in this browser; when it stops holding is
+ * The note on every tab, in both layouts: in full, as a pop-up over the
+ * page, until the reader taps its button, then one line where the banner
+ * sat (the maintainer, 2026-12-06). On 2026-11-30 she chose a banner in the
+ * page over a screen to accept before any weather, which reads as a waiver
+ * and gets tapped through; her word now, of a copy of this dashboard:
+ * "Tapped through is fine but it needs to be noticed as a separate piece
+ * from the rest of the page so the popup does a better job of that I
+ * think". The tap is kept in this browser; when it stops holding is
  * src/domain/disclaimerSeen.ts. Storage that cannot be read is no tap, so a
- * private window sees the note in full on every load.
+ * private window meets the pop-up on every load.
  */
 export function DashboardDisclaimer(): JSX.Element {
   const [short, setShort] = useState(() => disclaimerIsShort(safeLocalGet(SEEN_KEY), Date.now()));
@@ -139,7 +138,20 @@ export function DashboardDisclaimer(): JSX.Element {
   const tapped = useRef(false);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    // Open, the pop-up takes the keyboard and the page behind it does not
+    // scroll; closed, focus goes to the line's "Read in full" after a tap.
+    if (!short) {
+      // preventScroll: the pop-up is drawn where the banner would sit, and
+      // focusing its button would scroll the page behind it.
+      button.current?.focus({ preventScroll: true });
+      const before = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = before;
+      };
+    }
     if (tapped.current) button.current?.focus();
+    return undefined;
   }, [short]);
 
   if (short) {
@@ -153,14 +165,39 @@ export function DashboardDisclaimer(): JSX.Element {
       />
     );
   }
+  // In full it is a pop-up over the page, drawn where the banner sat so the
+  // page's order is the same without the stylesheet. Only the button closes
+  // it: the tap is what lets it shorten, so Escape and a tap on the dimmed
+  // page do nothing.
   return (
-    <DisclaimerFull
-      buttonRef={button}
-      onGotIt={() => {
-        tapped.current = true;
-        safeLocalSet(SEEN_KEY, disclaimerAck(Date.now()));
-        setShort(true);
-      }}
-    />
+    <div className="disclaimer-modal" role="dialog" aria-modal="true" aria-label="About this page" onKeyDown={keepTabInside}>
+      <DisclaimerFull
+        buttonRef={button}
+        onGotIt={() => {
+          tapped.current = true;
+          safeLocalSet(SEEN_KEY, disclaimerAck(Date.now()));
+          setShort(true);
+        }}
+      />
+    </div>
   );
+}
+
+/** Tab stays among the pop-up's own links and button while it is open: the
+ *  page behind is dimmed and cannot be scrolled, so a keyboard walking off
+ *  into it would be working controls it cannot see. */
+function keepTabInside(e: KeyboardEvent<HTMLDivElement>): void {
+  if (e.key !== 'Tab') return;
+  const stops = [...e.currentTarget.querySelectorAll<HTMLElement>('a[href], button, summary')];
+  const first = stops[0];
+  const last = stops[stops.length - 1];
+  if (!first || !last) return;
+  const at = document.activeElement;
+  if (e.shiftKey && at === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && at === last) {
+    e.preventDefault();
+    first.focus();
+  }
 }

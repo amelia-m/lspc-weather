@@ -245,7 +245,7 @@ describe('a trial page', () => {
   it('keeps the disclaimer and the footer’s credit on every page', () => {
     for (const p of ['now', 'aloft', 'sky', 'outlook', 'more', 'pilots', 'canopy'] as const) {
       const html = page(p);
-      expect(html, p).toContain('not endorsed or approved by USPA');
+      expect(html, p).toContain('Not endorsed by USPA, LSPC, or by any instructor or S&amp;TA');
       expect(html, p).toContain('Open-Meteo');
     }
   });

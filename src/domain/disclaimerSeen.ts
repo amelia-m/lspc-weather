@@ -29,18 +29,19 @@
 /** The day the banner's in-view words were last changed. A test pins those
  *  words to this date by fingerprint, so a rewording fails until the date
  *  moves, and moving it shows every reader the note in full again. */
-export const DISCLAIMER_WORDING = '2026-12-04';
+export const DISCLAIMER_WORDING = '2026-12-06';
 
 /** Days a tap holds before the note is shown in full again. */
 export const DISCLAIMER_RETURNS_AFTER_DAYS = 90;
 
 /** The button's words. "Got it" until 2026-12-02, when the maintainer asked
- *  for a bigger button that says what the tap does ("something clearer like
- *  acknowledge and dismiss for 90 days"). The figure is the period above,
- *  so the two cannot part; the sentence under the button says that one
- *  line stays. Here and not in the component because the live-site check
- *  reads the button by these words (scripts/liveSite.ts). */
-export const DISCLAIMER_ACK_LABEL = `Acknowledge and dismiss for ${DISCLAIMER_RETURNS_AFTER_DAYS} days`;
+ *  for a bigger button that says what the tap does; "Acknowledge and
+ *  dismiss for 90 days" until 2026-12-06, when the note became a pop-up
+ *  and she gave these ("got it, hide notice for 90 days"). The figure is
+ *  the period above, so the two cannot part. Here and not in the component
+ *  because the live-site check reads the button by these words
+ *  (scripts/liveSite.ts). */
+export const DISCLAIMER_ACK_LABEL = `Got it, hide notice for ${DISCLAIMER_RETURNS_AFTER_DAYS} days`;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
