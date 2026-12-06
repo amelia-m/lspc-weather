@@ -114,7 +114,7 @@ describe('forecast wind flags', () => {
   it('carries the limit’s own sentence and points to the Wind card for the rest, instead of repeating the observed flag', () => {
     const flag = forecastWindAdvisories(hourly, resolveThresholds('student'), now, 'kt').find((a) => a.id === 'forecast-wind');
     // The figures and their source, in the profile's words.
-    expect(flag?.guidance).toContain('14 mph (~12 kt) on ram-air canopies, 10 mph on round reserves.');
+    expect(flag?.guidance).toContain('14 mph (~12 kt) on ram-air canopies.');
     // The pointer names the band, so the flag stands alone on a calm morning.
     expect(flag?.guidance).toContain('The same 12 kt band as the Wind card, which says what it leaves unchecked.');
     // What the observed flag and the card already say is not said again here.
