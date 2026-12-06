@@ -60,9 +60,29 @@ describe('the Wind card on the Jumpers tab', () => {
     expect(html).toContain('<span class="wind-half-note muted small">Student · USPA BSR</span>');
   });
 
-  it('does not draw the report a second time under the table, and says where the observed wind is', () => {
-    // Not even when the report is passed for the table as well.
-    expect(windCard({ observed: report })).not.toContain('aloft-observed');
+  // Her word of the card, 2026-12-06: "Observed row at bottom for easy
+  // comparison". From 2026-12-04 the card drew no row once it had the
+  // observed half; the half is at the card's top, a table away from the
+  // forecast's Surface row.
+  it('draws the report as a row under the table as well, next to the forecast’s Surface row, with the limits ticked on its bars', () => {
+    const both = windCard({ observed: report });
+    const row = both.indexOf('<tbody class="aloft-observed">');
+    expect(row).toBeGreaterThan(both.indexOf('<section class="surface-observed"'));
+    // The forecast's rows run from the top down, so the Surface row is the
+    // last of them and the report's body starts right after it.
+    const forecastRows = both.slice(both.indexOf('<tbody>'), row);
+    expect(forecastRows.lastIndexOf('<tr>')).toBe(forecastRows.lastIndexOf('<tr><td><span aria-hidden="true" title="Surface">Sfc</span>'));
+    const body = both.slice(row, both.indexOf('</tbody>', row));
+    expect(text(body)).toContain('Observed at KPMV');
+    expect(text(body)).toContain('gusting');
+    // 12 kt gusting 22 kt on a student's 14 mph limit: the limit is ticked
+    // on the speed's bar and on the gust's.
+    expect(body.match(/speed-tick-wind/g)).toHaveLength(2);
+    expect(text(both)).toContain('The Surface row is the model’s 10 m wind; the observed wind is the row under it, and at the top of this card with its limits.');
+    expect(text(both)).toContain('Ticks on the Surface rows: Caution ≥ 12 kt.');
+  });
+
+  it('says where the observed wind is when no report is passed for the table', () => {
     expect(html).not.toContain('aloft-observed');
     expect(text(html)).toContain('The Surface row is the model’s 10 m wind; the observed wind is at the top of this card.');
     expect(text(windCard({ method: 'schulze', schulzeAvailable: true }))).toContain(

@@ -67,9 +67,9 @@ card, the charts' limit lines, and the flags, each marked as theirs.
   spot/exit-separation note standing under the table at any wind speed. It
   follows the forecast hour nearest the clock; −1 h / +1 h buttons step up to
   two hours back and four ahead, and a bar and a line of text always say how
-  far the hour shown is from now. On the Pilots tab KPMV's latest report
-  is under the table, labelled as the observation it is; on the Jumpers
-  tab it is the card's top half.
+  far the hour shown is from now. KPMV's latest report is a row under the
+  table, labelled as the observation it is, next to the forecast's Surface
+  row; on the Jumpers tab it is the card's top half as well.
 - ⚖️ **Exit weight & wing loading**: body weight plus gear (32 lb, one student rig weighed) over a Navigator 200/220/260/280, against Performance Designs' maximum exit weight for a Student on that size. The chart is the maintainer's transcription, not yet checked against PD's own copy here, and the canopy model and sizes are theirs to confirm (`#citations`, A12). On the Canopy tab, beside a card that links USPA's own self-assessment for canopy choice, the Canopy Risk Quotient, and works none of it.
 - 🎯 **Freefall drift / spot**: Schulze-style drift estimate with editable exit, deploy, and fall-rate inputs, worked from whichever hour the winds card shows, with the same hour readout and −1 h / +1 h buttons: stepping either card moves both. Deploy opens on the BSR minimum opening altitude for the profile: 3,000 ft for a student, and under Licensed for the license chosen in the header (3,000 ft for A, 2,500 ft for B, C, and D). Under the spot, **exit separation on jump run**: the seconds between exits for the two ground distances SIM 4-7 C gives (at least 1,000 ft between solo jumpers, 1,500 ft between small groups), worked from a jump-run bearing and an indicated airspeed the reader can change (it opens on 75 kt, the low end of what the club's Cessna 182s fly, on the maintainer's word) and the forecast wind at exit altitude, with the bearing drawn through the drop zone's GPS point over USGS's aerial image of the field, the landing area marked beside it; the line can be offset from the GPS point in tenths of a nautical mile, and is ticked every 0.1 nm. The bearing can also be set on a compass dial or turned with two fingers on the image, and the offset's mark dragged.
 - 🌡️ **Current conditions** — decoded KPMV METAR (raw text included).
