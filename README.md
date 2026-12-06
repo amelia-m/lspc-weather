@@ -8,8 +8,8 @@ It consolidates the manual three-site routine (NOAA hourly forecast + usairnet
 cloud forecast + KPMV METAR) into one page, and adds **winds aloft** for
 freefall drift and **density altitude** for jump-plane climb performance.
 
-> **In development — not endorsed or approved by USPA, LSPC, or any licensed
-> professional.**
+> **In development: not endorsed or approved by USPA, LSPC, or any instructor
+> or S&TA.**
 >
 > **Advisory only.** This dashboard *flags conditions and cites guidance* — it
 > does **not** decide whether it's safe to jump. Every USPA, CFR and FAA
