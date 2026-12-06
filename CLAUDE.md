@@ -456,7 +456,7 @@ Open-Meteo's daily request limit is per address, and the sandbox leaves by a
 pool of shared addresses (eight seen in 160.79.106.0/24 on 2026-11-19 via
 Cloudflare's `/cdn-cgi/trace` on an allowlisted host it fronts), so it
 can be refused for a day by other tenants: "Daily API request limit
-exceeded." Seven times so far (2026-09-23, 10-10, 11-12, 11-13, 11-19, 11-25, 12-04; and on 2026-12-05 at 00:38Z the hourly limit instead, "Hourly API request limit exceeded", `X-RateLimit-Limit: 5000` in a 3,600 s window with none remaining, reset 01:00:15Z), the first six
+exceeded." Eight times so far (2026-09-23, 10-10, 11-12, 11-13, 11-19, 11-25, 12-04, 12-06; and on 2026-12-05 at 00:38Z the hourly limit instead, "Hourly API request limit exceeded", `X-RateLimit-Limit: 5000` in a 3,600 s window with none remaining, reset 01:00:15Z), the first six
 with `X-RateLimit-Remaining: 0.0` of 10,000 and a reset moments after
 midnight UTC, when nothing of this repo was running
 (docs/open-questions.md, "How the sandbox hits the limit"). A key on
