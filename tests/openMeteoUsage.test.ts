@@ -214,7 +214,7 @@ describe('the recorder', () => {
     recordOpenMeteoRequest(winds, 'rejected', T0 - 2000);
     recordOpenMeteoRequest(winds, 'unreachable', T0 - 1000);
     recordOpenMeteoRequest(winds, 'answered', T0);
-    // Three attempts, charged 1, 0 and 9.6.
+    // Three attempts, charged 1, 0, and 9.6.
     expect(openMeteoUsage(T0).day).toEqual({ requests: 3, calls: 10.6 });
     const stored = JSON.parse(store.get(STORAGE_KEY)!) as UsageRecord[];
     expect(stored).toEqual([

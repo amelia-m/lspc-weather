@@ -335,7 +335,7 @@ export interface Cadence {
   /** Runs with a value. */
   runs: number;
   /** Consecutive pairs of runs (both with a value) whose "now" value
-   *  differed, in any of direction, speed or gust. */
+   *  differed, in any of direction, speed, or gust. */
   shownChanges: number;
   shownPairs: number;
   /** The same, leaving out a change that is only a one-degree direction
@@ -490,7 +490,7 @@ export function maxWindDiff(a: readonly WindAt[], b: readonly WindAt[]): { dir: 
   return { dir, spd, gust, matched };
 }
 
-/** Whether an Open-Meteo answer, read into its current, hourly and
+/** Whether an Open-Meteo answer, read into its current, hourly, and
  *  15-minute series, carries any wind at all: a direction or speed at some
  *  step. An answer whose steps are all null (a model not yet available for
  *  the hours asked) or that has no steps carries none, and is a failure of

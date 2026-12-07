@@ -82,7 +82,7 @@ hundred feet up within several miles, the stretch the reasoning above
 expects a receiver elsewhere to lose. This is geometry only: per tar1090's README,
 heywhatsthat does not account for obstacles within about 100 ft of the
 antenna, or for trees, and real reception also depends on the antenna, the
-receiver and the aircraft's transponder. It says nothing about what the
+receiver, and the aircraft's transponder. It says nothing about what the
 networks' existing receivers hear (see above).
 
 ## Using it on a receiver

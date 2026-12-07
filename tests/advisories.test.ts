@@ -391,7 +391,7 @@ describe('evaluateAdvisories', () => {
 describe('flags whose trigger no published source sets', () => {
   /** These fired on thresholds the app invented — ceiling bands, a dew-point
    *  spread, a chance of rain, a chance of storms, a density altitude so many
-   *  feet above the field, so many minutes before sunset. No rule, BSR or club
+   *  feet above the field, so many minutes before sunset. No rule, BSR, or club
    *  policy puts a number on any of them, so there is nothing a reader could
    *  check. They were removed rather than relabelled: on a page whose premise is
    *  that every flag is traceable, an untraceable flag is the defect.

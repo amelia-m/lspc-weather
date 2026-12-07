@@ -7,7 +7,7 @@
   --muted: #93a1b0;
   --accent: #4aa8ff;
   /* A second hue, for the side of zero the accent does not take on the
-     #wind-errors charts: magenta, which no flag, band or limit mark uses,
+     #wind-errors charts: magenta, which no flag, band, or limit mark uses,
      and far enough from the blue to read apart (teal was not: the
      maintainer, 2026-10-27). */
   --accent-2: #d65db1;
@@ -202,7 +202,7 @@ a {
    switch on the title's own line, the subtitle under both, then the
    profile's groups side by side, wrapping only when they must, with the
    waiver's tiers on a line of their own. The two wrappers are taken out of
-   the layout (`display: contents`) so the title, the subtitle, the switch
+   the layout (`display: contents`) so the title, the subtitle, the switch,
    and the profile's box are the grid's items. Only the dashboard's header:
    the pages behind it share `.app-head` and hold other things. */
 @media (max-width: 899px) {
@@ -1682,7 +1682,7 @@ a.sim-term {
   white-space: nowrap;
 }
 /* The Nearby METARs table takes the full grid width where there is more
-   than one column, like the TAF's: six stations' wind, sky and category
+   than one column, like the TAF's: six stations' wind, sky, and category
    side by side need the room, and a phone's single column scrolls the
    table inside the card instead. */
 @media (min-width: 640px) {
@@ -2270,7 +2270,7 @@ a.sim-term {
 }
 
 /* Shared panel button. Named for the freshness card's Refresh, it is also
-   the Settings reset, the 10-day detail's close and the citations-page
+   the Settings reset, the 10-day detail's close, and the citations-page
    actions, so the rule is unscoped: scoped to .freshness it left the other
    three as bare browser buttons. */
 .refresh-btn {

@@ -45,7 +45,7 @@ function localDate(ms: number, zone: string): [number, number, number] {
 
 /**
  * The instant of a "h:mm AM/PM" wall-clock time in `zone`, on whichever of
- * the reference's local day, the day before or the day after is nearest
+ * the reference's local day, the day before, or the day after is nearest
  * `nearMs`. null when the text is not a clock time.
  */
 export function resolveLocalClock(clock: string, nearMs: number, zone: string): number | null {

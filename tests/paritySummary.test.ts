@@ -340,7 +340,7 @@ describe('timeGapGroups', () => {
   });
 
   it('pools the aligned rows of runs whose raw profiles agreed, leaving the surface row out', () => {
-    // Runs 1, 4 and 5 agreed: rows 1°, -2°, 0°, 1° (surface 30° left out).
+    // Runs 1, 4, and 5 agreed: rows 1°, -2°, 0°, 1° (surface 30° left out).
     expect(by['same-hour-same-run'].runs).toBe(3);
     expect(by['same-hour-same-run'].dir).toMatchObject({ n: 4, maxAbs: 2, meanAbs: 1 });
   });

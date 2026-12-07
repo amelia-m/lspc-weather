@@ -14,11 +14,11 @@
  *   (`omArchiveSection`; docs/surface-wind-sources.md, "Open-Meteo's
  *   archive");
  * - the surface-wind sample's forecasts, read while each KPMV report was the
- *   newest: Open-Meteo's hourly, 15-minute and current 10 m wind, and the NWS
+ *   newest: Open-Meteo's hourly, 15-minute, and current 10 m wind, and the NWS
  *   gridpoint hour beside them on the same reports (`pairsVsMetar`;
  *   docs/surface-wind-sources.md).
  *
- * Each pair gives a speed, gust and direction difference, forecast minus
+ * Each pair gives a speed, gust, and direction difference, forecast minus
  * reported, binned into histograms. Counts and spreads, never a grade: a
  * histogram centred off zero says which side a forecast fell on here, not
  * that it is wrong, and nothing on the dashboard reads any of it.
@@ -434,7 +434,7 @@ export function surfaceSampleSection(records: readonly SurfaceWindRecord[]): Win
 
 /**
  * What a rebuilt file would hold less of than the published one: a section,
- * row or chart gone, a chart with fewer pairs, or a section starting later
+ * row, or chart gone, a chart with fewer pairs, or a section starting later
  * or ending earlier.
  * The weekly refresh (ceiling-data-refresh.yml) commits nothing when this
  * names anything, as it does for the ceiling page's file

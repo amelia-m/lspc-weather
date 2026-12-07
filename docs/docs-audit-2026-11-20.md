@@ -1,7 +1,7 @@
 # Documentation audit, 2026-11-20
 
 Every statement in the documents below that names a file, function,
-constant, workflow, test, row label, CSS class, count, date or figure
+constant, workflow, test, row label, CSS class, count, date, or figure
 was checked against the repository as it stood at `7beb354` (grep and
 reading; no network). Documents only were edited; where a document was
 wrong because the code is, the finding is listed under "Left for the
@@ -27,7 +27,7 @@ Every identifier named in them that is meant to exist was found in
 `src/`, `scripts/`, `tests/`, `relay/` or `.github/`, with the
 exceptions listed below; every `docs/img/*` file named exists; every
 data file named under `data/parity/` exists; the workflow schedules,
-retention days, test environment and the CSP's hosts read as the docs
+retention days, test environment, and the CSP's hosts read as the docs
 say.
 
 ## Corrections (11 documents, 17 edits)
@@ -96,7 +96,7 @@ docs/ceiling-heights.md
   2026-11-18; the day tables leave the cell blank and name the end in
   one line (`nwsCeilingForecastEnd`).
 - "The Ceiling & sky card's horizon": the toggle, `skyHorizonOptions`,
-  the strip's "ends from" wording, the units column and the subtitle
+  the strip's "ends from" wording, the units column, and the subtitle
   count were in the present tense around a parenthetical saying the
   strip was gone -> past tense, dated to 2026-11-18, with
   `ceilingCoverage` noted as still exported and tested but read by no
@@ -121,7 +121,7 @@ docs/cloud-forecast-layouts-elsewhere.md
   the four layouts, in the present tense; a dated note under each title
   now says the card was rebuilt later that day (day tables; the strip,
   its toggle, `VITE_THREE_DAY`, `ThreeDayLayout`, `NbsDays.tsx` and
-  `crossesDay` gone; figures 0.72 rem), and that the sizes, classes and
+  `crossesDay` gone; figures 0.72 rem), and that the sizes, classes, and
   layouts measured below are the card's as it stood that morning. The
   readings themselves were not rewritten. In the layout review, "the
   four three-day layouts the card can be built with" -> "could be".
@@ -144,10 +144,10 @@ docs/cloud-forecast-layouts-elsewhere.md
   docs/radar-interactive-link.md, docs/nws-gridpoint-age.md,
   docs/adsb-receiver.md, docs/lspc-waivered-wind-limits.md,
   data/parity/README.md and the four talk documents: every name, path,
-  flag, label and file checked exists as named; their figures are
+  flag, label, and file checked exists as named; their figures are
   dated readings.
 - CLAUDE.md's "`.sky-scroll` got `position: relative`, 2026-10-24" is
-  dated and the class still exists (the 10-day outlook's, the TAF's and
+  dated and the class still exists (the 10-day outlook's, the TAF's, and
   the parity page's scrollers); the Ceiling & sky strip it names is
   gone, as the Ceiling & sky bullet says.
 - data/parity/README.md's `surfacewind-<YYYY-MM>` archives exist

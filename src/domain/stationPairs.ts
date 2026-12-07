@@ -44,7 +44,7 @@ export interface PairSummary {
    *  and station B reported `b`. */
   table: Record<ObservedCategory, Record<ObservedCategory, number>>;
   sameCategory: number;
-  /** Whether each reported a ceiling (BKN, OVC or VV). */
+  /** Whether each reported a ceiling (BKN, OVC, or VV). */
   ceiling: { both: number; aOnly: number; bOnly: number; neither: number };
 }
 

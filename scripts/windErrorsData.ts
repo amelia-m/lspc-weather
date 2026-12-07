@@ -21,7 +21,7 @@
  * drop-zone cloud-cover archive holds that window's reports. --om takes
  * Open-Meteo's archived wind (scripts/cloudCoverFetch.py, PARTS=omwind: the
  * default model's and, tagged `model`, the RRFS's by name),
- * --ndfd the NDFD wind, gust and direction (PARTS=wspd,wgust,wdir),
+ * --ndfd the NDFD wind, gust, and direction (PARTS=wspd,wgust,wdir),
  * --sample the surface-wind sampler's logs. --figures draws the docs'
  * versions (scripts/histogramGrid.ts), named for the day of each section's
  * last pair, `kept-wind-errors-<day>.svg`, `nws-archive-wind-errors-<day>.svg`,

@@ -1,5 +1,5 @@
 /**
- * The gridpoint's wind, gust, direction, temperature, visibility and
+ * The gridpoint's wind, gust, direction, temperature, visibility, and
  * rainfall, as the card read them, against what KPMV reported
  * (docs/kept-forecasts-vs-kpmv.md). The ceilings and the rain and thunder
  * chances from the same snapshots are scored elsewhere (ceilingHeights.ts,
@@ -182,7 +182,7 @@ export const VIS_CAP_SM = 10;
 
 /** The forecast's visibility rounded to a step a report could show, this
  *  comparison's choice: the nearest whole mile from 3 SM (KPMV's reports in
- *  the 2026-10-13 to 10-22 window read 10, 7, 5, 4, 3, 2 1/2 and 2 SM),
+ *  the 2026-10-13 to 10-22 window read 10, 7, 5, 4, 3, 2 1/2, and 2 SM),
  *  the nearest quarter below. The API serves metres (16,080 m, 9.99 SM),
  *  and unrounded nearly every hour was "under 10 SM" by a hair. How an
  *  automated station rounds its own reading was not read, so this is not
@@ -349,7 +349,7 @@ export function summarizeRain(
     if (q.uom !== 'wmoUnit:mm') throw new Error(`summarizeRain: quantitativePrecipitation in ${q.uom ?? 'no unit'}`);
     for (const { validTime, value } of q.values) {
       const span = parseValidTime(validTime);
-      // Only the six-hour periods on 00, 06, 12 and 18Z: the API also
+      // Only the six-hour periods on 00, 06, 12, and 18Z: the API also
       // serves shorter ones (07Z for five hours, 15Z for three, a three-hour
       // tail), which would be scored as six-hour totals or overlap one.
       if (!span || value == null || span.hours !== 6 || new Date(span.start).getUTCHours() % 6 !== 0) continue;

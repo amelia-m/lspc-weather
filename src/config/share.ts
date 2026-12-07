@@ -15,7 +15,7 @@ export const SHARE_QR_URL = `${SITE_URL}?ref=${SHARE_QR_REF}`;
 
 /**
  * The code's error correction level. For this address the library gives 29
- * modules a side at L, 33 at M, 37 at Q and 41 at H (its output, read
+ * modules a side at L, 33 at M, 37 at Q, and 41 at H (its output, read
  * 2026-11-30). M: one step of tolerance above the least, for glare or a
  * cracked screen, at four modules more; each step after it shrinks the
  * modules at the same printed size, which costs more at a step's distance

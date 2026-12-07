@@ -152,7 +152,7 @@ describe('the Open-Meteo credit', () => {
     // long account and a page's description.
     expect(html).not.toContain('interpolated from fixed heights');
     expect(html).not.toContain('what nobody has checked yet');
-    // Short: a credit line, the names and a sign-off.
+    // Short: a credit line, the names, and a sign-off.
     const words = html.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
     expect(words).toBeLessThan(75);
   });

@@ -14,7 +14,7 @@
  *
  *   weight = max(1, max(variables / 10, variables / 10 × days / 14)) per location
  *
- * where `variables` is every hourly, daily, current and 15-minutely
+ * where `variables` is every hourly, daily, current, and 15-minutely
  * variable asked for, times the number of models (ForecastapiController:
  * the variable count times the models' member counts, one each for the
  * models this app could name), and `days` the span of the request
@@ -27,7 +27,7 @@
  * with nothing (a timeout) and the formula is what the server charges:
  * since 2026-11-04 the deployed API also says so in an `X-RateLimit-Cost`
  * header (9.6 for the winds request, read that day), with the limit,
- * remaining, reset and window of whichever of its windows has the least
+ * remaining, reset, and window of whichever of its windows has the least
  * remaining, and exposes them to browsers. Those are the server's own
  * figures for this address, every browser on it included, which the
  * browser's count cannot see; `parseRateLimitHeaders` reads them off an
@@ -179,7 +179,7 @@ export interface UsageSummary {
 }
 
 /** The server's figures off an answer's headers, `get` being the
- *  response's header lookup; null unless the limit, remaining and window
+ *  response's header lookup; null unless the limit, remaining, and window
  *  are all there and numeric, since a partial reading would print a
  *  figure the server did not give. */
 export function parseRateLimitHeaders(get: (name: string) => string | null, at: number): ServerQuota | null {
@@ -197,7 +197,7 @@ export function parseRateLimitHeaders(get: (name: string) => string | null, at: 
   return { at, cost: num('x-ratelimit-cost'), limit, remaining, window, resetMs: reset == null ? null : reset * 1000 };
 }
 
-/** The window's name for a reader: the server's are a minute, an hour
+/** The window's name for a reader: the server's are a minute, an hour,
  *  and a day, rolling from this address's first request. */
 export function quotaWindowLabel(window: number): string {
   if (window === 60) return 'this minute';
@@ -253,7 +253,7 @@ export function summarizeUsage(records: readonly UsageRecord[], now: number, ser
 /** Two sets of records as one, in time order, each record once: what
  *  storage holds (another tab's, or an earlier session's) with what this
  *  tab holds. Records carry no id, so one is the same as another when its
- *  time, request, charge and outcome all are; two tabs recording the same
+ *  time, request, charge, and outcome all are; two tabs recording the same
  *  request in the same millisecond would merge to one, which undercounts
  *  by one and takes two tabs' timers to coincide to the millisecond. */
 export function mergeUsage(a: readonly UsageRecord[], b: readonly UsageRecord[]): UsageRecord[] {

@@ -9,7 +9,7 @@ import { resolveThresholds, withOverrides } from '../src/config/thresholds';
 
 /* KPMV's observation at the foot of the Winds aloft table (the maintainer,
  * 2026-10-30): the one measured figure on a forecast card, so it must name
- * the station, its distance, the report's time and that it is a report,
+ * the station, its distance, the report's time, and that it is a report,
  * and sit after the forecast's rows rather than among them. Since
  * 2026-12-02 (her word) it is a row in the table's own columns, in a body
  * of its own under a heading, where it was a sentence under the table. */

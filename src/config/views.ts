@@ -4,7 +4,7 @@ import type { Advisory } from '../domain/types';
  * Which cards each tab of the dashboard shows, in order.
  *
  * Jumpers opens on the ground wind against the limit, then the hourly wind
- * chart, the winds aloft and drift, conditions now and the rest of the
+ * chart, the winds aloft and drift, conditions now, and the rest of the
  * day's planning. Pilots gathers what the jump pilot plans the load on: the
  * sectional, the terminal forecast, density altitude for the climb, winds
  * aloft for the jump run, and links to the services a pilot briefs from.
@@ -54,7 +54,7 @@ export const VIEW_CARDS: Readonly<Record<View, readonly CardId[]>> = {
   jumpers: ['windsAloft', 'drift', 'hourly', 'metar', 'ceilingSky', 'daily', 'precip', 'sun', 'radar'],
   // Now (conditions, sky, the airports around), then the chart and the
   // forecast for the flight (sectional, TAF), the climb and the jump run
-  // (density altitude, winds aloft), then daylight, radar and the briefing
+  // (density altitude, winds aloft), then daylight, radar, and the briefing
   // links.
   pilots: [
     'metar',
@@ -104,7 +104,7 @@ export const VIEW_USES_PROFILE: Readonly<Record<View, boolean>> = {
 
 /**
  * Whether the tab shows anything read from the weather. Where it does not
- * (Canopy), the advisory list, Data health and the wind-speed unit switch
+ * (Canopy), the advisory list, Data health, and the wind-speed unit switch
  * are left off: flags about the wind beside a wing-loading sum would read
  * as bearing on it, and a list with the jumper flags filtered out (as on
  * Pilots) would read as an all-clear on a tab that shows no weather at all.
@@ -154,7 +154,7 @@ export function routeShowsWeather(route: string | null): boolean {
  *  profile's limit (the BSR's student figure or the club waiver's) and the
  *  waiver's gust ceiling, and the same two against the forecast. Not aircraft limits, so off the Pilots tab, which
  *  says where they are instead. Visibility (14 CFR 105.17 binds the pilot
- *  dropping jumpers too), flight category, thunderstorms and night stay. */
+ *  dropping jumpers too), flight category, thunderstorms, and night stay. */
 export const JUMPER_ONLY_ADVISORIES: readonly string[] = ['surface-wind', 'gust-limit', 'forecast-wind', 'forecast-gust'];
 
 /** The advisory list as the tab shows it. */

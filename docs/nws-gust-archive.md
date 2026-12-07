@@ -14,10 +14,10 @@ April, so this sets six months of it against KPMV.
 - **The forecast:** NOAA's NDFD wind gust grids, CONUS 2.5 km, three-day
   (WMO header `YWUZ98`, `noaa-ndfd-pds.s3.amazonaws.com/wmo/wgust/`), at
   the grid point nearest the drop zone (0.87 km away, the point the sky,
-  ceiling and API checks used). The archive's gust matched the API's
+  ceiling, and API checks used). The archive's gust matched the API's
   `windGust`, which the dashboard reads, at 42 of 42 hours on 2026-10-13
   (docs/open-questions.md, "Forecasts kept for later"). Four issuances a
-  day, the last file in each of 00, 06, 12 and 18Z, as for the sky cover
+  day, the last file in each of 00, 06, 12, and 18Z, as for the sky cover
   and ceiling: 819 issuances from 2026-04-01 00:47Z to 2026-10-22 18:47Z.
   One was missing from the archive (2026-09-05 18Z) and one was cut short
   in it: `YWUZ98_KWBN_202609280047` ends inside its 48th message every
@@ -44,7 +44,7 @@ April, so this sets six months of it against KPMV.
   archives already kept (the drop-zone cloud-cover archive to 10-09, the
   weekly refresh's `metar-*`, and the kept-forecast window's).
 - **Paired** as the kept forecasts are (`src/domain/ndfdGust.ts`): for each
-  row of `NWS_ISSUANCES`, the newest issuance at least 0, 6 or 24 hours
+  row of `NWS_ISSUANCES`, the newest issuance at least 0, 6, or 24 hours
   before the hour, chosen by time; the report within 10 minutes of the
   hour; the forecast gust in whole knots (`windDiffs`). Where KPMV
   reported a gust, the forecast's is set against it; where it reported
@@ -61,7 +61,7 @@ prints it all, `--from`/`--to` for a window.
 Over the kept forecasts' own window (2026-10-13 16Z to 10-22 22Z), the
 archive gives the same picture: at the latest issuance, KPMV reported a
 gust in 53 of 223 hours, and the forecast's was above it in 47, the same
-in 3 and below in 3, by +3.7 kt on average (the kept reading: 45, 5 and
+in 3, and below in 3, by +3.7 kt on average (the kept reading: 45, 5, and
 3, +3.45 kt). So the six months below are the same forecast read the same
 way.
 
@@ -162,7 +162,7 @@ from NOAA’s archive, against KPMV", between the kept forecasts and
 Open-Meteo's archive, a row per lead (`nwsArchiveSection`,
 `src/domain/windErrors.ts`), paired by the kept reading's own code
 (`pairInstants`) and read exactly as the kept section is. The
-weekly ceiling data refresh fetches each week's speed, gust and
+weekly ceiling data refresh fetches each week's speed, gust, and
 direction (`PARTS=wspd,wgust,wdir`, to `data/parity/ndfd-wind-*`) from the
 newest issuance kept of the three (`earliestNewest`), checks that each
 element brought something newer than its own newest kept, and rebuilds the
@@ -230,7 +230,7 @@ the forecast missing.
 The ten largest misses at the latest issuance were all the forecast
 under the reported gust, by 16 to 24 kt, and all ten came with
 thunderstorms in KPMV's own reports (`TS`, `+TSRA`, lightning all
-around), usually with a wind shift, a pressure jump and a temperature drop
+around), usually with a wind shift, a pressure jump, and a temperature drop
 in the same 20 minutes: a storm's outflow. The forecast gust in those
 hours was 4 to 25 kt; a day ahead it was much the same. `--misses 10`
 prints them with the reports around each.
@@ -273,7 +273,7 @@ The Surface wind card carries a standing note with this reading's
 figures (`FORECAST_GUST_NOTE`, `src/config/forecastGustNote.ts`; the
 maintainer's call, 2026-10-28: a note, with the typical size of the
 difference): the side as shares of the 978 gusting hours, the median and
-90th-percentile miss, the mean, the strong-gust mean and the no-gust
+90th-percentile miss, the mean, the strong-gust mean, and the no-gust
 figure, dated to the reading and linked here. `tests/surfaceWindRows.test.ts`
 holds each figure to the "Read again 2026-10-27" table above, so a later
 reading that changes them fails until the note moves with it. It is a
@@ -306,7 +306,7 @@ to report a gust is above, "How a gust gets into KPMV's report".
 ## Read again 2026-10-27, to 2026-10-25
 
 The weekly refresh of 2026-10-26 (run 40340551073) brought the archive's
-speed, gust and direction for 2026-10-22 to 10-25
+speed, gust, and direction for 2026-10-22 to 10-25
 (`data/parity/ndfd-wind-2026-10-22-to-2026-10-25.jsonl.gz`, 720 records
 of each, issuances to 10-25 18:47Z) and KPMV's reports to 10-25 23:55Z
 (`metar-2026-10-18-to-2026-10-25`). The same command over everything

@@ -84,7 +84,7 @@ Three groups:
 - **Every ASOS reported FEW in every July**, 1 to 51% of reports (KOMA,
   staffed, the most).
 - **Seven AWOS of the 1990s network reported FEW from 1999 to 2002, then
-  never again**: KANW, KAUH, KFET, KHDE, KLXN, KOGA and KONL. (Their 1997
+  never again**: KANW, KAUH, KFET, KHDE, KLXN, KOGA, and KONL. (Their 1997
   and 1998 Julys show none either; whether that is the stations or the
   archive's early years was not looked into.)
 - **Every AWOS that entered the archive from 2003 to 2017 has never
@@ -165,12 +165,12 @@ What it shows:
   KAHQ, KLCG), against 71 and 74% (KGGF, KCSB). They agree about a ceiling,
   or its absence, on 86 to 91% of hours, against 87 and 89%.
 - **Where the ASOS reports FEW, a no-FEW AWOS reports SCT about as often
-  as a FEW-reporting AWOS reports FEW or SCT together.** At KAUH, KAHQ and
+  as a FEW-reporting AWOS reports FEW or SCT together.** At KAUH, KAHQ, and
   KLCG: CLR 36 to 42%, SCT 27 to 30%, BKN or more 30 to 34%. At KCSB and
   KGGF: CLR 38 and 43%, FEW 17 and 14%, SCT 17 and 12%, BKN or more 28 and
   30%. The FEW the controls report shows up, at the no-FEW AWOS, as SCT.
   That is what the KPMV doc inferred: a small amount, reported as SCT.
-- **KOMA is the exception.** Its three AWOS (KBTA, KMLE and KPMV, 13 to 25
+- **KOMA is the exception.** Its three AWOS (KBTA, KMLE, and KPMV, 13 to 25
   miles off) agree on the category on 58 to 62% of hours. On the hours
   KOMA reported FEW below 12,000 ft, they reported CLR on 75 to 77%. KOMA
   is staffed (its reports carry no AUTO), and an observer sees the whole

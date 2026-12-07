@@ -83,7 +83,7 @@ step back to an older forecast about once a day.
   fallback both go through it.
 
 Checked in Chromium on a production build served locally against live
-NWS (2026-10-23, at 1280, 390 and 320 px): the gridpoint went to the
+NWS (2026-10-23, at 1280, 390, and 320 px): the gridpoint went to the
 network both on load and on Refresh, with no script error and no
 sideways scroll. The same Refresh on the deployed site, before the
 change, took it from the disk cache.

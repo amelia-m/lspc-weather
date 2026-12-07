@@ -2,7 +2,7 @@
  * Whether a refresh's result for a source may be applied: it is at least
  * as new as the refresh that last settled that source, success or
  * failure. The hook refreshes every source
- * on its timer, on the tab's return and on the Refresh button, each a full
+ * on its timer, on the tab's return, and on the Refresh button, each a full
  * round of requests whether or not one is in flight, and a winds request
  * can take a minute (20 s, three attempts). Without this, whichever answer
  * lands last wins, an earlier request's included: the step-back

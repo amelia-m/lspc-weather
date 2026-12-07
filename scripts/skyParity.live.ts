@@ -70,7 +70,7 @@ interface AwcTaf {
 
 /** The TX/TN groups, which the app keeps for the whole forecast and
  *  aviationweather.gov on the period they are written in, as comparable
- *  lines: kind, °C and time, sorted, since nothing says the two lists keep
+ *  lines: kind, °C, and time, sorted, since nothing says the two lists keep
  *  the same order. */
 function tempLines(ours: DecodedTaf, theirs: AwcFcst[]): { ours: string[]; theirs: string[] } {
   return {
@@ -203,7 +203,7 @@ describe(`sky decode parity for ${station}`, () => {
     // same text through two parsers, so a feed lag on the NWS side cannot
     // make them differ. Every station in the chain that has a TAF is
     // checked. Any difference in change type, times, wind, visibility,
-    // weather, cloud layers, QNH or the TX/TN temperatures fails the run,
+    // weather, cloud layers, QNH, or the TX/TN temperatures fails the run,
     // the way the sky parse does.
     const ids = SITE.tafStations.map((t) => t.id).join(',');
     const res = await get(

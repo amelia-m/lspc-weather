@@ -28,7 +28,7 @@ import { METAR_FIXTURE } from '../src/api/fixtures/metar';
 /* Settings is "Set your own thresholds", open on Licensed only (the
  * maintainer's call, 2026-10-10). There the BSR sets no ground-wind limit,
  * so a wind limit or gust ceiling the reader sets is their own: it draws,
- * lines and flags like a published one, and everything says it is theirs. */
+ * lines, and flags like a published one, and everything says it is theirs. */
 
 const now = Date.parse('2025-06-27T13:30:00Z');
 const at = (wspd: number, wgst: number | null): WeatherSnapshot => ({

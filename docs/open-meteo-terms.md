@@ -31,7 +31,7 @@ in the public domain. What the app has to meet is Open-Meteo's CC BY 4.0.
 The maintainer asked for the terms and any recommendations to be read
 again and the repository checked against them. Read that day with curl:
 the terms, the licence page (`/en/license` redirects to `/en/licence`),
-the features and docs pages, the pricing page and the README of
+the features and docs pages, the pricing page, and the README of
 open-meteo/open-meteo on GitHub. Nothing in the table above contradicts
 the pages. Not in it until now:
 
@@ -57,10 +57,10 @@ the pages. Not in it until now:
   2026-10-26 the server also answers every free request with
   `X-RateLimit-Cost` and `X-RateLimit-Remaining` headers, but the deployed
   API did not send them on 2026-10-31 at 04:35Z (the app's two requests
-  made from here answered with Date, Content-Type, Transfer-Encoding and
+  made from here answered with Date, Content-Type, Transfer-Encoding, and
   Connection only), so the cost could not then be read off a response. It
   can since: on 2026-11-04 at 07:35Z the winds request answered
-  `X-RateLimit-Cost: 9.6`, with the limit, remaining, reset and window
+  `X-RateLimit-Cost: 9.6`, with the limit, remaining, reset, and window
   of the tightest window, and `Access-Control-Expose-Headers` naming them
   all (docs/open-questions.md, "Done: counting this browser's Open-Meteo
   calls", "The headers appeared"). By the

@@ -58,7 +58,7 @@ describe('the 10-day outlook on the gridpoint fallback, after local midnight', (
     const start = Date.UTC(2026, 10, 19, 19);
     const hourly = Array.from({ length: 48 }, (_, i) => hour(start + i * H));
     const daily = aggregateDailyFromHourly(hourly, SITE.timeZone);
-    // Thursday, Friday and Saturday: the fixture has three days in it.
+    // Thursday, Friday, and Saturday: the fixture has three days in it.
     expect(daily).toHaveLength(3);
     const html = renderToStaticMarkup(
       createElement(DailyForecastPanel, { daily, source: 'nws-gridpoint', hourly, unit: 'kt', onUnitChange: () => undefined }),

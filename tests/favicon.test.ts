@@ -100,7 +100,7 @@ describe('the site icon', async () => {
   });
 
   it('is drawn only in the accent blues, never a colour the app reads as a claim', () => {
-    // A red, amber or green tab icon would say something about the
+    // A red, amber, or green tab icon would say something about the
     // conditions on every page load (CLAUDE.md, "A number is not the only
     // way to assert something"). The two blues are the dashboard's accent and
     // the ceiling-error page's light-scheme accent.

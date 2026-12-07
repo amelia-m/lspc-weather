@@ -3,7 +3,7 @@
 A read of `src/components/`, `src/hooks/`, `src/api/`, `src/config/`,
 `src/styles/app.css`, `src/App.tsx` and `src/main.tsx`, with the tests
 that render them, against the rules in CLAUDE.md's first section: no
-verdict, no threshold, colour, icon or one-word label of the app's own;
+verdict, no threshold, colour, icon, or one-word label of the app's own;
 silence named rather than left; every citation's `source` and `url` on
 one section; comments that describe what the code does; fetch and retry
 logic that cannot leave a card green over a failed source. Nothing under
@@ -38,9 +38,9 @@ finding that lives there is written down below instead.
 - The fixture build (`BASE_PATH=/ VITE_USE_FIXTURES=true npm run build`,
   served by `http-server` on 8793) in Playwright's Chromium 1194, device
   scale 2, `timezoneId: America/Chicago`, the font forced to DejaVu Sans
-  (the runner's), at 1280, 390 and 320 px, both tabs, at about 01:53Z
+  (the runner's), at 1280, 390, and 320 px, both tabs, at about 01:53Z
   (7:53 PM Central, Thursday): no page wider than its viewport at any
-  width, no page error and no console error. The elements past the right
+  width, no page error, and no console error. The elements past the right
   edge were the sectional mosaic's tiles inside their cropping frame at
   1280 and the hourly detail table inside its own sideways scroller at
   390 and 320, both by design and neither widening the page. The
@@ -154,13 +154,13 @@ edit, watching it fail, and restoring the fix.
 
 ## Left for the maintainer
 
-Each verified; none is a threshold, colour or label question the rules
+Each verified; none is a threshold, colour, or label question the rules
 settle, or each is a change a reader of the whole app should make.
 
 - **An older refresh's late METAR failure can mark a newer success
   stale.** `src/hooks/useWeatherData.ts`: the sequence guard
   (`latest`, `src/domain/latest.ts`) records a refresh as the one
-  settling a source on winds, TAF, NBM and daily success and on every
+  settling a source on winds, TAF, NBM and daily success, and on every
   failure, but the observation's success path (`refreshObservation`)
   records nothing, since the same function serves the two-minute
   observation poll, which has no sequence. So if refresh 1's observation
@@ -190,7 +190,7 @@ settle, or each is a change a reader of the whole app should make.
 - **The gust's colour is the Watch badge's.** `--watch` (amber) paints
   the Watch badge and border, the stale chip, the settings "set" dot, an
   edited field's border, and also the gust everywhere it is drawn: the
-  Surface wind card's readout, tick and label, the hourly chart's gust
+  Surface wind card's readout, tick, and label, the hourly chart's gust
   line and key. On the card the gust's colour is an identity, the same
   at any speed, and the maintainer's own reading of the bar (CLAUDE.md,
   "the yellow tick") took it as the gust's. It is still the colour of a

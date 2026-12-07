@@ -565,7 +565,7 @@ export function lowerLimitPublished(t: Thresholds, unit: SpeedUnit): string {
 
 /** A sentence about the lower limit, followed by the drop zone's fact that
  *  it binds nobody here (`windBandCaveat.notHere`) where the profile has
- *  one. The card, the chart's legend and the flag each end their sentence
+ *  one. The card, the chart's legend, and the flag each end their sentence
  *  with it, so the three cannot say the fact differently. */
 export function withNotHere(sentence: string, t: Thresholds): string {
   const fact = t.windBandCaveat?.notHere;
@@ -607,7 +607,7 @@ export function firstSentences(text: string, n: number): string {
  * sentence only for a figure the reader would otherwise not see, and says
  * where its lead ends (`lead`): the flight-category flag's two comparisons
  * under IFR and LIFR, the overcast flag's layer under the overcast. The
- * flag itself, its figure and the report it was read from stay in view
+ * flag itself, its figure, and the report it was read from stay in view
  * whatever is folded: the warning is not behind a tap, the fuller account
  * of its rule and the links are. No lead runs past 40 words (a test).
  *

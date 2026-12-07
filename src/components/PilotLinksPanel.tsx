@@ -4,7 +4,7 @@ import { Panel } from './common/Panel';
 
 /**
  * Where a pilot briefs from, one link each: NOTAMs, TFRs, nearby METARs,
- * PIREPs, the GFA, SIGMETs and the Chart Supplement. This site cannot read
+ * PIREPs, the GFA, SIGMETs, and the Chart Supplement. This site cannot read
  * NOTAMs or TFRs itself (FAA's NOTAM API needs a key, and none of these
  * pages can be read from a browser on another site), so it links to the
  * services that answer for them rather than summarising them. A briefing is

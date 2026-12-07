@@ -111,7 +111,7 @@ describe('the Winds aloft table’s altitudes and speed bars', () => {
     });
 
   it('draws each speed as a bar after its figure, its length the speed over 50 kt, the same in either unit', () => {
-    // 35, 28, 20 and 9 kt, top row first.
+    // 35, 28, 20, and 9 kt, top row first.
     expect(bars(card())).toEqual(['70.0', '56.0', '40.0', '18.0']);
     expect(bars(card({ unit: 'mph' }))).toEqual(['70.0', '56.0', '40.0', '18.0']);
   });

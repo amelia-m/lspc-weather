@@ -17,7 +17,7 @@ import { fmtShortHour, fmtTime, fmtWeekday } from './format';
  * Rows: the time of each slot; the NWS forecast's sky cover as a bar and
  * a figure; Open-Meteo's cloud cover figure where it answered; the NBM
  * three-hourly bulletin's sky cover the same way; the heights band; then
- * the heights printed, the NWS ceiling, the NBM ceiling and the NBM base,
+ * the heights printed, the NWS ceiling, the NBM ceiling, and the NBM base,
  * in thousands of feet, "no" for none. A row is drawn only on a day with
  * a figure in it: a labelled row with nothing across a whole day read as
  * missing data, and so did a dash, so an empty cell is blank.
@@ -274,7 +274,7 @@ export function CeilingSkyDays({ blocks, showOm, timeZone }: { blocks: DayBlock[
   );
 }
 
-/** The day's NWS hours: time, sky cover, Open-Meteo's, the NWS ceiling
+/** The day's NWS hours: time, sky cover, Open-Meteo's, the NWS ceiling,
  *  and the NBM hourly bulletin's base (the only one it has by the hour),
  *  in a grid that scrolls sideways inside the card when a full day's 24
  *  columns are more than a phone holds. */

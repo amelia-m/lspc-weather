@@ -5,7 +5,7 @@
  * The maintainer, 2026-11-30: "Build option C at beta with the expandable
  * flag bar" (option C of docs/mockups/layout-options-2026-11-25.html). C
  * replaces the one long page with five short ones on a bottom bar: Now,
- * Aloft, Sky, Outlook and More. It is served from `beta/` beside the site
+ * Aloft, Sky, Outlook, and More. It is served from `beta/` beside the site
  * (the build copies the page there, vite.config.ts), as option B was while
  * it was tried, so the standard address is unchanged.
  *

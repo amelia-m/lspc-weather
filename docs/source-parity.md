@@ -8,7 +8,7 @@
 
 Two pages sit beside the dashboard, both reached from its footer:
 
-- **Citations to verify** (`#citations`) — every USPA, CFR and FAA claim the
+- **Citations to verify** (`#citations`): every USPA, CFR, and FAA claim the
   dashboard makes, what the cited section says and when it was read, and the
   questions a rated instructor or S&TA is asked to settle. Answers are entered
   on the page and leave as a prefilled GitHub issue or copied text. See the
@@ -176,7 +176,7 @@ morning).
   report every time the two pages differed, 1,378 of 1,378, by a median 20
   minutes (one report cycle).
 - **The decode, same report.** Wind gust, direction, visibility, pressure,
-  clouds and ceiling agreed on every report each row counts. Flight rule
+  clouds, and ceiling agreed on every report each row counts. Flight rule
   (1,203 of 1,205) and wind speed (1,204 of 1,205) count from the first log,
   and their three disagreements, flight rules at 2026-09-26T21:27Z and
   2026-09-27T07:41Z and a wind speed at 2026-09-27T19:45Z, came before the
@@ -238,21 +238,21 @@ its table lacks, and nothing is coloured as a warning: the rule above
 holds for the pictures as for the tables. The label column widens to the
 longest label (`labelColumn`, allowing DejaVu Sans's width, the runner's
 font); a fixed column clipped "Newer run one side" the day the charts
-were drawn. Checked in the fixture build at 1280, 390 and 320 px: eleven
+were drawn. Checked in the fixture build at 1280, 390, and 320 px: eleven
 charts, no sideways scroll, no console error.
 
 Then the winds differences **by the time the two tables represent**: same
 hour on the same forecast run, same hour with one side on a newer run, and
 one hour apart as the two pages show it after half past. Each is pooled over
 every row from 1,000 ft up (the surface row differs for its own reason) and
-given as the average, median, 90th-percentile and largest difference in
+given as the average, median, 90th-percentile, and largest difference in
 direction and speed. The one-hour row fills only from samples logged since 2026-09-26, when
 the comparison started recording every row of the as-seen tables; before
 that it kept only the worst row. A one-off measurement of how the difference
 grows with larger gaps is in `docs/markschulze-altitude-reference.md`.
 
 Then, for each row of the winds table, per altitude: the **average, median,
-90th-percentile, smallest and largest** absolute difference in direction and
+90th-percentile, smallest, and largest** absolute difference in direction and
 in speed across runs, and the number of runs. Then counts: runs with any row
 more than 10° or 3 kt apart; runs where the raw profiles disagreed; runs where
 the two pages showed different hours at that minute, and how large that
@@ -277,7 +277,7 @@ For the observation, two tables that are never pooled: runs where both sides
 showed the same observation (a decode comparison), and runs where they
 showed different ones, usually a report apart (mostly the weather changing
 between two reports). Per field, each gives how many runs agreed, and the
-average, smallest and largest gap in that field's own unit where both sides
+average, smallest, and largest gap in that field's own unit where both sides
 gave a number. The fields sit under headings in the order a report is read
 (surface wind, sky and visibility, temperature and moisture, pressure, sun),
 and a field the page does not know goes under "Other". Under the
@@ -296,7 +296,7 @@ IEM first are counted apart from the NWS-only runs before.
 
 Also for the observation: **how soon each source had each report**, in
 minutes from the report's own time to the first sample that found it at
-NOAA's raw file, IEM, usairnet, NWS's observation list and NWS's `latest`.
+NOAA's raw file, IEM, usairnet, NWS's observation list, and NWS's `latest`.
 A report is timed at a source only where the sample before had not found it
 and was at most five minutes earlier, so the figure is at most one sampling
 interval (two minutes) late and never early; the hour between sampler
@@ -334,7 +334,7 @@ corrected them (`FIELD_SINCE_VERSION`); older records are kept and those
 rows skip them. Temperature and clouds count from 2026-09-30 (`v: 2`):
 before then the comparison misread usairnet's page for present weather in
 its heading and for every overcast layer ("Solid Overcast"). Wind
-direction, visibility, sunrise and sunset count from 2026-10-03 (`v: 3`):
+direction, visibility, sunrise, and sunset count from 2026-10-03 (`v: 3`):
 before then it misread gusting winds (no direction), compared a calm
 wind's 0° from NWS against usairnet's none, read fractional visibility
 ("1 1/4 Miles") as none, and compared a north wind's 360° as text against
@@ -362,7 +362,7 @@ dashboard the nearest, so at most 30 min from now and 15 on average;
 Schulze's the hour in progress, up to 59 min behind and 30 on average); the
 per-site evidence for Schulze's Surface row (2026-10-03); the sunset this
 dashboard gave before it moved to NOAA's method, against NOAA, astral,
-Open-Meteo and usairnet, and the 56-of-56 USNO check after; and the
+Open-Meteo, and usairnet, and the 56-of-56 USNO check after; and the
 comparison's own misreadings that `FIELD_SINCE_VERSION` now leaves out, with
 the counts logged when each was found. One of those counts is recorded
 only here: clouds agreed on 72 of 120 same-report runs to 2026-09-29, while
@@ -420,7 +420,7 @@ The dashboard was not affected; nothing on it reads usairnet.
   from 1,000 ft up, with one side on a newer forecast run), `sameRunAloft`
   (a row from 1,000 ft up on the same run: no known cause) and
   `unjudgedAloft`. Over the logs summarised to 2026-10-07 (1,614 same-hour runs): 502 runs over 10° were 431,
-  70, 1 and 0; 389 over 3 kt were 345, 44, 0 and 0. The
+  70, 1, and 0; 389 over 3 kt were 345, 44, 0, and 0. The
   largest single differences on the page (178° on the Surface row, 172° at
   6,000 ft, 158° at 11,000 ft) were all on runs with one side on a newer
   forecast run, and the 178° was between a 0.6 kt and a 2 kt wind, near calm,

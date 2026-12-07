@@ -1,6 +1,6 @@
 # Claims table for the Lincoln AI meetup deck
 
-Every date, count, quote and claim on a slide, with where it comes from.
+Every date, count, quote, and claim on a slide, with where it comes from.
 "read 2026-11-11" means the command was run in the sandbox that day on
 `origin/main` at 612c20c. A reviewer agent checks this table against the
 repository before the deck is called done (`review.md`).

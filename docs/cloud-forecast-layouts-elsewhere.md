@@ -95,7 +95,7 @@ the figures.
 `https://forecast.weather.gov/MapClick.php?lat=40.8703&lon=-96.1085&FcstType=graphical`,
 read 2026-11-18 about 16:06Z. `docs/img/survey-nws-graphical-2026-11-18.png`
 is the default element set; `…-nws-graphical-aviation-…` has Surface Wind,
-Sky Cover, Ceiling Height and Visibility ticked (`w18=cig`, `w19=vsby`),
+Sky Cover, Ceiling Height, and Visibility ticked (`w18=cig`, `w19=vsby`),
 the panels cropped from the "48-Hour Period Starting" control down.
 
 **Days and hours.** One server-drawn PNG (`meteograms/Plotter.php`,
@@ -249,7 +249,7 @@ it to overflow.
 ## What the card's three-day layout should keep, and what it should avoid
 
 The card's rules are fixed (CLAUDE.md): every figure printed, and no
-colour, icon or word that grades an hour. Within them:
+colour, icon, or word that grades an hour. Within them:
 
 **Keep, because jumpers know them:**
 
@@ -279,7 +279,7 @@ colour, icon or word that grades an hour. Within them:
 
 **Avoid:**
 
-1. **Flight-category chips, coloured cells, favorable symbols and sky
+1. **Flight-category chips, coloured cells, favorable symbols, and sky
    words.** usairnet's green and blue VFR/MVFR chips and "!" badge, the
    GFA's IFR fills, and even the sky row's "Clear"/"Cloudy" word all
    answer the reader's question for them; the card hands over the

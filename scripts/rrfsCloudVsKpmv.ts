@@ -49,7 +49,7 @@ import { parseSkyGroups } from '../src/domain/normalize';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, '..');
 const PARITY_DIR = join(REPO, 'data', 'parity');
-// The reports, their fetch note and the reading are named on the command
+// The reports, their fetch note, and the reading are named on the command
 // line, so a later reading is a new dated file beside this one's.
 const [IEM_CSV, IEM_META, REPORT] = process.argv.slice(2);
 if (!IEM_CSV || !IEM_META || !REPORT) {

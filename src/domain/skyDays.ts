@@ -10,7 +10,7 @@
  * Three forecasts meet here and are never blended: the NWS gridpoint's
  * hourly sky cover and ceiling (and Open-Meteo's cloud cover beside it,
  * matched by hour), the NBM's hourly bulletin (NBH: its lowest cloud base,
- * 25 hours), and the NBM's three-hourly bulletin (NBS: sky cover, ceiling
+ * 25 hours), and the NBM's three-hourly bulletin (NBS: sky cover, ceiling,
  * and base, 6 to 72 hours). A slot's own time is the three-hourly
  * bulletin's column where it has one (its columns fall on UTC multiples
  * of three, which are local multiples of three in Central Standard Time
@@ -25,8 +25,8 @@
  * Night is the drop zone's, sunset to sunrise (sun.ts, the night flag's
  * times); a slot goes by the middle of its three hours (spanIsNight).
  *
- * Pure: the clock, the forecasts and the zone come in; nothing is read.
- * Nothing here grades a slot: figures, their times and a night fact.
+ * Pure: the clock, the forecasts, and the zone come in; nothing is read.
+ * Nothing here grades a slot: figures, their times, and a night fact.
  */
 import type { HourlyPoint, NbmHour, OpenMeteoCloudHour } from './types';
 import { nightIntervals, spanIsNight } from './sun';
@@ -179,7 +179,7 @@ export function nwsCeilingForecastEnd(hourly: readonly HourlyPoint[], now: numbe
 
 /** The slot's NBM base, from the bulletin the band's column is drawn from:
  *  the three-hourly bulletin's where the slot has its column (its sky
- *  cover, ceiling and base are then one forecast), else the hourly
+ *  cover, ceiling, and base are then one forecast), else the hourly
  *  bulletin's, in the slots before the three-hourly one begins. Drawing
  *  the hourly base inside the three-hourly ceiling put a bar at 8,000 ft
  *  inside cloud from 3,500 ft up (the rebuild review's first finding).

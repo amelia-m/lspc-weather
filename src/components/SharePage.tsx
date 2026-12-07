@@ -19,7 +19,7 @@ import { PageFoot } from './PageFoot';
  * would be no use to the person scanning it.
  *
  * The page says nothing about the weather, and so carries no flag, source
- * line or credit.
+ * line, or credit.
  */
 export function SharePage(): JSX.Element {
   const side = qrSide(SHARE_QR_ROWS, QR_QUIET_ZONE_MODULES);

@@ -2,7 +2,7 @@
  * Reading the inputs the kept-forecast scripts share
  * (scripts/keptForecastsVsKpmv.ts, scripts/windErrorsData.ts): the
  * forecast keeper's snapshots, KPMV's reports, Open-Meteo's archived
- * wind and the surface-wind sampler's records, so the tables and the
+ * wind, and the surface-wind sampler's records, so the tables and the
  * figures are built from the same sets.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -37,7 +37,7 @@ export function loadOmWindRecords(files: readonly string[], model?: string): OmW
   return files.flatMap((f) => parseOmWindLines(read(f), model));
 }
 
-/** NDFD's wind, gust and direction records from any mix of files
+/** NDFD's wind, gust, and direction records from any mix of files
  *  (data/parity/ndfd-wgust-*, ndfd-wind-*), the drop zone's. */
 export function loadNdfdWind(files: readonly string[]): ReturnType<typeof parseNdfdWindLines> {
   const all = files.map((f) => parseNdfdWindLines(read(f)));

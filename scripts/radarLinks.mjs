@@ -12,7 +12,7 @@
 //   PLAYWRIGHT_MODULE=/opt/node22/lib/node_modules/playwright/index.mjs \
 //   node scripts/radarLinks.mjs [A B …] [--out <dir for screenshots>]
 //
-// The viewer's basemap, tiles and geocoder hosts were allowlisted for the
+// The viewer's basemap, tiles, and geocoder hosts were allowlisted for the
 // sandbox on 2026-10-28; its basemap art (cdn.arcgis.com) is not, and the
 // map draws without it. The doc's "Settled in a browser" has the result.
 // Elsewhere, no env is needed.

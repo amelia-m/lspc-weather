@@ -5,11 +5,11 @@
  * uspa.org marks each part of a section page with
  * `<a class="anchoroffset" name="1H">` (the anchors the citations link to,
  * read with curl on 2026-09-23). It also puts anchors inside some parts (2-1 G
- * holds 1G4, 1G4b and 1G5; 4-7 has one named SPACE between B and C), so a part
+ * holds 1G4, 1G4b, and 1G5; 4-7 has one named SPACE between B and C), so a part
  * does not end at the next anchor of any kind: the caller names the anchor it
  * ends at (`until`), or null for the end of the page's content module. Between the two,
  * scripts and styles are dropped, tags become spaces, character references are
- * decoded and whitespace (a non-breaking space included) is collapsed, so
+ * decoded, and whitespace (a non-breaking space included) is collapsed, so
  * markup changes that leave the words alone (a class name, a wrapper) do not
  * change the text, and any change to the words does.
  *
@@ -68,7 +68,7 @@ export function simPartText(page: string, anchor: string, until: string | null):
  * the next `<h4>` in the document, or to the end of the content module if
  * that comes first (the last letter), not to the next anchor: some anchors sit
  * inside a letter (one named RRS on an R entry, so R does not end there;
- * and the range anchors F-J, K-O, P-T and U-Z close the previous letter's
+ * and the range anchors F-J, K-O, P-T, and U-Z close the previous letter's
  * last paragraph, F-J a second time on F's heading), and some headings carry two or three (K's anchor is on L's
  * heading, Q's on R's, V's on W's, X's and Y's on Z's), so neither the next
  * anchor nor the next letter of the alphabet is reliably where a letter
@@ -103,7 +103,7 @@ export function glossaryHeadings(page: string, letter: string): string[] | null 
 }
 
 /** Whether `term` is an entry name under `letter` in the glossary page.
- *  Compared with case, spaces and punctuation set aside, because the page
+ *  Compared with case, spaces, and punctuation set aside, because the page
  *  splits a name across bold runs ("(BSR" then "s), USPA" reduce to
  *  "(BSR s ), USPA"); the whole name must match, not a part of it. Pure. */
 export function isGlossaryEntry(page: string, letter: string, term: string): boolean {

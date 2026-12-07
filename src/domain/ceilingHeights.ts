@@ -157,7 +157,7 @@ export function forecastCeiling(m: number, topFt = AUTOMATED_TOP_FT): Ceiling | 
   return ft > topFt ? 'none' : ft;
 }
 
-/** The report's ceiling: its lowest BKN, OVC or VV base, if at or below
+/** The report's ceiling: its lowest BKN, OVC, or VV base, if at or below
  *  `topFt`, else 'none'. A METAR lists layers from the lowest up, so that is
  *  the first ceiling layer. Null when the report has no sky group (not
  *  reported, which is not clear), or when that first ceiling layer has no
@@ -383,7 +383,7 @@ export interface DiffDistribution {
   n: number;
   /** Hours in each DIFF_BINS bin. */
   bins: number[];
-  /** Forecast minus reported, ft: the 10th, 25th, 50th, 75th and 90th
+  /** Forecast minus reported, ft: the 10th, 25th, 50th, 75th, and 90th
    *  percentiles, nearest-rank but for the 50th, which is the median as
    *  every other table here takes it (the middle two averaged). */
   diffFt: Quantiles | null;

@@ -214,7 +214,7 @@ function parseLegacyBlock(block: string): UsairnetObs | null {
 }
 
 /** When the METAR usairnet's page prints was taken, from its own time
- *  group ("KPMV 260935Z …"), on whichever of the previous, same and next
+ *  group ("KPMV 260935Z …"), on whichever of the previous, same, and next
  *  month puts it nearest `nearMs` (the dashboard's report), as the FD
  *  bulletin's day codes are dated (`ddhhmmToEpoch`). Not `resolveTafTime`,
  *  which reads a day below the reference's as the same month: the page lags

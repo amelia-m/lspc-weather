@@ -25,7 +25,7 @@ describe('ParityPage', () => {
     expect(html).toContain('How different from other sources');
     // altitude rows in ascending order, with the 90th-percentile column present
     expect(html.indexOf('<td>1,000</td>')).toBeLessThan(html.indexOf('<td>9,000</td>'));
-    // direction and speed each get a table with the average, smallest and
+    // direction and speed each get a table with the average, smallest, and
     // largest gap beside the median and 90th percentile
     expect(html).toContain('Direction, ft AGL');
     expect(html).toContain('Speed, ft AGL');
@@ -156,7 +156,7 @@ describe('ParityPage', () => {
           kind: 'schulze',
           at: at('2026-10-03T01:40:00Z', m),
           appHour: '02Z',
-          // Aloft gaps 2, 2, 2 and 8°: average 3.5, median 2, 90th and max 8,
+          // Aloft gaps 2, 2, 2, and 8°: average 3.5, median 2, 90th and max 8,
           // so every column of the time-gap row is told apart.
           aligned: {
             rows: [

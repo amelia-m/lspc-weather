@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 /**
  * "How to read this": the fold for a key to a table (the maintainer,
  * 2026-11-25, of the keys the fold triage left to her: "Fold as described").
- * A key says what the columns, marks and words mean; it is not analysis, so
+ * A key says what the columns, marks, and words mean; it is not analysis, so
  * it does not go under "Stats for nerds" (NerdStats), and a card may have
  * one of each. The Hourly wind card's key was already folded this way.
  *

@@ -9,7 +9,7 @@ is there something to fix, and are the retry rules set right.
 
 Neither check is a gate (CLAUDE.md, "Gates"): the daily sky-parity run
 (`.github/workflows/sky-parity.yml`: the METAR sky parse, the TAF decode,
-the Pilots tab links and the SIM text, each against a live source) and
+the Pilots tab links, and the SIM text, each against a live source) and
 the live-site check (`.github/workflows/live-site.yml`: every page of the
 deployed site in a browser at three widths, and since 2026-11-05 the
 fixture build at 11:45 PM Central). Each opens an issue when it fails on
@@ -33,7 +33,7 @@ So of twelve failures, four found a decode gap in the app, three found
 the check asking for more than the two decoders agree on, and five were
 cries of wolf, every one a single bad answer from another host. The
 retry rules that followed cover four of those five kinds: a timeout is
-tried once more since 2026-10-31 (#238's fix) and a 502, 503 or 504
+tried once more since 2026-10-31 (#238's fix) and a 502, 503, or 504
 since 2026-11-01 (#256's fix; `scripts/liveFetch.ts`,
 `RETRIED_STATUSES`). The fifth, a 403, is not retried on purpose: a 403
 is also what a removed page answers, and the SIM check's day of 403s was
@@ -97,6 +97,26 @@ loosening on this record; the retry rules are set to the failures seen,
 and the thing to improve is not the checks but who reads them. Take the
 tally again after a month of the retry rules.
 
+## Taken again, 2026-12-07: 2026-11-07 to 2026-12-06
+
+Read from GitHub's run lists on `main` and each failed run's job log. The entries under "Since the tally" below are the write-ups of the earlier ones.
+
+**Sky decode parity:** 30 runs (29 scheduled, 1 dispatched), 2 failed, both scheduled and both uspa.org's: a Cloudflare challenge for a day (2026-11-09, #283) and one connection reset (2026-11-18). Neither decoder comparison failed in the month. Since a reset is retried (2026-11-19), 17 runs and no failure. One retry has been enough for every kind it covers.
+
+**Live site check:** 156 runs (29 scheduled, 127 dispatched after deploys, 2 of those cancelled), 15 failed, every one dispatched and every one on the winds request to Open-Meteo from the runner, both loads:
+
+| failed runs | what it was |
+|---|---|
+| 8: 11-20, 11-24, 11-25 (four), 11-27, 12-04 | the request timing out (`net::ERR_TIMED_OUT`, printed as "Failed to fetch"), on the first page or two of the run, the rest passing |
+| 6: 11-20, 11-25, 12-05, 12-06 (three) | HTTP 429, the runner's address refused |
+| 1: 11-11 | HTTP 503 (#297) |
+
+None was the site's, and no rule other than "a Data health source in error" failed a run. All 15 commented on one issue, #297 (16 comments; closed 2026-12-07). The 429 is a note since 2026-12-06 and would have passed six of these; the timeout and the 503 still fail the run. No scheduled run failed in either tally, so the failures follow deploys: a merge is what costs a run.
+
+**What this corrects:** CLAUDE.md said the three refusals of 2026-12-06 were the first of a runner on record. They were the fourth to sixth: runs 44817384603 (11-20), 45609884148 (11-25), and 47571120896 (12-05) were refused before them.
+
+**Reading it:** in a month neither check found a fault of the site's or of the app's decoders, and 17 alarms were all another host's. The sky-parity rules are set right. The live-site check's alarm on Open-Meteo is now noise for the most part; whether a timeout of that one request becomes a note as the 429 did is the maintainer's (docs/open-questions.md).
+
 ## Since the tally
 
 - 2026-11-19, the parity summary (not one of the two checks, and it
@@ -107,7 +127,7 @@ tally again after a month of the retry rules.
   next day's run takes the same records (the archive step archives
   whatever is not yet archived, and the artifacts last fourteen days),
   so the day's figures are late, not lost. The commit step now fetches,
-  rebases onto main and pushes, up to three times, as the ceiling
+  rebases onto main, and pushes, up to three times, as the ceiling
   refresh already did.
 - 2026-11-18, sky-parity: the SIM text check failed seven tests on one
   fetch of uspa.org/sim/2-1 cut off by a connection reset
@@ -115,7 +135,7 @@ tally again after a month of the retry rules.
   added to #283 as a comment); every other check passed, and the next
   day's scheduled run (21:02Z) passed everything. Another host's brief
   trouble, the same kind as a timeout; the live fetch did not retry a
-  reset (only a timeout or a 502, 503 or 504), and since 2026-11-19 it
+  reset (only a timeout or a 502, 503, or 504), and since 2026-11-19 it
   does, once (`isConnectionReset`, `scripts/liveFetch.ts`). The third
   sky-parity failure that was one bad answer from uspa.org.
 - 2026-11-11, live-site: the run after the parity summary's deploy

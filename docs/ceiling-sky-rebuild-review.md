@@ -23,7 +23,7 @@ the `.csd-*` rules in src/styles/app.css and the three tests.
   **day**, 2026-11-18T20:00Z (2 PM Central, Wednesday; the NBS fixture
   then starts at Wed 6pm from a 19Z cycle), and **night**,
   2026-11-19T05:30Z (11:30 PM the same Wednesday; the block starts Thu
-  3am from a 04Z cycle). At 320, 390 and 1280 px.
+  3am from a 04Z cycle). At 320, 390, and 1280 px.
 - **The deployed site**, <https://amelia-m.github.io/lspc-weather/>,
   on live data about 19:00Z, at 390 and 1280 px, with the proxy's CA
   public-key hashes passed to `--ignore-certificate-errors-spki-list`
@@ -56,9 +56,9 @@ Eight screenshots of the card alone, 2x, in `docs/img/`:
 The same at every width: the label column 52 px; the figures 11.52 px
 (0.72 rem), the row labels and the y-axis 10.56 px, the time header
 11.2 px, the hourly detail 10.88 px; the band 84 px tall (7 px per
-1,000 ft) and 206, 276 or 265 px wide. The day blocks at the day clock
-run 336 px (today, hourly open), 283, 266 and 248; the night clock's
-one-column Wednesday 287. The notes are 127, 95 and 49 words visible
+1,000 ft) and 206, 276, or 265 px wide. The day blocks at the day clock
+run 336 px (today, hourly open), 283, 266, and 248; the night clock's
+one-column Wednesday 287. The notes are 127, 95, and 49 words visible
 plus 134 collapsed and the 20-word usairnet line: 291 visible, 425 in
 all, against 374 to 401 in all before. The live 1280 card is shorter
 only because Open-Meteo's row and its comparison note were absent.
@@ -88,7 +88,7 @@ only because Open-Meteo's row and its comparison note were absent.
 4. **The strip and the day blocks say the same hours twice: partly.**
    The strip is gone. Today's table still shows its four slots and
    then, open under it, the same hours again in the hourly detail: at
-   the day clock 2pm, 3pm, 6pm and 9pm appear in both (`…-390-day-…`,
+   the day clock 2pm, 3pm, 6pm, and 9pm appear in both (`…-390-day-…`,
    the Wed block), and the card is taller than the layout that had the
    strip (new problem 5).
 5. **Dashes and empty boxes: fixed.** No dash in any table at either
@@ -218,7 +218,7 @@ only because Open-Meteo's row and its comparison note were absent.
    way can be a full table for one column.** skyDays.ts:124 makes a
    block for every day a time falls on whatever it holds, and
    CeilingSkyDays.tsx:124-221 draws every block with the full row set,
-   the 84 px band and the detail: at the night clock Wednesday is a
+   the 84 px band, and the detail: at the night clock Wednesday is a
    287 px table whose only column is 11pm, with "hourly" open on one
    hour (`…-390-night-…`). With today open the card is 1,933 px at 390
    and 2,063 at 320, against the `days` layout's 1,826 and 2,025 and the
@@ -258,7 +258,7 @@ Checked and found sound: the slot rule (the NBS column names the slot's
 time where it has one, else the earliest hour any forecast has in it,
 the hour under way included; the figures read at that time exactly, the
 tests pin it); daylight-saving time (in CDT the NBS columns fall on
-local 1, 4, 7, … 22 and the slots, by `floor(localHour / 3)`, are still
+local 1, 4, 7, … 22, and the slots, by `floor(localHour / 3)`, are still
 one per column; on 2026-03-08 the columns land in slots 0 to 7 with no
 two in one, and on 2026-11-01 the 06Z column is 1am CDT in slot 0 and
 the 09Z one 3am CST in slot 1, so the 25-hour day fills eight slots and
@@ -323,7 +323,7 @@ session's own: the "hours alone" rule counts the slots left by the
 clock, not the slots with a forecast in them, since a short fixture
 would otherwise trip it at 2 PM; and the time header carries both
 "12am" and "12a" with the stylesheet choosing under 360 px, rather than
-one form everywhere. Checked again in the fixture build at 320, 390 and
+one form everywhere. Checked again in the fixture build at 320, 390, and
 1280 px at both clocks in DejaVu Sans: no table cell wider than its
 box, no page wider than its viewport, no console error;
 `docs/img/ceiling-sky-rebuild2-day-390-2026-11-18.png` and

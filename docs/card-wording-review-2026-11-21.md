@@ -2,13 +2,13 @@
 
 The maintainer's ask (2026-11-21): "review wording on cards and propose
 less wordy notes and explanations." This is a proposal, not a change: the
-app is as it was. Each proposal keeps every figure, source name, date and
+app is as it was. Each proposal keeps every figure, source name, date, and
 attribution, keeps quoted source words verbatim, and keeps the
 disclaimers the rules in CLAUDE.md's first section require (silence
 named, own limits called the reader's, a sourced figure the app cannot
 act on said to be so), shortened but present.
 
-Applied since: W1 to W4, F2 and C4 on 2026-11-22; S1, S3, F1, F3, F4, A, H1, D1 to D3, O1, O2, R, WL, P1, P4 and SET on 2026-11-25 (docs/open-questions.md, "Card wording", has the counts). The "now" texts below are as they stood on 2026-11-21.
+Applied since: W1 to W4, F2, and C4 on 2026-11-22; S1, S3, F1, F3, F4, A, H1, D1 to D3, O1, O2, R, WL, P1, P4, and SET on 2026-11-25 (docs/open-questions.md, "Card wording", has the counts). The "now" texts below are as they stood on 2026-11-21.
 
 ## How it was measured
 
@@ -320,7 +320,7 @@ and the Surface wind card, which the flag names.
 > The NWS hourly forecast for the drop zone, gusts included, is at or above 12 kt, the surface-wind caution, in these hours of the next 12. A forecast, not a reading: the Surface wind flag fires if KPMV reports it. USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies, 10 mph on round reserves. The same 12 kt band as the Surface wind card, which says what it leaves unchecked.
 
 The flag must still stand alone on a calm morning when no observed flag
-is listed, which it does: the limit, its source and the pointer are all
+is listed, which it does: the limit, its source, and the pointer are all
 in it. The two citations (2-1 H, 2-2) stay, since the first sentence of
 the guidance is still 2-1 H's figure; if the 2-2 sentence goes, so should
 `windSecondaryCitation` on this flag (`cited(t.windCitation)` only).
@@ -603,7 +603,7 @@ Proposed (116 w), the percentages in the same order:
 Pins: `tests/ceilingSkyClouds.test.ts` 99–111 (closed details, the doc
 href, the AC 00-45H href, every percentage in that order: all kept).
 
-**C4 · The non-VFR note** (shown under MVFR, IFR or LIFR). Now (325 w):
+**C4 · The non-VFR note** (shown under MVFR, IFR, or LIFR). Now (325 w):
 
 > IFR: reduced ceiling/visibility. 14 CFR 105.17 bars parachute ops into or through cloud and sets flight visibility and distance from cloud: below 10,000 ft MSL, 3 SM and 500 ft below / 1,000 ft above / 2,000 ft horizontal; at or above 10,000 ft MSL, 5 SM and 1,000 ft below / 1,000 ft above / 1 mile horizontal. The visibility flag holds the surface reading to both rows: […79 words, F3…]. Source: 14 CFR § 105.17 ⓘ. The pilot’s basic VFR weather minimums are 14 CFR 91.155, by airspace class and altitude, for aircraft other than helicopters: […the 110-word `FAR_91155_ROWS`…] 105.17’s table has no airspace column, so the Class G figures do not loosen the parachute operation. Which airspace is over the DZ is on the sectional chart (Pilots tab). Source: 14 CFR § 91.155 ⓘ
 
@@ -619,7 +619,7 @@ too thin, keep the F3 clause in full (+102 words): the test at
 the card, so that clause stays unless that assertion moves to the flag.
 
 Pins: `tests/advisories.test.ts` 799–830: /into or through cloud/,
-/5 SM/, /1 mile horizontal/, both hrefs, /91\.155/, the three row regexes
+/5 SM/, /1 mile horizontal/, both hrefs, /91\.155/, the three row regexes,
 and /no airspace column/ (all still in the HTML inside a closed details),
 `The visibility flag ${HOLDS} ` (see above), `not.toContain('this page
 asks')`.

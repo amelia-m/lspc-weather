@@ -1,7 +1,7 @@
 /**
  * Load the deployed site in a browser and say whether a reader would meet a
  * fault: every page (Jumpers, Pilots, Canopy, two pages of the trial layout at beta/, #citations, #parity, #wind-errors, #winds-method, #about, #share, the
- * ceiling-error page and, since 2026-11-11, the talk) at 1280, 390 and 320 px,
+ * ceiling-error page and, since 2026-11-11, the talk) at 1280, 390, and 320 px,
  * live data. What counts as a fault is src/domain/liveSite.ts; this file
  * drives the browser and prints.
  * Run daily and after each deploy by .github/workflows/live-site.yml, which
@@ -13,13 +13,13 @@
  * (CLAUDE.md, "The deployed site in a browser"); there, run with
  *   LIVE_SPKI=<hashes> LIVE_USE_PROXY=1 \
  *   PLAYWRIGHT_MODULE=/opt/node22/lib/node_modules/playwright/index.mjs \
- *   CHROMIUM_PATH=/opt/pw-browsers/chromium-1194/chrome-linux/chrome
+ *   CHROMIUM_PATH=<the browser under /opt/pw-browsers, which moves with the image>
  * A GitHub runner needs none of that.
  *
  * From the sandbox (LIVE_USE_PROXY set) the pages' Open-Meteo requests are
  * answered from the repo's test data unless LIVE_OPEN_METEO=live is given:
  * its limit is counted by address, the sandbox shares its addresses, and a
- * full run is about 410 of the day's 10,000 calls (scripts/openMeteoStub.ts).
+ * full run is about 130 of the day's 10,000 calls (scripts/openMeteoStub.ts).
  * A run made that way says so, and has not checked Open-Meteo's own answer.
  * LIVE_OPEN_METEO=stub does the same anywhere; a runner sets neither.
  *
@@ -41,7 +41,15 @@
 // DOM's types; the scripts' tsconfig has only Node's.
 /// <reference lib="dom" />
 /// <reference lib="dom.iterable" />
-import { judgeLoad, pagePasses, type LoadObservation, type LoadVerdict, type SourceRow } from '../src/domain/liveSite';
+import {
+  disclaimerWalkFaults,
+  judgeLoad,
+  pagePasses,
+  type DisclaimerWalk,
+  type LoadObservation,
+  type LoadVerdict,
+  type SourceRow,
+} from '../src/domain/liveSite';
 import { TAF_RELAY_SET } from '../src/config/tafRelay';
 import { collectOverflowing, measureHourNavs } from './liveSiteDom';
 import { ALLOWED_ORIGINS as RELAY_ORIGINS } from '../relay/src/station';
@@ -393,6 +401,66 @@ async function observe(
   } else {
     o.checks.push({ name: 'cards rendered', ok: seen.panels > 0, detail: `${seen.panels} panels` });
   }
+  if (page.name === 'Canopy') {
+    // The pop-up worked as a reader would work it. On Canopy because it
+    // carries the note and asks no weather host anything, so the reload
+    // costs Open-Meteo nothing; and last on the page, since it changes it.
+    const faults = disclaimerWalkFaults(await walkDisclaimer(p), DISCLAIMER_ACK_LABEL);
+    o.checks.push({ name: 'the disclaimer pop-up opens, holds the keyboard, closes by its button, and stays closed', ok: faults.length === 0, detail: faults.join('; ') || undefined });
+  }
+}
+
+/** Work the disclaimer's pop-up on the page as loaded (a first visit) and
+ *  say what happened at each step; src/domain/liveSite.ts reads it. The
+ *  page functions are strings: tsx would add a helper to a named inner
+ *  function that the page does not have. */
+async function walkDisclaimer(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Playwright's types are not installed here
+  p: any,
+): Promise<DisclaimerWalk> {
+  const focusText = "(document.activeElement && document.activeElement !== document.body ? (document.activeElement.textContent || '').trim() : '')";
+  const open = "document.querySelector('.disclaimer-modal') != null";
+  const line = "document.querySelector('.disclaimer-short') != null";
+  const overflow = 'document.body.style.overflow';
+  const w: DisclaimerWalk = {
+    opened: await p.evaluate(open),
+    focusOnOpen: '',
+    bodyOverflowOpen: '',
+    openAfterEscape: false,
+    tabPresses: 0,
+    tabsInside: 0,
+    closedByButton: false,
+    lineAfterButton: false,
+    focusAfterButton: '',
+    bodyOverflowClosed: '',
+    lineAfterReload: false,
+    reopened: false,
+  };
+  if (!w.opened) return w;
+  w.focusOnOpen = await p.evaluate(focusText);
+  w.bodyOverflowOpen = await p.evaluate(overflow);
+  await p.keyboard.press('Escape');
+  w.openAfterEscape = await p.evaluate(open);
+  // Twice round its stops, forward, then once back.
+  const stops: number = await p.evaluate("document.querySelectorAll('.disclaimer-modal a[href], .disclaimer-modal button, .disclaimer-modal summary').length");
+  for (const key of [...Array<string>(stops * 2).fill('Tab'), ...Array<string>(stops).fill('Shift+Tab')]) {
+    await p.keyboard.press(key);
+    w.tabPresses += 1;
+    if (await p.evaluate("document.activeElement != null && document.activeElement.closest('.disclaimer-modal') != null")) w.tabsInside += 1;
+  }
+  await p.click('.disclaimer-button');
+  w.closedByButton = !(await p.evaluate(open));
+  w.lineAfterButton = await p.evaluate(line);
+  w.focusAfterButton = await p.evaluate(focusText);
+  w.bodyOverflowClosed = await p.evaluate(overflow);
+  await p.reload({ waitUntil: 'load' });
+  await p.waitForSelector('.disclaimer', { timeout: 30_000 });
+  w.lineAfterReload = (await p.evaluate(line)) && !(await p.evaluate(open));
+  if (w.lineAfterReload) {
+    await p.click('.disclaimer-link');
+    w.reopened = await p.evaluate(open);
+  }
+  return w;
 }
 
 // The relay's failure counts only when it is set and serves the origin
@@ -403,7 +471,7 @@ console.log(`Checking ${BASE}${CLOCK ? ` with the clock at ${CLOCK.toISOString()
 // Which way Open-Meteo is answered, said before anything is spent. The
 // cost is each load's two requests as Open-Meteo weighs them, for every
 // page that shows weather loaded once (`routeShowsWeather`: Jumpers,
-// Pilots and the trial layout's pages; until 2026-12-06 every page of the
+// Pilots, and the trial layout's pages; until 2026-12-06 every page of the
 // app asked, 66 requests and about 350 calls a run), and a page failing
 // its first load is loaded again. The static pages are not the app.
 const hashOf = (pagePath: string): string => (pagePath.includes('#') ? pagePath.slice(pagePath.indexOf('#')) : '');

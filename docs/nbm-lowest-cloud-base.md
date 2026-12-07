@@ -115,7 +115,7 @@ under the tables, day and hour; the day's NWS hours under each table
 ("hourly", today's open), and today as its hours alone when two slots or
 fewer remain by the clock; "12a" for "12am" under 360 px; figures at
 0.72 rem. The four layouts tried before it, the hourly strip, its
-12/24/36 toggle and the `VITE_THREE_DAY` flag went with it.
+12/24/36 toggle, and the `VITE_THREE_DAY` flag went with it.
 
 Read again the same day (docs/ceiling-sky-rebuild-review.md: a second
 agent's reading of the rebuild, as the phone reader and as a code
@@ -125,7 +125,7 @@ three-hourly's cloud, a ceiling at or above 12,000 ft drawing nothing,
 a 287 px table for one column at 11:30 PM, the NWS tick and the base
 bar alike, and an end of the NWS ceiling forecast at local midnight
 unnamed; the rules in the paragraph above are its fixes, checked in the
-fixture build at 320, 390 and 1280 px with the clock at 20:00Z and
+fixture build at 320, 390, and 1280 px with the clock at 20:00Z and
 05:30Z in DejaVu Sans (no cell clipped, no page wider than its viewport,
 no console error; docs/img/ceiling-sky-rebuild2-day-390-2026-11-18.png
 and …-night-320-….png), and on the deployed site after the merge (PR
@@ -172,7 +172,7 @@ named one, `days` by default), each drawn from the fixture build at
   NBM's figures, in lighter italic type, with a title naming them.
 - **strip** (`…-strip-…png`): the hourly strip as it was, no "72h"
   option, and a second strip under it, every column one of the
-  bulletin's 23 times across three days, with its sky bar, ceiling and
+  bulletin's 23 times across three days, with its sky bar, ceiling, and
   base, a time under every column and the weekday under each day's first.
 
 In every layout the bulletin is a second forecast beside the NWS one,
@@ -190,7 +190,7 @@ NBH GUIDANCE    11/03/2026  1100 UTC" through the 2026-11-03 11Z cycle,
 and " KPMV   NBM  NBH GUIDANCE    11/03/2026  1200 UTC" from the 12Z one
 on: the version token went, two spaces where " V5.0 " was, with no
 notice found at the time (read in the bucket's files for 10-28 12Z, 10-31 12Z, 11-01
-12Z, 11-02 12Z, 11-03 00Z to 11Z, 12Z, 22Z and 23Z on 2026-11-04 about
+12Z, 11-02 12Z, 11-03 00Z to 11Z, 12Z, 22Z, and 23Z on 2026-11-04 about
 00:30Z). The relay's pattern for the station's header required the
 token, so from the 12Z file on it found no block in a file that had one
 and answered 502, "NOAA's NBM bucket has no KPMV block in

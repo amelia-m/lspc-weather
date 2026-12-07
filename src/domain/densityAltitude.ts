@@ -36,7 +36,7 @@ import { FT_PER_M, HPA_PER_INHG } from './units';
  *    is less dense, so it behaves like warmer dry air); the calculator has
  *    no dry mode. Null without a dew point. The vapour pressure is the
  *    calculator's own formula, so this is the figure its page gives for the
- *    card's station pressure, temperature and dew point.
+ *    card's station pressure, temperature, and dew point.
  *
  * This replaced `PA + 120 × (T − ISA)` with the virtual temperature in T. The
  * 120 ft per °C is in neither document (the pamphlet's chart works out to

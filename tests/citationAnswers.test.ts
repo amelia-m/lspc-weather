@@ -122,7 +122,7 @@ describe('countAnswered', () => {
 });
 
 /* An entry whose wording follows a setting (A8, with VISIBILITY_ROW) has a
- * key per wording: a verdict on the 3 SM question must not be shown, counted
+ * key per wording: a verdict on the 3 SM question must not be shown, counted,
  * or sent as one on the 5 SM question, nor dropped unseen when the row moves,
  * in either direction. */
 describe('answerKey', () => {

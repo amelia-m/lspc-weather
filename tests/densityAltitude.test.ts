@@ -7,7 +7,7 @@ import { DensityAltitudePanel } from '../src/components/DensityAltitudePanel';
 import { CITATIONS } from '../src/config/thresholds';
 
 /* The NWS calculators' own functions, as their pages' scripts have them
- * (weather.gov/epz/wxcalc_densityaltitude, wxcalc_stationpressure and
+ * (weather.gov/epz/wxcalc_densityaltitude, wxcalc_stationpressure, and
  * wxcalc_pressurealtitude, read 2026-10-09), with only the parseFloat calls
  * and the page's unit handling dropped. */
 const nws = {

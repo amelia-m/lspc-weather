@@ -1,7 +1,7 @@
 /**
  * Turn a live run's Vitest JSON report into the issues the workflow opens:
  * one file per failed check under <out dir>, `<label>.json` with the
- * label, its description, a title and a body (src/domain/liveIssue.ts).
+ * label, its description, a title, and a body (src/domain/liveIssue.ts).
  *
  *   npx tsx scripts/liveIssue.ts <report.json> <run url> <out dir>
  *

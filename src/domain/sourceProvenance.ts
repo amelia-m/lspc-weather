@@ -63,7 +63,7 @@ export function describeObservationFeed(
 }
 
 /** Why the TAF chain passed over a station, in a few words, for the Data
- *  health chip, the source log and the live-site check. `relay` says
+ *  health chip, the source log, and the live-site check. `relay` says
  *  whether the relay is set: then the station it serves was asked of the
  *  relay, and the rest, like every station without it, of the NWS feed.
  *  The relay answers 502 when aviationweather.gov behind it fails or is

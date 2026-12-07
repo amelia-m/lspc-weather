@@ -97,7 +97,7 @@ describe('surfaceRowsTable', () => {
   const [all, night, day, jumping] = surfaceRowsTable(hours, reports);
 
   it('counts which side was nearer, and ties', () => {
-    // Measured 3, 6, 9 and 2: the median of four is the mean of 3 and 6.
+    // Measured 3, 6, 9, and 2: the median of four is the mean of 3 and 6.
     expect(all).toMatchObject({ n: 4, nearer: { ours: 2, theirs: 1, tied: 1 }, measuredMedian: 4.5 });
   });
 

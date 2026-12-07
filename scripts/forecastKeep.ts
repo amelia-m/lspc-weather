@@ -8,7 +8,7 @@
  * The NWS gridpoint and the Open-Meteo 10-day outlook serve only the
  * future. NDFD's archive holds the gridpoint's sky cover and ceiling value
  * for value (docs/cloud-cover-sources.md, docs/ceiling-heights.md) and has
- * grids for wind, visibility, temperature and rainfall, but not the hourly
+ * grids for wind, visibility, temperature, and rainfall, but not the hourly
  * rain chance or the thunder chance the precipitation card shows, and
  * nothing holds the outlook as the card asked for it. Keeping the card's
  * own requests, every field normalizeGridpoint reads (GRIDPOINT_FIELDS),

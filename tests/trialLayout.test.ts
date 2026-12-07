@@ -253,7 +253,7 @@ describe('a trial page', () => {
 
 /* The maintainer, 2026-11-30, asked whether the standard page should link
  * the trial: "y for now" to the About page only. A reader who goes looking
- * finds it; the dashboard, its footer and the list of pages do not send a
+ * finds it; the dashboard, its footer, and the list of pages do not send a
  * first-timer into a layout still being settled. */
 describe('where the standard pages link the trial', () => {
   it('links it from #about, saying it may change or go', () => {

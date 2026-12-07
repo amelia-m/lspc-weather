@@ -1,7 +1,7 @@
 # Lincoln AI meetup deck: how LSPC Weather was developed with AI agents
 
-- `CONTRACT.md`: the agreed scope, sources and identifier rules (2026-11-10).
-- `claims.md`: every date, count, quote and claim on a slide, with where it
+- `CONTRACT.md`: the agreed scope, sources, and identifier rules (2026-11-10).
+- `claims.md`: every date, count, quote, and claim on a slide, with where it
   comes from and how it was read. Slides mark their claims as small grey
   `C<n>` references.
 - `talk.qmd`: the deck's source, Quarto reveal.js. Its own stylesheet is in

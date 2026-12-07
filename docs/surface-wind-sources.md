@@ -12,7 +12,7 @@ updated more often than what the app reads now, nearer what KPMV measures, or
 better or worse for some other reason? This page says what was measured, what
 was read, and what is only inferred, with dates. It changes nothing on the
 dashboard: the Surface wind card and the student wind-limit flag still read
-the METAR, and this work added no threshold, colour or verdict.
+the METAR, and this work added no threshold, colour, or verdict.
 
 ## What was compared
 
@@ -87,7 +87,7 @@ Seven KPMV reports fell in the window (00:35Z to 02:35Z, every 20 minutes).
 The wind was light and steady from the southeast: 5 to 6 kt observed, no
 gust reported, no calm or variable report. Open-Meteo's forecast request
 failed at 4 runs and a metadata request at 5, every one a connect timeout
-through the sandbox's proxy after three tries; NWS, IEM and the METAR never
+through the sandbox's proxy after three tries; NWS, IEM, and the METAR never
 failed.
 
 Two hours of one quiet evening is enough to see how each source is built and
@@ -143,7 +143,7 @@ values not served before.
   `models=ncep_hrrr_conus` returned identical numbers at 18 of 37 runs. Of
   the other 19, 16 differed by at most 1° of direction with every speed and
   gust the same, 2 (01:16Z and 01:25Z, while a new run was arriving) by up
-  to 10°, 1 kt and 2.4 kt of gust, and 1 (00:58Z) was logged before the size
+  to 10°, 1 kt, and 2.4 kt of gust, and 1 (00:58Z) was logged before the size
   of the gap was recorded. Whether the two carried the same valid times was
   not logged in this sample; none of the 18 recorded gaps was 0/0/0, the
   mark a difference of shape alone would have left. A probe at about 00:40Z with `gfs_seamless` gave
@@ -151,7 +151,7 @@ values not served before.
   not.
 - **The hourly 10 m wind is the 15-minute series read on the hour.** At 37 of
   37 runs every hourly value equalled the `minutely_15` step at the same time,
-  direction, speed and gust. And the hourly values changed when a new run of
+  direction, speed, and gust. And the hourly values changed when a new run of
   the 15-minute domain (`ncep_hrrr_conus_15min`) arrived, not when the hourly
   domain's did: the hourly domain ran an hour behind (its 00Z run was
   available at 01:52:24Z, the 15-minute domain's at 01:17:49Z), yet the
@@ -354,7 +354,7 @@ from the `#parity` summary's `parity-*` ones; they are archived under
 Since 2026-10-30 the same workflow runs without an end date, every
 seventeen minutes (the maintainer, that day: three weeks of one autumn is
 a first reading, and the logging is to continue over seasons, times of
-day and kinds of weather). Seventeen minutes still sees every KPMV report,
+day, and kinds of weather). Seventeen minutes still sees every KPMV report,
 which comes each twenty, at about a third of the Open-Meteo calls (about
 170 a day); the cadence rows below, which needed the five-minute spacing,
 are the first sample's. Seventeen rather than fifteen, and paced from one
@@ -435,7 +435,7 @@ Nothing on the dashboard changed.
 
 ## The spread, drawn (2026-10-23)
 
-![Histograms of forecast minus reported wind speed, gust and direction for Open-Meteo's three forms and the NWS hour](img/surface-wind-errors-2026-10-21.svg)
+![Histograms of forecast minus reported wind speed, gust, and direction for Open-Meteo's three forms and the NWS hour](img/surface-wind-errors-2026-10-21.svg)
 
 The preview's pairs as histograms: each KPMV report once, against each
 forecast as it stood while the report was the newest (`pairsVsMetar`,
@@ -762,7 +762,7 @@ one line each, deduplicated by time); the whole sample is the two files:
   15-minute ages, inferred from HRRR's availability time, a median 31
   minutes.
 
-![Histograms of forecast minus reported wind speed, gust and direction for Open-Meteo's three forms and the NWS hour, the whole sample](img/surface-wind-errors-2026-10-30.svg)
+![Histograms of forecast minus reported wind speed, gust, and direction for Open-Meteo's three forms and the NWS hour, the whole sample](img/surface-wind-errors-2026-10-30.svg)
 
 The `#wind-errors` page's sample section held these pairs on 2026-10-30
 (1,217 reports per Open-Meteo form, 1,188 for `current`; its file rebuilt

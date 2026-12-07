@@ -1,6 +1,6 @@
 name: Live site check
 
-# Load the deployed site in a browser, every page at 1280, 390 and 320 px
+# Load the deployed site in a browser, every page at 1280, 390, and 320 px
 # on live data, and fail when a reader would meet a fault: a script error,
 # the crash screen, a page wider than the phone, the forecast hour stepper
 # past its row, a site file not served, a Data health source in error or

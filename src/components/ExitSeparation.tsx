@@ -9,7 +9,7 @@ import { JumpRunMap } from './JumpRunMap';
 import { BearingDial } from './BearingDial';
 
 /** Jump-run bearings offered: every ten degrees, as a pilot gives one. The
- *  list, the dial and a two-finger turn on the image all move in it. */
+ *  list, the dial, and a two-finger turn on the image all move in it. */
 const BEARING_STEP_DEG = 10;
 const BEARINGS = Array.from({ length: 360 / BEARING_STEP_DEG }, (_, i) => i * BEARING_STEP_DEG);
 /** North is 360 on a compass rose, never 0. */

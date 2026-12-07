@@ -17,11 +17,11 @@
  * page defines the base as "Lowest cloud base whether or not a ceiling is
  * present (could be FEW or SCT layer)", "a 50/50 blend of model diagnostic
  * cloud information and RH derived clouds". The first line is station,
- * bulletin, forecast date and cycle; the `UTC` line the valid hours, "date
+ * bulletin, forecast date, and cycle; the `UTC` line the valid hours, "date
  * as in line 1, unless past 23Z - then the following date is valid".
  *
  * The card shows the NBH's base, and since 2026-11-12 the NBS's sky,
- * ceiling and base in its day tables; the NBH's ceiling and sky are
+ * ceiling, and base in its day tables; the NBH's ceiling and sky are
  * read too, so the bulletin can be set against the NWS gridpoint's later.
  * Values print right-aligned in three-character fields after a
  * four-character label, so a row is cut by position, not by spaces:

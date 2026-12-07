@@ -127,7 +127,7 @@ describe('the Pilots tab and the jumper wind limits', () => {
   });
 
   /* A license stored from an earlier Licensed visit must not reach the drift
-   * card on a student profile: a B, C or D license would open Deploy on
+   * card on a student profile: a B, C, or D license would open Deploy on
    * 2,500 ft, under the 3,000 ft student minimum. */
   it('passes the license to the drift card only on the Licensed profile', async () => {
     const fs = (await import(/* @vite-ignore */ 'node:' + 'fs')) as { readFileSync: (p: string, e: string) => string };

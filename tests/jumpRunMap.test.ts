@@ -352,7 +352,7 @@ describe('a mark dragged over the image, as an offset', () => {
 });
 
 /* The controls a hand works (the maintainer, 2026-12-02). What a tap, a
- * drag and a two-finger turn do is the geometry above; these are the marks
+ * drag, and a two-finger turn do is the geometry above; these are the marks
  * they are made on. The gestures themselves need a browser, and were run in
  * one (docs/open-questions.md, the day's record). */
 describe('the handle on the image, and the dial', () => {

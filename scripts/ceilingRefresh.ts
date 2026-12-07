@@ -16,7 +16,7 @@
  *     archive holds nothing.
  *   npx tsx scripts/ceilingRefresh.ts fetched ceiling|metar|omwind|ndfdwind <file> --since <ISO> --start <day> --end <day>
  *     Exits 1 unless the file holds a record newer than --since. For
- *     ndfdwind each of speed, gust and direction must, against its own
+ *     ndfdwind each of speed, gust, and direction must, against its own
  *     newest issuance kept under --dir (--since is that of the one that
  *     lags): a direction file stamped a minute before its speed file would
  *     otherwise let a fetch that brought nothing new pass, and an element
@@ -82,7 +82,7 @@ const omWindFiles = (): string[] =>
 const omWindRecords = (files: string[], model?: string) => files.flatMap((f) => parseOmWindLines(read(f), model));
 const OM_RUNS = OM_ARCHIVE_ROWS.map((r) => r.run);
 
-/** NDFD's wind, gust and direction (data/parity/ndfd-wgust-*, ndfd-wind-*),
+/** NDFD's wind, gust, and direction (data/parity/ndfd-wgust-*, ndfd-wind-*),
  *  the #wind-errors page's NWS archive section; each element's issue times
  *  apart, since the window starts at the one that lags. */
 const ndfdWindFiles = (): string[] =>

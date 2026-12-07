@@ -17,7 +17,7 @@ import { TILE_PX, pixelOffset, tilesAround } from '../domain/slippyTiles';
 import { SelectField } from './common/SelectField';
 
 /** About a mile and a half across a phone-width card: the field, the roads
- *  round it and room for a run either side. */
+ *  round it, and room for a run either side. */
 const DEFAULT_ZOOM = 14;
 /** Half the window the mosaic covers, in px: wider than any card, as the
  *  Sectional card's is, so the frame never shows an edge. */

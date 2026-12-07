@@ -126,7 +126,7 @@ const notFoundInFile = (file: string, origin: string | null): Response =>
 
 /** All the bucket requests of one answer share this much time, so the
  *  app's own wait (25 s, src/api/nbm.ts) outlasts the relay's worst case:
- *  five HEADs, a window and a whole file could otherwise take
+ *  five HEADs, a window, and a whole file could otherwise take
  *  5 + 1 + 1 timeouts. */
 export const NBM_BUDGET_MS = 20_000;
 

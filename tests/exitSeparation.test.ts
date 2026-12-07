@@ -18,7 +18,7 @@ import type { WindsAloftLevel } from '../src/domain/types';
 
 /* Seconds between groups on jump run (the maintainer, 2026-11-24): SIM 4-7
  * C's two ground distances over a ground speed worked from the jump run's
- * bearing, the plane's indicated airspeed and the forecast wind at exit
+ * bearing, the plane's indicated airspeed, and the forecast wind at exit
  * altitude. */
 
 const FIELD_FT = 1182;

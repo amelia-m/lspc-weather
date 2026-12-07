@@ -169,7 +169,7 @@ export interface VsObserved {
    *  known. */
   leadH: { min: number; max: number } | null;
   byObserved: Record<ObservedCategory, CategoryRow>;
-  /** Hours by whether KPMV reported a ceiling (BKN, OVC or VV: AC 00-45H,
+  /** Hours by whether KPMV reported a ceiling (BKN, OVC, or VV: AC 00-45H,
    *  "the lowest layer aloft reported as broken or overcast", or the
    *  vertical visibility) and whether the forecast was at or above 5/8, the
    *  least a broken layer's summation amount can be. */

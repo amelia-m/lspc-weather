@@ -23,7 +23,7 @@ import { FORECAST_GUST_NOTE } from '../config/forecastGustNote';
  * that leads the Jumpers tab, with "just make the observed visually
  * distinct from the forcast"). It draws no card of its own:
  * `WindsAloftPanel` places it above the forecast table and carries the unit
- * switch, the Data line and the one fold. What sets it apart from the
+ * switch, the Data line, and the one fold. What sets it apart from the
  * forecast under it is the band it stands in (`.surface-observed`: the pale
  * slate and the edge bar the observed row of the Winds aloft table has had
  * since 2026-12-02, no flag's colour) and the word on its heading.
@@ -152,7 +152,7 @@ export function SurfaceWindObserved({
           what a jumper scans for, and the chip beside the heading has said
           what it is. The old card's big figure went on 2026-12-04, when
           the reading moved into the sentence below; that sentence keeps
-          the station, the time and the age. In the text's own colour: a
+          the station, the time, and the age. In the text's own colour: a
           colour on a measured wind reads as a judgement on it. A screen
           reader gets the reading as the one phrase the sentence used to
           carry; the pieces are for the eye. */}

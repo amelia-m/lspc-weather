@@ -1,7 +1,7 @@
 name: Sky decode parity
 
 # Daily, and on demand: compare the app's own METAR sky parse, flight
-# category and TAF group decode against aviationweather.gov's decoder on
+# category, and TAF group decode against aviationweather.gov's decoder on
 # today's reports, print what api.weather.gov and usairnet said, open
 # the Pilots tab's deep links (scripts/pilotLinks.live.ts), and check that
 # every SIM part the app cites or quotes still reads as it did when it was

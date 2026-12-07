@@ -10,7 +10,7 @@ import { mToFt } from '../src/domain/units';
 
 /* Between the 10 m wind and the lowest pressure level above ground (950 hPa,
  * about 730 ft up at NE69) the table used to draw a straight line through
- * the canopy layer. Open-Meteo's own 80, 120 and 180 m winds now fill it. */
+ * the canopy layer. Open-Meteo's own 80, 120, and 180 m winds now fill it. */
 const ELEV_M = 349;
 const FIELD_FT = mToFt(ELEV_M);
 const raw = (withHeights: boolean): RawOpenMeteo =>
