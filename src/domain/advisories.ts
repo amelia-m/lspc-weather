@@ -228,7 +228,10 @@ export function evaluateAdvisories(
         basis: 'report',
         level: 'caution',
         metric: 'Visibility',
-        value: `${fmtVisibilitySm(current.visibilitySm)} SM${under ? `, ${under}` : ''}`,
+        // "at the surface" since 2026-12-06 (the maintainer's choice): the
+        // reading is the station's surface visibility and the rule is
+        // flight visibility at altitude, which was said only under Details.
+        value: `${fmtVisibilitySm(current.visibilitySm)} SM at the surface${under ? `, ${under}` : ''}`,
         // Where the value says which minimum the reading is under, it is
         // the flag's one line and the whole guidance opens from the flag:
         // the rule's two figures, where the rows divide at this DZ, that

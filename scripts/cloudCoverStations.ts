@@ -29,7 +29,9 @@ import { haversineMiles } from '../src/domain/geo';
 /** The stations, at the FAA's coordinates (NASR AWOS file, 2026-10-01
  *  cycle), as the fetch read them: `--sites` prints them in the fetch
  *  script's SITES form, so a later fetch (Open-Meteo's, say) reads the same
- *  points. */
+ *  points. KPMV's differs from src/config/site.ts's by 0.13 mi: that one is
+ *  the NWS station record's point, and both are kept (the maintainer,
+ *  2026-12-06). */
 const STATIONS: Record<string, [lat: number, lon: number]> = {
   BTA: [41.4148, -96.109], MLE: [41.196, -96.1123], AUH: [40.8941, -97.9946], PMV: [40.9484, -95.9174],
   AHQ: [41.2406, -96.5946], LCG: [42.2416, -96.9823], CSB: [40.307, -100.1602], GGF: [40.8714, -101.7321],

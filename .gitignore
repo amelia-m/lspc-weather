@@ -14,3 +14,6 @@ sample.log
 
 # Worktrees that agents run in from this checkout
 .claude/worktrees/
+
+# Agents' drafts, mock-ups, and one-off scripts; never committed.
+_scratch/
