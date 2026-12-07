@@ -1159,7 +1159,7 @@ describe('the 105.17 row the visibility flag uses', () => {
     const v = flag(2, at('below-10000-msl'));
     expect(v?.guidance).toMatch(/3 SM flight visibility below 10,000 ft MSL, and 5 SM at or above it/);
     expect(v?.guidance).toContain(`This flag ${HOLDS['below-10000-msl']}`);
-    expect(v?.value).toBe('2 SM');
+    expect(v?.value).toBe('2 SM at the surface');
   });
 
   it('at the 5 SM row, flags below 5 SM, says it holds the reading to that row, and where an exit enters it', () => {
@@ -1167,7 +1167,7 @@ describe('the 105.17 row the visibility flag uses', () => {
     const v = flag(4, at('at-or-above-10000-msl'));
     expect(v?.guidance).toContain(`This flag ${HOLDS['at-or-above-10000-msl']}`);
     expect(v?.guidance).not.toContain('hop-and-pop');
-    expect(v?.value).toBe('4 SM');
+    expect(v?.value).toBe('4 SM at the surface');
     // 10,000 ft MSL less the DZ's 1,182 ft: derived, not written down.
     expect(v?.guidance).toContain('at or above 8,818 ft AGL is in the 5 SM row');
   });
@@ -1181,16 +1181,16 @@ describe('the 105.17 row the visibility flag uses', () => {
     const between = flag(4, at('both'));
     // Each minimum by its figure and the exits it is for (the maintainer,
     // 2026-12-04: "improve the 'under both rows' language to be clearer").
-    expect(between?.value).toBe('4 SM, under the 5 SM minimum for exits at or above 8,818 ft AGL');
+    expect(between?.value).toBe('4 SM at the surface, under the 5 SM minimum for exits at or above 8,818 ft AGL');
     expect(between?.guidance).toBe(`${VISIBILITY_RULE} This flag ${HOLDS.both}`);
     expect(HOLDS.both).toContain(HOP_AND_POP_FACT.sentence);
-    expect(flag(2, at('both'))?.value).toBe('2 SM, under the 3 SM minimum for any exit altitude');
+    expect(flag(2, at('both'))?.value).toBe('2 SM at the surface, under the 3 SM minimum for any exit altitude');
     // In the METAR's fractions, not a decimal (fmtVisibilitySm).
-    expect(flag(2.5, at('both'))?.value).toBe('2 1/2 SM, under the 3 SM minimum for any exit altitude');
+    expect(flag(2.5, at('both'))?.value).toBe('2 1/2 SM at the surface, under the 3 SM minimum for any exit altitude');
     // Exactly 3 SM is not under the 3 SM minimum.
-    expect(flag(3, at('both'))?.value).toBe('3 SM, under the 5 SM minimum for exits at or above 8,818 ft AGL');
+    expect(flag(3, at('both'))?.value).toBe('3 SM at the surface, under the 5 SM minimum for exits at or above 8,818 ft AGL');
     // An edited figure names no row and says which rows nothing.
-    expect(flag(4, at('both', 7))?.value).toBe('4 SM');
+    expect(flag(4, at('both', 7))?.value).toBe('4 SM at the surface');
     expect(visibilityRowsUnder(at('both', 7), 2)).toBeNull();
     // The figure the flag holds the reading to is the higher row's, and the
     // rows' figures are the section's, literally.

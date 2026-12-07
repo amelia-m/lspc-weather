@@ -128,7 +128,7 @@ describe('a flag’s guidance in two parts', () => {
     // the rule's sentence: make the value clearer, and "can probably fold
     // the details".
     const both = flag(STUDENT, 'visibility');
-    expect(both.value).toBe('2 1/2 SM, under the 3 SM minimum for any exit altitude');
+    expect(both.value).toBe('2 1/2 SM at the surface, under the 3 SM minimum for any exit altitude');
     expect(guidanceParts(both).lead).toBe('');
     // All of it is a tap away: the rule, where the rows divide here, that
     // the reading is the surface's, and how the flag holds it.
@@ -143,7 +143,7 @@ describe('a flag’s guidance in two parts', () => {
       withOverrides(resolveThresholds('licensed'), { visibilityCautionSm: 4 }),
     ]) {
       const a = evaluateAdvisories(snapshot, t, now, 'kt').find((x) => x.id === 'visibility')!;
-      expect(a.value).toBe('2 1/2 SM');
+      expect(a.value).toBe('2 1/2 SM at the surface');
       expect(guidanceParts(a).lead).toBe('14 CFR 105.17 requires at least 3 SM flight visibility below 10,000 ft MSL, and 5 SM at or above it.');
     }
     // The wording of every row setting still opens with that sentence.

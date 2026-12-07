@@ -821,9 +821,22 @@ export const HOP_AND_POP_FACT = dzFact({
 const LOW_ROW_SM = 3;
 const HIGH_ROW_SM = 5;
 
-/** Where an exit from this DZ enters the 5 SM row, ft AGL: 10,000 ft MSL
- *  less the DZ's elevation, derived rather than written down. */
-const EXIT_ROW_FROM_FT_AGL = ftAgl(10_000 - SITE.dz.elevationFt);
+/** Where 105.17's 5 SM row starts above a field, ft AGL. The row is "More
+ *  than 1,200 feet above the surface and at or above 10,000 feet MSL" (read
+ *  at the eCFR's API on 2026-12-06, title 14 current as of 2026-12-03), so
+ *  it starts at 10,000 ft MSL less the field's elevation, and never at or
+ *  below 1,200 ft above the ground. The second part matters only at a
+ *  field of 8,800 ft MSL or higher; this DZ's 8,818 ft is the first's. It
+ *  was the first part alone until that day (the correction came from the
+ *  maintainer's other session, working on a copy of this dashboard for
+ *  other fields, and was taken at her word once the rule had been read). */
+export function fiveSmRowFromFtAgl(fieldFtMsl: number): number {
+  return Math.max(10_000 - fieldFtMsl, 1_201);
+}
+
+/** Where an exit from this DZ enters the 5 SM row, ft AGL, derived rather
+ *  than written down. */
+const EXIT_ROW_FROM_FT_AGL = ftAgl(fiveSmRowFromFtAgl(SITE.dz.elevationFt));
 
 /** What 105.17 says, the same whichever row the flag uses; the flag then
  *  says which (`visibilityGuidance`). */

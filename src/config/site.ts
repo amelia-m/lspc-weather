@@ -94,6 +94,13 @@ export const SITE: SiteConfig = {
     iemId: 'PMV',
     iemNetwork: 'NE_ASOS',
     name: 'Plattsmouth Municipal / Douglas V Duey Field',
+    // The station's point, within about 100 ft of api.weather.gov's record
+    // for KPMV (40.95, -95.91778, read 2026-12-06). The weekly data job and
+    // scripts/cloudCoverStations.ts hold the FAA's point for it instead
+    // (40.9484, -95.9174, also the airport's reference point), 0.13 mi
+    // away, which their archives were built with. Two sources' points, not
+    // a slip; the maintainer, 2026-12-06: keep both. The distance prints
+    // as 11 mi from either.
     lat: 40.9502,
     lon: -95.9179,
     elevationFt: 1204,

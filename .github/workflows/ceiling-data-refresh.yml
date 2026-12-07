@@ -55,7 +55,10 @@ concurrency:
 
 env:
   # The two grid points the chart reads the NDFD ceiling at: the drop zone
-  # (src/config/site.ts) and KPMV's coordinates, the FAA's.
+  # (src/config/site.ts) and KPMV's coordinates, the FAA's. site.ts holds
+  # the NWS station record's point for KPMV, 0.13 mi from this one; both are
+  # kept (the maintainer, 2026-12-06), this one because the archive was
+  # built with it.
   CEILING_SITES: 'DZ:40.8703:-96.1085,PMV:40.9484:-95.9174'
 
 jobs:
