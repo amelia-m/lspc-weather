@@ -42,6 +42,8 @@ No standing check holds these, each measured once in a browser: the header's hei
 - **A search, not a full read, for things that disagree:** items 5 and 6 above; and two stale comments in scripts/liveSite.ts corrected (a run's cost, the browser's path).
 - **These two notes files cut, less than the 2026-11-20 cut reached:** this one from 36,400 words to about 22,000 (the entries since 2026-11-24 condensed; those before were cut on 11-20 and left), CLAUDE.md from 13,600 to about 12,400 (its seven longest entries rewritten, no rule dropped; `_scratch/CLAUDE.before-cut.md` is the copy before). A deeper cut of CLAUDE.md means choosing which rules' histories go, which is hers to see first.
 
+**After the merge (#374, 4825fc1), 2026-12-07:** the deploy passed and the live leg of the live-site check passed, the pop-up walk included, with Open-Meteo refusing the runner all 24 requests as a note ("Daily API request limit exceeded. Please try again tomorrow.": the first refusal whose answer the script printed, and the seventh run refused). The fixture leg failed (run 47861634951): Canopy at 1280 and 390 px, "the tap did not hold over a reload". The check's fault, not the site's: likely the runner's Playwright sets the pinned clock back on a reload, so the stored tap reads as made in the future (an inference; the sandbox's browser passed the same leg before and after). The pinned leg now makes no reload; the live leg does.
+
 ## Done 2026-12-02 to 12-06, in one place
 
 What each change is, and her words for it, are in CLAUDE.md under the card's or the rule's own entry; the pull request holds the measurements. Kept here: what a later reader could not get from either.

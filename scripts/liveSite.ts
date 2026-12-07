@@ -405,7 +405,14 @@ async function observe(
     // The pop-up worked as a reader would work it. On Canopy because it
     // carries the note and asks no weather host anything, so the reload
     // costs Open-Meteo nothing; and last on the page, since it changes it.
-    const faults = disclaimerWalkFaults(await walkDisclaimer(p), DISCLAIMER_ACK_LABEL);
+    // No reload under a pinned clock. The first run on a runner (2026-12-07)
+    // failed there at two widths of three, "the tap did not hold over a
+    // reload", where the sandbox's browser passed. The likely cause, not
+    // seen directly: the runner's Playwright puts the pinned clock back to
+    // its start on a navigation, so the tap just stored reads as made in
+    // the future, which disclaimerIsShort refuses. A reader's clock does
+    // not go back; the live leg, unpinned, makes the reload.
+    const faults = disclaimerWalkFaults(await walkDisclaimer(p, CLOCK === null), DISCLAIMER_ACK_LABEL);
     o.checks.push({ name: 'the disclaimer pop-up opens, holds the keyboard, closes by its button, and stays closed', ok: faults.length === 0, detail: faults.join('; ') || undefined });
   }
 }
@@ -417,6 +424,7 @@ async function observe(
 async function walkDisclaimer(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Playwright's types are not installed here
   p: any,
+  reload: boolean,
 ): Promise<DisclaimerWalk> {
   const focusText = "(document.activeElement && document.activeElement !== document.body ? (document.activeElement.textContent || '').trim() : '')";
   const open = "document.querySelector('.disclaimer-modal') != null";
@@ -433,7 +441,7 @@ async function walkDisclaimer(
     lineAfterButton: false,
     focusAfterButton: '',
     bodyOverflowClosed: '',
-    lineAfterReload: false,
+    lineAfterReload: null,
     reopened: false,
   };
   if (!w.opened) return w;
@@ -453,10 +461,12 @@ async function walkDisclaimer(
   w.lineAfterButton = await p.evaluate(line);
   w.focusAfterButton = await p.evaluate(focusText);
   w.bodyOverflowClosed = await p.evaluate(overflow);
-  await p.reload({ waitUntil: 'load' });
-  await p.waitForSelector('.disclaimer', { timeout: 30_000 });
-  w.lineAfterReload = (await p.evaluate(line)) && !(await p.evaluate(open));
-  if (w.lineAfterReload) {
+  if (reload) {
+    await p.reload({ waitUntil: 'load' });
+    await p.waitForSelector('.disclaimer', { timeout: 30_000 });
+    w.lineAfterReload = (await p.evaluate(line)) && !(await p.evaluate(open));
+  }
+  if (w.lineAfterReload !== false && (await p.evaluate(line))) {
     await p.click('.disclaimer-link');
     w.reopened = await p.evaluate(open);
   }
