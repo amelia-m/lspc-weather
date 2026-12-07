@@ -79,6 +79,13 @@ export const SITE: SiteConfig = {
     // 10 m), because api.weather.gov's points endpoint refuses more.
     lat: 40.8703,
     lon: -96.1085,
+    // The airport's published elevation (the FAA's record for NE69, data
+    // effective 2026-11-26): its highest runway end, the west end of
+    // runway 11/29, which USGS's 1 m data also puts at 1,182 ft. The ground
+    // at this pin, about 1,000 ft east of that end, is 1,165 ft by the same
+    // data. Kept at the published figure, the one a pilot sets against (the
+    // maintainer, 2026-12-06, after asking for USGS's elevations around the
+    // field); 17 ft moves nothing a reader would see.
     elevationFt: 1182,
   },
   // The point Mark Schulze's Winds Aloft uses for the club (40.8675006,
