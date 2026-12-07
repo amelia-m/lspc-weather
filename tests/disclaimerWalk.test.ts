@@ -39,5 +39,7 @@ describe('the live-site check reads a walk of the disclaimer pop-up', () => {
     expect(one({ bodyOverflowClosed: 'hidden' })).toEqual(['the page still does not scroll after the button']);
     expect(one({ lineAfterReload: false })).toEqual(['the tap did not hold over a reload']);
     expect(one({ reopened: false })).toEqual(['"Read in full" did not open it again']);
+    // The pinned-clock leg makes no reload, and that is not a fault.
+    expect(one({ lineAfterReload: null })).toEqual([]);
   });
 });

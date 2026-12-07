@@ -207,8 +207,9 @@ export interface DisclaimerWalk {
   /** Text of the focused element after the tap. */
   focusAfterButton: string;
   bodyOverflowClosed: string;
-  /** After a reload: the short line, no dialog. */
-  lineAfterReload: boolean;
+  /** After a reload: the short line, no dialog. Null when no reload was
+   *  made (the leg with a pinned clock, which a navigation sets back). */
+  lineAfterReload: boolean | null;
   /** After "Read in full": the dialog again. */
   reopened: boolean;
 }
@@ -227,7 +228,7 @@ export function disclaimerWalkFaults(w: DisclaimerWalk, ackLabel: string): strin
   if (!w.lineAfterButton) faults.push('no short line after the button');
   if (w.closedByButton && w.focusAfterButton !== 'Read in full') faults.push(`the keyboard is not on "Read in full" after the button (on "${w.focusAfterButton || 'nothing'}")`);
   if (w.closedByButton && w.bodyOverflowClosed === 'hidden') faults.push('the page still does not scroll after the button');
-  if (!w.lineAfterReload) faults.push('the tap did not hold over a reload');
+  if (w.lineAfterReload === false) faults.push('the tap did not hold over a reload');
   if (!w.reopened) faults.push('"Read in full" did not open it again');
   return faults;
 }
