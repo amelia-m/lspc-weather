@@ -36,15 +36,15 @@ export interface RawMetar {
 export const CEILING_COVERS: readonly SkyCover[] = ['BKN', 'OVC', 'VV'];
 
 /** The covers that mean "no cloud to report". They carry no height in the
- *  METAR text, but api.weather.gov's decode gives CLR a base anyway — 3,810 m,
- *  the 12,500 ft ceilometer limit an ASOS reports "clear below" — so a no-cloud
+ *  METAR text, but api.weather.gov's decode gives CLR a base anyway, 3,810 m,
+ *  the 12,500 ft ceilometer limit an ASOS reports "clear below": so a no-cloud
  *  layer is the same layer as any other no-cloud layer, whatever the base and
  *  whichever token (a CLR text against an SKC decode is still agreement). */
 export const NO_CLOUD_COVERS: readonly SkyCover[] = ['SKC', 'CLR', 'NSC', 'NCD'];
 
 /** What a report establishes about the ceiling. A null `ceilingFtAgl` is
  *  ambiguous on its own: it is what a clear sky yields, and also what `BKN///`
- *  yields — a broken layer whose height the sensor could not measure — and
+ *  yields: a broken layer whose height the sensor could not measure, and
  *  what a report with no sky group yields. Only the first is "no ceiling". */
 export type CeilingState = 'known' | 'height-unknown' | 'unreported';
 
@@ -145,7 +145,7 @@ export interface RawNwsObservation {
 const SKY_GROUP = /^(SKC|CLR|NSC|NCD|FEW|SCT|BKN|OVC|VV)(\d{3}|\/\/\/)?(CB|TCU)?$/;
 
 /**
- * Sky layers from the body of a METAR — the text before RMK, because remarks
+ * Sky layers from the body of a METAR, the text before RMK, because remarks
  * carry tokens that look like sky groups and are not ("SCT V BKN" is a
  * variable-sky remark with no heights). Heights are hundreds of feet AGL, so
  * OVC027 is an overcast at 2,700 ft; `///` means the sensor reported the cover
@@ -171,7 +171,7 @@ export function parseSkyGroups(raw: string): SkyLayer[] {
  *  allows that much slack and no more. */
 const SKY_BASE_SLACK_FT = 60;
 
-/** Grade the API's decode against the text — see SkyDecodeCheck. Exported so
+/** Grade the API's decode against the text, see SkyDecodeCheck. Exported so
  *  the grading is tested on its own, apart from which decode won. */
 export function compareSkyDecodes(fromText: SkyLayer[], fromDecode: SkyLayer[]): SkyDecodeCheck {
   if (fromText.length === 0 && fromDecode.length === 0) return 'not-reported';
@@ -197,14 +197,14 @@ export function normalizeNwsObservation(
   const raw = p.rawMessage ?? '';
 
   // The sky comes from the METAR text first and from the API's decoded
-  // `cloudLayers` only when the text has no sky group — the same order this
+  // `cloudLayers` only when the text has no sky group, the same order this
   // function already uses for the altimeter. The decode is not reliable: on
   // 2026-09-23 api.weather.gov served seven consecutive KPMV observations with
   // `cloudLayers: []` and an empty `textDescription` while `rawMessage` read
   // OVC027–OVC035, and the dashboard showed "Clear", "No ceiling" and VFR under
   // a 2,700 ft overcast. The raw METAR is the observation; the decode is a
   // convenience. An empty result here means the sky was not reported at all
-  // (four of the same forty observations had no rawMessage either) — see the
+  // (four of the same forty observations had no rawMessage either), see the
   // `skyLayers` doc in types.ts for what the cards make of that.
   const rawSky = parseSkyGroups(raw);
   const decodedSky: SkyLayer[] = (p.cloudLayers ?? []).map((l) => ({
@@ -318,7 +318,7 @@ export function tempsFromRaw(raw: string): { tempC: number | null; dewpointC: nu
 }
 
 /* ------------------------------------------------------------------ *
- *  NWS text product — TAF (/products/{id})                            *
+ *  NWS text product: TAF (/products/{id})                            *
  * ------------------------------------------------------------------ */
 
 export interface RawNwsProduct {
@@ -582,7 +582,7 @@ export interface RawOpenMeteo {
  * OPEN_METEO_EXTRA_PRESSURE_LEVELS, built from this list so the two cannot
  * drift.
  *
- * It was six levels — 1000, 925, 850, 700, 600, 500 hPa — until 2026-09-23,
+ * It was six levels, 1000, 925, 850, 700, 600, 500 hPa, until 2026-09-23,
  * when a same-hour comparison against Mark Schulze's Winds Aloft (the same
  * Open-Meteo data) put the two tables 38° apart at 6,000 ft and 25° at
  * 3,000 ft while agreeing within 3° at the surface and from 9,000 ft up. The
@@ -773,7 +773,7 @@ export function coerceOpenMeteoTimes(data: RawOpenMeteo): RawOpenMeteo {
  * 13:00 forecast. Skydivers routinely cross-check this card against Mark
  * Schulze's Winds Aloft, which states an explicit valid time ("1600Z"); with
  * the selected hour discarded, an ordinary one-hour offset is indistinguishable
- * from a genuine model disagreement — and during a frontal passage the two are
+ * from a genuine model disagreement, and during a frontal passage the two are
  * the same size.
  */
 export interface OpenMeteoWindsAtHour {
@@ -898,7 +898,7 @@ function samplesAtIndex(data: RawOpenMeteo, idx: number): RawWindSample[] {
 
   // Drop pressure levels that sit below the model's own terrain.
   //
-  // A pressure surface can lie underground — at NE69 the 1000 hPa level runs
+  // A pressure surface can lie underground, at NE69 the 1000 hPa level runs
   // 85–738 ft MSL against a 1,145 ft model surface (at the point used until
   // 2026-10-08; 1,165 ft at the landing area since), i.e. below ground in every
   // hour of the 384-hour window. The wind reported there is not model output:
@@ -919,7 +919,7 @@ function samplesAtIndex(data: RawOpenMeteo, idx: number): RawWindSample[] {
   // In this, the default table, that changes nothing on screen today: the
   // 10 m sample already outranks the 1000 hPa level, so no row draws on it.
   // It matters because that depends on a DEM lookup landing within 10 m of
-  // the field elevation — and because without it, an hour missing
+  // the field elevation: and because without it, an hour missing
   // `wind_speed_10m` would build the Surface row 70% out of a wind stamped
   // 600 ft underground. (The As Schulze table keeps underground levels on
   // purpose, in schulzeSamplesAtIndex: his Surface row is built through one.)
@@ -993,7 +993,7 @@ export function dominantWindDirectionDeg(
 }
 
 /**
- * Aggregate an hourly series into one DailyPoint per LOCAL calendar day —
+ * Aggregate an hourly series into one DailyPoint per LOCAL calendar day,
  * the 10-day-outlook fallback when Open-Meteo is unreachable (the NWS
  * gridpoint carries ~7 days of hourlies).
  *
@@ -1004,7 +1004,7 @@ export function dominantWindDirectionDeg(
  * cutoffs it derived one through (50 % precip chance → rain; 10/30/60 % cover →
  * clear / mostly clear / partly cloudy / overcast) were this app's own. They
  * turned a one-point difference in a model's rain chance into the difference
- * between "Partly cloudy" and "Rain" in the outlook's Sky column — a one-word
+ * between "Partly cloudy" and "Rain" in the outlook's Sky column: a one-word
  * verdict a jumper picks a day on, with no source behind it to check. A worded
  * judgement asserts as much as a figure in a warning colour, so the derivation
  * is gone rather than relabelled: on this path the outlook prints the day's
@@ -1045,7 +1045,7 @@ export function aggregateDailyFromHourly(hourly: HourlyPoint[], timeZone: string
         const pop = max(points.map((p) => p.precipProbPct));
         const day: DailyPoint = {
           date: points[0].time,
-          // No published code on this source — see the note above.
+          // No published code on this source, see the note above.
           weatherCode: null,
           tempMaxC: max(points.map((p) => p.tempC)),
           tempMinC: min(points.map((p) => p.tempC)),

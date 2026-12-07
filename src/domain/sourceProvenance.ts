@@ -26,10 +26,10 @@ export const TAF_RELAY_FAILED = 'taf-relay-failed';
 /** Amber ("fallback") when the feed's decode was missing or disagreed: the
  *  state a reader should glance at the raw METAR for. Both feeds serve a
  *  decode beside the text (IEM's skyc/skyl, NWS's cloudLayers), and the chip
- *  names the feed, so the wording here does not. Text with no sky group — most
+ *  names the feed, so the wording here does not. Text with no sky group, most
  *  often no METAR text at all, which api.weather.gov serves in quantity (37 of
  *  the last 40 at KLNK and KAUS on 2026-09-23, 4 of 40 at KPMV), but also a
- *  report whose text simply lacks the group — is not amber when the decode
+ *  report whose text simply lacks the group, is not amber when the decode
  *  supplies the sky: it is the only sky there is, and the chip says so.
  *  Exported for the fetch hook, which logs exactly the amber states. */
 export const METAR_SKY_PROVENANCE: Record<SkyDecodeCheck, SourceProvenance> = {

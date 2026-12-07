@@ -9,7 +9,7 @@ import type { WindsAloftLevel } from './types';
  * descent rate below). Summing the per-layer displacement vectors gives the net
  * drift distance and direction.
  *
- * Pure function — no I/O. This is an ESTIMATE for awareness, not a spotting
+ * Pure function: no I/O. This is an ESTIMATE for awareness, not a spotting
  * decision: choosing the exit point is the spotter's job (USPA
  * SIM 4-7 A, `CITATIONS.uspaSpottingWho`); 4-7 B adds that the pilot gives
  * the final OK for exit.
@@ -88,7 +88,7 @@ function legFromComponents(e: number, n: number): DriftLeg {
 /**
  * Integrate drift between two AGL altitudes at a constant vertical speed.
  *
- * Outside the sampled altitude range the wind is extrapolated as a constant —
+ * Outside the sampled altitude range the wind is extrapolated as a constant,
  * the nearest sample's vector. Without this, any band above the highest sample
  * (e.g. exit at 18,000 ft with winds sampled to 13,000 ft) contributed ZERO
  * drift and the estimate silently underestimated.
@@ -97,12 +97,12 @@ function legFromComponents(e: number, n: number): DriftLeg {
  * extrapolate the same way and now returns null outside the sampled range. The
  * two are answering different questions. The table states a wind AT an
  * altitude, and where no source covers that altitude the honest answer is to
- * show no row — a clamped value there reads as a measurement (it printed the
+ * show no row: a clamped value there reads as a measurement (it printed the
  * NOAA FD bulletin's 3,000 ft MSL wind as the surface wind). This is an
  * integral OVER a depth, and it needs some wind for every foot of it; refusing
  * to assume one does not produce silence, it produces a drift figure that is
  * too small by however much of the descent went unaccounted. Too small is the
- * dangerous direction — it shortens the spot. The assumption is not hidden,
+ * dangerous direction: it shortens the spot. The assumption is not hidden,
  * though: `estimateDrift` reports where the levels stop at both ends
  * (`lowestLevelFtAgl`, `highestLevelFtAgl`) so the card can say which part of
  * the descent was carried by an assumed wind.

@@ -32,13 +32,13 @@ export const SIM_READ = `the online SIM at uspa.org (the ${SIM_EDITION}), ${SIM_
  * Each entry is three things and nothing else: the claim as the dashboard
  * makes it today, what the cited source says (quoted, with where and when it
  * was read), and the questions a reader is asked to settle. Nothing here says
- * what the app used to claim or what changed — that reads as a changelog at
+ * what the app used to claim or what changed; that reads as a changelog at
  * the DZ, and the reader has to work out which sentence is live. The commit
  * log and the pull requests carry the history.
  */
 
-/** What a cited source says. `read` names where and when — "the SIM at
- *  uspa.org, 2026-09-22" — because that is the whole claim being made: not
+/** What a cited source says. `read` names where and when: "the SIM at
+ *  uspa.org, 2026-09-22": because that is the whole claim being made: not
  *  "verified", but read there, then. Every source here is revised, so a
  *  reading without its date would overstate itself. `says` quotes or closely
  *  paraphrases the source and says nothing about the app. */
@@ -57,11 +57,11 @@ export interface ChecklistEntry {
   /** The citation(s) the dashboard attaches to the claim, rendered as the
    *  same links the cards show, so the reader lands on the section. */
   sources: Citation[];
-  /** What the citation is cited for, when the link alone would mislead — an
+  /** What the citation is cited for, when the link alone would mislead, an
    *  absence, or a sentence the source does not cover. */
   citesNote?: string;
   found?: Reading;
-  /** What the reader is asked to confirm or decide — the things a document
+  /** What the reader is asked to confirm or decide, the things a document
    *  could not settle, because they are about how this DZ applies a rule. */
   asks: string[];
   /** A Part B entry: a call the app made with no source behind it, put to
@@ -95,7 +95,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     title: 'Student ground-wind limit',
     claim:
       'USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies. On round reserves the maximum is 10 mph. An S&TA or Examiner may waive the requirement, by a written waiver.',
-    value: '14 mph, stored as 12 kt — the caution band',
+    value: '14 mph, stored as 12 kt, the caution band',
     where: 'Wind card, and the Surface wind flag, with Student selected',
     sources: [CITATIONS.uspaStudentWinds, CITATIONS.uspaWaivers],
     citesNote: 'SIM 2-1 H for the figures; SIM 2-2 for who may waive them and that the waiver is written',
@@ -134,7 +134,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     id: 'A3',
     title: 'Night jumps',
     claim:
-      'Between sunset and sunrise, 14 CFR 105.19 requires the jumper to display a light visible for at least 3 statute miles, from open canopy until landing. USPA counts any jump between official sunset and sunrise as a night jump, and says participants should meet USPA B-licence requirements — see SIM 5-3.',
+      'Between sunset and sunrise, 14 CFR 105.19 requires the jumper to display a light visible for at least 3 statute miles, from open canopy until landing. USPA counts any jump between official sunset and sunrise as a night jump, and says participants should meet USPA B-licence requirements, see SIM 5-3.',
     where: 'Flags, between sunset and sunrise',
     sources: [CITATIONS.far10519, CITATIONS.uspaNightJumps],
     citesNote: '105.19 for the light; SIM 5-3 for the USPA sentence',
@@ -148,7 +148,7 @@ export const CHECKLIST: ChecklistEntry[] = [
       ],
     },
     asks: [
-      'The reg says “sunset”; USPA says “official sunset”. The flag fires on the sunset the app computes for the DZ’s coordinates — the Sun card’s figure. Is that what the DZ treats as official sunset?',
+      'The reg says “sunset”; USPA says “official sunset”. The flag fires on the sunset the app computes for the DZ’s coordinates, the Sun card’s figure. Is that what the DZ treats as official sunset?',
     ],
   },
   {
@@ -166,7 +166,7 @@ export const CHECKLIST: ChecklistEntry[] = [
       ],
     },
     asks: [
-      'The second half — that takeoff limits belong to the aircraft and the pilot in command rather than to USPA — is cited to the same BSR section, which does not address it. Should it cite nothing and simply point at the pilot in command?',
+      'The second half, that takeoff limits belong to the aircraft and the pilot in command rather than to USPA, is cited to the same BSR section, which does not address it. Should it cite nothing and simply point at the pilot in command?',
       '“Unlimited” in the BSRs is not the same as “fine”. The card leaves the judgement to the jumper and the S&TA. Does that read correctly to an instructor?',
     ],
   },
@@ -180,7 +180,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     sources: [CITATIONS.lspcWaiver, CITATIONS.uspaWaivers],
     citesNote: 'the club policy for the sentence; SIM 2-2 for the waiver rule behind it',
     found: {
-      read: `${SIM_READ}; and the club document as transcribed in docs/lspc-waivered-wind-limits.md — an undated photo of the posted sign, in this repository since 2026-07-04`,
+      read: `${SIM_READ}; and the club document as transcribed in docs/lspc-waivered-wind-limits.md, an undated photo of the posted sign, in this repository since 2026-07-04`,
       says: [
         'The club document: “All excursion from the wind limits stated in the BSRs shall be approved on site by at least a USPA instructor before sending a student up in wind conditions higher than stated in the BSR. It is recommended that the S&TA be consulted if available.”',
         'SIM 2-2, “Waivers to the Basic Safety Requirements”: each BSR is waiverable only by the full board “except for those BSRs designated as being waiverable by: S&TA or Examiner only [S]”. The student ground-wind BSR (2-1 H) carries [S].',
@@ -195,14 +195,14 @@ export const CHECKLIST: ChecklistEntry[] = [
   {
     id: 'A6',
     title: 'General weather guidance',
-    claim: 'Thunderstorms reported at the station — convective hazard for aircraft and canopies.',
+    claim: 'Thunderstorms reported at the station: convective hazard for aircraft and canopies.',
     where: 'Thunderstorm flag (observed) in Flags',
     sources: [CITATIONS.uspaWeather],
     found: {
       read: SIM_READ,
       says: [
         'SIM 4-5 is “Weather”. Part B, “Hazardous Weather”, covers gust fronts, turbulence from gusty winds and thermals, thunderstorms generating spontaneously on calm hot humid days, and dust devils.',
-        'Part A, “Determining Winds”, notes that winds-aloft reports are forecasts and can change at any time. Part C covers density altitude, including its effect on the aircraft — “slower and flatter rate of climb”, longer takeoff distances.',
+        'Part A, “Determining Winds”, notes that winds-aloft reports are forecasts and can change at any time. Part C covers density altitude, including its effect on the aircraft, “slower and flatter rate of climb”, longer takeoff distances.',
       ],
     },
     asks: [

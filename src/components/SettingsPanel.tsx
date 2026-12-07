@@ -17,7 +17,7 @@ import { SimTerm } from './common/SimTerm';
  * Kept deliberately short: a row for a number nothing reads is worse than no
  * row, because editing it looks like it changes what the dashboard flags. The
  * rows for the wind "watch" band, the density-altitude bands, and the last-load
- * warning went when those flags did — each fired on a number no published
+ * warning went when those flags did; each fired on a number no published
  * source sets, so there was nothing a reader could check them against.
  */
 const FIELDS = EDITABLE_LIMIT_KEYS.map((key) => ({ key, ...EDITABLE_LIMITS[key] }));

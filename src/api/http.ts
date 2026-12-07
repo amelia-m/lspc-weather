@@ -90,7 +90,7 @@ export async function fetchJson<T>(
         onAttempt?.(err instanceof HttpError ? 'rejected' : isAbort(err) ? 'timeout' : 'unreachable', answered?.headers);
       }
       lastErr = isAbort(err) ? new TimeoutError(url, timeoutMs) : err;
-      // 4xx is a client error (bad URL, not found, unauthorized) — retrying
+      // 4xx is a client error (bad URL, not found, unauthorized), retrying
       // won't help, so fail fast. Retry only transient failures (5xx, network,
       // timeout).
       if (err instanceof HttpError && err.status >= 400 && err.status < 500) break;

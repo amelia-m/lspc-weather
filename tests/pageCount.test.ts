@@ -54,7 +54,7 @@ describe('countedPath', () => {
 describe('countUrl', () => {
   const data = {
     path: '/lspc-weather/#parity',
-    title: 'LSPC Weather — Skydiving conditions for NE69',
+    title: 'LSPC Weather: Skydiving conditions for NE69',
     referrer: 'https://bsky.app/',
     query: '?utm_source=bluesky',
     screenWidth: 390,

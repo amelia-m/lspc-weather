@@ -41,8 +41,8 @@ describe('interpolateWindsAloft', () => {
   });
 
   it('drops altitudes outside the sampled range rather than clamping to it', () => {
-    // Both of these used to come back clamped — 10 kt at the ground and 30 kt
-    // at 100,000 ft — from samples that say nothing about either height.
+    // Both of these used to come back clamped, 10 kt at the ground and 30 kt
+    // at 100,000 ft: from samples that say nothing about either height.
     const out = interpolateWindsAloft(samples, 0, [0, 100000]);
     expect(out).toEqual([]);
   });
@@ -71,7 +71,7 @@ describe('interpolateWindsAloft', () => {
   });
 
   /* Open-Meteo's 10 m sample IS the ground wind, so it may fill the short gap
-   * down to the published field elevation — the model's surface height and the
+   * down to the published field elevation, the model's surface height and the
    * DZ's field elevation differ by a few tens of feet, which is not a layer of
    * atmosphere. Without this the primary path would lose its Surface row.
    *
@@ -79,7 +79,7 @@ describe('interpolateWindsAloft', () => {
    * the target below the lowest sample and so actually reaches the isSurface
    * branch. An earlier version of this test used 1,178 ft against a 1,182 ft
    * field: the target was above the sample, the value came from the
-   * interpolation loop, and the test passed identically with the flag deleted —
+   * interpolation loop, and the test passed identically with the flag deleted;
    * it pinned nothing. The paired case below is what proves the flag is load
    * bearing. */
   const SURFACE_ABOVE_FIELD: RawWindSample[] = [
@@ -105,7 +105,7 @@ describe('interpolateWindsAloft', () => {
 
   /* A target sitting exactly ON a sample is a value the source states, so it is
    * kept at both ends. The bottom test was `<=` and dropped it there while the
-   * top kept it — at a field elevation on the whole-thousand grid that quietly
+   * top kept it: at a field elevation on the whole-thousand grid that quietly
    * deleted the bulletin's own lowest row. */
   it('keeps a target that lands exactly on the lowest or highest sample', () => {
     const fd: RawWindSample[] = [
@@ -186,8 +186,8 @@ describe('the collapsed winds table never hides the lowest available level', () 
  */
 describe('the 500 ft row', () => {
   // The landing pattern's altitude. It is asked for as a target like every
-  // other row and interpolated between the samples that bracket it — the
-  // surface sample and the 950 hPa level in the fixture — so it carries a
+  // other row and interpolated between the samples that bracket it, the
+  // surface sample and the 950 hPa level in the fixture, so it carries a
   // wind of its own rather than a copy of the surface or 1,000 ft row.
   it('is requested, and sits between its neighbours', () => {
     expect(WINDS_ALOFT_LEVELS_AGL).toContain(500);

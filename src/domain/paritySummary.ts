@@ -82,7 +82,7 @@ export interface SchulzeRecord {
     maxDir: number | null;
     rows?: { ft: number; dDir: number; dSpd: number }[];
   };
-  /** Whether the two raw profiles disagree at a shared level — the stale-run
+  /** Whether the two raw profiles disagree at a shared level, the stale-run
    *  signal. null when it could not be judged. */
   rawMismatch?: boolean | null;
   /** Open-Meteo's metadata for the models the request can be served from
@@ -328,7 +328,7 @@ export interface ParitySummary {
       runsWithRowOver10Deg: number;
       runsWithRowOver3Kt: number;
     };
-    /** Runs whose worst row was 10° or 3 kt off — the size of difference a
+    /** Runs whose worst row was 10° or 3 kt off, the size of difference a
      *  reader would notice on the card. Counts, not verdicts. */
     runsWithRowOver10Deg: number;
     runsWithRowOver3Kt: number;

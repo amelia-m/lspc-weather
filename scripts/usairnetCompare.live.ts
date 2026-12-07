@@ -13,7 +13,7 @@
  * second decode of the report the dashboard shows, and on 2026-09-23 that
  * page was what showed the dashboard's "Clear" under a 2,700 ft overcast to
  * be wrong. The sky-parity check now guards the sky parse against
- * aviationweather.gov's decoder; this prints every field usairnet shows —
+ * aviationweather.gov's decoder; this prints every field usairnet shows,
  * temperature, dew point, humidity, visibility, pressure, wind, cloud
  * layers, ceiling, and flight rule, beside what the dashboard's own path
  * (IEM and api.weather.gov, the newer report of the two, as
@@ -21,8 +21,8 @@
  * disagreement in any of them is in the log the same day. The record says
  * which feed served, and when each feed's report was taken.
  *
- * It is a report, not a gate. usairnet is a page scrape — its markup can
- * change any day — and a lagging page is not a bug in this app, so the run
+ * It is a report, not a gate. usairnet is a page scrape; its markup can
+ * change any day: and a lagging page is not a bug in this app, so the run
  * never fails; a person reads the table. The two are matched by observation
  * time first: usairnet's page can be a report behind, and comparing two
  * different reports says nothing.
@@ -197,7 +197,7 @@ it('prints the dashboard’s decode of the latest observation beside usairnet’
   out.push(
     sameReport
       ? 'same observation on both sides'
-      : `DIFFERENT observation times — ${
+      : `DIFFERENT observation times: ${
           obsGapMin == null ? 'one side' : obsGapMin > 0 ? `usairnet is ${obsGapMin} min` : `the dashboard is ${-obsGapMin} min`
         } behind; the rows below compare two reports`,
   );

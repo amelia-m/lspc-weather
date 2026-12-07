@@ -52,7 +52,7 @@ describe('openingMinimum', () => {
 
 /* The citations are the product: the dashboard flags a condition and hands the
  * jumper the rule to check. These tests guard the three properties that make a
- * citation checkable — it has to point somewhere, it must not claim more
+ * citation checkable: it has to point somewhere, it must not claim more
  * precision than the link delivers, and where no published rule sets the number
  * it must say so instead of borrowing someone else's authority. */
 
@@ -67,14 +67,14 @@ describe('CITATIONS', () => {
     expect(citation.ref.trim()).not.toBe('');
     // An external authority must be reachable over https; the house-heuristic
     // citation deliberately points inward, because there is no outside document
-    // to point at — that is the whole claim it makes.
+    // to point at: that is the whole claim it makes.
     expect(citation.url).toMatch(/^https:\/\//);
   });
 
   it.each(entries)('%s carries a note saying where and when it was read', (_key, citation) => {
     // Every figure here began as an AI recollection; the note is what keeps
     // the UI honest (SourceLink renders it as the ⓘ tooltip). It says where
-    // the section was read and on what date — never "verified" — so a
+    // the section was read and on what date, never "verified": so a
     // citation without one would read as checked when nothing has said so.
     expect(citation.note?.trim()).toBeTruthy();
     // The date is the minimum a provenance claim needs: every source here is
@@ -136,7 +136,7 @@ describe('USPA SIM citations', () => {
   it.each(sim)('%s uses the repo-wide SIM URL shape', (_key, citation) => {
     // The section index, /sim/<section>, or /sim/<section>#<anchor> where the
     // anchor is the page's own part marker (section digit + part letter, e.g.
-    // 1H for 2-1 H) — no PDF mirrors or other shapes, which rot or 404.
+    // 1H for 2-1 H): no PDF mirrors or other shapes, which rot or 404.
     // One other shape since 2026-12-01: a category page of the online ground
     // school, which uspa.org files under the SIM ("Skydiver's Information
     // Manual > Skydive School", its own page title) and which has no part
@@ -171,9 +171,9 @@ describe('USPA SIM citations', () => {
   });
 
   it('says so in the note when it can only offer the SIM contents page', () => {
-    // A generic link is allowed — guessing a section number for a claim nobody
+    // A generic link is allowed, guessing a section number for a claim nobody
     // has checked would send a jumper to the wrong rule while looking
-    // authoritative — but it has to be visibly deliberate, not an oversight.
+    // authoritative: but it has to be visibly deliberate, not an oversight.
     for (const [key, citation] of sim) {
       // A ground-school page is a page of its own, not the contents page.
       if (isSimSectionUrl(citation.url) || /\/skydiveschool\/[a-h]$/.test(citation.url)) continue;
@@ -207,7 +207,7 @@ describe('wind-limit profiles', () => {
   });
 
   it('cites the club waiver, not the BSR, for the waivered tiers', () => {
-    // The tier numbers come from the sign at the DZ, not from USPA — citing the
+    // The tier numbers come from the sign at the DZ, not from USPA, citing the
     // BSR there would credit USPA with limits it never set.
     for (const tier of WAIVER_TIERS) {
       expect(resolveThresholds(tier.id).windCitation).toBe(CITATIONS.lspcWaiver);
@@ -216,7 +216,7 @@ describe('wind-limit profiles', () => {
 
   it.each(profiles)('%s either cites a real source for its bands or shows none', (id) => {
     const cite = resolveThresholds(id).windLimitCitation;
-    if (cite === null) return; // no published limit — the card draws no band
+    if (cite === null) return; // no published limit: the card draws no band
     expect(Object.values(CITATIONS)).toContain(cite);
   });
 
@@ -232,7 +232,7 @@ describe('wind-limit profiles', () => {
     // These fields drove flags on numbers the app invented: an early "watch"
     // band under every wind limit, density altitude so many feet above the
     // field, so many minutes before sunset. The flags went, so the config
-    // went with them — a tunable left behind for a flag that no longer exists
+    // went with them: a tunable left behind for a flag that no longer exists
     // reads as a live control.
     const RETIRED = [
       'windWatchKt',
@@ -284,7 +284,7 @@ describe('wind-limit profiles', () => {
   it('gives the licensed profile guidance a reader can act on with no flag to carry it', () => {
     // The sweep that removed the invented 25 kt trigger must not have taken the
     // sourced CLAIM with it. Nothing flags surface wind for a licensed jumper,
-    // so this sentence is the only thing the app has to say about their wind —
+    // so this sentence is the only thing the app has to say about their wind;
     // it has to name no threshold (nothing published one) and still refer the
     // reader somewhere real. SurfaceWindPanel prints it beside windCitation.
     const t = resolveThresholds('licensed');
@@ -299,7 +299,7 @@ describe('wind-limit profiles', () => {
   it('keeps the two top waiver tiers distinguishable in both display units', () => {
     // The posted sign reads "gusts less than 19 mph" at 10–20 jumps and "less
     // than 20 mph" at 21+. Stored in knots those are 16.51 and 17.38, which
-    // both print "17 kt" at whole knots — so selecting the tier you earned
+    // both print "17 kt" at whole knots: so selecting the tier you earned
     // changed nothing on screen and the card misquoted the sign it cites.
     const a = resolveThresholds('waiver:10-20');
     const b = resolveThresholds('waiver:21+');
@@ -322,7 +322,7 @@ describe('wind-limit profiles', () => {
 
 /* Every citation in the map should be reachable from the app. `uspaWaivers` was
  * added with a doc comment saying it was cited for the authority the club
- * exercises, and then not wired to anything — a citation nobody can reach is
+ * exercises, and then not wired to anything, a citation nobody can reach is
  * research, not a source line. The flag half of this is in advisories.test.ts. */
 describe('no citation is defined and then left unreachable', () => {
   it('cites the SIM waiver rule alongside club policy on the waiver tiers', () => {
@@ -348,7 +348,7 @@ describe('no citation is defined and then left unreachable', () => {
 
   it('leaves no citation in the map that nothing references', () => {
     // Scans the source for `CITATIONS.<key>`. The definitions themselves use a
-    // bare key (`uspaWaivers: {`), so only real uses match — including the
+    // bare key (`uspaWaivers: {`), so only real uses match, including the
     // profile fields in this file, which is how most citations reach a card. A
     // citation is only worth having if something renders it; one that nothing
     // reads is a claim the reader cannot reach, and its doc comment will
@@ -359,8 +359,8 @@ describe('no citation is defined and then left unreachable', () => {
       eager: true,
     }) as Record<string, string>;
     // Comments are stripped first: a mention inside a doc comment is exactly
-    // what a dead citation has — `uspaWaivers` was described as cited while
-    // nothing rendered it — so matching prose would make this test agree with
+    // what a dead citation has, `uspaWaivers` was described as cited while
+    // nothing rendered it: so matching prose would make this test agree with
     // the very claim it exists to check.
     const source = Object.values(modules)
       .join('\n')

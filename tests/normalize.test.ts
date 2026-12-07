@@ -280,8 +280,8 @@ describe('compareSkyDecodes', () => {
   const ovc = (baseFtAgl: number | null) => ({ cover: 'OVC' as const, baseFtAgl });
 
   it('treats no-cloud layers as the same layer whatever base or token the decode gives them', () => {
-    // api.weather.gov gives CLR a base of 3,810 m — the 12,500 ft ceilometer
-    // limit — where the text has none (five clear stations sampled 2026-09-23).
+    // api.weather.gov gives CLR a base of 3,810 m, the 12,500 ft ceilometer
+    // limit: where the text has none (five clear stations sampled 2026-09-23).
     const clr = { cover: 'CLR' as const, baseFtAgl: null };
     expect(compareSkyDecodes([clr], [{ cover: 'CLR', baseFtAgl: 12500 }])).toBe('agrees');
     expect(compareSkyDecodes([clr], [{ cover: 'SKC', baseFtAgl: null }])).toBe('agrees');
@@ -402,7 +402,7 @@ describe('normalizeGridpoint', () => {
   it('generates past 48 h and stops at the last hour any property carries data', () => {
     const start = Date.parse('2026-07-03T00:00:00Z');
     const iso = (h: number): string => new Date(start + h * 3600_000).toISOString();
-    // Wind runs to hour 71 (72 h), sky to hour 155 (~6.5 days) — the series
+    // Wind runs to hour 71 (72 h), sky to hour 155 (~6.5 days): the series
     // should reach 156 hours, not the old 48 cap, and not run past the data.
     const grid = {
       properties: {
@@ -679,7 +679,7 @@ describe('ddhhmmToEpoch', () => {
 });
 
 /**
- * A pressure surface can lie below the model's own terrain — at NE69 the
+ * A pressure surface can lie below the model's own terrain: at NE69 the
  * 1000 hPa level runs underground in every hour of the forecast window. What
  * NOAA's post-processor writes there is not model output: it fills the wind
  * with "the lowest level above ground" and the temperature with a 6.5 K/km
@@ -687,7 +687,7 @@ describe('ddhhmmToEpoch', () => {
  * Open-Meteo's own docs say such data should not be used.
  */
 describe('normalizeOpenMeteo drops levels below the model terrain', () => {
-  /** `levels` are [hPa, geopotential height in m, wind speed kt] — distinct
+  /** `levels` are [hPa, geopotential height in m, wind speed kt], distinct
    *  speeds so a surviving sample can be told from a dropped one. */
   const at = (elevation: number, levels: Array<[number, number, number]>) => {
     const hourly: Record<string, unknown> = {

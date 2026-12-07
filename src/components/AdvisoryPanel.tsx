@@ -25,7 +25,7 @@ import { fmtClock } from './format';
  * reader's own (licensed with none set), no surface-wind flag can reach this
  * list at ANY sustained speed, so "no
  * conditions flagged" on its own is a true statement about the app that reads
- * as a statement about the weather — an all-clear in a 60 kt gust. Naming the
+ * as a statement about the weather, an all-clear in a 60 kt gust. Naming the
  * gap costs one clause and sends the reader to the card that does print the
  * number. With only an own gust ceiling set (`ownLimits`), which flags gusts
  * and nothing else, the own-limits note names the gap instead, in either
@@ -69,7 +69,7 @@ export function AdvisoryPanel({
    *  sends the reader to their instructor (`whoDecides`). */
   student?: boolean;
   /** Whether the profile has a surface-wind limit, published or the
-   *  reader's own (`hasWindLimit` in thresholds.ts) — i.e. whether a
+   *  reader's own (`hasWindLimit` in thresholds.ts): i.e. whether a
    *  surface-wind flag can appear in this list at all. */
   hasWindLimit: boolean;
   /** Names of the limits edited in Settings for this profile, if any. */

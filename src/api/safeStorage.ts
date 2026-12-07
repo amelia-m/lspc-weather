@@ -15,13 +15,13 @@ export function safeLocalSet(key: string, value: string): void {
   try {
     localStorage.setItem(key, value);
   } catch {
-    /* private mode / quota — ignore */
+    /* private mode / quota: ignore */
   }
 }
 export function safeLocalRemove(key: string): void {
   try {
     localStorage.removeItem(key);
   } catch {
-    /* private mode / unavailable — ignore */
+    /* private mode / unavailable: ignore */
   }
 }

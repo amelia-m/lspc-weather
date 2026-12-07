@@ -17,7 +17,7 @@ import { SITE } from '../config/site';
 import { shortHour } from './localClock';
 
 /**
- * Turn a weather snapshot into a list of ADVISORIES — conditions worth noting,
+ * Turn a weather snapshot into a list of ADVISORIES, conditions worth noting,
  * each tied to the authoritative source. This engine deliberately produces NO
  * overall go/no-go verdict. The human (jumper, S&TA, PIC) decides.
  *
@@ -105,20 +105,20 @@ export function evaluateAdvisories(
     const { speedKt, gustKt } = current.wind;
     // Fires at the published CAUTION limit, or the reader's own, and nowhere
     // else. `hasWindLimit` is the gate: `windLimitCitation` holds the source
-    // of a published number — the USPA student figure or the posted club
-    // waiver — and is null where nobody published one. The
+    // of a published number: the USPA student figure or the posted club
+    // waiver: and is null where nobody published one. The
     // earlier "watch" band was this app's own arithmetic on those limits, and
     // for licensed jumpers (whose own guidance says no USPA limit binds them)
     // BOTH bands were invented, so that profile raises no surface-wind flag of
     // the app's: a trigger a reader cannot check is not a flag this app
     // raises. It flags only a limit the reader set as their own in Settings.
     // Silence here is not an all-clear, and two surfaces say so rather than
-    // leaving it implied — SurfaceWindPanel prints the reading plus the
+    // leaving it implied: SurfaceWindPanel prints the reading plus the
     // profile's guidance and its citation as a standing note, and AdvisoryPanel
     // names the gap: when this list comes back empty, or beside an own gust
     // ceiling, in its own-limits note.
     //
-    // null speed/gust means the observation lacked a usable reading — that is
+    // null speed/gust means the observation lacked a usable reading; that is
     // "no data", not calm. Level on the EFFECTIVE wind (max of sustained and
     // gust): a gust past the limit is still wind past the limit, and a gust
     // reading alone (sustained unreported) is enough to evaluate.
@@ -182,14 +182,14 @@ export function evaluateAdvisories(
         // Both figures in the selected unit. The waiver states its ceiling in
         // mph, but printing the source unit next to a kt gust invited exactly
         // the wrong reading: a 14 kt gust against a "16 mph" ceiling looks like
-        // 2 units of headroom when 14 kt IS 16 mph — the advisory appeared to
+        // 2 units of headroom when 14 kt IS 16 mph, the advisory appeared to
         // contradict the caution it was raising. The citation below carries the
         // reader back to the waiver's own wording.
         //
         // The ceiling goes through fmtLimitSpeed so the tier's own posted
         // figure survives the conversion: the 10–20 and 21+ tiers post 19 and
         // 20 mph, which are the same number once rounded to whole knots. The
-        // GUST is a reading and stays whole — the station reports knots.
+        // GUST is a reading and stays whole, the station reports knots.
         //
         // An edited ceiling is not the waiver's, so it is not called one: the
         // citation would vouch for a number the posted sign does not carry.
@@ -336,9 +336,9 @@ export function evaluateAdvisories(
         value: current.wxString.trim(),
         // Cites SIM 4-5 (Weather), whose "Hazardous Weather" part covers
         // thunderstorms generating spontaneously and the turbulence that comes
-        // with convection. The flag invents no number — it fires on TS in the
-        // METAR — so the citation carries the practice, not a trigger.
-        guidance: 'Thunderstorms reported at the station — convective hazard for aircraft and canopies.',
+        // with convection. The flag invents no number; it fires on TS in the
+        // METAR: so the citation carries the practice, not a trigger.
+        guidance: 'Thunderstorms reported at the station: convective hazard for aircraft and canopies.',
         citations: [CITATIONS.uspaWeather],
       });
     }
@@ -358,12 +358,12 @@ export function evaluateAdvisories(
   // plane climbs worse in high DA) is real at any DA, but the ft-above-field
   // bands that decided when to raise it were the app's own. The claim now
   // stands on the density-altitude card, which prints the figure for the reader
-  // to judge — see DensityAltitudePanel.
+  // to judge: see DensityAltitudePanel.
 
   // --- Daylight (14 CFR 105.19) ---
   // Fires on an astronomical fact, not on a chosen number: the reg's trigger IS
   // sunset. The "last load" watch that used to precede it (45 min student /
-  // 30 licensed) was the app's own — nobody publishes a minutes-before-sunset
+  // 30 licensed) was the app's own: nobody publishes a minutes-before-sunset
   // figure, and the Sun card already shows the time remaining.
   //
   // Both ends of the night: `sun` is the local solar day's, which rolls over
@@ -382,14 +382,14 @@ export function evaluateAdvisories(
         value: beforeSunrise ? 'Before sunrise' : 'After sunset',
         // Two claims from two authorities. The flag carries the FAA one, which
         // is the harder requirement and sets the trigger; the USPA one is
-        // stated as the SIM states it — "should", not "requires" — and names
+        // stated as the SIM states it, "should", not "requires": and names
         // its own section rather than riding on the reg's citation, which
         // says nothing about licences. The FAA sentence follows 105.19 (a)
         // and (b) as read on 2026-09-23: the light is the descending
-        // jumper's, shown from open canopy to the surface — not a light on
+        // jumper's, shown from open canopy to the surface, not a light on
         // the aircraft, which an earlier wording left open.
         guidance:
-          'Between sunset and sunrise, 14 CFR 105.19 requires the jumper to display a light visible for at least 3 statute miles, from open canopy until landing. USPA counts any jump between official sunset and sunrise as a night jump, and says participants should meet USPA B-licence requirements — see SIM 5-3. Not a daytime operation.',
+          'Between sunset and sunrise, 14 CFR 105.19 requires the jumper to display a light visible for at least 3 statute miles, from open canopy until landing. USPA counts any jump between official sunset and sunrise as a night jump, and says participants should meet USPA B-licence requirements, see SIM 5-3. Not a daytime operation.',
         citations: [CITATIONS.far10519, CITATIONS.uspaNightJumps],
       });
     }

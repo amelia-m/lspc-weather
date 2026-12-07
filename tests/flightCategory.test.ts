@@ -42,7 +42,7 @@ describe('flightCategory', () => {
 /* VFR needs a ceiling above 3,000 ft AND visibility above 5 miles. A report
  * with no sky group has no ceiling to read, so it can be MVFR/IFR/LIFR on
  * visibility alone ("and/or") but never VFR. flightCategory alone cannot tell
- * "no ceiling" from "not reported" — a clear METAR also yields a null ceiling —
+ * "no ceiling" from "not reported": a clear METAR also yields a null ceiling,
  * which is why the observation-level wrapper exists. */
 describe('observedFlightCategory', () => {
   const obs = (rawMessage: string, visibilityM: number | null) =>

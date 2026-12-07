@@ -8,7 +8,7 @@ export interface RawWindSample {
   directionDeg: number;
   tempC?: number | null;
   /**
-   * True only when this sample *is* the surface wind — Open-Meteo's 10 m level.
+   * True only when this sample *is* the surface wind, Open-Meteo's 10 m level.
    *
    * It licenses filling downward from this sample to the field elevation: a
    * 10 m wind is the ground wind, so the few tens of feet between the model's
@@ -18,7 +18,7 @@ export interface RawWindSample {
    *
    * `sampleAt` consults it only on the LOWEST sample. Since `normalizeOpenMeteo`
    * drops pressure levels below the model's terrain, the 10 m sample normally
-   * is that lowest sample — but the flag only does anything when the requested
+   * is that lowest sample, but the flag only does anything when the requested
    * altitude falls beneath it, i.e. when the DZ's published field elevation is
    * below the model's surface height plus 10 m. Whether it is depends on a DEM
    * lookup. At the point used until 2026-10-08 the model surface was 1,145 ft
@@ -84,7 +84,7 @@ export interface WindsAloftTop {
   /** Highest altitude AGL that was asked for; null when nothing was. */
   requestedFtAgl: number | null;
   /**
-   * True when the profile stops below the highest requested altitude — the
+   * True when the profile stops below the highest requested altitude, the
    * rows above `highestFtAgl` were dropped by `interpolateWindsAloft` because
    * no sample covered them, not merely hidden by a collapsed view.
    */
@@ -95,7 +95,7 @@ export interface WindsAloftTop {
  * Report the top of a profile so the card can say where its rows end.
  *
  * `interpolateWindsAloft` drops every target above the highest sample, which
- * is the honest thing to do with a wind nobody forecast — but a dropped row
+ * is the honest thing to do with a wind nobody forecast, but a dropped row
  * is invisible. If Open-Meteo served nulls above 700 hPa, the table would
  * end at 9,000 ft while the card's own text still offered every level "up to
  * 13k", and a reader would take the missing rows for a display choice rather
@@ -104,8 +104,8 @@ export interface WindsAloftTop {
  *
  * The comparison is against the altitudes that were ASKED for, not a fixed
  * ceiling, so the card and the config cannot drift apart. Levels are
- * contiguous from the lowest covered target to the highest — `sampleAt` only
- * returns null outside the sampled range — so "no wind above the highest
+ * contiguous from the lowest covered target to the highest, `sampleAt` only
+ * returns null outside the sampled range, so "no wind above the highest
  * level" describes the rows exactly.
  */
 export function windsAloftTop(
@@ -134,7 +134,7 @@ interface Sampled {
  *
  * Outside the sampled range the honest answer is "this source does not say".
  * Returning the nearest sample instead used to put the NOAA FD bulletin's
- * lowest level — 3,000 ft MSL, about 1,800 ft above the DZ — in the Surface
+ * lowest level: 3,000 ft MSL, about 1,800 ft above the DZ, in the Surface
  * and 1,000 ft rows of the winds-aloft table. On a night with an inversion
  * that read "Surface E 9 kt" against a METAR reporting NE 3 kt: a wind from
  * most of a freefall away, printed where a jumper reads ground wind, with
@@ -142,7 +142,7 @@ interface Sampled {
  * that row is omitted on the FD path; this is what omits it.
  *
  * The one extrapolation that is sound runs downward from a sample that is
- * itself the surface wind (`isSurface`) — Open-Meteo's 10 m level — because
+ * itself the surface wind (`isSurface`): Open-Meteo's 10 m level: because
  * the gap it spans is the mismatch between the model's surface height and the
  * DZ's published field elevation, not a layer of atmosphere.
  */
@@ -152,7 +152,7 @@ function sampleAt(sorted: RawWindSample[], msl: number): Sampled | null {
   // Strictly below / above, so a target sitting exactly ON the lowest or
   // highest sample is a value the source states verbatim and is kept. The
   // bottom test used to be `<=`, which dropped that row at the bottom while the
-  // top kept it — a wind the bulletin prints, discarded for being on the edge.
+  // top kept it: a wind the bulletin prints, discarded for being on the edge.
   // Equality at the bottom falls through to the interpolation loop (t = 0);
   // with a single sample first === last and the top test returns it.
   if (msl < first.heightFtMsl)

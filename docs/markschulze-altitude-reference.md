@@ -11,7 +11,7 @@
 This mattered because the winds-aloft card tells a jumper to cross-check against
 that tool, and a jumper who did was once told "MSL" by an AI. It was wrong. At
 this DZ the field elevation is about 1,150 ft, so reading one table against the
-other on the wrong scale misaligns them by roughly a thousand feet — most of the
+other on the wrong scale misaligns them by roughly a thousand feet, most of the
 way to the next row.
 
 Nothing in this repository asserted either way until now. What follows is the
@@ -67,8 +67,8 @@ observed pressure puts them. With `groundElev` 1,145 ft and `QNH` 1020.6 hPa:
 
 At 1020.6 hPa the 1000 hPa surface sits a few hundred feet *above* sea level,
 not 581 ft below it, and the 850 hPa surface sits near 5,000 ft rather than
-3,900. The right-hand column is the physical one, so `altFtRaw` — and the
-`altFt` grid interpolated from it — is height above ground.
+3,900. The right-hand column is the physical one, so `altFtRaw`: and the
+`altFt` grid interpolated from it: is height above ground.
 
 **4. It agrees with this app, which is explicitly AGL.** Same hour, same
 coordinates, 13,000 ft AGL: this app read 303° / 20 kt / −4 °C and the tool read
@@ -78,7 +78,7 @@ largest in the low levels where the gradient is steepest. There is none.
 ## Also worth knowing
 
 The tool now runs on **Open-Meteo** (`winds_openmeteo.php`), the same source
-this app uses — which is why the two agree closely rather than approximately.
+this app uses: which is why the two agree closely rather than approximately.
 It samples 20 pressure levels. This app sampled 6 until 2026-09-23, when a
 same-hour comparison (08Z, run from the app's own fetch path and the tool's
 API) showed what that cost in the middle of the profile:
@@ -97,9 +97,9 @@ API) showed what that cost in the middle of the profile:
 The bottom and top agreed; the band between did not, because 850 hPa sat near
 4,000 ft AGL and 700 hPa near 9,300, and the wind backed from 256° to 312°
 between them where the app had no sample. From then until 2026-10-08 the app
-asked for exactly the levels the tool itself samples below 18,000 ft — 1000, 975, 950, 925, 900, 850, 800, 750,
+asked for exactly the levels the tool itself samples below 18,000 ft, 1000, 975, 950, 925, 900, 850, 800, 750,
 700, 650, 600, 550, and 500 hPa, read from its `altFtRaw` that day
-(`OPEN_METEO_PRESSURE_LEVELS` in `src/domain/normalize.ts`) — so the two tables
+(`OPEN_METEO_PRESSURE_LEVELS` in `src/domain/normalize.ts`): so the two tables
 were built from the same pressure levels, and the widest gap in the 13,000 ft column is
 about 2,100 ft. Open-Meteo also serves 775 and 725 hPa (checked 2026-09-23);
 they were left out so that the sampling matched the tool's exactly, which is

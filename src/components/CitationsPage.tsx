@@ -33,14 +33,14 @@ import { PageFoot } from './PageFoot';
  * and the questions a reader is asked to settle. The reader rules on the claim
  * and answers each question in place; the answers are kept in the browser as
  * they go (api/citationAnswers.ts), so a pass can be finished next weekend,
- * and leave as a prefilled GitHub issue or as copied text — the site is
+ * and leave as a prefilled GitHub issue or as copied text, the site is
  * static, so that is how a ruling reaches the repository.
  *
  * Nothing in the dashboard links here, and that is the point: there is no
- * "Source: LSPC Weather — app heuristic" line left to follow. A threshold no
+ * "Source: LSPC Weather: app heuristic" line left to follow. A threshold no
  * published source sets does not raise a flag at all (thresholds.ts, rule 3),
  * so this page is reached from the footer link and read as a checklist someone
- * works through — not as a glossary the dashboard defers to mid-flag.
+ * works through: not as a glossary the dashboard defers to mid-flag.
  */
 
 interface Heuristic {
@@ -52,8 +52,8 @@ interface Heuristic {
 
 /** Numbers this dashboard invented that are still on screen. A threshold with
  *  no published source does not decide whether a flag appears or paint a
- *  figure in a warning colour; what is left asserts nothing — it sets the
- *  length of a bar — which is why the list is one row. */
+ *  figure in a warning colour; what is left asserts nothing; it sets the
+ *  length of a bar: which is why the list is one row. */
 const HEURISTICS: Heuristic[] = [
   {
     id: 'B1',
@@ -178,7 +178,7 @@ export function CitationsPage(): JSX.Element {
             </a>
           ) : (
             <span className="muted small">
-              Too long for a GitHub link — copy the answers, or select the text under
+              Too long for a GitHub link: copy the answers, or select the text under
               &ldquo;Answers as text&rdquo;, and paste them into a new issue.
             </span>
           )}
@@ -193,7 +193,7 @@ export function CitationsPage(): JSX.Element {
           <span className="muted small" role="status">
             {copied === 'copied' && 'Copied.'}
             {copied === 'failed' &&
-              'Could not reach the clipboard — select the text under “Answers as text” and copy it by hand.'}
+              'Could not reach the clipboard: select the text under “Answers as text” and copy it by hand.'}
           </span>
         </div>
         {/* The same Markdown the buttons send, always on the page: the
@@ -219,7 +219,7 @@ export function CitationsPage(): JSX.Element {
       <h2 className="cite-heading">Part B · instructor judgement, no lookup needed</h2>
       <p className="muted small cite-intro">
         Two things on the dashboard are its own rather than a source’s. One number invented for it is
-        still on screen: not claimed to come from USPA or the FAA, and it triggers nothing — it only
+        still on screen: not claimed to come from USPA or the FAA, and it triggers nothing; it only
         decides how long a bar is drawn. Worth a glance rather than a ruling. And two flags carry a
         level no source grades (B2, below): a call for an instructor, with no document to look up.
       </p>
@@ -345,7 +345,7 @@ function ChecklistPanel({
                   <SourceLink citation={s} />
                 </span>
               ))}
-              {item.citesNote && <> — {item.citesNote}</>}
+              {item.citesNote && <>: {item.citesNote}</>}
             </dd>
           </>
         )}
@@ -427,8 +427,8 @@ function ChecklistPanel({
                       className="cite-note"
                       placeholder={
                         item.kind === 'judgement'
-                          ? 'Notes — which level or which words, and why'
-                          : 'Notes — what the DZ does, or what the source should say'
+                          ? 'Notes: which level or which words, and why'
+                          : 'Notes: what the DZ does, or what the source should say'
                       }
                       value={response?.note ?? ''}
                       aria-label={`${item.id} question ${i + 1} notes`}

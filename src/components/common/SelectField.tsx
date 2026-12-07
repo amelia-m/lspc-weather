@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 /** Labeled numeric dropdown. Options are discrete numeric steps (e.g. altitude
  *  in 500-ft increments); the caller supplies the list and a formatter. Keeps
- *  the value constrained to real choices — no free-typed intermediate states to
+ *  the value constrained to real choices, no free-typed intermediate states to
  *  clamp, unlike NumberField. */
 export function SelectField({
   label,

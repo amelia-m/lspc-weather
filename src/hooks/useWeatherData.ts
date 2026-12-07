@@ -98,7 +98,7 @@ export function useWeatherData(thresholds: Thresholds, unit: SpeedUnit = 'kt', e
 
   // Quick-retry bookkeeping: one early re-fetch per failure streak, so a
   // transient blip (e.g. a mobile network timing out one API) self-heals in
-  // ~45 s instead of waiting out the 10-minute poll — without tightening the
+  // ~45 s instead of waiting out the 10-minute poll, without tightening the
   // poll loop against an API that is actually down.
   const refreshRef = useRef<() => void>(() => {});
   const enabledRef = useRef(enabled);
@@ -212,7 +212,7 @@ export function useWeatherData(thresholds: Thresholds, unit: SpeedUnit = 'kt', e
     const nbmFetched = TAF_RELAY_SET || USE_FIXTURES;
 
     // Flag every source this refresh fetches as in-flight so the UI can
-    // show that a refresh is actually happening — a hung request otherwise
+    // show that a refresh is actually happening, a hung request otherwise
     // looks like a dead button. Only those: a source never fetched would
     // stay pending for good, and the Refresh button with it.
     setStatus((prev) => {
@@ -362,7 +362,7 @@ export function useWeatherData(thresholds: Thresholds, unit: SpeedUnit = 'kt', e
       .catch(async (e) => {
         if (!stillLatest('daily')) return;
         logSource('daily', 'failure', 'Open-Meteo unreachable, trying NWS gridpoint fallback', e);
-        // Open-Meteo unreachable — aggregate the NWS gridpoint hourlies into
+        // Open-Meteo unreachable: aggregate the NWS gridpoint hourlies into
         // a ~7-day outlook instead (same host as the working forecast).
         try {
           const daily = await fetchDailyFromGridpoint(dz.lat, dz.lon, SITE.timeZone);

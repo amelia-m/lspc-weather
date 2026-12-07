@@ -42,7 +42,7 @@ describe('CitationsPage', () => {
   it('keeps the export text on the page, and labels each question group by its question', () => {
     // The clipboard needs a permission some browsers withhold and the issue
     // link has a length limit, so the Markdown the buttons send is rendered
-    // too — otherwise a "select the text" fallback points at nothing.
+    // too: otherwise a "select the text" fallback points at nothing.
     const exported = html.match(/<textarea[^>]*aria-label="Answers as text"[^>]*>([^<]*)<\/textarea>/);
     expect(exported?.[1]).toContain('Citations review by');
     expect(exported?.[1]).toContain('(no answers yet)');

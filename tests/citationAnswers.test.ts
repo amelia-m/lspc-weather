@@ -44,12 +44,12 @@ describe('formatAnswers', () => {
     expect(text).toContain('Verdict: Wrong section');
     // Q1 was not answered and is not reported; Q2 carries its answer and note.
     expect(text).not.toContain('First question?');
-    expect(text).toContain('- Q2: No — nobody here jumps one');
+    expect(text).toContain('- Q2: No: nobody here jumps one');
     expect(text).toContain('> Second question?');
     // A note with no choice still counts as an answer, and says so.
     expect(text).toContain('### A2 · Entry A2');
     expect(text).toContain('Verdict: (not given)');
-    expect(text).toContain('- Q1: (no answer) — ask the DZO');
+    expect(text).toContain('- Q1: (no answer): ask the DZO');
   });
 
   it('says so when nothing has been answered', () => {
@@ -107,7 +107,7 @@ describe('countAnswered', () => {
     const text = formatAnswers(answers, [a, b]);
     expect(formatAnswers({ ...emptyAnswers(), claims: { B9: 'correct' } }, [a, b])).toContain('(no answers yet)');
     expect(text).toContain('### A1 · Entry A1\nVerdict: Correct');
-    expect(text).toContain('### B9 · Entry B9\n- Q2: No — Caution at every category\n  > Which word?');
+    expect(text).toContain('### B9 · Entry B9\n- Q2: No: Caution at every category\n  > Which word?');
     expect(text.match(/Verdict:/g)).toHaveLength(1);
   });
 

@@ -11,7 +11,7 @@ const KOAX = { lat: SITE.radarSite.lat, lon: SITE.radarSite.lon };
  * the fit put the DZ at pixel (336.05, 340.85) of the 600x550 image, and the
  * radar itself at (300.08, 282.79).
  *
- * They are not a check on NWS — if the product's extent changes these still
+ * They are not a check on NWS, if the product's extent changes these still
  * pass and the marker is silently wrong. They catch the code drifting from the
  * measurement, which is the part this repository controls.
  */
@@ -31,8 +31,8 @@ describe('radar image georeferencing reproduces the measurement', () => {
     expect(f!.y * 550).toBeCloseTo(282.79, 0);
   });
 
-  /* The obvious assumption — that a single-site image is centred on its radar
-   * — is wrong in latitude, and fitting it that way was off by 8 px at the
+  /* The obvious assumption: that a single-site image is centred on its radar
+   *: is wrong in latitude, and fitting it that way was off by 8 px at the
    * 90th percentile. If someone "simplifies" centreLatOffsetDeg to zero this
    * fails rather than quietly moving the marker ~7 km north. */
   it('does not place the radar at the centre of the image', () => {

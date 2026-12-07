@@ -6,9 +6,9 @@ import { interpolateWindsAloft } from '../../src/domain/windsAloft';
 import type { WindsAloftLevel } from '../../src/domain/types';
 
 /**
- * Winds-aloft profiles built the way the app builds them — the Open-Meteo
+ * Winds-aloft profiles built the way the app builds them, the Open-Meteo
  * fixture through `normalizeOpenMeteo` and `interpolateWindsAloft` at the
- * configured altitudes — so a test about where the profile ends is exercising
+ * configured altitudes: so a test about where the profile ends is exercising
  * the real path, not a hand-typed list that happens to stop somewhere.
  */
 
@@ -35,11 +35,11 @@ function levelsFrom(raw: RawOpenMeteo): WindsAloftLevel[] {
 /** The full profile: every configured altitude, surface to the top. */
 export const fullProfile = (): WindsAloftLevel[] => levelsFrom(OPEN_METEO_FIXTURE);
 
-/** The profile with every level above 700 hPa (650, 600, 550, 500) missing —
+/** The profile with every level above 700 hPa (650, 600, 550, 500) missing,
  *  Open-Meteo reports a level it has no value for as nulls. The highest sample
  *  is then 700 hPa, whose fixture height (3,120 m, 10,236 ft MSL) puts it at
  *  ~9,050 ft above the field, so the interpolated profile ends at 9,000 ft AGL
- *  — four rows short of the 13,000 ft the app asks for. */
+ *: four rows short of the 13,000 ft the app asks for. */
 export const shortProfile = (): WindsAloftLevel[] =>
   levelsFrom(withLevelsMissing([500, 550, 600, 650]));
 

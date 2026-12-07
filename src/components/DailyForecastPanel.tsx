@@ -22,7 +22,7 @@ import type { Thresholds } from '../config/thresholds';
  *
  *  Nothing in these tables is coloured. A gust or a storm chance painted red
  *  asserts that the day is one to worry about, and no published rule sets a
- *  level at which a FORECAST gust or thunderstorm chance becomes that — the
+ *  level at which a FORECAST gust or thunderstorm chance becomes that, the
  *  USPA and club wind limits are same-day surface limits for the jump being
  *  made, not a test to apply to a model maximum eight days out. The figures are
  *  printed plainly so the reader judges them against the limits on the surface
@@ -53,7 +53,7 @@ export function DailyForecastPanel({
    *  bare under a "Wind (kt)" column heading, so the unit is only ever legible
    *  from that heading and its switch.
    *
-   *  The header is the one place that stays put while a day is expanded — the
+   *  The header is the one place that stays put while a day is expanded, the
    *  day rows and the detail pane below them are already the card's own
    *  interaction, and a unit switch buried in there would move or vanish as
    *  days are opened and closed. */
@@ -233,7 +233,7 @@ export function DayDetail({
   return (
     <div className="daily-detail">
       <div className="daily-detail-head">
-        <strong>Hourly — {heading}</strong>
+        <strong>Hourly: {heading}</strong>
         <button className="refresh-btn" onClick={onClose}>
           Hide
         </button>
@@ -245,7 +245,7 @@ export function DayDetail({
             ? `The NWS gridpoint forecast reaches only about ${horizonDays(lastCoveredDay)} days out (through ${dayHeading(
                 lastCoveredDay,
               )}).`
-            : 'The hourly forecast has not loaded — check Data health below.'}
+            : 'The hourly forecast has not loaded: check Data health below.'}
         </p>
       ) : (
         <>
@@ -345,7 +345,7 @@ const keyToNoonUtc = (key: string): number => {
   return Date.UTC(y, m - 1, d, 12);
 };
 
-/** Whole days from today (DZ local) to the given day key — the hourly horizon. */
+/** Whole days from today (DZ local) to the given day key, the hourly horizon. */
 const horizonDays = (lastKey: string): number => {
   const today = keyToNoonUtc(localDateKey(Date.now()));
   return Math.max(1, Math.round((keyToNoonUtc(lastKey) - today) / 86_400_000));

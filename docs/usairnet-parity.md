@@ -16,41 +16,41 @@ Legend: ✅ have · ⚠️ partial · ❌ missing · ⏭️ intentionally skippe
 | Chance of precip % | ✅ precip card + hourly |
 | Visibility | ✅ current METAR, plus a Vis column in the 10-day card's hourly detail |
 | Flight Rule (VFR / MVFR / IFR / LIFR) | ✅ Ceiling & sky pill, hourly Flight column, and a flag below VFR (AIM 7-1-7) |
-| Dew point + temp/dew-point spread | ⚠️ current METAR only, no forecast — spread shown as a measurement, no verdict |
+| Dew point + temp/dew-point spread | ⚠️ current METAR only, no forecast, spread shown as a measurement, no verdict |
 | Relative humidity | ✅ current METAR card (`RH % · spread`, in the page-wide °F/°C unit) |
 | Precip amount (QPF, inches) | ✅ NWS gridpoint `quantitativePrecipitation`, on the Precip & storms card |
 | Chance of thunder % | ✅ NWS gridpoint `probabilityOfThunder` (Precip & storms card, hourly Storm column) |
-| Probability precip is rain % | ⏭️ skip — low value for summer jumping |
+| Probability precip is rain % | ⏭️ skip, low value for summer jumping |
 | Lowest cloud base (any layer) | ✅ the latest report's every layer on the Current conditions card's Sky line; the forecast from the NBM, a "base" row on the Ceiling & sky card since 2026-10-27 (docs/nbm-lowest-cloud-base.md) |
 | IFR ceiling / IFR visibility chance % | ❌ missing (NBM's `IFC` and `IFV`, below) |
 | Mixing height, transport wind | ❌ missing (NBM's `MHT`, `TWD`, `TWS`, below) |
-| Nebraska State Summary sidebar | ⏭️ skip — regional roundup, not DZ-specific |
+| Nebraska State Summary sidebar | ⏭️ skip, regional roundup, not DZ-specific |
 
 ## Prioritized backlog
 
 Everything that was on this list has shipped. What remains:
 
-1. **Forecast dew point / spread** — the spread is shown for the current METAR
+1. **Forecast dew point / spread**, the spread is shown for the current METAR
    only; the NWS gridpoint carries a forecast dewpoint that would extend it.
    Note the constraint below before building anything on top of it.
 
 Resolved:
 
-- **Lowest cloud base (any layer)** — *implemented* 2026-10-27: the latest
+- **Lowest cloud base (any layer)**: *implemented* 2026-10-27: the latest
   report's layers on the Current conditions card's Sky line ("FEW 2,500
   ft, BKN 4,000 ft", lowest first), and the NBM's `LCB` as a "base" row on
   the Ceiling & sky card, through the relay (docs/nbm-lowest-cloud-base.md).
   Printed plainly, no flag.
 
-- **Chance of thunder %** — *implemented.* Investigation found the NWS
+- **Chance of thunder %**: *implemented.* Investigation found the NWS
   gridpoint (`api.weather.gov`, which works even when Open-Meteo is blocked)
-  exposes a numeric `probabilityOfThunder` property — the same data usairnet
+  exposes a numeric `probabilityOfThunder` property: the same data usairnet
   shows. We already fetch that gridpoint, so no new network dependency was
   needed. See the [NWS gridpoint properties
   doc](https://github.com/weather-gov/api/blob/master/gridpoints.md).
-- **Flight category (VFR/MVFR/IFR/LIFR)** — *implemented*, derived from the
+- **Flight category (VFR/MVFR/IFR/LIFR)**: *implemented*, derived from the
   ceiling and visibility already fetched. The categories are cited to **FAA
-  AIM 7-1-7**, which defines them and nothing else — it is not regulatory and
+  AIM 7-1-7**, which defines them and nothing else; it is not regulatory and
   does not carry the pilot's VFR weather minimums, so an earlier plan to
   name 14 CFR 91.155 in the flag's guidance under the AIM's link alone was
   wrong: a source that could not support the rule named. Since 2026-11-03
@@ -59,20 +59,20 @@ Resolved:
   log), and the Ceiling & sky card's note prints its Class E and Class G
   rows; see docs/open-questions.md, "Settled: the flight categories against
   105.17 and BSR 2-1 I".
-- **Per-hour visibility** — *implemented* as the Vis column in the 10-day
+- **Per-hour visibility**: *implemented* as the Vis column in the 10-day
   card's expanded hourly detail.
-- **Precip amount (QPF, inches)** — *implemented* from the gridpoint's
+- **Precip amount (QPF, inches)**: *implemented* from the gridpoint's
   `quantitativePrecipitation`, shown alongside the chance-of-precip %.
-- **Humidity + temp/dew-point spread** — *implemented as measurements.* RH and
+- **Humidity + temp/dew-point spread**: *implemented as measurements.* RH and
   the spread print on the current-conditions card, and RH feeds the
-  density-altitude card's humidity row. The original framing of this item — a
-  tightening spread as a morning-fog early warning — was **deliberately not
+  density-altitude card's humidity row. The original framing of this item, a
+  tightening spread as a morning-fog early warning, was **deliberately not
   built**: it needs a number at which the spread becomes "tight", and nobody
   publishes one. The app's own 3 °C fog flag, and the "fog/low-cloud favorable"
   verdict that went with it, were removed for exactly that reason.
 
 Skipped:
-- **Probability precip is rain %** and **Nebraska State Summary** — low value
+- **Probability precip is rain %** and **Nebraska State Summary**, low value
   for a single-DZ summer skydiving tool.
 
 ## Where usairnet's rows come from: the NBM

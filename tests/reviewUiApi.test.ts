@@ -100,7 +100,7 @@ describe('the TAF card’s error line', () => {
       pending: false,
     };
     const html = renderToStaticMarkup(createElement(TafPanel, { taf: null, status, relay: true }));
-    expect(html).toContain('TAF unavailable — HTTP 502 for lspc-taf-relay.amelia-m.workers.dev.');
+    expect(html).toContain('TAF unavailable: HTTP 502 for lspc-taf-relay.amelia-m.workers.dev.');
     expect(html).not.toContain('https://lspc-taf-relay');
   });
 });

@@ -17,7 +17,7 @@ describe('DATA_SOURCES', () => {
 
   it.each(entries)('%s: a station named in the label is selected by the URL', (key, source) => {
     // Every station id this app knows about. A label mentioning one has to be
-    // backed by a URL that opens on it — otherwise drop it from the label.
+    // backed by a URL that opens on it, otherwise drop it from the label.
     const stations = [
       SITE.metarStation.id,
       SITE.radarSite.id,

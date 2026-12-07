@@ -1,4 +1,4 @@
-/** Browser storage for the citations checklist answers — the one place the
+/** Browser storage for the citations checklist answers, the one place the
  *  answers live until the reviewer sends them, since the site has no backend.
  *  In the api layer because it is I/O; the shape and formatting are pure and
  *  live in domain/citationAnswers.ts. Storage access is guarded as
@@ -23,7 +23,7 @@ export function saveAnswers(answers: Answers): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
   } catch {
-    /* private mode / quota — the in-memory state still holds them */
+    /* private mode / quota: the in-memory state still holds them */
   }
 }
 
@@ -31,6 +31,6 @@ export function clearAnswers(): void {
   try {
     localStorage.removeItem(STORAGE_KEY);
   } catch {
-    /* unavailable — nothing to clear */
+    /* unavailable: nothing to clear */
   }
 }

@@ -28,16 +28,16 @@ const UNITS: readonly SpeedUnit[] = ['kt', 'mph'];
 /**
  * kt/mph switch for the page-wide wind speed unit.
  *
- * Both units are in everyday use on a drop zone — aviation sources (METAR, TAF,
+ * Both units are in everyday use on a drop zone, aviation sources (METAR, TAF,
  * winds aloft) are in knots while most jumpers' wind limits and the DZ windsock
- * chatter are in mph — so this control is repeated on every card that shows a
+ * chatter are in mph, so this control is repeated on every card that shows a
  * speed. It owns no state: `unit` and `onChange` are the single page-level unit
  * and its setter, so switching on any one card switches all of them.
  *
  * Accessibility: repeating an identical `role="group"` labelled "Wind speed
  * unit" five times gives a screen-reader user no way to tell which card they
  * have landed on. Inside a `UnitToggleScope` the group is instead named after
- * the card heading — "Winds aloft wind speed unit" — so the name locates the
+ * the card heading: "Winds aloft wind speed unit": so the name locates the
  * reader in the page. `aria-pressed` carries the selected unit, which the
  * `.active` class alone conveys only visually.
  */

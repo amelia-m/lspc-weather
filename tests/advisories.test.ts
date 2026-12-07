@@ -85,7 +85,7 @@ function snapshot(overrides: Partial<WeatherSnapshot> = {}): WeatherSnapshot {
 }
 
 describe('evaluateAdvisories', () => {
-  it('does not flag gust spread — no published source sets a spread', () => {
+  it('does not flag gust spread, no published source sets a spread', () => {
     // The fixture gusts 22 kt on 12 kt sustained, a 10 kt spread that used to
     // raise "Gusty wind" at the app's own 8 kt. Nobody publishes a spread
     // threshold, so the flag went the way of the other untraceable ones.
@@ -102,7 +102,7 @@ describe('evaluateAdvisories', () => {
     }
   });
 
-  it('never emits a go/no-go verdict — only info/forecast/watch/caution levels', () => {
+  it('never emits a go/no-go verdict, only info/forecast/watch/caution levels', () => {
     const out = evaluateAdvisories(snapshot(), DEFAULT_THRESHOLDS.student, now);
     for (const a of out) {
       expect(['info', 'forecast', 'watch', 'caution']).toContain(a.level);
@@ -177,7 +177,7 @@ describe('evaluateAdvisories', () => {
     const day = out.find((a) => a.id === 'daylight');
     expect(day?.level).toBe('caution');
     expect(day?.citations[0].source).toContain('105.19');
-    // USPA has no "night rating" — night jumps need a B license, not a rating.
+    // USPA has no "night rating": night jumps need a B license, not a rating.
     expect(JSON.stringify(out).toLowerCase()).not.toContain('night rating');
   });
 
@@ -238,7 +238,7 @@ describe('evaluateAdvisories', () => {
 
   /* The waiver guidance quotes the club's numbers and then the BSR-excursion
    * rule, which is the SIM's rather than the club's. Both must be reachable
-   * from the flag — the SIM citation existed in the config for a while wired to
+   * from the flag: the SIM citation existed in the config for a while wired to
    * nothing at all. */
   it('waiver-tier wind flag cites the SIM waiver rule as well as club policy', () => {
     const current = normalizeMetar({ ...METAR_FIXTURE[0], wspd: 20, wgst: 24 });
@@ -266,7 +266,7 @@ describe('evaluateAdvisories', () => {
   it('states the gust and the waiver ceiling in the SAME unit', () => {
     // The 0-5 tier ceiling is 16 mph = 13.9 kt, so a 14 kt gust is genuinely
     // over it. Printing the waiver's native mph beside a kt gust read as
-    // "14 vs 16" — apparent headroom, contradicting the caution being raised.
+    // "14 vs 16": apparent headroom, contradicting the caution being raised.
     const current = normalizeMetar({ ...METAR_FIXTURE[0], wspd: 10, wgst: 14 });
     const t = resolveThresholds('waiver:0-5');
 
@@ -274,7 +274,7 @@ describe('evaluateAdvisories', () => {
       .find((a) => a.id === 'gust-limit');
     expect(inKt?.value).toContain('gusting 14 kt');
     // The ceiling keeps a decimal in kt so the posted mph figure survives the
-    // conversion — see the tier-collision test below.
+    // conversion: see the tier-collision test below.
     expect(inKt?.value).toContain('ceiling 13.9 kt');
     expect(inKt?.value).not.toContain('mph');
 
@@ -348,7 +348,7 @@ describe('evaluateAdvisories', () => {
 
   it('waiver tiers flag at the posted limit, not 3 mph under it', () => {
     // The 0–5 tier posts 15 mph (13.03 kt). The app used to raise a watch from
-    // 12 mph (10.4 kt) — a number that appears nowhere on the posted sign, and
+    // 12 mph (10.4 kt): a number that appears nowhere on the posted sign, and
     // that an 11 kt wind crossed.
     const t = resolveThresholds('waiver:0-5');
     const under = normalizeMetar({ ...METAR_FIXTURE[0], wspd: 11, wgst: null });
@@ -387,9 +387,9 @@ describe('evaluateAdvisories', () => {
 
 /* Borrowed authority: a flag firing on a number the app invented must not wear
  * a USPA or FAA source line. The citation is the only part of a flag a reader
- * can check, so a wrong one is worse than none — it looks verified. */
+ * can check, so a wrong one is worse than none; it looks verified. */
 describe('flags whose trigger no published source sets', () => {
-  /** These fired on thresholds the app invented — ceiling bands, a dew-point
+  /** These fired on thresholds the app invented, ceiling bands, a dew-point
    *  spread, a chance of rain, a chance of storms, a density altitude so many
    *  feet above the field, so many minutes before sunset. No rule, BSR, or club
    *  policy puts a number on any of them, so there is nothing a reader could
@@ -419,7 +419,7 @@ describe('flags whose trigger no published source sets', () => {
         dewp: 19,
       }),
       hourly: [hourAhead(2, { precipProbPct: 60, thunderProbPct: 35 })],
-      // +3,600 ft above the field — past every DA band the app used to draw
+      // +3,600 ft above the field, past every DA band the app used to draw
       // (2,000 / 3,500 ft student, 2,500 / 4,000 ft licensed).
       densityAltitude: {
         densityAltitudeFt: 4800,
@@ -432,8 +432,8 @@ describe('flags whose trigger no published source sets', () => {
         dewpointC: null,
       },
       // 20 minutes of daylight left: inside both old "last load" watches
-      // (45 min student, 30 licensed), but the sun is still up, so 105.19 —
-      // the only sourced half of that flag — does not apply yet.
+      // (45 min student, 30 licensed), but the sun is still up, so 105.19,
+      // the only sourced half of that flag, does not apply yet.
       sun: { sunrise: now - 8 * 3600_000, sunset: now + 20 * 60_000 },
     });
   }
@@ -460,7 +460,7 @@ describe('flags whose trigger no published source sets', () => {
  * (17 kt watch, 25 kt caution) were this dashboard's own. Nothing published
  * sets a surface-wind trigger for licensed jumpers, so no surface-wind flag
  * fires for them at any speed. The Wind card still prints the reading
- * and says it has no sourced limit to draw — the reader judges it. */
+ * and says it has no sourced limit to draw, the reader judges it. */
 describe('surface wind where no published limit exists (licensed)', () => {
   const winds: Array<[number | null, number | null]> = [
     [13, null], // over the student limit
@@ -477,7 +477,7 @@ describe('surface wind where no published limit exists (licensed)', () => {
   });
 
   it('still flags the same wind for a profile whose limit someone published', () => {
-    // The wind is not the difference — the existence of a source is.
+    // The wind is not the difference, the existence of a source is.
     const current = normalizeMetar({ ...METAR_FIXTURE[0], wspd: 30, wgst: 45 });
     for (const id of ['student', 'waiver:0-5', 'waiver:21+'] as const) {
       const out = evaluateAdvisories(snapshot({ current }), resolveThresholds(id), now);
@@ -617,7 +617,7 @@ describe('citations that name a regulation', () => {
 
 /* The two panels below are rendered to static markup rather than asserted on
  * through the evaluator alone, because the defect they fix is not in the
- * evaluator's output — it is in what the page says ABOUT that output. An empty
+ * evaluator's output: it is in what the page says ABOUT that output. An empty
  * advisory list is correct for a licensed jumper at any wind speed; the bug was
  * a page that printed "no conditions flagged" over a 60 kt gust with nothing to
  * say it could never have flagged it. */
@@ -647,7 +647,7 @@ describe('an empty advisory list is not an all-clear', () => {
   });
 
   it('licensed in a 60 kt gust really does flag nothing', () => {
-    // Not a regression to fix by reintroducing a trigger — nobody published
+    // Not a regression to fix by reintroducing a trigger, nobody published
     // one. It is the premise of the two assertions that follow.
     expect(evaluateAdvisories(galeSnapshot, DEFAULT_THRESHOLDS.licensed, now)).toHaveLength(0);
   });
@@ -693,7 +693,7 @@ describe('an empty advisory list is not an all-clear', () => {
 
   it('carries the licensed profile’s sourced guidance on the surface-wind card at any speed', () => {
     // The BSR-cited absence and the PIC referral are non-numeric, so removing
-    // the invented 25 kt trigger did not make them uncheckable — they belong on
+    // the invented 25 kt trigger did not make them uncheckable; they belong on
     // the card the way the winds-aloft guidance does, not only when a flag
     // fires (it never does here).
     for (const current of [gale, normalizeMetar({ ...METAR_FIXTURE[0], wspd: 3, wgst: null }), null]) {
@@ -773,7 +773,7 @@ describe('waiver tiers that post different ceilings display different ceilings',
     );
     expect(a).toBeTruthy();
     expect(a).not.toBe(b);
-    // Same unit on both figures — a kt gust beside an mph ceiling reads as
+    // Same unit on both figures, a kt gust beside an mph ceiling reads as
     // headroom that is not there.
     expect(a).not.toContain(unit === 'kt' ? 'mph' : ' kt');
   });
@@ -885,7 +885,7 @@ describe('guidance matches the section as read', () => {
 
 /* Seen on the deployed site on 2026-09-23: the KPMV METAR read OVC027 while
  * the Current conditions card said "Clear", the Ceiling card "No ceiling", the
- * pill VFR, and no flag fired — because api.weather.gov's decoded cloudLayers
+ * pill VFR, and no flag fired, because api.weather.gov's decoded cloudLayers
  * was empty and the app trusted it over the METAR text. These render the two
  * cards and the flags from that report, and from a report with no sky at all. */
 describe('a live observation whose API decode is empty', () => {
@@ -1072,10 +1072,10 @@ describe('a limit edited in Settings is not presented as the published one', () 
     const t = withOverrides(DEFAULT_THRESHOLDS.student, { windCautionKt: 20 });
     const quiet = evaluateAdvisories(snapshot({ current: windy }), t, now, 'kt').filter((a) => a.id === 'surface-wind');
     expect(quiet).toHaveLength(0);
-    const empty = panel(quiet, ['Wind — caution']).replace(/<!-- -->/g, '');
-    expect(empty).toContain('Edited in Settings:</strong> Wind — caution.');
+    const empty = panel(quiet, ['Wind: caution']).replace(/<!-- -->/g, '');
+    expect(empty).toContain('Edited in Settings:</strong> Wind: caution.');
     expect(empty).toContain('a published limit can be crossed with nothing listed');
-    expect(panel(evaluateAdvisories(snapshot(), t, now, 'kt'), ['Wind — caution'])).toContain('Edited in Settings:');
+    expect(panel(evaluateAdvisories(snapshot(), t, now, 'kt'), ['Wind: caution'])).toContain('Edited in Settings:');
     expect(panel([], [])).not.toContain('Edited in Settings');
   });
 

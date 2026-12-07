@@ -82,7 +82,7 @@ path goes through the same watcher and has no centre of its own.
 The `"national"` and `"weather"` agendas do not pass through that watcher. For
 them the reader commits `center` and `zoom` and then reverse-geocodes the
 centre into the search box (`search/geolocateSelected`); nothing re-centres.
-A DZ-centred link is therefore possible **only** on the mosaic — which is not
+A DZ-centred link is therefore possible **only** on the mosaic, which is not
 KOAX's radar, and the Radar card's link exists to land the reader on KOAX's
 radar.
 
@@ -102,7 +102,7 @@ the map directly (quickset `{station:"KOAX"}` → local agenda, pan to KOAX,
 zoom 7). Whether to change the link is a separate decision from this one; it is
 noted here because the card says "Tap the image for the interactive radar".
 
-**Zoom, if a station link is kept.** The DZ is 54.8 km (34.0 mi) from KOAX —
+**Zoom, if a station link is kept.** The DZ is 54.8 km (34.0 mi) from KOAX:
 50.4 km south, 21.5 km east. (The DZ here, and in links B to E, is the
 app's point of 2026-09-23, 40.8675, −96.11; since 2026-10-08 `SITE.dz` is
 the landing area, 40.8703, −96.1085, about 300 m away, which changes none
@@ -124,7 +124,7 @@ seen rendered.
 All on 2026-09-23, with curl through the sandbox proxy:
 
 - `https://radar.weather.gov/` and `https://radar.weather.gov/station/KOAX/standard`
-  — the same 28,400-byte SPA shell (`cmp` identical), loading one bundle,
+: the same 28,400-byte SPA shell (`cmp` identical), loading one bundle,
   `/main.e067462b.js`. `window.__INITIAL_STATE__` in the shell sets
   `cmiRadarUrl` to `/cmi-radar`.
 - `https://radar.weather.gov/main.e067462b.js` (489,599 bytes): the
@@ -140,7 +140,7 @@ All on 2026-09-23, with curl through the sandbox proxy:
   (`local`: layers `local, alerts, stations`; `national`: `national, alerts`;
   `weather`: `alerts, marker, national`), and the station-list watcher quoted
   above.
-- `https://api.weather.gov/radar/stations/KOAX` — `[-96.3668, 41.32027]`,
+- `https://api.weather.gov/radar/stations/KOAX`: `[-96.3668, 41.32027]`,
   `stationType: WSR-88D`; the coordinates the pan lands on.
 - `https://radar.weather.gov/?settings=v1_...` returns the same shell, so the
   parameter is handled client-side and a curl can say nothing about what it
@@ -171,12 +171,12 @@ the map settled: paste `JSON.parse(atob(location.search.split('v1_')[1]))`
 into the console. Its `agenda.center` is the definitive answer to whether the
 centre in the link survived.
 
-- **A — the site's own "Enhanced KOAX Radar" link**, reproduced byte for byte.
+- **A: the site's own "Enhanced KOAX Radar" link**, reproduced byte for byte.
   Expected: KOAX single-site, centred on the radar, zoom 7.
 
   `https://radar.weather.gov/?settings=v1_eyJhZ2VuZGEiOnsiaWQiOiJsb2NhbCIsImNlbnRlciI6Wy05Ni4zNjY3LDQxLjMyMDNdLCJ6b29tIjo3LCJmaWx0ZXIiOiJXU1ItODhEIiwibGF5ZXIiOiJzcl9icmVmIiwic3RhdGlvbiI6IktPQVgiLCJ0cmFuc3BhcmVudCI6dHJ1ZSwiYWxlcnRzT3ZlcmxheSI6dHJ1ZSwic3RhdGlvbkljb25zT3ZlcmxheSI6dHJ1ZX0sImFuaW1hdGluZyI6ZmFsc2UsImJhc2UiOiJzdGFuZGFyZCIsImNvdW50eSI6ZmFsc2UsImN3YSI6ZmFsc2UsInN0YXRlIjpmYWxzZSwibWVudSI6dHJ1ZSwic2hvcnRGdXNlZE9ubHkiOnRydWUsIm9wYWNpdHkiOnsiYWxlcnRzIjowLjgsImxvY2FsIjowLjYsImxvY2FsU3RhdGlvbnMiOjAuOCwibmF0aW9uYWwiOjAuNn19`
 
-- **B — A with `center` set to the DZ and `zoom` 9.** This is the test of the
+- **B: A with `center` set to the DZ and `zoom` 9.** This is the test of the
   override. Expected from the code: KOAX single-site at zoom 9, but centred on
   the radar, with the DZ near the bottom of the screen. If instead it opens
   centred on Weeping Water, the reading above is wrong and a DZ-centred
@@ -184,20 +184,20 @@ centre in the link survived.
 
   `https://radar.weather.gov/?settings=v1_eyJhZ2VuZGEiOnsiaWQiOiJsb2NhbCIsImNlbnRlciI6Wy05Ni4xMSw0MC44Njc1XSwiem9vbSI6OSwiZmlsdGVyIjoiV1NSLTg4RCIsImxheWVyIjoic3JfYnJlZiIsInN0YXRpb24iOiJLT0FYIiwidHJhbnNwYXJlbnQiOnRydWUsImFsZXJ0c092ZXJsYXkiOnRydWUsInN0YXRpb25JY29uc092ZXJsYXkiOnRydWV9LCJhbmltYXRpbmciOmZhbHNlLCJiYXNlIjoic3RhbmRhcmQiLCJjb3VudHkiOmZhbHNlLCJjd2EiOmZhbHNlLCJzdGF0ZSI6ZmFsc2UsIm1lbnUiOnRydWUsInNob3J0RnVzZWRPbmx5Ijp0cnVlLCJvcGFjaXR5Ijp7ImFsZXJ0cyI6MC44LCJsb2NhbCI6MC42LCJsb2NhbFN0YXRpb25zIjowLjgsIm5hdGlvbmFsIjowLjZ9fQ%3D%3D`
 
-- **C — national mosaic (`bref_qcd`) centred on the DZ, zoom 9.** Expected:
+- **C: national mosaic (`bref_qcd`) centred on the DZ, zoom 9.** Expected:
   centred on Weeping Water, no station selected, the search box showing a
   reverse-geocoded place name.
 
   `https://radar.weather.gov/?settings=v1_eyJhZ2VuZGEiOnsiaWQiOiJuYXRpb25hbCIsImNlbnRlciI6Wy05Ni4xMSw0MC44Njc1XSwiem9vbSI6OSwibGF5ZXIiOiJicmVmX3FjZCJ9LCJhbmltYXRpbmciOmZhbHNlLCJiYXNlIjoic3RhbmRhcmQiLCJjb3VudHkiOmZhbHNlLCJjd2EiOmZhbHNlLCJzdGF0ZSI6ZmFsc2UsIm1lbnUiOnRydWUsInNob3J0RnVzZWRPbmx5Ijp0cnVlLCJvcGFjaXR5Ijp7ImFsZXJ0cyI6MC44LCJsb2NhbCI6MC42LCJsb2NhbFN0YXRpb25zIjowLjgsIm5hdGlvbmFsIjowLjZ9fQ%3D%3D`
 
-- **D — "Weather for a location" with the marker on the DZ, zoom 9.**
+- **D: "Weather for a location" with the marker on the DZ, zoom 9.**
   Expected: as C, plus a marker at the DZ and a forecast panel.
 
   `https://radar.weather.gov/?settings=v1_eyJhZ2VuZGEiOnsiaWQiOiJ3ZWF0aGVyIiwiY2VudGVyIjpbLTk2LjExLDQwLjg2NzVdLCJsb2NhdGlvbiI6Wy05Ni4xMSw0MC44Njc1XSwiem9vbSI6OSwibGF5ZXIiOiJicmVmX3FjZCJ9LCJhbmltYXRpbmciOmZhbHNlLCJiYXNlIjoic3RhbmRhcmQiLCJjb3VudHkiOmZhbHNlLCJjd2EiOmZhbHNlLCJzdGF0ZSI6ZmFsc2UsIm1lbnUiOnRydWUsInNob3J0RnVzZWRPbmx5IjpmYWxzZSwib3BhY2l0eSI6eyJhbGVydHMiOjAuOCwibG9jYWwiOjAuNiwibG9jYWxTdGF0aW9ucyI6MC44LCJuYXRpb25hbCI6MC42fX0%3D`
 
-- **E — the same as D without a blob**, via the `/location` quickset, which the
+- **E: the same as D without a blob**, via the `/location` quickset, which the
   code fixes at zoom 7: `https://radar.weather.gov/location?lat=40.8675&lon=-96.11`
-- **F — the interactive map for KOAX without a blob**, via the `/station/:id`
+- **F: the interactive map for KOAX without a blob**, via the `/station/:id`
   alias: `https://radar.weather.gov/station/KOAX`
 
 ## Settled in a browser, 2026-10-28
@@ -250,8 +250,8 @@ to "Cass County, NE"):
 The task was a link that lands on KOAX's radar *and* is centred on the drop
 zone. The viewer's own code makes those exclusive: selecting a station pans to
 the station, and on 2026-10-28 a browser showed it doing so (above). The
-two things that are possible — a DZ-centred mosaic (C, or D with a marker),
-or a KOAX view at a zoom where the DZ is on screen — each change what the
+two things that are possible, a DZ-centred mosaic (C, or D with a marker),
+or a KOAX view at a zoom where the DZ is on screen; each change what the
 reader lands on, and both have now been seen. Which, if either, the card
 should link instead of the plain station view is the maintainer's call
 (docs/open-questions.md, "Radar card"). When this was written neither had
@@ -261,5 +261,5 @@ decision, and the URLs to check it with, to someone who can open them.
 
 If B confirms the override, the choice is between C/D/E as a *second* link
 labelled as the mosaic (not KOAX), and F or A for the station view. A helper
-for either is small — the encoder above is the whole format — and its tests can
+for either is small, the encoder above is the whole format, and its tests can
 decode the blob back and check the fields; what they cannot check is the pan.

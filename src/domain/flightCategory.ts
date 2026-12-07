@@ -1,4 +1,4 @@
-/** FAA flight category (VFR / MVFR / IFR / LIFR) from ceiling and visibility —
+/** FAA flight category (VFR / MVFR / IFR / LIFR) from ceiling and visibility,
  *  the classification usairnet color-codes and pilots brief from. Pure and
  *  unit-tested. This is a factual weather category (FAA AIM 7-1-7), NOT a
  *  jump go/no-go verdict; the UI surfaces it and cites the source. */
@@ -8,7 +8,7 @@ import { ceilingState } from './normalize';
 
 export type FlightCategory = 'VFR' | 'MVFR' | 'IFR' | 'LIFR';
 
-/** Restrictiveness order — a higher rank is worse (more limiting). */
+/** Restrictiveness order: a higher rank is worse (more limiting). */
 const RANK: Record<FlightCategory, number> = { VFR: 0, MVFR: 1, IFR: 2, LIFR: 3 };
 
 /**
@@ -48,7 +48,7 @@ export function visibilityCategory(sm: number): FlightCategory {
 
 /**
  * Flight category for a current observation, which may establish nothing
- * about the ceiling: no sky group at all, or a `BKN///` — a broken layer
+ * about the ceiling: no sky group at all, or a `BKN///`: a broken layer
  * whose height the sensor could not measure (see `ceilingState`).
  *
  * The AIM's "and/or" lets visibility alone establish MVFR, IFR, or LIFR, so a

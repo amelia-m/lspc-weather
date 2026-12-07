@@ -42,7 +42,7 @@ export function HourlyForecastPanel({
    *
    *  It deliberately goes to the header and not next to the 18 h to 7 d control
    *  below, which changes how far out the chart looks rather than how it reads
-   *  — two pill groups side by side would invite one to be taken for the
+   *: two pill groups side by side would invite one to be taken for the
    *  other. */
   onUnitChange: (u: SpeedUnit) => void;
 }): JSX.Element {

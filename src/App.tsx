@@ -390,7 +390,7 @@ export default function App(): JSX.Element {
             note" prints wind in the active unit but renders through
             AdvisoryPanel, not Panel, so it has nowhere to put a toggle. On a
             375-px phone that panel is the one on screen at load while the
-            nearest card toggle is below the fold — a reader who needs mph to
+            nearest card toggle is below the fold, a reader who needs mph to
             check a flag against a limit quoted in mph would have to scroll past
             the flag to find the switch (on the Jumpers tab; the Pilots list
             carries no wind flag, but the cards there print speeds). Beside it stay the controls with no
@@ -416,7 +416,7 @@ export default function App(): JSX.Element {
             </div>
           )}
           {/* Rendered outside a UnitToggleScope, so it names itself "Wind speed
-              unit" — there is no card heading up here to borrow. */}
+              unit": there is no card heading up here to borrow. */}
           {VIEW_SHOWS_WEATHER[view] && <UnitToggle unit={unit} onChange={setUnit} />}
         </div>
       </header>
@@ -524,7 +524,7 @@ export default function App(): JSX.Element {
 }
 
 /** Console-only handle on the fetch history. Declared optional because the
- *  property exists only while App is mounted — notably absent if the
+ *  property exists only while App is mounted, notably absent if the
  *  ErrorBoundary caught a crash during the first render, which is exactly when
  *  someone would reach for it. */
 declare global {
