@@ -519,6 +519,7 @@ keeps per request so the By-day table shows the day's tightest
   from 9,800 to about 6,000 with nothing lost. An entry that outgrows a
   screen is the sign to condense it.
 - **Lists of three or more take the Oxford comma** (the maintainer, 2026-12-06: "Use Oxford commas anywhere applicable"): "winds, clouds, and the spot", in the site's text, the README, and anything written from now on (notes, comments, commit messages). A source's own words are quoted as the source wrote them, and so are hers. The site's text and the README were swept that day (`_scratch/oxford4.py` found the candidates; a list with a comma or full stop inside an item is one it cannot see); the comments, the docs, this file's older entries, and the talk were not.
+- **No em dash in prose; one may stand for a missing figure** (the maintainer, 2026-12-07: "em dashes are okay for a missing figure (eg in a table) but I generally do not want them in prose"). Prose is the site's text, comments, docs, tests' titles, and commit messages; a quotation keeps its source's. Swept that day (docs/open-questions.md).
 - **Comments explain WHY, with domain context.** Calibrate on
   `src/domain/densityAltitude.ts`. Never write a comment describing behaviour
   the code does not have; several did, and each misled a later reader.

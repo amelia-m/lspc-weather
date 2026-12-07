@@ -105,7 +105,7 @@ export function CeilingSkyPanel({
       <div className="ceil-now">
         <span className="ceil-label">Ceiling</span>
         <span className="ceil-value">
-          {/* "No ceiling" is a reading — a CLR or FEW/SCT sky. A BKN/// (a
+          {/* "No ceiling" is a reading, a CLR or FEW/SCT sky. A BKN/// (a
               ceiling layer whose height the sensor could not measure) and an
               observation with no sky group at all are different things and
               must not read as the better one. */}
@@ -118,7 +118,7 @@ export function CeilingSkyPanel({
       </div>
       {category != null && category !== 'VFR' && (
         // Naming the regulation and rendering no link left the reader with a
-        // section number and nowhere to check it — the citation layer exists
+        // section number and nowhere to check it, the citation layer exists
         // precisely so that does not happen.
         //
         // It says what 105.17 says and no more under 105.17's link. It used

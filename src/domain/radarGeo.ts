@@ -3,7 +3,7 @@
  *
  * The card shows `radar.weather.gov/ridge/standard/<SITE>_loop.gif` as a plain
  * cross-origin <img>. NWS publishes no world file, no `.aux.xml` and no bbox
- * for it — the directory holds nothing but GIFs, and the interactive viewer
+ * for it: the directory holds nothing but GIFs, and the interactive viewer
  * treats the same file as an ungeoreferenced picture. So the georeferencing
  * here was *measured*, not looked up; `RadarImageGeoref` records what was
  * measured and how, and nothing in this module assumes anything the
@@ -11,7 +11,7 @@
  *
  * The important consequence is that this is a derived position, not a
  * published one. A marker in the wrong place on a weather display is worse
- * than no marker — a jumper reads storm distance against it — so the geometry
+ * than no marker: a jumper reads storm distance against it, so the geometry
  * lives in one pure function that can be tested against the measurement, and
  * callers get `null` rather than a guess wherever the point is off the image.
  */
@@ -22,14 +22,14 @@
  * The image is a plate carrée (equirectangular) rendering of a bbox that is
  * *square in degrees*, centred on the radar in longitude and a fixed distance
  * north of it in latitude. Because the box is square in degrees while the
- * image is 600x550 px, the pixel scale differs between axes — 600/span across
- * against 550/span down — but that difference is entirely absorbed by the
+ * image is 600x550 px, the pixel scale differs between axes, 600/span across
+ * against 550/span down: but that difference is entirely absorbed by the
  * image's own aspect ratio, so a position expressed as a *fraction* of width
  * and height needs neither pixel dimension and neither figure is written down
  * here to drift out of step with `spanDeg`.
  */
 export interface RadarImageGeoref {
-  /** Side of the bbox, in degrees — the same figure for latitude and longitude. */
+  /** Side of the bbox, in degrees, the same figure for latitude and longitude. */
   spanDeg: number;
   /** How far north of the radar the bbox centre sits, in degrees of latitude.
    *  The image is centred on the radar in longitude but not in latitude. */

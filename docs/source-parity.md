@@ -13,7 +13,7 @@ Two pages sit beside the dashboard, both reached from its footer:
   questions a rated instructor or S&TA is asked to settle. Answers are entered
   on the page and leave as a prefilled GitHub issue or copied text. See the
   README's "Citations" section and `src/config/citationsChecklist.ts`.
-- **How different from other sources** (`#parity`) — what the scheduled
+- **How different from other sources** (`#parity`): what the scheduled
   comparison logs add up to. This document is about that page and the
   pipeline behind it.
 
@@ -48,7 +48,7 @@ solar noon), and it moved to NOAA's method on 2026-10-03.
 The winds comparison is made at the **same valid hour** on both sides, since
 this card snaps to the nearest hour and Schulze's page shows the hour in
 progress. It also records, separately, what a reader looking at both pages at
-that minute would see, and whether the two **raw profiles** disagreed — the
+that minute would see, and whether the two **raw profiles** disagreed, the
 sign that one side was served a newer forecast run than the other. The
 observation comparison is matched by **observation time** first. When the two
 sides show different reports, the run says so and which side was behind, and

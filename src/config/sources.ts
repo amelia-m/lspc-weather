@@ -69,7 +69,7 @@ export const DATA_SOURCES = {
     url: 'https://open-meteo.com/',
     licence: { label: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
   },
-  /** Mark Schulze's Winds Aloft — same Open-Meteo source; cross-reference.
+  /** Mark Schulze's Winds Aloft: same Open-Meteo source; cross-reference.
    *  The page reads `lat` and `lon` from its query string and asks the
    *  browser for the reader's own position only when they are missing
    *  (getPos_maptest.js, read 2026-09-26), so the bare URL opened on
@@ -144,13 +144,13 @@ export const DATA_SOURCES = {
     label: 'IEM observations · Nebraska ASOS',
     url: 'https://mesonet.agron.iastate.edu/ASOS/current.phtml?network=NE_ASOS',
   },
-  /** usairnet aviation forecast for KPMV — a page many jumpers use. Presents
+  /** usairnet aviation forecast for KPMV, a page many jumpers use. Presents
    *  the same NWS forecast data; cross-reference only. */
   usairnet: {
     label: 'usairnet · KPMV',
     url: `https://www.usairnet.com/cgi-bin/launch/code.cgi?state=NE&sta=${SITE.metarStation.id}`,
   },
-  /** TAF — fetched from the NWS text-products API; link is the NOAA viewer
+  /** TAF: fetched from the NWS text-products API; link is the NOAA viewer
    *  showing every station in the fallback chain. */
   taf: {
     label: 'NWS TAF',

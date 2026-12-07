@@ -82,7 +82,7 @@ describe('estimateDrift', () => {
 
 /**
  * The integral extrapolates a constant wind below the lowest level, which is
- * right — a drift figure missing the bottom of the descent is too short, and
+ * right: a drift figure missing the bottom of the descent is too short, and
  * too short is the direction that hurts. But the assumption is invisible in the
  * result, so the estimate reports how far it reached.
  *
@@ -109,7 +109,7 @@ describe('estimateDrift reports how far below the levels it had to assume', () =
   /* It reports the altitude the wind is taken FROM, not the depth of descent
    * affected. Those differ when deployment is below the lowest level, and
    * reporting the depth made the card name a wind "at 1,500 ft" that had
-   * actually come from the 2,000 ft level — an altitude no level sits at. */
+   * actually come from the 2,000 ft level, an altitude no level sits at. */
   it('names the level the wind comes from, not the depth below deployment', () => {
     const d = estimateDrift(highLevels(), { ...opts, deployFtAgl: 1500 });
     expect(d.lowestLevelFtAgl).toBe(2000);
@@ -164,7 +164,7 @@ describe('the drift card credits the source the numbers came from', () => {
  * The assumption is just as invisible at the top, so the estimate reports how
  * high the levels reached and the card compares that with the exit the reader
  * chose. The arrangement that produces it is a report answering for fewer
- * levels than were asked for — Open-Meteo serving nulls above 700 hPa
+ * levels than were asked for, Open-Meteo serving nulls above 700 hPa
  * ends the profile at 9,000 ft AGL under a 10,000 ft exit.
  */
 describe('estimateDrift reports how high the levels reached', () => {
@@ -187,7 +187,7 @@ describe('estimateDrift reports how high the levels reached', () => {
  * of that descent is carried by the 9,000 ft wind, and the card has to say so
  * in the same plain terms the bottom note uses. Over a complete profile no
  * exit the selector offers is above the top level, so the note must not
- * appear — the previous silence was correct there, and only there. */
+ * appear: the previous silence was correct there, and only there. */
 describe('the drift card says when it assumes the top wind up to exit', () => {
   const markup = (levels: WindsAloftLevel[]): string =>
     renderToStaticMarkup(
@@ -198,7 +198,7 @@ describe('the drift card says when it assumes the top wind up to exit', () => {
   it('names the highest level and the depth it stands in for', () => {
     const html = markup(shortProfile());
     expect(html).toContain(
-      `No winds above ${short} ft AGL — this assumes the ${short} ft wind up to exit.`,
+      `No winds above ${short} ft AGL: this assumes the ${short} ft wind up to exit.`,
     );
     expect(html).toContain('so the top 1,000 ft of the descent carries that wind');
   });

@@ -131,8 +131,8 @@ export const fmtAgo = (ms: number | null): string => (ms == null ? '\u2014' : ag
  *  and the row's tooltip. */
 export const shortError = (msg: string): string => msg.replace(/https?:\/\/([^/\s?#]+)[^\s;)]*/g, '$1');
 
-/** UTC "1800Z". Mark Schulze's Winds Aloft — the tool jumpers cross-check the
- *  winds table against — labels its forecast in exactly this form, so printing
+/** UTC "1800Z". Mark Schulze's Winds Aloft: the tool jumpers cross-check the
+ *  winds table against: labels its forecast in exactly this form, so printing
  *  it verbatim turns the comparison into a character match instead of
  *  arithmetic. */
 export function fmtZulu(ms: number): string {

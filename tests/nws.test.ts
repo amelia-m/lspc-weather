@@ -389,7 +389,7 @@ describe('fetchDailyFromGridpoint', () => {
     // Vitest runs with import.meta.env.DEV set, which is the fixture default;
     // stated here so the assertion below is about the gate, not the environment.
     expect(USE_FIXTURES).toBe(true);
-    // This was the one fixture-mode path that still went to the network — and
+    // This was the one fixture-mode path that still went to the network, and
     // failed there, so the daily fallback could never be exercised offline.
     const fetchMock = vi.fn().mockRejectedValue(new Error('network'));
     vi.stubGlobal('fetch', fetchMock);

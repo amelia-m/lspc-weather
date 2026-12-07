@@ -142,7 +142,7 @@ export async function fetchHourly(lat: number, lon: number): Promise<HourlyPoint
 
 /**
  * Fallback daily outlook aggregated from the NWS gridpoint hourlies (~7 days
- * of data) — used when Open-Meteo's 10-day daily forecast is unreachable.
+ * of data): used when Open-Meteo's 10-day daily forecast is unreachable.
  */
 export async function fetchDailyFromGridpoint(
   lat: number,
@@ -151,7 +151,7 @@ export async function fetchDailyFromGridpoint(
 ): Promise<DailyPoint[]> {
   // Same gate as fetchHourly. This used to call the live endpoint regardless,
   // so in fixture mode the daily fallback was the one path that still went to
-  // the network — and failed there, which made it untestable offline.
+  // the network: and failed there, which made it untestable offline.
   const grid = USE_FIXTURES ? GRIDPOINT_FIXTURE : await fetchGridpoint(lat, lon);
   return aggregateDailyFromHourly(normalizeGridpoint(grid, 7 * 24), timeZone);
 }
@@ -179,7 +179,7 @@ export async function fetchLatestObservation(
  * Fetch the latest TAF for a station via the NWS text-products API
  * (CORS-friendly, unlike aviationweather.gov). Two steps: list the latest TAF
  * product for the location code, then fetch that product's text. The products
- * index is flaky, so two equivalent query forms are tried — the typed-path
+ * index is flaky, so two equivalent query forms are tried, the typed-path
  * one, then the query-param one. Returns null when neither lists a product,
  * which is every time for KOFF: its USAF-issued TAF is not carried on this
  * feed (see SITE.tafStations).

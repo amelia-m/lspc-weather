@@ -28,7 +28,7 @@ if (out) mkdirSync(out, { recursive: true });
 const doc = readFileSync(new URL('../docs/radar-interactive-link.md', import.meta.url), 'utf8');
 const links = {};
 for (const name of 'ABCDEF') {
-  const m = doc.match(new RegExp(`\\*\\*${name} — [\\s\\S]*?\`(https://radar\\.weather\\.gov/[^\`]+)\``));
+  const m = doc.match(new RegExp(`\\*\\*${name}: [\\s\\S]*?\`(https://radar\\.weather\\.gov/[^\`]+)\``));
   if (m) links[name] = m[1];
 }
 const pw = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');

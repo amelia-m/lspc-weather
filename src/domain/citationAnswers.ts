@@ -7,7 +7,7 @@ import type { ChecklistEntry } from '../config/citationsChecklist';
  * citationAnswers.ts) and carried out by hand: this module turns them into a
  * Markdown report, and into a prefilled new-issue URL for the repository so an
  * instructor at the DZ can file a ruling from a phone without a GitHub client.
- * Pure — no storage, no clock, no window — so the formatting is unit-tested.
+ * Pure: no storage, no clock, no window, so the formatting is unit-tested.
  */
 
 /** The ruling on a claim as a whole: the page's four verdicts. */
@@ -115,7 +115,7 @@ export function earlierAnswers(
 const responseLine = (index: number, r: QuestionResponse): string => {
   const head = r.answer !== undefined ? QUESTION_ANSWER_LABEL[r.answer] : '(no answer)';
   const note = (r.note ?? '').trim();
-  return `- Q${index + 1}: ${head}${note ? ` — ${note}` : ''}`;
+  return `- Q${index + 1}: ${head}${note ? `: ${note}` : ''}`;
 };
 
 /** How many of the checklist's verdicts and questions have an answer. */
@@ -180,7 +180,7 @@ export function formatAnswers(answers: Answers, checklist: readonly ChecklistEnt
 
 /** GitHub's new-issue page accepts a title and body in the query string, but
  *  only up to roughly 8 KB of URL; past that the page loads with the body
- *  dropped, silently. Leave headroom and refuse rather than truncate — the
+ *  dropped, silently. Leave headroom and refuse rather than truncate, the
  *  page offers "Copy answers" for that case. */
 const MAX_ISSUE_URL_CHARS = 7000;
 
@@ -191,7 +191,7 @@ export function issueUrl(
 ): string | null {
   const who = answers.reviewer.trim() || 'reviewer';
   const when = answers.date.trim() || 'undated';
-  const title = `Citations review — ${who}, ${when}`;
+  const title = `Citations review: ${who}, ${when}`;
   const body = formatAnswers(answers, checklist);
   const url = `${repoUrl}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
   return url.length <= MAX_ISSUE_URL_CHARS ? url : null;

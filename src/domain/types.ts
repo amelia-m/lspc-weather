@@ -22,7 +22,7 @@ export interface SkyLayer {
   baseFtAgl: number | null;
 }
 
-/** How the two decodes of one observation compared — the METAR text the
+/** How the two decodes of one observation compared, the METAR text the
  *  normaliser parses itself, and api.weather.gov's `cloudLayers`. The text
  *  wins whenever it has a sky group; this records whether the decode agreed,
  *  so Data health can show when it did not. On 2026-09-23 the decode was
@@ -51,7 +51,7 @@ export interface CurrentConditions {
   visibilitySm: number | null;
   /** Sky groups as reported. A clear sky is a CLR/SKC/NCD layer with no base,
    *  so an EMPTY list means the sky was not reported (an observation with no
-   *  METAR text, or one whose sensor reported nothing) — not that it was clear.
+   *  METAR text, or one whose sensor reported nothing), not that it was clear.
    *  The cards say "Not reported" for it and withhold the VFR label, which
    *  needs a ceiling to be established. */
   skyLayers: SkyLayer[];
@@ -192,7 +192,7 @@ export type TafPassedOver =
 export type WindsAloftSource = 'open-meteo';
 
 /**
- * WHEN the winds-aloft levels are valid — a first-class fact, not a detail.
+ * WHEN the winds-aloft levels are valid, a first-class fact, not a detail.
  *
  * The levels are a forecast for a specific time, not an observation of now:
  * Open-Meteo is snapped to the nearest hourly step (which can be up to half an
@@ -323,7 +323,7 @@ export interface Citation {
   note?: string;
 }
 
-/** Neutral severity. NOT a recommendation — the human makes the call. */
+/** Neutral severity. NOT a recommendation: the human makes the call. */
 /** `forecast` is a published limit the forecast reaches in the coming hours,
  *  not a reading: it ranks below every observed flag. */
 export type AdvisoryLevel = 'info' | 'forecast' | 'watch' | 'caution';

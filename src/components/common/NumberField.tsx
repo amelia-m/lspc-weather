@@ -4,7 +4,7 @@ import { round } from '../../domain/units';
 /** What the field shows for a stored value.
  *
  *  Limits posted in whole mph are stored in knots, so a waiver tier's 18 mph
- *  lives as 15.641568 — and an input rendering that raw shows six decimals
+ *  lives as 15.641568: and an input rendering that raw shows six decimals
  *  where the club's sign shows two digits, with a step of 1 that nudges it to
  *  another number nobody posted. One decimal matches how the cards print a
  *  limit and is finer than a windsock resolves. */
@@ -17,8 +17,8 @@ function clamp(v: number, lo: number, hi: number): number {
 
 /**
  * Numeric input that lets you type freely (including clearing the field mid-edit)
- * and only clamps to [min,max] on blur or Enter. Clamping on every keystroke — as
- * this did before — snapped a half-typed value straight to the minimum, making the
+ * and only clamps to [min,max] on blur or Enter. Clamping on every keystroke: as
+ * this did before: snapped a half-typed value straight to the minimum, making the
  * field feel impossible to change.
  */
 export function NumberField({

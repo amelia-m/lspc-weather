@@ -1,7 +1,7 @@
 /** Source-event log: which provider served each source, and whether it was the
  *  primary, a fallback, or a failure. This lives in the api layer, not domain,
- *  because it is pure I/O — console output, localStorage persistence, Date.now()
- *  and mutable module state — none of which belongs beside the pure, unit-tested
+ *  because it is pure I/O, console output, localStorage persistence, Date.now()
+ *  and mutable module state: none of which belongs beside the pure, unit-tested
  *  domain calculations. Storage goes through safeStorage.ts. */
 
 import { SOURCE_KEYS, type SourceKey } from '../domain/types';
@@ -32,8 +32,8 @@ const STATUSES: readonly SourceLogStatus[] = ['attempted', 'success', 'fallback'
  *  console.error, so the lines print only in the dev build, or when
  *  VITE_DEBUG_LOGS is set at build time (nothing else in src reads that
  *  flag). Recording and persistence stay on in production regardless: there is
- *  no in-page log viewer, so this buffer — published on `window.LSPC_DEBUG` by
- *  App — is the only way to answer "which provider actually served this, and
+ *  no in-page log viewer, so this buffer, published on `window.LSPC_DEBUG` by
+ *  App: is the only way to answer "which provider actually served this, and
  *  when did it fall back?", and that question is usually asked from a laptop
  *  after the fact rather than from a phone at the DZ. */
 const CONSOLE_ENABLED = import.meta.env.DEV || import.meta.env.VITE_DEBUG_LOGS === 'true';
@@ -48,7 +48,7 @@ let logs: SourceLog[] = [];
  *  useSyncExternalStore pair for an in-page log viewer that was removed; the
  *  pair went with it once nothing subscribed. If a React reader is added again,
  *  it needs a subscribe that fires from commit() and clearLogs(), and this
- *  identity-stable snapshot as its getSnapshot — a fresh array per read would
+ *  identity-stable snapshot as its getSnapshot, a fresh array per read would
  *  re-render on every poll and React would flag an infinite loop. */
 let snapshot: readonly SourceLog[] = Object.freeze([]);
 
@@ -75,8 +75,8 @@ function evictToCap(buffer: SourceLog[]): void {
 
 /** Rebuild one persisted entry, or null if it is not a well-formed log record.
  *  localStorage is user-writable and survives reloads, and a restored entry is
- *  replayed through code that assumes its shape — `source.toUpperCase()` in the
- *  console line below, and whatever a reader does with `getLogs()` — so one
+ *  replayed through code that assumes its shape, `source.toUpperCase()` in the
+ *  console line below, and whatever a reader does with `getLogs()`: so one
  *  malformed record could throw on every load until storage is cleared by hand.
  *  Fields are copied one by one rather than spread so unknown keys cannot ride
  *  along into the snapshot. */
@@ -110,7 +110,7 @@ const STATUS_BADGE: Record<SourceLogStatus, string> = {
  * Record one source event.
  *
  * `source` is a SourceKey rather than a free string so log entries join to the
- * Data health map — the log and the status record must name the same source or
+ * Data health map: the log and the status record must name the same source or
  * the log cannot answer "why is winds aloft stale?".
  *
  * `error` is `unknown` because a rejected promise can carry anything: a thrown
@@ -125,7 +125,7 @@ export function logSource(
   error?: unknown,
 ): void {
   const entry: SourceLog = { timestamp: Date.now(), source, status, message };
-  // Only when a reason was actually passed — an absent error must not become
+  // Only when a reason was actually passed, an absent error must not become
   // the string "undefined" in the console line or the persisted record.
   if (error !== undefined) {
     entry.error = error instanceof Error ? error.message : String(error);
@@ -156,7 +156,7 @@ export function getLogs(): readonly SourceLog[] {
   return snapshot;
 }
 
-/** Drop everything, in memory and in storage — otherwise a "clear" would come
+/** Drop everything, in memory and in storage, otherwise a "clear" would come
  *  back on the next reload. */
 export function clearLogs(): void {
   logs = [];
@@ -170,7 +170,7 @@ export function clearLogs(): void {
  * array and each entry has been validated: a stored `null`, `5` or `"x"` used
  * to empty the buffer first and then throw into a silent catch, losing this
  * session's entries with no trace. Individual malformed entries are dropped
- * silently — a corrupt record is not worth an error the user cannot act on.
+ * silently: a corrupt record is not worth an error the user cannot act on.
  */
 export function loadPersistedLogs(): void {
   const stored = safeLocalGet(STORAGE_KEY);

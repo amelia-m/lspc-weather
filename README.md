@@ -1,7 +1,7 @@
 # 🪂 LSPC Weather
 
 A skydiving weather dashboard for the **Lincoln Sport Parachute Club** (Brown's
-Airport, **NE69**) in Weeping Water, NE — tuned to the conditions that matter
+Airport, **NE69**) in Weeping Water, NE, tuned to the conditions that matter
 for jumpers and the club's Cessna 182 jump plane.
 
 It consolidates the manual three-site routine (NOAA hourly forecast + usairnet
@@ -11,12 +11,12 @@ freefall drift and **density altitude** for jump-plane climb performance.
 > **In development: not endorsed or approved by USPA, LSPC, or any instructor
 > or S&TA.**
 >
-> **Advisory only.** This dashboard *flags conditions and cites guidance* — it
+> **Advisory only.** This dashboard *flags conditions and cites guidance*; it
 > does **not** decide whether it's safe to jump. Every USPA, CFR, and FAA
 > citation here began as an AI recollection. Each has since been read at its
-> source — the **USPA SIM** at uspa.org on 2026-09-22 and every cited part
+> source: the **USPA SIM** at uspa.org on 2026-09-22 and every cited part
 > again on 2026-10-08, the **CFR sections, AIM 7-1-7, and FAA-P-8740-2** on
-> 2026-09-23 — and the claims corrected against them. When each cited
+> 2026-09-23: and the claims corrected against them. When each cited
 > section was last read, and how, is `src/config/readingLog.ts`, shown at
 > the end of `#citations`. The club's wind-limit tiers are different in kind: a transcription of an
 > undated photo of the posted sign, not a document anyone opened. Neither is an
@@ -51,7 +51,7 @@ card, the charts' limit lines, and the flags, each marked as theirs.
   relates to: surface wind, the LSPC waiver gust ceiling, visibility, FAA flight
   category, overcast sky, a thunderstorm reported in the METAR, and parachute
   ops after sunset. Every one fires either on a **published limit** (USPA / the
-  CFRs / the FAA AIM / the club's posted waiver) or on a plain observed fact —
+  CFRs / the FAA AIM / the club's posted waiver) or on a plain observed fact,
   overcast reported, `TS` in the METAR, the sun is down. Where nothing published
   sets a trigger, **no flag fires at all**; there is no "app heuristic" label to
   fall back on. No go/no-go verdict. The wind and gust limits are also read
@@ -72,14 +72,14 @@ card, the charts' limit lines, and the flags, each marked as theirs.
   row; on the Jumpers tab it is the card's top half as well.
 - ⚖️ **Exit weight & wing loading**: body weight plus gear (32 lb, one student rig weighed) over a Navigator 200/220/260/280, against Performance Designs' maximum exit weight for a Student on that size. The chart is the maintainer's transcription, not yet checked against PD's own copy here, and the canopy model and sizes are theirs to confirm (`#citations`, A12). On the Canopy tab, beside a card that links USPA's own self-assessment for canopy choice, the Canopy Risk Quotient, and works none of it.
 - 🎯 **Freefall drift / spot**: Schulze-style drift estimate with editable exit, deploy, and fall-rate inputs, worked from whichever hour the winds card shows, with the same hour readout and −1 h / +1 h buttons: stepping either card moves both. Deploy opens on the BSR minimum opening altitude for the profile: 3,000 ft for a student, and under Licensed for the license chosen in the header (3,000 ft for A, 2,500 ft for B, C, and D). Under the spot, **exit separation on jump run**: the seconds between exits for the two ground distances SIM 4-7 C gives (at least 1,000 ft between solo jumpers, 1,500 ft between small groups), worked from a jump-run bearing and an indicated airspeed the reader can change (it opens on 75 kt, the low end of what the club's Cessna 182s fly, on the maintainer's word) and the forecast wind at exit altitude, with the bearing drawn through the drop zone's GPS point over USGS's aerial image of the field, the landing area marked beside it; the line can be offset from the GPS point in tenths of a nautical mile, and is ticked every 0.1 nm. The bearing can also be set on a compass dial or turned with two fingers on the image, and the offset's mark dragged.
-- 🌡️ **Current conditions** — decoded KPMV METAR (raw text included).
-- 📈 **Hourly wind** — wind/gust chart with precip-probability bars and the
+- 🌡️ **Current conditions**: decoded KPMV METAR (raw text included).
+- 📈 **Hourly wind**: wind/gust chart with precip-probability bars and the
   hours from sunset to sunrise shaded, over a selectable 18 h, 36 h, 72 h, 5 d,
   or 7 d horizon (18 h by default; each longer one appears once the NWS
   forecast runs past the one before it, and past 72 h the axis names days).
-- 📅 **10-day outlook** — daily sky, high/low, max wind/gust, dominant wind direction, precip chance; tap a
+- 📅 **10-day outlook**: daily sky, high/low, max wind/gust, dominant wind direction, precip chance; tap a
   day for its hourly detail.
-- ☁️ **Ceiling & sky** — the latest report's flight category and ceiling,
+- ☁️ **Ceiling & sky**: the latest report's flight category and ceiling,
   then one table per local day of the forecasts (since 2026-11-18; until
   then an hourly sky-cover/ceiling strip): eight three-hour columns, in
   usairnet's day-table form, which jumpers know, with the NWS forecast's
@@ -97,30 +97,30 @@ card, the charts' limit lines, and the flags, each marked as theirs.
   docs/data-viz-notes.md). Night at the drop zone is shaded. The NBM's
   base is not a ceiling; it and the NBS are a second forecast beside the
   NWS one, never blended with it, and neither flags anything.
-- ⛈️ **Precipitation & storms** — max precip and thunderstorm chance over the next
+- ⛈️ **Precipitation & storms**: max precip and thunderstorm chance over the next
   6 h, forecast rain amount, and an hourly precip-probability timeline (narrow
   bars, a time under every third hour).
-- 📡 **Radar** — KOAX (Omaha) loop with a link to the interactive viewer.
-- 🛬 **Nearby METARs** (Pilots tab) — the latest report at KPMV, Offutt,
+- 📡 **Radar**: KOAX (Omaha) loop with a link to the interactive viewer.
+- 🛬 **Nearby METARs** (Pilots tab): the latest report at KPMV, Offutt,
   Eppley, Millard, Lincoln, and Nebraska City, nearest first: distance and
   bearing from the DZ, wind, visibility, sky, FAA flight category, and the
   report's age, with the raw METARs a tap away. One request to IEM's
   Nebraska network, every five minutes while the card is on screen.
-- 🧭 **Pilot briefing links** (Pilots tab) — FAA NOTAM Search, TFRs, nearby
+- 🧭 **Pilot briefing links** (Pilots tab): FAA NOTAM Search, TFRs, nearby
   METARs, PIREPs, the GFA, SIGMETs, and the Chart Supplement. Links only: this
   site cannot read NOTAMs or TFRs, and a briefing is the pilot in command's.
-- 🗺️ **Sectional chart** — FAA's VFR sectional around the drop zone, from FAA's own tile service, with a ring on the DZ and a zoom step; tap it for SkyVector's sectional on the same spot, or follow its links to live air traffic over the same chart on adsb.lol or adsb.fi.
+- 🗺️ **Sectional chart**: FAA's VFR sectional around the drop zone, from FAA's own tile service, with a ring on the DZ and a zoom step; tap it for SkyVector's sectional on the same spot, or follow its links to live air traffic over the same chart on adsb.lol or adsb.fi.
 - 📝 **TAF**: nearest available TAF, raw text plus a decoded table: one row per period (prevailing, FM, TEMPO, BECMG, PROB) with wind, visibility, sky, weather in words, and the FAA flight category (see cross-references below).
-- 🏔️ **Density altitude** — DA, pressure altitude, ISA deviation (C-182 note).
+- 🏔️ **Density altitude**: DA, pressure altitude, ISA deviation (C-182 note).
   The headline is the dry figure, FAA-P-8740-2's "pressure altitude corrected
   for nonstandard temperature variations"; a row under it gives the figure
   with the dew point folded in. Both by the NWS calculators' formulas, and
   the card prints the station pressure, temperature, and dew point they were
   worked from, so a reader can put them into the NWS calculator.
-- 🌅 **Daylight** — sunrise, sunset, and time remaining until sunset. Sunset is
+- 🌅 **Daylight**: sunrise, sunset, and time remaining until sunset. Sunset is
   where the 14 CFR 105.19 night-ops flag fires; there is no earlier "last load"
   countdown, because no published source sets a minutes-before-sunset figure.
-- 🩺 **Data health** — per-source freshness, staleness, and error state, plus which
+- 🩺 **Data health**: per-source freshness, staleness, and error state, plus which
   provider each source is served from, and under the rows this browser's
   requests to Open-Meteo today and this hour, counted as Open-Meteo counts
   them (a request of many variables is several calls; the winds request
@@ -168,7 +168,7 @@ sources and its own past. Nothing on the cards comes from these.
 | [uspa.org](https://www.uspa.org/) | the SIM's text, fingerprinted daily so a change to a cited part is noticed (`scripts/simText.live.ts`) |
 
 KPMV (~12 mi from the DZ) is the nearest reporting station and issues METARs;
-it does not issue a TAF. TAFs are fetched through a fallback chain —
+it does not issue a TAF. TAFs are fetched through a fallback chain,
 **KOFF → KOMA → KLNK**. Offutt's TAF is USAF-issued; api.weather.gov does
 not carry it and aviationweather.gov sends no CORS header, so since
 2026-10-27 the card reads it through the relay (`relay/`,
@@ -186,14 +186,14 @@ cannot read it.
 
 ## 🔁 Cross-references
 
-This dashboard gathers a lot of sources in one place — it is **not a
+This dashboard gathers a lot of sources in one place; it is **not a
 replacement** for the tools jumpers already check. Several cards link out to
 well-known external pages that show the *same underlying data*, so you can
 sanity-check the dashboard against sources you already trust:
 
 - **Ceiling & sky ↔ [usairnet KPMV aviation
   forecast](https://www.usairnet.com/cgi-bin/launch/code.cgi?state=NE&sta=KPMV)**
-  — a page many jumpers use. usairnet has no public API; its three-day
+: a page many jumpers use. usairnet has no public API; its three-day
   table is the NWS National Blend of Models' bulletins for KPMV
   ([docs/usairnet-parity.md](docs/usairnet-parity.md), "Where usairnet's
   rows come from"). The card reads the NWS gridpoint API for the drop
@@ -203,16 +203,16 @@ sanity-check the dashboard against sources you already trust:
   forecast grid is centered on the DZ itself (the METAR observation and
   the NBM rows are KPMV's).
 - **Winds aloft ↔ [Mark Schulze's Winds
-  Aloft](https://www.markschulze.net/winds/?lat=40.8703&lon=-96.1085)** — the popular
+  Aloft](https://www.markschulze.net/winds/?lat=40.8703&lon=-96.1085)**: the popular
   skydiving winds tool; same Open-Meteo model source. After half past the two
   show different hours until one is stepped.
 - **TAF ↔ [AWC TAF
-  viewer](https://aviationweather.gov/data/taf/?ids=KOFF%2CKOMA%2CKLNK)** —
+  viewer](https://aviationweather.gov/data/taf/?ids=KOFF%2CKOMA%2CKLNK)**:
   shows all three chain stations, including KOFF's USAF-issued TAF, which
   the card reads from the same site through the relay.
 
 If a dashboard number and its cross-reference disagree meaningfully, trust
-neither — check the primary source and ask the S&TA.
+neither: check the primary source and ask the S&TA.
 
 ## 🔤 Abbreviations
 
@@ -264,7 +264,7 @@ work from a normal browser; some sandboxed/CI networks block them.
 Advisory thresholds and their sources live in
 [`src/config/thresholds.ts`](src/config/thresholds.ts).
 
-**Every number that fires a flag comes from a published document** — the
+**Every number that fires a flag comes from a published document**, the
 student ground-wind limit and the opening altitudes from the USPA SIM/BSR, the
 visibility floor (both its rows since 2026-10-31, `VISIBILITY_ROW`: the flag
 fires below the 5 SM row a full-altitude exit from this DZ is in and says
@@ -279,7 +279,7 @@ neither sets a threshold.
 
 **There is no "app heuristic" label.** There used to be: a citation reading
 "LSPC Weather — app heuristic" that let a threshold this dashboard invented
-still show a "Source:" line. It is gone, and so are the flags that needed it —
+still show a "Source:" line. It is gone, and so are the flags that needed it,
 the ceiling bands, the fog dew-point spread, the precipitation and
 forecast-thunderstorm chances, the licensed wind bands, the winds-aloft trigger
 speed, the density-altitude bands, the last-load countdown, and every "watch"
@@ -303,8 +303,8 @@ picked.
 One invented number is still on screen and it triggers nothing: 25 kt, which
 sets where the Licensed surface-wind bar tops out.
 
-The dashboard's own **Citations** page — the `#citations` route in the running
-app — lists each claim, what the cited section says, and the questions an
+The dashboard's own **Citations** page: the `#citations` route in the running
+app: lists each claim, what the cited section says, and the questions an
 instructor or S&TA is asked to settle, plus that one remaining number. Rulings
 are entered on the page itself: a verdict per claim, an answer and a note per
 question, kept in the browser until sent. The site has no backend, so "Send as
@@ -345,12 +345,12 @@ A second page, **How different from other sources** (`#parity`), shows what
 the scheduled comparison logs add up to: the winds-aloft table against Mark
 Schulze's Winds Aloft at the same valid hour, row by row, and the dashboard's
 decode of the latest KPMV observation against usairnet's, field by field. It
-reports counts and spreads across runs — average, median, 90th percentile,
+reports counts and spreads across runs, average, median, 90th percentile,
 smallest, and largest gap; how often any row was more than 10° apart; how often
 the two pages showed different hours; the two ground rows by time of day and by
 day; the observation fields grouped, with the known reasons a field differs;
 how long usairnet's page has gone unreadable; and, dated, the checks made by
-hand that the figures were read beside — and never a grade. Since 2026-11-11
+hand that the figures were read beside, and never a grade. Since 2026-11-11
 each table's figures are also drawn above it (`src/domain/paritySvg.ts`),
 pictures of the printed figures and nothing more. A daily workflow
 writes its data from the logs. The pipeline and how to read the page are in
@@ -375,7 +375,7 @@ AI agents, a page of the site (`public/talk/index.html`, rendered by
 which the live-site check loads like any other page.
 
 Every USPA, CFR, and FAA citation here began as an AI recollection; the club's
-posted wind-limit tiers did not — they are a transcription of an undated photo
+posted wind-limit tiers did not; they are a transcription of an undated photo
 of the sign, and stay that. On 2026-09-22 the USPA SIM sections were fetched
 from uspa.org and read: two claims were wrong and were
 fixed (the C/D minimum opening altitude, and a USPA licence claim cited to a CFR
@@ -383,9 +383,9 @@ that does not mention licences), and two citations that pointed at the SIM
 contents page now name sections (4-5 Weather, 4-7 Spotting). On 2026-09-23 the
 rest followed: 14 CFR 105.17 and 105.19 through the eCFR, AIM 7-1-7 on faa.gov
 and FAA-P-8740-2 from the linked PDF. All four say what the app claimed. Two
-sentences said more than their section does and were tightened — the sky card
+sentences said more than their section does and were tightened, the sky card
 no longer says jumps "require VFR flight conditions", which 105.17 never
-mentions, and the night flag now says whose light it is — and the 105.17 row
+mentions, and the night flag now says whose light it is, and the 105.17 row
 for exits at or above 10,000 ft MSL (5 SM, 1 mile from cloud) is printed where
 only the lower row was, and since 2026-10-31 the flag holds the surface
 reading to it as well as to the 3 SM row (the maintainer's call). What was read is each source as served on one day, not

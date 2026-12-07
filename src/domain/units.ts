@@ -91,7 +91,7 @@ export const fmtSpeed = (kt: number, u: SpeedUnit, digits = 0): string =>
  * Format a wind LIMIT that its source posted in whole mph.
  *
  * The LSPC waiver sign states a gust ceiling per experience tier one mph apart
- * at the top — under 19 mph at 10–20 jumps, under 20 mph at 21+ — and the app
+ * at the top: under 19 mph at 10–20 jumps, under 20 mph at 21+, and the app
  * stores them converted to knots (16.51 and 17.38). Rounded to whole knots both
  * print "17 kt", so in the default unit the tier a jumper earned changed nothing
  * on screen and the dashboard misquoted the sign it asks an instructor to check

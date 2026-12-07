@@ -28,10 +28,10 @@ import { windLimitMarks, type WindLimitMark } from './windLimitMarks';
  *  when the profile is complete. */
 const COLLAPSED_ALTITUDES_FT = new Set([0, 500, 1000, 3000, 5000, 7000, 10000]);
 
-/** "9,000 ft" — the form every altitude on this card takes. */
+/** "9,000 ft": the form every altitude on this card takes. */
 const fmtFt = (ft: number): string => `${ft.toLocaleString()} ft`;
 
-/** Winds aloft at jump altitudes — the skydiver-specific centerpiece. An arrow
+/** Winds aloft at jump altitudes, the skydiver-specific centerpiece. An arrow
  *  points the direction the wind is blowing TOWARD (drift direction).
  *
  *  The card leads with the forecast valid time in both local and Zulu. These
@@ -123,7 +123,7 @@ export function WindsAloftPanel({
     (l) => COLLAPSED_ALTITUDES_FT.has(l.altitudeFtAgl) || l.altitudeFtAgl === lowestFtAgl,
   );
   // The key set assumes the whole-thousand grid. If the level altitudes ever
-  // stop intersecting it, don't hide every row behind a collapse — show all and
+  // stop intersecting it, don't hide every row behind a collapse, show all and
   // drop the toggle. Only collapse when it actually thins a non-empty subset.
   const canCollapse = collapsedLevels.length > 0 && collapsedLevels.length < levels.length;
   const shown = expanded || !canCollapse ? levels : collapsedLevels;
@@ -131,8 +131,8 @@ export function WindsAloftPanel({
   // Where the profile actually ends, against the altitudes the hook asked for
   // (the same list, so the two cannot disagree). Every "up to" on this card is
   // derived from it: the toggle and the collapsed note used to hard-code the
-  // configured top, so a profile that stopped short — Open-Meteo serving nulls
-  // above 700 hPa ends the table at 9,000 ft — was offered as running to
+  // configured top, so a profile that stopped short, Open-Meteo serving nulls
+  // above 700 hPa ends the table at 9,000 ft, was offered as running to
   // 13k, with nothing to say the upper rows were missing rather than folded.
   const top = windsAloftTop(levels, WINDS_ALOFT_LEVELS_AGL);
   const collapsedTopFtAgl =
@@ -507,7 +507,7 @@ export function WindsAloftPanel({
         Arrow shows drift direction (where wind pushes you). A larger, brighter arrow is a faster wind, on the bars&rsquo;
         scale; its size marks no limit.
       </p>
-      {/* This used to reach the reader as a flag that fired at 20/30 kt — numbers
+      {/* This used to reach the reader as a flag that fired at 20/30 kt, numbers
           nobody published. The guidance is real practice, so it stands here for
           any wind rather than appearing only once an invented threshold is
           crossed. Read the speeds above and judge them. */}

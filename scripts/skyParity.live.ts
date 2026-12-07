@@ -15,8 +15,8 @@
  * API (no CORS), a GitHub runner can.
  *
  * Only the first case fails the run. The others print what the other decodes
- * said — api.weather.gov's, and usairnet's page, a fragile scrape that must
- * never fail a run — so the log answers "who disagreed with whom" when it does.
+ * said: api.weather.gov's, and usairnet's page, a fragile scrape that must
+ * never fail a run: so the log answers "who disagreed with whom" when it does.
  */
 import { describe, expect, it } from 'vitest';
 import { SITE } from '../src/config/site';
@@ -50,7 +50,7 @@ async function get(url: string, accept: string): Promise<Fetched> {
 }
 
 /** Straight to stdout: Vitest's default reporter keeps console output from
- *  passing tests to itself, and these lines are the point of the run — the
+ *  passing tests to itself, and these lines are the point of the run, the
  *  workflow log has to say who decoded what even when nothing failed. */
 const say = (line: string): void => {
   process.stdout.write(`${line}\n`);

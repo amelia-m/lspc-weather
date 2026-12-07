@@ -49,7 +49,7 @@ export function RadarPanel(): JSX.Element {
               frame, and an overlay stays sharp when the 600x550 image is
               scaled. (An earlier version of this comment blamed the CSP, and
               the one after it blamed canvas cross-origin taint. Neither is the
-              reason — taint blocks reading pixels back out, not drawing over
+              reason: taint blocks reading pixels back out, not drawing over
               them.) */}
           {DZ_ON_RADAR_IMAGE && (
             <span

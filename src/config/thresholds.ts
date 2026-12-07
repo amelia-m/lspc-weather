@@ -25,34 +25,34 @@ const SIM_READ_NOTE = `Section text read in the online SIM at uspa.org (the ${SI
 /** The same shape for the three CFR sections: 105.17 and 105.19 first read
  *  on 2026-09-23, 91.155 on 2026-11-03, and all three on 2026-11-03 (when
  *  91.155 was added). They were read through the
- *  eCFR API (api/versioner/v1/full/2026-10-30/title-14.xml — Title 14 as
+ *  eCFR API (api/versioner/v1/full/2026-10-30/title-14.xml: Title 14 as
  *  current on 2026-10-30), which serves the text the linked page renders;
  *  the page itself answers a script with a redirect to a bot check, so the API
  *  is what was actually read and the note says so. The URL stays on the page a
  *  person would open. */
 const CFR_READ_NOTE =
-  'Section text read through the eCFR (Title 14 current as of 2026-10-30) on 2026-11-03 and matches this claim. The CFR is amended — re-check the linked section, and confirm with the S&TA and the pilot in command before relying on it.';
+  'Section text read through the eCFR (Title 14 current as of 2026-10-30) on 2026-11-03 and matches this claim. The CFR is amended: re-check the linked section, and confirm with the S&TA and the pilot in command before relying on it.';
 
 /** AIM 7-1-7 as faa.gov served it on 2026-09-23: the HTML edition, Change 3,
  *  effective 2026-07-09. The FAA issues AIM changes on a schedule, so the
  *  change number is part of what was read, not decoration. */
 const AIM_READ_NOTE =
-  'Read in the AIM on faa.gov on 2026-09-23 (Change 3, effective 2026-07-09) and matches this claim. The FAA revises the AIM — re-check the linked section before relying on it.';
+  'Read in the AIM on faa.gov on 2026-09-23 (Change 3, effective 2026-07-09) and matches this claim. The FAA revises the AIM: re-check the linked section before relying on it.';
 
 /** FAA-P-8740-2 as read on 2026-09-23 from the linked PDF: the 2008 AFS-8
  *  edition (cover "FAA–P–8740–2 • AFS–8 (2008) HQ-08561 Density Altitude",
  *  8 pages). The link is a copy in a FAASTeam event folder rather than a
- *  catalogue page — the shape most likely to rot — and no other FAA home for
+ *  catalogue page: the shape most likely to rot, and no other FAA home for
  *  the pamphlet was found, so the note names the document so a reader can
  *  find it again if the link dies. */
 const FAA_PAMPHLET_READ_NOTE =
-  'Read on 2026-09-23 from the linked PDF (FAA-P-8740-2, AFS-8, 2008) and matches this claim. The link is a copy in a FAASTeam event folder, not a catalogue entry — if it stops resolving, the pamphlet is what to look for.';
+  'Read on 2026-09-23 from the linked PDF (FAA-P-8740-2, AFS-8, 2008) and matches this claim. The link is a copy in a FAASTeam event folder, not a catalogue entry; if it stops resolving, the pamphlet is what to look for.';
 
 /** The SIM's landing page: its contents, the edition's name, and where a
  *  citation whose section is unknown stays. */
 export const SIM_INDEX_URL = 'https://www.uspa.org/sim';
 
-/** SIM section URLs all take this shape — `simUrl('2-1', '1H')` → …/sim/2-1#1H.
+/** SIM section URLs all take this shape, `simUrl('2-1', '1H')` → …/sim/2-1#1H.
  *  Written once so a citation cannot drift into a URL shape (PDF mirrors, a
  *  guessed anchor) that may not resolve. The anchor is the page's own: uspa.org
  *  marks each part with `<a class="anchoroffset" name="1H">` and offers the
@@ -73,7 +73,7 @@ export const isSimSectionUrl = (url: string): boolean =>
   url.startsWith(SIM_PREFIX) && /^\d+-\d+(#|$)/.test(url.slice(SIM_PREFIX.length));
 
 /**
- * Citations — the product, not decoration.
+ * Citations: the product, not decoration.
  *
  * This dashboard gives no go/no-go verdict; its whole job is to flag a
  * condition and hand the jumper the rule so they (or the S&TA / instructor /
@@ -89,12 +89,12 @@ export const isSimSectionUrl = (url: string): boolean =>
  *     index claims a precision the link does not deliver.
  *  2. Where the governing section is NOT known, the citation stays on the SIM
  *     index (https://www.uspa.org/sim) and says so in its note. A confidently
- *     wrong section number is worse than an honest general link — it sends a
+ *     wrong section number is worse than an honest general link; it sends a
  *     jumper to the wrong rule while looking authoritative. Pin such a citation
  *     to a section only after someone has read it in a current SIM.
  *
- *     No citation needs the index today: the two that did — general weather and
- *     exit separation — were pinned to 4-5 and 4-7 once those sections were
+ *     No citation needs the index today: the two that did: general weather and
+ *     exit separation: were pinned to 4-5 and 4-7 once those sections were
  *     read. The rule stands for the next claim that arrives without a section,
  *     and tests/thresholds.test.ts still enforces it.
  *  3. Where NO published rule sets the number at all, the app does not raise a
@@ -223,7 +223,7 @@ export const CITATIONS = {
    *  the waiver tiers below cite the club policy rather than this. */
   uspaStudentWinds: {
     source: 'USPA SIM, Section 2-1 (BSR)',
-    ref: 'BSR 2-1 H, Winds — maximum ground winds for all solo students: 14 mph for ram-air canopies, 10 mph for round reserves',
+    ref: 'BSR 2-1 H, Winds: maximum ground winds for all solo students: 14 mph for ram-air canopies, 10 mph for round reserves',
     url: simUrl('2-1', '1H'),
     note: SIM_READ_NOTE,
   },
@@ -234,7 +234,7 @@ export const CITATIONS = {
    *  licensed jumpers no such limit binds them. */
   uspaLicensedWinds: {
     source: 'USPA SIM, Section 2-1 (BSR)',
-    ref: 'BSR 2-1 H, Winds — maximum ground winds “for licensed skydivers are unlimited”',
+    ref: 'BSR 2-1 H, Winds: maximum ground winds “for licensed skydivers are unlimited”',
     url: simUrl('2-1', '1H'),
     note: SIM_READ_NOTE,
   },
@@ -254,19 +254,19 @@ export const CITATIONS = {
    *  against the right one. */
   far10517: {
     source: '14 CFR § 105.17',
-    ref: 'Flight visibility and clearance from cloud — never into or through cloud; below 10,000 ft MSL 3 SM and 500 ft below / 1,000 ft above / 2,000 ft horizontal; at or above 10,000 ft MSL 5 SM and 1,000 / 1,000 ft / 1 mile',
+    ref: 'Flight visibility and clearance from cloud: never into or through cloud; below 10,000 ft MSL 3 SM and 500 ft below / 1,000 ft above / 2,000 ft horizontal; at or above 10,000 ft MSL 5 SM and 1,000 / 1,000 ft / 1 mile',
     url: 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-105/subpart-B/section-105.17',
     note: CFR_READ_NOTE,
   },
-  /** 105.19 (a) sets the trigger — "between sunset and sunrise" — and the
+  /** 105.19 (a) sets the trigger: "between sunset and sunrise": and the
    *  light; (b) says whose it is and when: displayed by the person or object
    *  descending, from a properly functioning open parachute until the surface.
    *  It is the jumper's light, not the aircraft's, and the section says nothing
-   *  about licences — the USPA half of the night (sunset to sunrise) flag
+   *  about licences: the USPA half of the night (sunset to sunrise) flag
    *  cites 5-3. */
   far10519: {
     source: '14 CFR § 105.19',
-    ref: 'Parachute operations between sunset and sunrise — the jumper must display a light visible for at least 3 statute miles, from open canopy until reaching the surface',
+    ref: 'Parachute operations between sunset and sunrise: the jumper must display a light visible for at least 3 statute miles, from open canopy until reaching the surface',
     url: 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-105/subpart-B/section-105.19',
     note: CFR_READ_NOTE,
   },
@@ -274,11 +274,11 @@ export const CITATIONS = {
    *  section on 2026-09-23 and match at every boundary, inclusive ends
    *  included (a 3,000 ft ceiling or exactly 5 SM is MVFR; 1,000 ft or 3 SM is
    *  MVFR, not IFR). The AIM calls these terms a description of "reported or
-   *  forecast general ceiling and visibility conditions" — a classification,
+   *  forecast general ceiling and visibility conditions": a classification,
    *  which is how the flag presents it. */
   aimFlightCategory: {
     source: 'FAA AIM 7-1-7',
-    ref: 'Categorical ceiling and visibility conditions — LIFR / IFR / MVFR / VFR',
+    ref: 'Categorical ceiling and visibility conditions: LIFR / IFR / MVFR / VFR',
     url: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html',
     note: AIM_READ_NOTE,
   },
@@ -294,7 +294,7 @@ export const CITATIONS = {
    *  #citations A9 asks the pilot which apply. Not a flag's trigger. */
   far91155: {
     source: '14 CFR § 91.155',
-    ref: `Basic VFR weather minimums, by airspace class and altitude, for aircraft other than helicopters — ${FAR_91155_ROWS}`,
+    ref: `Basic VFR weather minimums, by airspace class and altitude, for aircraft other than helicopters: ${FAR_91155_ROWS}`,
     url: 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-B/subject-group-ECFR4d5279ba676bedc/section-91.155',
     note: CFR_READ_NOTE,
   },
@@ -331,7 +331,7 @@ export const CITATIONS = {
    *  its own advice). The arithmetic is `nwsDensityAltitude`'s. */
   faaDensityAltitude: {
     source: 'FAA-P-8740-2',
-    ref: 'Density Altitude (FAA Safety pamphlet, AFS-8, 2008) — high density altitude means "reduced rate of climb" and "increased takeoff distance"',
+    ref: 'Density Altitude (FAA Safety pamphlet, AFS-8, 2008): high density altitude means "reduced rate of climb" and "increased takeoff distance"',
     url: 'https://www.faasafety.gov/files/events/NM/NM07/2023/NM07120280/FAA-P-8740-02-DensityAltitude.pdf',
     note: FAA_PAMPHLET_READ_NOTE,
   },
@@ -349,7 +349,7 @@ export const CITATIONS = {
     note: 'Read on 2026-10-09: the calculator page’s script and the formula sheet it links (weather.gov/media/epz/wxcalc/densityAltitude.pdf), and the same office’s Station Pressure and Pressure Altitude calculators (wxcalc_stationpressure, wxcalc_pressurealtitude) with their sheets, for the station pressure and pressure altitude rows.',
   },
   /**
-   * General weather awareness — the thunderstorm flag's claim.
+   * General weather awareness: the thunderstorm flag's claim.
    *
    * This used to link to the SIM contents page because the governing section
    * had not been identified. It has been now: 4-5 is "Weather", and its part B
@@ -359,7 +359,7 @@ export const CITATIONS = {
    * That is the section a reader wants behind "thunderstorms reported at the
    * station", so the citation now names it.
    *
-   * It is still NOT a home for a number the app invented — see rule 3 above.
+   * It is still NOT a home for a number the app invented, see rule 3 above.
    * The flags that used to lean on it that way (ceiling, fog spread,
    * precipitation, and forecast-storm chance) have been removed rather than
    * relabelled, and pinning this citation to a real section does not license
@@ -367,12 +367,12 @@ export const CITATIONS = {
    */
   uspaWeather: {
     source: 'USPA SIM, Section 4-5 (Weather)',
-    ref: 'SIM 4-5 B, Hazardous Weather — gust fronts, turbulence, thunderstorms, dust devils',
+    ref: 'SIM 4-5 B, Hazardous Weather: gust fronts, turbulence, thunderstorms, dust devils',
     url: simUrl('4-5', '5B'),
     note: SIM_READ_NOTE,
   },
   /**
-   * Exit separation and spotting in strong upper winds — the winds-aloft card's
+   * Exit separation and spotting in strong upper winds, the winds-aloft card's
    * standing note.
    *
    * Split out of `uspaWeather`, which the note used to share with the
@@ -391,7 +391,7 @@ export const CITATIONS = {
    */
   uspaSpotting: {
     source: 'USPA SIM, Section 4-7 (Spotting)',
-    ref: 'SIM 4-7 C, Exit Separation on Jump Run — allow more time between groups in strong upper headwinds',
+    ref: 'SIM 4-7 C, Exit Separation on Jump Run: allow more time between groups in strong upper headwinds',
     url: simUrl('4-7', '7C'),
     note: SIM_READ_NOTE,
   },
@@ -431,8 +431,8 @@ export const CITATIONS = {
   /**
    * Night jumps, USPA's half of the night (sunset to sunrise) flag.
    *
-   * The flag used to make two claims — the FAA light requirement and a USPA
-   * licence requirement — and offer one source, 14 CFR 105.19. 5-3 is the
+   * The flag used to make two claims, the FAA light requirement and a USPA
+   * licence requirement: and offer one source, 14 CFR 105.19. 5-3 is the
    * section behind the second. The CFR was read on 2026-09-23 and confirms
    * the split: 105.19 is about the light the descending jumper displays and
    * says nothing about licences. 5-3 also settles when the flag should fire:
@@ -441,19 +441,19 @@ export const CITATIONS = {
    * flag firing at sunset matches both authorities.
    *
    * Note the modal verb. 5-3 B says participants "should meet all the
-   * requirements for a USPA B or higher license" — a recommendation — while
+   * requirements for a USPA B or higher license": a recommendation: while
    * 3-1 lists performing night jumps among the B licence's privileges. The
    * guidance text says "should" for that reason; it read "requires" before.
    *
    * It also no longer prints "(50 jumps)". That figure is real but it is in
-   * 3-1, not here, so a reader following this link could not check it — the
+   * 3-1, not here, so a reader following this link could not check it, the
    * same defect as citing a section a claim does not appear in. The number is
    * not printed anywhere in the app; the #citations entry for this claim (A3)
    * names 3-1 as where the B licence's privileges are listed.
    */
   uspaNightJumps: {
     source: 'USPA SIM, Section 5-3 (Night Jumps)',
-    ref: 'SIM 5-3 A, Introduction and Definition — any jump between official sunset and sunrise is a night jump; 5-3 B, Qualifications — participants should meet USPA B-licence requirements',
+    ref: 'SIM 5-3 A, Introduction and Definition: any jump between official sunset and sunrise is a night jump; 5-3 B, Qualifications: participants should meet USPA B-licence requirements',
     url: simUrl('5-3', '3A'),
     note: SIM_READ_NOTE,
   },
@@ -471,22 +471,22 @@ export const CITATIONS = {
    */
   uspaWaivers: {
     source: 'USPA SIM, Section 2-2 (Waivers to the BSRs)',
-    ref: 'SIM 2-2 B — a BSR marked [S] may be waived by an S&TA or Examiner; the student ground-wind BSR (2-1 H) is so marked. 2-2 C: such a waiver is filed in writing',
+    ref: 'SIM 2-2 B: a BSR marked [S] may be waived by an S&TA or Examiner; the student ground-wind BSR (2-1 H) is so marked. 2-2 C: such a waiver is filed in writing',
     url: simUrl('2-2', '2B'),
     note: SIM_READ_NOTE,
   },
-  /** BSR minimum container-opening altitudes — same Section 2-1 as the wind
+  /** BSR minimum container-opening altitudes: same Section 2-1 as the wind
    *  limits; the figures are `OPENING_ALTITUDES_FT_AGL`, re-read on
    *  2026-10-08. Printed on the drift card, whose Deploy box opens on the
    *  profile's (`openingMinimum`; not a floor: the dropdown goes lower),
    *  and held against the ceiling by the IFR/LIFR flag's comparison. This
    *  app previously printed a flat 2,000 ft for C/D, which is the waiver
-   *  floor rather than the BSR minimum — 2-2 C confirms the direction,
+   *  floor rather than the BSR minimum, 2-2 C confirms the direction,
    *  describing an S&TA waiving the deployment altitude "from 2,500 feet
    *  down to 2,000 feet". */
   uspaOpeningAltitude: {
     source: 'USPA SIM, Section 2-1 (BSR)',
-    ref: `BSR 2-1 I — minimum container opening altitudes: ${OPENING_ALTITUDES_TEXT}`,
+    ref: `BSR 2-1 I: minimum container opening altitudes: ${OPENING_ALTITUDES_TEXT}`,
     url: simUrl('2-1', '1I'),
     note: SIM_READ_NOTE,
   },
@@ -521,16 +521,16 @@ export const CITATIONS = {
     url: repoDoc('docs/lspc-waivered-wind-limits.md'),
     // The one citation with no document to "read": its provenance is a photo
     // of the sign, undated, transcribed into docs/. The date here is the
-    // earliest the repository can vouch for — when the transcription and the
-    // photo arrived — so the note carries a date like every other, without
+    // earliest the repository can vouch for, when the transcription and the
+    // photo arrived: so the note carries a date like every other, without
     // pretending the photo itself is dated.
-    note: 'Transcribed from a photo of the LSPC posted policy sign (the photo is undated; in this repository since 2026-07-04) — verify against the current posted sign.',
+    note: 'Transcribed from a photo of the LSPC posted policy sign (the photo is undated; in this repository since 2026-07-04): verify against the current posted sign.',
   },
 } satisfies Record<string, Citation>;
 
 export interface Thresholds {
   /**
-   * Surface-wind caution band, knots — the ONLY level the wind flag fires at.
+   * Surface-wind caution band, knots: the ONLY level the wind flag fires at.
    *
    * There is deliberately no earlier "watch" band. The one that used to sit a
    * couple of knots under this (and 3 mph under the posted waiver limits) was
@@ -552,7 +552,7 @@ export interface Thresholds {
    * Two places read them, because a profile with no published limit raises no
    * flag and a flag is not the only way a sourced claim should reach a reader:
    * the surface-wind flag carries them when it fires, and SurfaceWindPanel
-   * prints them as a standing note where `windLimitCitation` is null — the case
+   * prints them as a standing note where `windLimitCitation` is null, the case
    * where the sentence is the profile's account of the ABSENCE of a limit and
    * would otherwise never be seen at any speed.
    */
@@ -685,12 +685,12 @@ export function hasWindLimit(t: Thresholds): boolean {
  *  with the name and unit its row shows. The one list: the Settings rows, the
  *  overrides App will load back, and `published` are all built from it. */
 export const EDITABLE_LIMITS = {
-  windCautionKt: { label: 'Wind — caution', ownLabel: 'Your wind limit', unit: 'kt' },
+  windCautionKt: { label: 'Wind: caution', ownLabel: 'Your wind limit', unit: 'kt' },
   gustCautionKt: { label: 'Gust ceiling', ownLabel: 'Your gust ceiling', unit: 'kt' },
   // At 0 the caution would never flag. 0.5 rather than anything lower: the
   // field steps in half miles and shows one decimal, so a smaller figure
   // could be stored that it cannot show or step back to.
-  visibilityCautionSm: { label: 'Visibility — caution', unit: 'SM', step: 0.5, min: 0.5 },
+  visibilityCautionSm: { label: 'Visibility: caution', unit: 'SM', step: 0.5, min: 0.5 },
 } as const satisfies Partial<
   Record<keyof Thresholds, { label: string; ownLabel?: string; unit: string; step?: number; min?: number }>
 >;
@@ -1068,12 +1068,12 @@ const STUDENT: Thresholds = {
   // "Maximum", not "recommends": BSR 2-1 H states a maximum, and the [S]
   // marking makes it waiverable by an S&TA rather than advisory. The old
   // wording read as guidance a jumper could weigh, which is what the club
-  // waiver document contradicted — it treats the figure as a limit needing
+  // waiver document contradicted: it treats the figure as a limit needing
   // on-site approval to exceed. The canopy qualifier is the BSR's own: the
   // 14 mph figure is paired with ram-air canopies, 10 mph with round reserves.
   // The BSR states two figures and this profile can only act on one. Naming
   // the 10 mph round-reserve limit without saying the flag does not use it
-  // left the card advertising a published limit nothing here checks — the same
+  // left the card advertising a published limit nothing here checks, the same
   // "silence reads as an all-clear" failure the Licensed profile has a whole
   // standing note about. The app models no canopy type, so the honest move is
   // to keep both sourced figures and say which one the band and flag use.
@@ -1091,7 +1091,7 @@ const STUDENT: Thresholds = {
   windGuidance:
     'USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies. On round reserves the maximum is 10 mph. An S&TA or Examiner may waive the requirement, by a written waiver.',
   windCitation: CITATIONS.uspaStudentWinds,
-  // The guidance's last clause — that an S&TA or Examiner may waive it — is
+  // The guidance's last clause: that an S&TA or Examiner may waive it, is
   // 2-2's rule, not 2-1's. 2-1 carries the [S] marker; 2-2 B is what says the
   // marker means S&TA or Examiner, and 2-2 C that such a waiver is filed in
   // writing on USPA's form, with copies to the Regional Director and HQ, and
@@ -1115,7 +1115,7 @@ const STUDENT: Thresholds = {
 /**
  * Licensed jumpers. Both bands this profile used to flag on (17 kt watch,
  * 25 kt caution) were the dashboard's own, and its own guidance says no USPA
- * limit binds a licensed jumper — so the flag had no published trigger at any
+ * limit binds a licensed jumper, so the flag had no published trigger at any
  * level and no longer fires.
  *
  * The guidance sentence below is this profile's account of that absence, and
@@ -1123,7 +1123,7 @@ const STUDENT: Thresholds = {
  * checkable exactly as written (the BSR in `windCitation` is cited for the
  * absence, and the takeoff question is referred to the PIC, who holds it). It
  * therefore stands on the Wind card's observed half at any speed rather than waiting
- * for a trigger this profile no longer has — the treatment the winds-aloft and
+ * for a trigger this profile no longer has, the treatment the winds-aloft and
  * density-altitude guidance got when their invented triggers were removed. A
  * licensed jumper in 60 kt of wind reads it there; nothing in this app flags
  * that wind for them unless they set their own limit in Settings.
@@ -1179,7 +1179,7 @@ function waiverThresholds(tier: WaiverTier): Thresholds {
     // (posted limit − 3 mph) appears nowhere on the sign, so it is gone.
     //
     // Stored in knots, which is how they are compared against a METAR, but the
-    // tiers are only one mph apart at the top of the table — so anything that
+    // tiers are only one mph apart at the top of the table, so anything that
     // DISPLAYS these uses fmtLimitSpeed, or the 19 and 20 mph ceilings collide
     // at whole knots and the sign is misquoted. See domain/units.ts.
     windCautionKt: mphToKt(tier.windMph),

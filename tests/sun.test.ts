@@ -17,7 +17,7 @@ describe('sunTimes', () => {
   });
 
   it('selects the local solar day, not the UTC day (regression)', () => {
-    // 2026-06-28T01:00Z is 2026-06-27 ~20:00 CDT — still before that evening's
+    // 2026-06-28T01:00Z is 2026-06-27 ~20:00 CDT, still before that evening's
     // sunset. Sunset must be a couple hours ahead, NOT ~26 h ahead.
     const evening = new Date('2026-06-28T01:00:00Z');
     const { sunset } = sunTimes(LAT, LON, evening);

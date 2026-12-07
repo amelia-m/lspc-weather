@@ -65,7 +65,7 @@ export function PrecipPanel({
       {wx && (
         <p className="muted small">
           Now at {current?.station}: <strong>{wx}</strong>
-          {/TS/.test(wx) && ' — thunderstorm reported'}
+          {/TS/.test(wx) && ': thunderstorm reported'}
         </p>
       )}
       {upcoming.length === 0 ? (

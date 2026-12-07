@@ -35,7 +35,7 @@ export function Panel({
   /** Extra class on the card, for the few the stylesheet styles by name: the
    *  accent border on `advisory-panel`, the `freshness` card. */
   className?: string;
-  /** A control that lives in the header, right-aligned — the Data health
+  /** A control that lives in the header, right-aligned, the Data health
    *  card's Refresh button. It is rendered as a direct child of the header, so
    *  the flex layout is the one every card has; wrapped in the subtitle span it
    *  would inherit the subtitle's muted small type, and a control overlaying

@@ -9,7 +9,7 @@
 **Not model output.** Researched 2026-09-22. `normalizeOpenMeteo` drops them.
 
 A pressure surface can lie underneath the terrain. At NE69 the 1000 hPa level
-runs 85–738 ft MSL against a model surface of 1,145 ft — underground in every
+runs 85–738 ft MSL against a model surface of 1,145 ft, underground in every
 hour of a 384-hour window. Open-Meteo returns a wind and a temperature for it
 anyway, unmarked, and the app used to feed them into the same interpolation as
 every other level.
@@ -24,7 +24,7 @@ manufactured.
 unchanged. **Temperature:** manufactured from a fixed lapse rate. Neither has
 observational content at the height it is labelled with.
 
-NOAA's Unified Post Processor — the code that writes GFS isobaric GRIB2 fields —
+NOAA's Unified Post Processor: the code that writes GFS isobaric GRIB2 fields,
 says so in a source comment, `sorc/ncep_post.fd/MDL2P.f`:
 
 ```
@@ -36,7 +36,7 @@ says so in a source comment, `sorc/ncep_post.fd/MDL2P.f`:
 
 <https://github.com/NOAA-EMC/UPP/blob/develop/sorc/ncep_post.fd/MDL2P.f>
 
-The lapse rate is the standard one — `GAMMA=6.5E-3` in `sorc/ncep_post.fd/params.F`.
+The lapse rate is the standard one, `GAMMA=6.5E-3` in `sorc/ncep_post.fd/params.F`.
 
 **Open-Meteo publishes the rule itself**, though only on its GEM model page:
 
@@ -44,8 +44,8 @@ The lapse rate is the standard one — `GAMMA=6.5E-3` in `sorc/ncep_post.fd/para
 
 <https://open-meteo.com/en/docs/gem-api>
 
-Note it appears *only* there. The GFS and DWD pages — the models that actually
-serve NE69 — carry only "Be careful not to mistake it with altitude above
+Note it appears *only* there. The GFS and DWD pages, the models that actually
+serve NE69: carry only "Be careful not to mistake it with altitude above
 ground", so a reader of the relevant page would never see it.
 
 **NCAR's geocat-comp** confirms the same split independently: temperature and
@@ -64,12 +64,12 @@ Deep-underground test points (Altiplano −16.5/−68.15, surface 3767 m; Lhasa
 | wind-speed spread across 8 levels spanning ~3 km | mean **0.25 kt** | mean **0.19 kt** |
 | implied temperature lapse rate | **6.50 K/km** | 3.6–4.0 K/km |
 
-Wind is flat — one value copied down three kilometres, exactly as the UPP
+Wind is flat, one value copied down three kilometres, exactly as the UPP
 comment describes. GFS's temperature matches `GAMMA` to two decimals.
 
 Two further observations: Open-Meteo does not mask, null, or flag these levels,
 and the underground wind is *not* the surface wind. At Lhasa the underground
-1000 hPa wind was 0.4 kt @ 270° while the 10 m wind was 1.7 kt @ 27° — 243°
+1000 hPa wind was 0.4 kt @ 270° while the 10 m wind was 1.7 kt @ 27°, 243°
 apart. At a low-elevation DZ the two look similar only because "the lowest level
 above ground" is about 20 m up.
 
@@ -93,7 +93,7 @@ It is worth having for three reasons:
    refresh flips it silently, and invisibly to the tests, because the fixture is
    already on the other side.
 2. **An hour missing `wind_speed_10m`** would have built the Surface row ~70%
-   out of a wind stamped 600 ft underground — printed where a jumper reads
+   out of a wind stamped 600 ft underground, printed where a jumper reads
    ground wind. Same class as the NOAA FD 3,000 ft defect.
 3. It makes `RawWindSample.isSurface` mean what its comment says.
 

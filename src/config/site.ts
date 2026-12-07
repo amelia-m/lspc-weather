@@ -13,7 +13,7 @@ import { radarImageFraction, type RadarImageGeoref } from '../domain/radarGeo';
  */
 
 export interface SiteConfig {
-  /** Drop zone — used for NWS gridpoint + Open-Meteo lookups. */
+  /** Drop zone: used for NWS gridpoint + Open-Meteo lookups. */
   dz: {
     name: string;
     icao: string; // FAA local id (NE69 has no ICAO; used for display)
@@ -188,7 +188,7 @@ export const RADAR_IMAGE_PX = { width: 600, height: 550 } as const;
  * All three registered at a median residual of 0 px (90th percentile 1 px)
  * under an equirectangular model; Mercator and azimuthal-equidistant models
  * fitted an order of magnitude worse, and forcing the bbox to be centred on
- * the radar — the obvious assumption — was off by a median of 2 px and 8 px at
+ * the radar: the obvious assumption, was off by a median of 2 px and 8 px at
  * the 90th percentile. Hence `centreLatOffsetDeg`: the image is centred on the
  * radar in longitude but not in latitude.
  *
@@ -206,7 +206,7 @@ export const RADAR_IMAGE_GEOREF: RadarImageGeoref = {
 };
 
 /** Where the drop zone falls inside the radar loop image, as fractions of its
- *  width and height — null if it is not on the visible map. Derived from the
+ *  width and height: null if it is not on the visible map. Derived from the
  *  DZ and radar coordinates above rather than written down as a pixel offset,
  *  so a correction to either moves the marker with it. */
 export const DZ_ON_RADAR_IMAGE = radarImageFraction(
@@ -216,7 +216,7 @@ export const DZ_ON_RADAR_IMAGE = radarImageFraction(
   RADAR_IMAGE_GEOREF,
 );
 
-/** Jump-run / drift altitudes (ft AGL) shown in the winds-aloft panel —
+/** Jump-run / drift altitudes (ft AGL) shown in the winds-aloft panel,
  *  surface, 500 ft, then 1,000-ft steps to 13,000 ft (covers C-182 exit
  *  altitudes). The 500 ft row is the landing pattern's altitude, and it is
  *  bracketed by real samples: Open-Meteo's 120 and 180 m winds

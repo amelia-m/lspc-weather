@@ -261,7 +261,7 @@ the differences were 3 kt or less", "not a correction", the href, the
 
 Now, the app's note (49 w):
 
-> No published limit for this profile, so there is no band to draw — and no surface-wind flag appears under “Conditions to note” at any speed. The reading is the observation; judging it is yours. You can set your own limit in Settings at the foot of the page.
+> No published limit for this profile, so there is no band to draw, and no surface-wind flag appears under “Conditions to note” at any speed. The reading is the observation; judging it is yours. You can set your own limit in Settings at the foot of the page.
 
 Proposed (38 w):
 
@@ -270,7 +270,7 @@ Proposed (38 w):
 Now, the guidance (73 w; also the first part of all four wind flags on
 Licensed with own limits, 414 words between them):
 
-> No USPA ground-wind limit for licensed jumpers — the BSR states maximum ground winds for solo students and then that for licensed skydivers they "are unlimited". Judge it on your canopy, your currency and the conditions, with the S&TA. Whether the load flies is a separate question: takeoff limits come from the aircraft’s operating limitations and the pilot in command, not from USPA: ask the pilot. Source: USPA SIM, Section 2-1 (BSR) ⓘ
+> No USPA ground-wind limit for licensed jumpers, the BSR states maximum ground winds for solo students and then that for licensed skydivers they "are unlimited". Judge it on your canopy, your currency and the conditions, with the S&TA. Whether the load flies is a separate question: takeoff limits come from the aircraft’s operating limitations and the pilot in command, not from USPA: ask the pilot. Source: USPA SIM, Section 2-1 (BSR) ⓘ
 
 Proposed (63 w):
 
@@ -352,7 +352,7 @@ also A9's claim).
 
 Now (65 w):
 
-> Standard FAA flight category (AIM 7-1-7) from ceiling and visibility — a label for the weather, not a jump rule. Below VFR, the rules to check are the pilot’s basic VFR weather minimums, 14 CFR 91.155 (by airspace class and altitude), and the flight-visibility and cloud-clearance rule for parachute operations that the Ceiling & sky card cites; that call belongs to the pilot in command.
+> Standard FAA flight category (AIM 7-1-7) from ceiling and visibility, a label for the weather, not a jump rule. Below VFR, the rules to check are the pilot’s basic VFR weather minimums, 14 CFR 91.155 (by airspace class and altitude), and the flight-visibility and cloud-clearance rule for parachute operations that the Ceiling & sky card cites; that call belongs to the pilot in command.
 
 Proposed (54 w):
 
@@ -373,7 +373,7 @@ gust-limit flag (21 w).
 
 Licensed, now (59 w):
 
-> No conditions flagged from the available data. Surface wind is never flagged on the Licensed profile unless you set your own wind limit in Settings — no published source sets one — so read the speed on the Surface wind card. This is not clearance to jump — confirm winds, clouds, and the spot yourself and with the S&TA.
+> No conditions flagged from the available data. Surface wind is never flagged on the Licensed profile unless you set your own wind limit in Settings, no published source sets one, so read the speed on the Surface wind card. This is not clearance to jump, confirm winds, clouds, and the spot yourself and with the S&TA.
 
 Proposed (52 w):
 
@@ -448,7 +448,7 @@ folded). Four paragraphs:
 
 W4a, the comparison with Schulze's tool. Now (171 w):
 
-> Same Open-Meteo data source as Mark Schulze’s Winds Aloft, the popular skydiving winds tool — so if its numbers differ from these, check its stated valid time (it labels forecasts in Z, e.g. “1600Z”) against the one above before assuming the data disagrees: this card follows the hour nearest the clock, that tool the hour in progress, so after half past the two are an hour apart until one of them is stepped with its hour buttons. Even on the same hour the two have shown different forecast runs for a while, up to about half an hour, most often between half past and ten to the hour, while a new forecast run reaches Open-Meteo’s servers one copy at a time and either table can get the old run or the new; if they disagree then, look again later. Its altitudes are AGL, like these, so the two tables are directly comparable; the “MSL” on its page is the ground elevation it looked up, not the scale of its wind table.
+> Same Open-Meteo data source as Mark Schulze’s Winds Aloft, the popular skydiving winds tool, so if its numbers differ from these, check its stated valid time (it labels forecasts in Z, e.g. “1600Z”) against the one above before assuming the data disagrees: this card follows the hour nearest the clock, that tool the hour in progress, so after half past the two are an hour apart until one of them is stepped with its hour buttons. Even on the same hour the two have shown different forecast runs for a while, up to about half an hour, most often between half past and ten to the hour, while a new forecast run reaches Open-Meteo’s servers one copy at a time and either table can get the old run or the new; if they disagree then, look again later. Its altitudes are AGL, like these, so the two tables are directly comparable; the “MSL” on its page is the ground elevation it looked up, not the scale of its wind table.
 
 Proposed (116 w):
 
@@ -487,7 +487,7 @@ phrase; keep the gate).
 
 **W5 · The NOAA FD fallback note.** Now (74 w):
 
-> Fallback source: Open-Meteo was unreachable, so these levels are interpolated from the NOAA winds-aloft (FD) forecast for OMA (Omaha, ~30 mi from the DZ) — 3/6/9/12k-ft MSL levels, the same bulletin jump pilots brief from. Levels below the bulletin’s lowest (3,000 ft MSL, roughly 1,800 ft above the DZ) are not listed at all, the surface row among them — the bulletin says nothing about them; see the Surface wind card for ground wind.
+> Fallback source: Open-Meteo was unreachable, so these levels are interpolated from the NOAA winds-aloft (FD) forecast for OMA (Omaha, ~30 mi from the DZ), 3/6/9/12k-ft MSL levels, the same bulletin jump pilots brief from. Levels below the bulletin’s lowest (3,000 ft MSL, roughly 1,800 ft above the DZ) are not listed at all, the surface row among them, the bulletin says nothing about them; see the Surface wind card for ground wind.
 
 Proposed (60 w):
 
@@ -518,7 +518,7 @@ here and there step the same hour." Pins: `tests/windsHour.test.ts`
 
 **D2 · The BSR note.** Now (67 w):
 
-> USPA BSR minimum container-opening altitudes: students & A-license 3,000 ft AGL, B-license 2,500 ft, C/D 2,500 ft (waiverable by an S&TA to no lower than 2,000 ft), tandem 5,000 ft. These are floors — deploy above your minimum, not at it. See the USPA SIM §2-1 (BSR); section text last read at uspa.org on 2026-10-08 (the citations page lists every reading) — re-check against the current SIM.
+> USPA BSR minimum container-opening altitudes: students & A-license 3,000 ft AGL, B-license 2,500 ft, C/D 2,500 ft (waiverable by an S&TA to no lower than 2,000 ft), tandem 5,000 ft. These are floors, deploy above your minimum, not at it. See the USPA SIM §2-1 (BSR); section text last read at uspa.org on 2026-10-08 (the citations page lists every reading), re-check against the current SIM.
 
 Proposed (37 w), the citation through `SourceLink` like every other
 card (its ⓘ carries the reading date; `#citations` lists every reading),
@@ -542,11 +542,11 @@ Source: USPA SIM, Section 4-7 (Spotting) ⓘ". Pins: `tests/spot.test.ts`
 
 **D4 · The FD low-level note.** Now (68 w):
 
-> No winds below 2,000 ft AGL — this assumes the 2,000 ft wind all the way down. The source in use has no level under that, so the last 2,000 ft of descent carries that wind rather than a forecast one — the stretch where wind usually changes most. Read the ground wind off the Surface wind card and treat this as the rougher half of the estimate.
+> No winds below 2,000 ft AGL; this assumes the 2,000 ft wind all the way down. The source in use has no level under that, so the last 2,000 ft of descent carries that wind rather than a forecast one, the stretch where wind usually changes most. Read the ground wind off the Surface wind card and treat this as the rougher half of the estimate.
 
 Proposed (50 w):
 
-> No winds below 2,000 ft AGL — this assumes the 2,000 ft wind all the way down. The source in use has no level under that, so the last 2,000 ft of descent carries that wind rather than a forecast one; read the ground wind on the Surface wind card.
+> No winds below 2,000 ft AGL; this assumes the 2,000 ft wind all the way down. The source in use has no level under that, so the last 2,000 ft of descent carries that wind rather than a forecast one; read the ground wind on the Surface wind card.
 
 Pins: none found ("No winds below" is not in `tests/`; the mirror note's
 "No winds above" is, `tests/spot.test.ts` 197–199, and is unchanged).
@@ -632,7 +632,7 @@ usairnet line (20 w).
 
 **O1 · The standing note.** Now (80 w):
 
-> Model forecast for the DZ (daily maxima; wind/gust are 10 m surface values). Dir is the direction the wind blows from, averaged over the day’s hours and weighted by speed: not the direction of the maximum, and on a day the wind swings it can be one it seldom blew from. Tap a day for its hourly breakdown. Confidence drops fast past a few days — use this for planning which days to watch, and check current conditions before jumping.
+> Model forecast for the DZ (daily maxima; wind/gust are 10 m surface values). Dir is the direction the wind blows from, averaged over the day’s hours and weighted by speed: not the direction of the maximum, and on a day the wind swings it can be one it seldom blew from. Tap a day for its hourly breakdown. Confidence drops fast past a few days, use this for planning which days to watch, and check current conditions before jumping.
 
 Proposed (49 w), the last sentence dropped as flagged:
 
@@ -680,8 +680,8 @@ the columns mean").
 
 **R · Three notes into two.** Now (14 + 33 + 13 = 60 w):
 
-> NWS Omaha / Valley (KOAX) WSR-88D — covers the drop zone (~34 mi NNW).
-> ◦ marks the drop zone. Its position is derived from the DZ coordinates and the image’s georeferencing, which NWS does not publish — it was measured against county boundaries, so read it as approximate.
+> NWS Omaha / Valley (KOAX) WSR-88D: covers the drop zone (~34 mi NNW).
+> ◦ marks the drop zone. Its position is derived from the DZ coordinates and the image’s georeferencing, which NWS does not publish; it was measured against county boundaries, so read it as approximate.
 > Tap the image for the interactive radar; the loop updates every few minutes.
 
 Proposed (43 w):

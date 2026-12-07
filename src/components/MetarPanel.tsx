@@ -46,7 +46,7 @@ export function MetarPanel({
         <p className="muted">No METAR available.</p>
       ) : (
         <>
-          {/* Spell out the station behind the ICAO id — "KPMV" alone says nothing
+          {/* Spell out the station behind the ICAO id, "KPMV" alone says nothing
               to a jumper who hasn't memorised the identifier. Only label it from
               config when the observation really is the configured station; a
               METAR from anywhere else must not inherit KPMV's name. */}
@@ -83,7 +83,7 @@ export function MetarPanel({
 }
 
 /** "Clear" only when the report says so (CLR/SKC). An empty layer list used to
- *  print "Clear" too, which is the wrong word for a sky nobody reported — and
+ *  print "Clear" too, which is the wrong word for a sky nobody reported, and
  *  was what the card said under a 2,700 ft overcast when the API's decode came
  *  back empty (2026-09-23). "Not reported" is the observed fact. */
 function describeSky(c: CurrentConditions): string {
@@ -109,7 +109,7 @@ function describeHumidity(c: CurrentConditions, u: TempUnit): string {
   const spread = `${round(toTemp(c.tempC, u)) - round(toTemp(c.dewpointC, u))}°${u}`;
   // No "fog favorable" verdict: that fired at a 3 °C spread, the same number
   // behind the fog flag that was removed for having no published source. The
-  // RH and the spread are measurements — they stand on their own, and a reader
+  // RH and the spread are measurements; they stand on their own, and a reader
   // who knows what a tight spread means does not need the app to decide where
   // "tight" begins.
   return `${rh}% RH · ${spread} spread`;

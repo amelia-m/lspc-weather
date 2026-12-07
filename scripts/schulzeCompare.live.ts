@@ -8,8 +8,8 @@
  * hand from the sandbox with the proxy env (see CLAUDE.md). Never by
  * `npm test`: it needs the network.
  *
- * Why it exists: on 2026-09-23 the two tables — both Open-Meteo for the same
- * coordinates — were 38° apart at 6,000 ft because this app sampled six
+ * Why it exists: on 2026-09-23 the two tables; both Open-Meteo for the same
+ * coordinates: were 38° apart at 6,000 ft because this app sampled six
  * pressure levels to the tool's twenty and drew a straight line across a
  * 5,300 ft gap (docs/markschulze-altitude-reference.md has the table). The app
  * now asks for the intermediate levels; this prints the two profiles side by
@@ -237,8 +237,8 @@ it('prints this app’s winds-aloft profile beside Mark Schulze’s at the same 
   // The rule is runSplit.ts's rawGap, which the run-split sampler shares.
   const rawMismatch = rawGap(appRawLevels(samples, dz.elevationFt), schulzeRawLevels(ms)).mismatch;
 
-  // Both raw profiles, so a run-boundary case — one tool served a newer
-  // forecast than the other for the same hour — is visible as the raw
+  // Both raw profiles, so a run-boundary case, one tool served a newer
+  // forecast than the other for the same hour, is visible as the raw
   // samples disagreeing, not just the interpolated rows.
   out.push(
     'app raw samples (ft AGL: dir/kt): ' +

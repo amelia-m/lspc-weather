@@ -335,7 +335,7 @@ courtesy for a pointer, as its comments say.
   words with a category colour (its stylesheet has `category-badge
   vfr`/`mvfr` and `legend-dot` classes); a "Your flying conditions"
   panel of the reader's own limits, with the warning "Supplemental
-  guidance — not a go/no-go decision" and "Favorable symbols and phrases
+  guidance: not a go/no-go decision" and "Favorable symbols and phrases
   only reflect your selected limits". Its sources are the NBH and NBS
   bulletins, the ones the card's base row and day blocks read.
 - **aviationweather.gov's GFA** (read, WebFetch): ceiling and visibility
