@@ -58,7 +58,7 @@ export interface LoadObservation {
   checks: { name: string; ok: boolean; detail?: string }[];
 }
 
-/** One element past the viewport's edge: its tag, id and classes as a
+/** One element past the viewport's edge: its tag, id, and classes as a
  *  selector-like path, where its right edge is, how wide it is, and the
  *  index (in the same list) of its nearest ancestor that is also past the
  *  edge, or null. */
@@ -181,3 +181,53 @@ export const isOpenMeteoRefusal = (meta: string): boolean => /\bHTTP 429\b.*\bop
  *  loads a failing page once more before counting it, so one dropped
  *  request does not open an issue, and a fault on both loads does. */
 export const pagePasses = (verdicts: readonly LoadVerdict[]): boolean => verdicts.some((v) => v.faults.length === 0);
+
+/**
+ * What the check saw when it worked the disclaimer's pop-up on a first
+ * visit: opened, tried to leave it by the keyboard, tapped its button,
+ * loaded the page again, and asked for the note in full. The pop-up's
+ * behaviour is effects and focus, which a Node render cannot show; until
+ * 2026-12-07 it had been run in a browser by hand once and nothing held it.
+ */
+export interface DisclaimerWalk {
+  /** The dialog was on the page when it loaded. */
+  opened: boolean;
+  /** Text of the focused element once it opened. */
+  focusOnOpen: string;
+  /** `document.body.style.overflow` while it was open. */
+  bodyOverflowOpen: string;
+  /** Still a dialog after Escape. */
+  openAfterEscape: boolean;
+  /** How many presses of Tab were made, and how many left focus inside. */
+  tabPresses: number;
+  tabsInside: number;
+  /** After the button's tap: the dialog gone, the short line drawn. */
+  closedByButton: boolean;
+  lineAfterButton: boolean;
+  /** Text of the focused element after the tap. */
+  focusAfterButton: string;
+  bodyOverflowClosed: string;
+  /** After a reload: the short line, no dialog. */
+  lineAfterReload: boolean;
+  /** After "Read in full": the dialog again. */
+  reopened: boolean;
+}
+
+/** The faults in a walk of the pop-up, each as a reader would meet it;
+ *  empty when it behaved. `ackLabel` is the button's words
+ *  (DISCLAIMER_ACK_LABEL), passed in so this module needs no component. */
+export function disclaimerWalkFaults(w: DisclaimerWalk, ackLabel: string): string[] {
+  const faults: string[] = [];
+  if (!w.opened) return ['no pop-up on a first visit'];
+  if (w.focusOnOpen !== ackLabel) faults.push(`the keyboard is not on the button when it opens (on "${w.focusOnOpen || 'nothing'}")`);
+  if (w.bodyOverflowOpen !== 'hidden') faults.push('the page behind scrolls while it is open');
+  if (!w.openAfterEscape) faults.push('Escape closed it');
+  if (w.tabPresses === 0 || w.tabsInside !== w.tabPresses) faults.push(`Tab left it (${w.tabsInside} of ${w.tabPresses} presses stayed inside)`);
+  if (!w.closedByButton) faults.push('the button did not close it');
+  if (!w.lineAfterButton) faults.push('no short line after the button');
+  if (w.closedByButton && w.focusAfterButton !== 'Read in full') faults.push(`the keyboard is not on "Read in full" after the button (on "${w.focusAfterButton || 'nothing'}")`);
+  if (w.closedByButton && w.bodyOverflowClosed === 'hidden') faults.push('the page still does not scroll after the button');
+  if (!w.lineAfterReload) faults.push('the tap did not hold over a reload');
+  if (!w.reopened) faults.push('"Read in full" did not open it again');
+  return faults;
+}
