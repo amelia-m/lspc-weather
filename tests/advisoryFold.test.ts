@@ -274,8 +274,8 @@ describe('the Flags list, with each flag’s details and sources folded', () => 
     for (const t of [STUDENT, WAIVER, OWN, EDITED]) {
       for (const a of flags(t)) expect(guidanceParts(a).lead.split(/\s+/).length, `${a.id}: ${guidanceParts(a).lead}`).toBeLessThanOrEqual(40);
     }
-    // The four flags of the maintainer's first screenshot, 106, 135, 55 and
-    // 45 words in view then: none (the figure line says it), 37, 26 and 23 now.
+    // The four flags of the maintainer's first screenshot, 106, 135, 55, and
+    // 45 words in view then: none (the figure line says it), 37, 26, and 23 now.
     const words = (id: string): number => guidanceParts(flag(STUDENT, id)).lead.split(/\s+/).filter((w) => w !== '').length;
     expect([words('visibility'), words('flight-category'), words('daylight'), words('overcast')]).toEqual([0, 37, 26, 23]);
     expect(flag(STUDENT, 'flight-category').guidance.split(/\s+/).length).toBeGreaterThan(130);

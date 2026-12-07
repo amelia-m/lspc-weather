@@ -32,7 +32,7 @@ const CEILING_LABEL: Record<CeilingState, string> = {
 /** The latest observation's flight category and ceiling, then one table
  *  per local day of the forecasts (CeilingSkyDays, src/domain/skyDays.ts):
  *  the NWS gridpoint's sky cover and ceiling with Open-Meteo's cloud cover
- *  beside it, and the NBM's two bulletins' sky cover, ceiling and lowest
+ *  beside it, and the NBM's two bulletins' sky cover, ceiling, and lowest
  *  base, the heights drawn as a band; usairnet's day-table form, which
  *  jumpers know, since 2026-11-18 (docs/ceiling-sky-layout-review.md). */
 export function CeilingSkyPanel({
@@ -55,7 +55,7 @@ export function CeilingSkyPanel({
   nbm?: NbmForecast | null;
   /** The NBM's three-hourly bulletin (`snapshot.nbs`), 6 to 72 hours from
    *  its cycle, the one usairnet's three-day table reads; null without the
-   *  relay. Its sky cover, ceiling and base fill the days past the hourly
+   *  relay. Its sky cover, ceiling, and base fill the days past the hourly
    *  forecasts' reach. */
   nbs?: NbmForecast | null;
   /** The thresholds the flags are read against, for the sentence naming the

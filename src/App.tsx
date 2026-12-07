@@ -481,7 +481,7 @@ export default function App(): JSX.Element {
       {header}
 
       {/* Links, not buttons: each tab is an address (#pilots, or none for
-          Jumpers), so the browser's back button, a reload and a shared link
+          Jumpers), so the browser's back button, a reload, and a shared link
           all land on the same tab. */}
       <nav className="view-tabs" aria-label="Dashboard view">
         {(Object.keys(VIEW_CARDS) as View[]).map((v) => (

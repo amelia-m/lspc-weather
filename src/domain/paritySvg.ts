@@ -4,7 +4,7 @@
  * from the page or the clock, so a test can hold a mark to its figure.
  *
  * Four forms, one per kind of figure the summary holds. A spread (the
- * absolute differences' median, 90th percentile, smallest and largest) is a
+ * absolute differences' median, 90th percentile, smallest, and largest) is a
  * row with a dot at the median, a bar from the median to the 90th
  * percentile and a thin line from the smallest to the largest. Two medians
  * side by side (the two ground rows in a block of the day) are a dumbbell.
@@ -21,7 +21,7 @@
  * #wind-errors uses for its two sides, neither a warning colour.
  *
  * The x gridline step is `yStep` from windErrors.ts, the #wind-errors
- * charts' count step: the same few-ticks rule serves degrees, knots and
+ * charts' count step: the same few-ticks rule serves degrees, knots, and
  * minutes here, so both pages' axes are stepped alike.
  */
 import type { GroundDay, Spread } from './paritySummary';
@@ -60,7 +60,7 @@ function axis(max: number): { step: number; top: number } {
   return { step, top: Math.max(step, Math.ceil(max / step) * step) };
 }
 
-/** Vertical gridlines, a baseline and tick labels for an x axis from 0 to
+/** Vertical gridlines, a baseline, and tick labels for an x axis from 0 to
  *  `top`, between `y0` and `base`. */
 function xAxis(o: { x: (v: number) => number; step: number; top: number; y0: number; base: number; L: number; R: number }): string {
   const parts: string[] = [];
@@ -288,7 +288,7 @@ export interface ShareRow {
 }
 
 /**
- * One row per field: its name, its agreed-of-compared figures and a bar of
+ * One row per field: its name, its agreed-of-compared figures, and a bar of
  * that share on a track of the whole. The figures are printed because a
  * share is read against its count (1 of 1 and 1,343 of 1,344 are the same
  * bar), and the bar is a count's share of a count, never a judgement of it.

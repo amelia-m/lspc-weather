@@ -69,7 +69,7 @@ Line numbers are `talk.qmd`'s.
 - Lines 100, 140, 149, 227, 242: `aviationweather.gov` and `uspa.org`; line 240: `api.weather.gov`. These are hostnames other than the public site's, which the contract's "Not shown" line forbids, though its "Names allowed" line admits the data services "as the live site names them". The maintainer should rule; writing "the FAA's aviation weather site", "USPA's site" and "the NWS API" would satisfy both lines.
 - Lines 28 and 36: `#999`, `#8a8a8a` are CSS colours, not issue IDs.
 - Names: "Amelia" (lines 4, 114, 116), "Miramonti" (line 4), "Mark Schulze" (lines 175, 229): allowed. "the club's safety officer" (lines 104, 162), "S&TA" (line 247), "an instructor" (lines 162, 165) are roles, not people.
-- No session links, run IDs, issue numbers, local paths or usernames (the only `amelia-m` is inside the public site's hostname). Nothing about an individual jumper or instructor.
+- No session links, run IDs, issue numbers, local paths, or usernames (the only `amelia-m` is inside the public site's hostname). Nothing about an individual jumper or instructor.
 
 ## Speaker-note claims not on a slide and not in the table
 
@@ -85,7 +85,7 @@ Line numbers are `talk.qmd`'s.
 
 ## Summary
 
-Of the 28 claims, 23 are confirmed, 4 are wrong and 1 cannot be verified. The wrong ones are small numbers that reach the slides: 19 citations, not 21 (C18, slide line 160); 28 pull requests from #261 to #289, not 29, since #283 is an issue (C28, line 249); 276 pull requests as of today, not 275, because PR #289 landed after the table's read but inside the commit count the same slide quotes (C3, lines 58 and 212); and 531 commits with a session link, not 534, which is the line count (C5, table only). C23's "29 dated decisions" could not be reproduced from any pattern tried (7 to 36 depending on the wording admitted) and should be re-counted with the command recorded or cut. Before the deck is shown, fix those four figures; make line 116's author split add up (the workflows have 91 commits, the maintainer 13 with the merge, and the OpenAI pair are missing); settle "an hour" against "four hours" of lost samples on line 132 against C15; change "fails the build" on line 161 to "fails the daily check"; remove the contradiction between "no server of its own" (line 56) and "one small server" (line 172); date the TAF half of line 100 to 24 September or say "METAR decoding"; soften "one retry now covers them" (line 149) to four of the five kinds; source or cut "a code review on every pull request" (line 186) and the note that disclosure "is itself one of the project's rules" (line 189); either accept that lines 246 to 248 quote the transcript with no file behind them or rephrase them as outcomes; and rule on the three data-service hostnames (aviationweather.gov, uspa.org, api.weather.gov), which the contract's "Not shown" line forbids while its "Names allowed" line admits. No session link, run or issue ID, local path, username or private person's name appears anywhere in the deck.
+Of the 28 claims, 23 are confirmed, 4 are wrong and 1 cannot be verified. The wrong ones are small numbers that reach the slides: 19 citations, not 21 (C18, slide line 160); 28 pull requests from #261 to #289, not 29, since #283 is an issue (C28, line 249); 276 pull requests as of today, not 275, because PR #289 landed after the table's read but inside the commit count the same slide quotes (C3, lines 58 and 212); and 531 commits with a session link, not 534, which is the line count (C5, table only). C23's "29 dated decisions" could not be reproduced from any pattern tried (7 to 36 depending on the wording admitted) and should be re-counted with the command recorded or cut. Before the deck is shown, fix those four figures; make line 116's author split add up (the workflows have 91 commits, the maintainer 13 with the merge, and the OpenAI pair are missing); settle "an hour" against "four hours" of lost samples on line 132 against C15; change "fails the build" on line 161 to "fails the daily check"; remove the contradiction between "no server of its own" (line 56) and "one small server" (line 172); date the TAF half of line 100 to 24 September or say "METAR decoding"; soften "one retry now covers them" (line 149) to four of the five kinds; source or cut "a code review on every pull request" (line 186) and the note that disclosure "is itself one of the project's rules" (line 189); either accept that lines 246 to 248 quote the transcript with no file behind them or rephrase them as outcomes; and rule on the three data-service hostnames (aviationweather.gov, uspa.org, api.weather.gov), which the contract's "Not shown" line forbids while its "Names allowed" line admits. No session link, run or issue ID, local path, username, or private person's name appears anywhere in the deck.
 
 ## Fixes applied after this review (2026-11-11)
 
@@ -126,7 +126,7 @@ Then, at her word, "Trust, but verify".
 
 ## Fresh review of C30 to C37, 2026-11-12
 
-A second reviewer, given the deck, the table, the repository's history
+A second reviewer, given the deck, the table, the repository's history,
 and the images, checked the eight rows added after the first review.
 Commits were read with `git show`; the images were opened; the
 maintainer's words and a web search cannot be checked from here and are
@@ -200,7 +200,7 @@ changed.
   (`NEARBY_METAR_STATIONS`, lines 118 to 125), the three TAF stations
   (lines 89 to 99) and the fall-back to Omaha's (`docs/taf-relay.md`
   line 57) are where the row says; `src/domain/taf.ts` decodes ended,
-  CNL and NIL TAFs and `TafPanel` prints which station's TAF is shown
+  CNL, and NIL TAFs and `TafPanel` prints which station's TAF is shown
   and why the nearer one is not. The row's "CLAUDE.md lines 93 to 97
   (the card's first line)" points at the forecast-flag bullet; the
   card's first line is at line 112, in the "Surface wind card is first"
@@ -229,7 +229,7 @@ changed.
 - C36, the words unverifiable, the figures confirmed. The maintainer's
   two sentences are in no file and cannot be checked from here. The
   figures beside them are CLAUDE.md's: within 4° and 1 kt on the same
-  hour, the three height levels (80, 120 and 180 m, all below 1,000 ft)
+  hour, the three height levels (80, 120, and 180 m, all below 1,000 ft)
   since 2026-10-08, the seven extra pressure levels, the "As Schulze"
   view kept to his method; `.github/workflows/comparisons.yml` has eight
   cron lines. One nuance for "eight comparisons a day" (also on the C32

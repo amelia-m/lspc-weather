@@ -1,5 +1,5 @@
 /**
- * fetch with a timeout, tried twice on a timeout, a connection reset or a
+ * fetch with a timeout, tried twice on a timeout, a connection reset, or a
  * gateway error, for the live checks.
  *
  * The first two issues the daily checks opened (#147 on 2026-10-05, #238
@@ -7,8 +7,8 @@
  * the next day's run did not meet; the third (#256 on 2026-11-01) was one
  * 502 from the same host, gone the next day; on 2026-11-18 the SIM check
  * failed every part on one connection reset from uspa.org (ECONNRESET,
- * on #283), and the next day's run passed. A timeout, a reset or a 502,
- * 503 or 504 earns one more try, two attempts in all, whichever of them
+ * on #283), and the next day's run passed. A timeout, a reset, or a 502,
+ * 503, or 504 earns one more try, two attempts in all, whichever of them
  * the second meets: a second one of any kind is the failure and is
  * reported. Anything else (any other HTTP status, a refused connection, a
  * body that will not parse) is the finding and is not retried: a 404 or a 403 is a link that no longer

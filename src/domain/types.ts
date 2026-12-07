@@ -2,7 +2,7 @@
  *  by src/domain/normalize.ts so the UI and advisory engine never touch raw
  *  vendor JSON. Units are explicit in field names. */
 
-/** METAR sky covers. SKC, CLR, NSC and NCD all mean no cloud to report (NCD is
+/** METAR sky covers. SKC, CLR, NSC, and NCD all mean no cloud to report (NCD is
  *  the automated-station form used outside the US); FEW/SCT are layers that
  *  are not a ceiling; BKN/OVC/VV are. */
 export type SkyCover = 'SKC' | 'CLR' | 'NSC' | 'NCD' | 'FEW' | 'SCT' | 'BKN' | 'OVC' | 'VV';
@@ -165,7 +165,7 @@ export interface TafForecast {
   via?: 'nws' | 'aviationweather';
   /** Stations before this one in the chain, each with why it was passed
    *  over: no TAF in its feed, a TAF that had ended or carried no forecast,
-   *  or a fetch that failed (fetchTafChain). The card, Data health and the
+   *  or a fetch that failed (fetchTafChain). The card, Data health, and the
    *  source log say why from it (`passedOverReason`). */
   passedOver?: TafPassedOver[];
 }
@@ -219,7 +219,7 @@ export interface WindsAloftHour {
 }
 
 /** One hour of Open-Meteo cloud cover, percentages of the sky (total, and
- *  the low, mid and high bands); null where not served. */
+ *  the low, mid, and high bands); null where not served. */
 export interface OpenMeteoCloudHour {
   time: number;
   totalPct: number | null;
@@ -308,7 +308,7 @@ export interface WeatherSnapshot {
   /** The NBM's hourly bulletin for the METAR station, through the relay;
    *  null until it loads and without the relay. */
   nbm?: NbmForecast | null;
-  /** The NBM's three-hourly bulletin (NBS), the same way; its ceiling, base
+  /** The NBM's three-hourly bulletin (NBS), the same way; its ceiling, base,
    *  and sky cover reach three days where the NWS ceiling and the NBH stop. */
   nbs?: NbmForecast | null;
 }

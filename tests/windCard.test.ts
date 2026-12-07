@@ -45,7 +45,7 @@ describe('the Wind card on the Jumpers tab', () => {
     expect(band).toBeGreaterThan(-1);
     expect(forecast).toBeGreaterThan(bandEnd);
     // Everything of the observation is inside the band: the line, what a
-    // report cannot show, the bar and the limit lines.
+    // report cannot show, the bar, and the limit lines.
     const inBand = html.slice(band, bandEnd);
     for (const piece of ['wind-observed', 'wind-report-limit', 'wind-scale', 'wind-checks']) expect(inBand).toContain(piece);
     // And nothing of the forecast is.

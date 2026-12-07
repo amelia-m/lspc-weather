@@ -14,7 +14,7 @@ import { VIEW_CARDS, type CardId } from './views';
  *   (the two cards share an hour stepper, so they stay on one page), and
  *   the report itself. The flags open above them.
  * - Hourly: the day's wind, as the hourly chart.
- * - Sky: cloud, rain and radar.
+ * - Sky: cloud, rain, and radar.
  * - Outlook: the days ahead and the daylight left.
  * - More: no cards; a menu of what is not today's weather.
  */

@@ -39,7 +39,7 @@ describe('the SIM glossary entries', () => {
     for (const key of GLOSSARY_KEYS) {
       const { term, letter } = SIM_GLOSSARY[key];
       expect(letter, key).toMatch(/^[A-Z]$/);
-      // Filed under its own first letter. K, Q, V, X and Y share another
+      // Filed under its own first letter. K, Q, V, X, and Y share another
       // letter's heading on the page (L, R, W, Z), so none is a place to land.
       expect(term[0], key).toBe(letter);
       expect(['K', 'Q', 'V', 'X', 'Y'], key).not.toContain(letter);

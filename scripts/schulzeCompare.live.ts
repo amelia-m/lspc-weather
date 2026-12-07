@@ -106,7 +106,7 @@ it('prints this app’s winds-aloft profile beside Mark Schulze’s at the same 
     return;
   }
   // A report that never fails: a 200 whose body is not the forecast (no
-  // `hourly`, say) would throw in the normaliser, fail the daily run and
+  // `hourly`, say) would throw in the normaliser, fail the daily run, and
   // open an issue, and in the eight-a-day runs leave no record at all.
   let normalised: ReturnType<typeof normalizeOpenMeteo>;
   try {

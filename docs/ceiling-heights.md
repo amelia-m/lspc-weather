@@ -20,15 +20,15 @@ page changes nothing on the dashboard. Counts and spreads, never a grade.
   values, in metres, as the latest file at the drop zone's grid point, for
   every hour of its next day. The grid's -29 is "no ceiling" (the API's
   null). Read as the cloud-cover comparison reads sky cover: the last file
-  in each of 00, 06, 12 and 18 Z, at the drop zone's grid point and at
+  in each of 00, 06, 12, and 18 Z, at the drop zone's grid point and at
   KPMV's, April 1 to October 9 2026. For each hour, the newest issuance at
-  least 0, 6 or 24 hours before it. The card reads the API, which updates
+  least 0, 6, or 24 hours before it. The card reads the API, which updates
   about hourly, so its lead is shorter than the "latest issuance" row's.
 - **Open-Meteo** has no ceiling or cloud-base figure here: its `cloud_base`
   came back null, unit "undefined", at the drop zone on 2026-10-13. Its low
   band (up to 3 km) is the nearest it has to a height, so it is read by
   the band of the ceiling KPMV reported.
-- **KPMV's ceiling** is its lowest BKN, OVC or VV base. A ceiling layer
+- **KPMV's ceiling** is its lowest BKN, OVC, or VV base. A ceiling layer
   with no height (`BKN///`) leaves the hour out. Each top of the hour takes
   the report nearest it within 10 minutes, as before.
 
@@ -165,7 +165,7 @@ Share of those hours by size of the difference ("low": forecast below the report
   the hours both had one, and was within 100 ft on 4%.
 - **The miss grows with the height, roughly in proportion.** As a ratio
   the middle half reads alike from 500 ft up: the forecast was about 0.65
-  to 1.6 times the reported height in the IFR, MVFR and VFR bands. Under
+  to 1.6 times the reported height in the IFR, MVFR, and VFR bands. Under
   500 ft (40 hours) its middle half ran 1 to 2 times, the forecast at or
   above the report.
 - **When the forecast said IFR, the report was lower 31% of the time.**
@@ -180,7 +180,7 @@ Share of those hours by size of the difference ("low": forecast below the report
   report and 1% more than 100 ft below (a 300 ft report cannot be missed
   downward by more than 300 ft); above 3,000 ft, 50% were more than
   1,000 ft below it.
-- **A day ahead** the medians by the forecast's band were 0, 0, +200 and
+- **A day ahead** the medians by the forecast's band were 0, 0, +200, and
   +1,315 ft, and the middle half above 3,000 ft ran -1,300 to +3,300.
 - **At KPMV's own grid point** the medians and quartiles by the
   forecast's band moved by 200 ft at most, the 10th percentile by up to
@@ -205,7 +205,7 @@ on 2026-10-17 once the site's page had everything it held
 file: hours by size of the difference (a diverging bar, forecast below
 the report to the left), the spread in ft or as forecast ÷ reported on
 a doubling scale, and the other side's bands for each band. Its controls
-choose the grid point, the issuance and which side's band groups the
+choose the grid point, the issuance, and which side's band groups the
 hours, and a table view repeats every figure. Since 2026-10-17 a
 fourth section, with controls of its own, scores the kept forecasts'
 hourly rain and thunder chances against KPMV's reports
@@ -213,7 +213,7 @@ hourly rain and thunder chances against KPMV's reports
 written whenever the kept snapshots hold any. Since 2026-10-16, at the
 maintainer's request, the spread is a raincloud per band in place of a
 box plot: a density curve scaled to its own peak, the 10th to 90th
-percentile line, middle half and median on its base, and every hour as a
+percentile line, middle half, and median on its base, and every hour as a
 dot beneath. A raincloud rather than a violin because the dots stay in
 view, which matters where a band has a handful of hours (the kept
 source's do); under 5 hours (`DENSITY_MIN_N`) a band shows its dots and
@@ -228,7 +228,7 @@ sliver), and counts the points past it at the edges. Curves are sampled
 no wider than half their bandwidth, so no peak falls between samples.
 The file is written one key a line with each array of numbers on one
 line, so a regenerated file diffs by field. `tests/ceilingErrorsPage.test.ts`
-holds the page, its script and its data to each other (the footer link,
+holds the page, its script, and its data to each other (the footer link,
 the data version, every band's hours), and checks the policy refuses
 inline script and other hosts and that no address appears outside a
 plain link; each was broken once to see it fail. Checked on the built
@@ -284,7 +284,7 @@ published file the same way, and fetches Open-Meteo's archived 10 m wind
 for its Open-Meteo section from the newest hour kept, on the same window
 rule (`omWindNewest`: the earlier of its two runs' newest;
 docs/surface-wind-sources.md, "Open-Meteo's archive"), and NOAA's NDFD
-wind, gust and direction for its NWS archive section from the newest
+wind, gust, and direction for its NWS archive section from the newest
 issuance kept of the three (`earliestNewest`; docs/nws-gust-archive.md).
 A wind-side failure (no wind archive to start from, either fetch, or the
 rebuild)
@@ -335,7 +335,7 @@ fail with the behaviour it names broken (21 breaks, one at a time,
   starts after it, so failing on it would stop every later run on a gap
   no rerun can fill. The rebuilt file must then hold at least what the
   published one does (`shrinkage`): every source it named, as many kept
-  snapshots, reports and issuances, reports to as late a time, and as
+  snapshots, reports, and issuances, reports to as late a time, and as
   many hours in every row of every point and of the chances. Adding
   reports or forecasts only adds hours, so a fall means a file went
   missing or came back short; the run fails and names each shortfall.
@@ -407,13 +407,13 @@ of them newer than the newest kept; 126 reports, 54 newer. The rebuilt
 file read 41 kept snapshots (published: 25) and 13,989 reports to
 2026-10-17 17:55Z (13,935 to 2026-10-16 23:55Z); the drop zone's rows
 held 4,661, 4,656 and 4,317 hours (4,643, 4,638, 4,302), the kept
-source's 99, 93 and 74 (81, 75, 56), the chances 98, 92 and 74 (80, 74,
+source's 99, 93, and 74 (81, 75, 56), the chances 98, 92, and 74 (80, 74,
 56). The shrinkage check passed and `npm test` passed on it. The
 failure paths were run too: the two files swapped, the check named 23
 shortfalls and exited 1; a fetch with nothing newer, and an empty one,
 each exited 1. `actionlint` 1.7.7 found nothing in the workflow
 (without shellcheck, which is not installed here). Not run: anything on
-GitHub, so the commit, rebase, push and deploy dispatch are untried. The
+GitHub, so the commit, rebase, push, and deploy dispatch are untried. The
 files fetched in the check were not committed, since they held part of
 October 17, which a run on `main` would not fetch.
 
@@ -579,8 +579,8 @@ Forecast − reported (ft), median, by the forecast ceiling's band (hours both h
   zone's point, 69% and 10%.
 - **How high, both a ceiling:** median +100 ft, half within 800 ft (700
   at the drop zone's), 10th to 90th percentiles -3,200 to +2,600 ft.
-- **By the forecast's band:** +100, +100, 0 and +300 ft (at the drop
-  zone's point +100, +100, -100 and +100). Near the mark in every band
+- **By the forecast's band:** +100, +100, 0, and +300 ft (at the drop
+  zone's point +100, +100, -100, and +100). Near the mark in every band
   again.
 - **Very low ceilings:** the forecast put one under 500 ft on 41 hours,
   against 149 reported, the same count as at the drop zone's point.
@@ -620,7 +620,7 @@ the counts move by up to 17 of about 4,500 hours and the medians by up to
   under 500 ft to 4,400 ft above 3,000, about in proportion to the
   height (see "The distributions behind the medians").
 - **Grouped by what KPMV reported, it looks biased, and that is mostly
-  the grouping.** By the reported band the medians are +300, +200, -200
+  the grouping.** By the reported band the medians are +300, +200, -200,
   and -1,100 ft. Sorting hours by the observed value does this to any
   forecast with errors: a reported 300 ft ceiling can be missed upward by
   thousands of feet but downward by 200 at most, and above 3,000 ft the
@@ -653,7 +653,7 @@ what does a dash in the Flight column mean? The column is
 is a dash when the gridpoint gives neither. Its ceiling and visibility run
 about a day and a half (on 2026-10-23 at 22:36Z, to 10Z on the 25th, 42
 hours from the series' start), its sky cover and wind about a week, so
-past that hour the table still has sky, wind and temperature but no
+past that hour the table still has sky, wind, and temperature but no
 category, and its Vis column is a dash too.
 
 Within that reach the API gives "no ceiling" as a null value (NDFD's −29,
@@ -670,7 +670,7 @@ ceiling and the visibility forecasts cover it (`HourlyPoint.ceilingForecast`,
 `visibilityForecast`, from each element's own validTimes, null values
 included, so a gap counts as well as the end). `forecastFlightCategory`
 gives VFR only where both are forecast, since AIM 7-1-7's VFR needs both
-halves; with one of them, that one can still give MVFR, IFR or LIFR; with
+halves; with one of them, that one can still give MVFR, IFR, or LIFR; with
 neither, nothing. The Ceiling & sky card's hourly strip printed a dash
 past the ceiling forecast, not "no" (until 2026-11-18; its day tables
 leave such a cell blank and name where the NWS ceiling forecast ends in
@@ -680,16 +680,16 @@ changes with a row of its own ("Ceiling and visibility not forecast from
 5:00 AM…", "Ceiling not forecast from…", "…forecast again from…"; a day
 that starts outside the reach gets the row before its first hour), and
 folds a key under it: what each column is and where it comes from, the four categories as
-AIM 7-1-7 defines them, ceiling, gust and sky condition as NWS's glossary
+AIM 7-1-7 defines them, ceiling, gust, and sky condition as NWS's glossary
 does (read 2026-10-23), and that a category is not a go/no-go. Checked
-in a local build at 1280, 390 and 320 px; at 320 the row first ran off
+in a local build at 1280, 390, and 320 px; at 320 the row first ran off
 the screen with the table's sideways scroll, and its text is now held to
 the visible width.
 
 ### The Ceiling & sky card's horizon
 
 Asked 2026-10-23: a button to take the card's strip further out. From
-that day to 2026-11-18 it switched between 12, 24 and 36 hours
+that day to 2026-11-18 it switched between 12, 24, and 36 hours
 (`skyHorizonOptions`, then in `src/components/forecastReach.ts`); a
 longer horizon was offered once the
 forecast ran past the one before it, so the switch always showed
@@ -729,7 +729,7 @@ scroll box was not positioned, so the labels were placed against the page,
 not the box, and the box's `overflow` did not hold them. `.sky-scroll`
 is now `position: relative`, and so are the 10-day outlook's and the
 TAF's scrollers, which hold `.sr-only` labels too. Checked in a local
-build at 1280, 390 and 320 px at each horizon, and with every day of the
+build at 1280, 390, and 320 px at each horizon, and with every day of the
 10-day outlook opened: the page is no wider than the viewport, and the
 units column stays inside the strip scrolled to its end.
 

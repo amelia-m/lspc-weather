@@ -227,7 +227,7 @@ describe('the drift card says who chooses the spot, with the SIM behind it', () 
 
 /* The Deploy box opens on the BSR 2-1 I minimum for the profile and the
  * license chosen under Licensed: 3,000 ft for students and A-license
- * holders, 2,500 ft for B, C and D. */
+ * holders, 2,500 ft for B, C, and D. */
 describe('the drift card’s deploy default', () => {
   const markup = (license?: License | null): string =>
     renderToStaticMarkup(

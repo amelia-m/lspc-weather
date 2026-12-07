@@ -19,7 +19,7 @@
  *
  * The decode records what each group states and leaves the unstated elements
  * null, so the table can print them blank rather than invent a value. The
- * one derived figure, the ceiling, is the lowest broken, overcast or
+ * one derived figure, the ceiling, is the lowest broken, overcast, or
  * vertical-visibility layer in the stated sky, the same rule the METAR side
  * uses. Time groups are day-of-month and hour, sometimes minutes, with no
  * month; the month and year come from the issuance time, and a day more than
@@ -512,7 +512,7 @@ export function prevailingFor(periods: TafPeriod[], index: number): TafPeriod | 
  * prevailing row's figure for what it does not. A row with no usable sky
  * (neither it nor the prevailing row stated one) is treated the way
  * `observedFlightCategory` treats an observation with no sky group: the
- * visibility can still establish MVFR, IFR or LIFR, never VFR.
+ * visibility can still establish MVFR, IFR, or LIFR, never VFR.
  */
 export function periodFlightCategory(periods: TafPeriod[], index: number): FlightCategory | null {
   const p = periods[index];

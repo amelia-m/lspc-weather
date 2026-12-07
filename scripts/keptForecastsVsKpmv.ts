@@ -1,6 +1,6 @@
 /**
  * The kept NWS gridpoint forecasts against KPMV's reports: wind, gust,
- * direction, temperature, visibility and rainfall
+ * direction, temperature, visibility, and rainfall
  * (docs/kept-forecasts-vs-kpmv.md). Usage:
  *
  *   git fetch origin forecast-archive

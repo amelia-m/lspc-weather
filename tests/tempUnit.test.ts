@@ -11,7 +11,7 @@ import { METAR_FIXTURE } from '../src/api/fixtures/metar';
 import { OPEN_METEO_DAILY_FIXTURE } from '../src/api/fixtures/openMeteoDaily';
 
 /* One page-wide temperature unit, switched from any card that shows a
- * temperature, instead of cards printing °C, °F or both as each saw fit. */
+ * temperature, instead of cards printing °C, °F, or both as each saw fit. */
 describe('temperatures in the page’s unit', () => {
   it('converts a temperature with the 32° offset and a difference without it', () => {
     expect(fmtTemp(20, 'C')).toBe('20°C');

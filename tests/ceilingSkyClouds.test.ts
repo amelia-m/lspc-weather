@@ -174,7 +174,7 @@ describe('the Ceiling & sky day tables', () => {
   it('draws every NWS bar alike, whatever the cover: its height is its only mark', () => {
     const bars = [...html.matchAll(/<i class="csd-bar" style="height:([\d.]+)%"><\/i>/g)].map((m) => Number(m[1]));
     // Wednesday's slots from the hour under way: 2 PM (the noon slot's
-    // hour under way), 3 PM, 6 PM and 9 PM, covers 0, 10, 95 and 40; then
+    // hour under way), 3 PM, 6 PM, and 9 PM, covers 0, 10, 95, and 40; then
     // Thursday's midnight slot, 5.
     expect(bars).toEqual([0, 10, 95, 40, 5]);
     expect(html).not.toMatch(/csd-bar [a-z-]*(few|scattered|broken|overcast|clear|warn)/);

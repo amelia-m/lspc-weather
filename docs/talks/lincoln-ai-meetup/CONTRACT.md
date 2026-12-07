@@ -24,8 +24,8 @@ story, not a tutorial.
   does not include `docs/`; checked before the first draft).
 - About 10 slides for a 10-minute talk, then an appendix for
   implementation detail (as many slides as it needs, not spoken).
-- A claims table beside the deck (`claims.md`): every date, count, quote
-  and claim on a slide, with the file, commit or pull request it comes
+- A claims table beside the deck (`claims.md`): every date, count, quote,
+  and claim on a slide, with the file, commit, or pull request it comes
   from. A fresh reviewer agent checks the table against the repository
   before the deck is called done, and its report is kept beside it.
 - An AI disclosure slide in the main talk: the tools and models, what
@@ -45,7 +45,7 @@ story, not a tutorial.
    features through the summer; the citations page (2026-09-12) and the
    no-verdict rule (2026-09-19 to 21); the working notes and the open
    questions file (2026-09-22); the daily checks against other decoders
-   (2026-09-23); the samplers, archives and comparison pages (October);
+   (2026-09-23); the samplers, archives, and comparison pages (October);
    the live-site browser check (2026-10-17); the relay (2026-10-20); the
    questions put to the S&TA (November).
 4. How the work was split: what the maintainer decided (quoted from the
@@ -101,7 +101,7 @@ table itself.
 1. Write the claims table first, from the history and the notes.
 2. Write the `.qmd` against it; render; check the rendered deck in a
    browser at 1280 px (and that it reads at a projector's 1024 px).
-3. A fresh reviewer agent, given the deck, the claims table and the
+3. A fresh reviewer agent, given the deck, the claims table, and the
    repository, checks every claim and every identifier rule; its report
    goes beside the deck; findings are fixed or the claim is cut.
 4. The maintainer reads the draft; changes on her word; merge on her

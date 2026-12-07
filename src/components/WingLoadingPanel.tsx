@@ -39,7 +39,7 @@ const parse = (s: string, max: number): number | null => {
  * or below it the exit weight is, in pounds, and which of the club's sizes
  * have a Student figure at or above it. The other columns are shown for
  * reference. The exit weight is rounded to whole pounds BEFORE it is
- * compared, so the figure printed, the margin and the size list always agree
+ * compared, so the figure printed, the margin, and the size list always agree
  * with each other (PD's figures are whole pounds too). Which canopy a student jumps is the
  * instructor's call; the card makes none.
  */

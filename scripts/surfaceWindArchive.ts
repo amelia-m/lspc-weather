@@ -7,7 +7,7 @@
  * weekly ceiling data refresh then rebuilds the #wind-errors page's sample
  * section from every data/parity/surfacewind-*.jsonl.gz, so the section
  * keeps growing (the maintainer, 2026-10-30: the sample is to continue
- * over seasons, times of day and kinds of weather).
+ * over seasons, times of day, and kinds of weather).
  *
  *   npx tsx scripts/surfaceWindArchive.ts --fresh swlogs/*.jsonl \
  *     --archives data/parity/surfacewind-*.jsonl.gz --out data/parity/surfacewind-<YYYY-MM>.jsonl.gz

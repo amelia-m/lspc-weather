@@ -117,7 +117,7 @@ pages sent one request each to that endpoint, with the page's path in
 `p`, and the policy logged no violation; the endpoint itself, which the
 check intercepts, answered the real requests with a 400 (above).
 
-2026-11-30, the same kind of check for the Share page (the fixture build under the hostname amelia-m.github.io mapped to a local server, the endpoint intercepted): the dashboard opened as the code opens it sent one request with `p` `/lspc-weather/` and `q` `?ref=qr`; the Share page reached from its footer sent `/lspc-weather/#share` with the same `q`; `#share` opened plainly sent its path and no `q`; with `skipgc` set, and with `navigator.webdriver` left true, it sent none; the policy logged no violation. The code in the page's screenshot, read back by a QR decoder (jsQR), gave the tagged address at 1280, 390 and 320 px. No phone has scanned it.
+2026-11-30, the same kind of check for the Share page (the fixture build under the hostname amelia-m.github.io mapped to a local server, the endpoint intercepted): the dashboard opened as the code opens it sent one request with `p` `/lspc-weather/` and `q` `?ref=qr`; the Share page reached from its footer sent `/lspc-weather/#share` with the same `q`; `#share` opened plainly sent its path and no `q`; with `skipgc` set, and with `navigator.webdriver` left true, it sent none; the policy logged no violation. The code in the page's screenshot, read back by a QR decoder (jsQR), gave the tagged address at 1280, 390, and 320 px. No phone has scanned it.
 
 ## Not counted
 

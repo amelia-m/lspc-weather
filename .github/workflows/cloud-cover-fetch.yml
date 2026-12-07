@@ -11,7 +11,7 @@ name: Cloud-cover fetch (by hand)
 # Started by hand only (Actions > Cloud-cover fetch > Run workflow). It
 # changes nothing in the repository: download the artifact and merge its
 # lines into the archive under data/parity/, as docs/cloud-cover-stations.md
-# says. Inputs are the script's own: the dates, PARTS and SITES (the form
+# says. Inputs are the script's own: the dates, PARTS, and SITES (the form
 # `npx tsx scripts/cloudCoverStations.ts --sites` prints).
 on:
   workflow_dispatch:

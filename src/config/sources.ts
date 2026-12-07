@@ -62,7 +62,7 @@ export const DATA_SOURCES = {
    *  4.0: credit, a link to the licence, a note of what was changed, and a
    *  link to Open-Meteo beside wherever its data are shown. Each card that
    *  shows them links this, licence included, in its "Data:" footer; what
-   *  this app changes is OpenMeteoCredit, on the page footer, #parity and
+   *  this app changes is OpenMeteoCredit, on the page footer, #parity, and
    *  #wind-errors, each saying what that page does with the data. */
   openMeteo: {
     label: 'Open-Meteo',
@@ -79,7 +79,7 @@ export const DATA_SOURCES = {
     url: `https://www.markschulze.net/winds/?lat=${SITE.dz.lat}&lon=${SITE.dz.lon}`,
   },
   /** The VFR sectional chart around the drop zone on SkyVector, the chart a
-   *  pilot plans the jump run on: airspace, the airport and what is near it.
+   *  pilot plans the jump run on: airspace, the airport, and what is near it.
    *  Read from SkyVector's own script on 2026-10-03: its Link button writes
    *  `ll` (the centre), `chart` (the chart's protoid) and `zoom` (its scale),
    *  and zooming in lowers the scale to a minimum of 1, so 2 is one step out

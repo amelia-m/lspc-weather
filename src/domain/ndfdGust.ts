@@ -104,7 +104,7 @@ export function parseNdfdWindLines(text: string): {
 }
 
 /** A lead row's label as the rows here print it ("latest issuance"), the
- *  same for the gust reading, the page and the docs. */
+ *  same for the gust reading, the page, and the docs. */
 export const nwsRowLabel = (label: string): string => label.replace('NWS, ', '');
 
 /** The six-hour block of UTC an hour falls in, as the kept reading splits
@@ -115,7 +115,7 @@ export function utcBlockKey(t: number): string {
 }
 
 /**
- * The archive's wind, gust and direction as the kept forecasts' pairs, a
+ * The archive's wind, gust, and direction as the kept forecasts' pairs, a
  * row per NWS_ISSUANCES lead, by the kept reading's own `pairInstants`: each
  * element its own newest issuance at least the lead before the hour (a
  * direction file is sometimes stamped a minute before its speed file), its
@@ -261,7 +261,7 @@ export interface GustSummary {
   /** Each local day with at least `minDayHours` gusting hours, its mean;
    *  the spread of those means is how far the size moved day to day. */
   days: GroupMean[];
-  /** Those days' means, signed: the lowest, middle and highest, and how
+  /** Those days' means, signed: the lowest, middle, and highest, and how
    *  many fell below −2 kt, within 2 kt of zero, and above +2 kt. */
   dayMeans: { n: number; min: number; median: number; max: number; under: number; near: number; over: number } | null;
   /** At a published limit, as the caution flags read it: hours the

@@ -108,7 +108,7 @@ function readReport(raw: string) {
  * amount runs from one :55 report to the next, so it is read over the
  * hour ending with the :55 report (a report at :56 to :59 opens the next
  * one). The weather group is what was seen at the report's minute, so
- * thunder, vicinity weather and precipitation codes are read in the clock
+ * thunder, vicinity weather, and precipitation codes are read in the clock
  * hour they were seen in. An hour counts only when its :55 report, the
  * hourly one carrying the hour's whole `P` amount, is on record: KPMV
  * reports at :15, :35 and :55 (about 4,460 of each from April to October

@@ -6,7 +6,7 @@ api.weather.gov's gridpoint for the drop zone hourly since 2026-10-13, as
 the card fetched it. Two of its fields were already scored: the ceiling
 (docs/ceiling-heights.md) and the rain and thunder chances
 (docs/forecast-chances.md). This scores the rest: wind speed, gust,
-direction, temperature, visibility and rainfall. Sky cover is left to
+direction, temperature, visibility, and rainfall. Sky cover is left to
 docs/cloud-cover-sources.md, which reads it from NDFD's archive, where it
 matched the API value for value.
 
@@ -30,7 +30,7 @@ for an hour is set against the KPMV report nearest the hour's start,
 within 10 minutes (`reportNear`, the same rule the ceilings use). In
 practice that is the :55 report before it.
 
-- **Units.** The API serves wind in km/h, temperature in °C and visibility
+- **Units.** The API serves wind in km/h, temperature in °C, and visibility
   in metres. Read on 2026-10-22, every wind figure was a whole number of
   knots in km/h (5.556 is 3 kt, 14.816 is 8 kt). So speeds are compared
   in whole knots, as a METAR reports them and the dashboard prints them.
@@ -49,13 +49,13 @@ practice that is the :55 report before it.
   nearest whole mile from 3 SM and the nearest quarter below (`asReported`).
   That is this comparison's choice: how an automated station rounds its own
   reading was not read. KPMV's reports in the window read 10, 7, 5, 4, 3,
-  2 1/2 and 2 SM. Rounding down instead would move 35 more hours at the
+  2 1/2, and 2 SM. Rounding down instead would move 35 more hours at the
   latest issuance (32 and 39 at the other leads) to "forecast under
   10 SM". The forecast had those hours between 9.5 and 10 SM, and KPMV
   reported 10 SM in every one.
 - **Rainfall.** The gridpoint's `quantitativePrecipitation` is a total over
   six-hour periods, so it is not spread over hours as the instant fields
-  are. Only the periods of six hours starting at 00, 06, 12 and 18Z are
+  are. Only the periods of six hours starting at 00, 06, 12, and 18Z are
   scored. The API also serves shorter ones (07Z for five hours, 15Z for
   three, a three-hour tail), which would overlap them. Each period is set
   against KPMV's hourly amounts added up over its clock hours. The hourly
@@ -116,8 +116,8 @@ into KPMV's report": a report with no gust is not a steady wind.
 **Gust, closer** (asked 2026-10-23: consistently high, or scattered
 both ways?). Consistently high, by an amount that varied. Where KPMV
 reported a gust, the forecast's was above it in 45 of 53 hours at the
-latest issuance, the same in 5 and below in 3, by 1 to 4 kt
-(`gustSide`). At 6 and 24 hours ahead: 50, 2 and 1 of 53, and 46, 4 and
+latest issuance, the same in 5, and below in 3, by 1 to 4 kt
+(`gustSide`). At 6 and 24 hours ahead: 50, 2, and 1 of 53, and 46, 4, and
 2 of 52.
 
 - **How far above, latest issuance:** 1 to 3 kt in 20 hours, 4 to 6 kt
@@ -125,7 +125,7 @@ latest issuance, the same in 5 and below in 3, by 1 to 4 kt
 - **By day, not by size.** The gusting hours bunch into a few windy days:
   22 on October 16, 11 on October 18, 8 on October 17, 7 on October 15.
   Three of those days the forecast ran about 4 to 5 kt high on average
-  (October 15, 16 and 18). On October 17 it ran 0.6 kt high (−2 to +2).
+  (October 15, 16, and 18). On October 17 it ran 0.6 kt high (−2 to +2).
   By the reported gust's size it hardly moved: a mean of +3.4 kt under
   18 kt, +3.7 at 18 to 22, +3.2 at 23 or more.
 - **The steady wind was right in those hours; the gap over it was not.**
@@ -186,7 +186,7 @@ Across the 21 hours either side was under 10 SM, the forecast was a median
 
 A dash is a period the row could not pair. The 24-hour row's first is
 October 14 18Z, a day after the first kept snapshot. All other periods
-were 0 on both sides. The rows paired 36, 35 and 32 periods. Over them
+were 0 on both sides. The rows paired 36, 35, and 32 periods. Over them
 the forecast added up to 0.88, 0.83 and 0.47 in., against 0.60
 measured.
 
@@ -200,7 +200,7 @@ miles from the drop zone, and the gridpoint is the drop zone's.
 
 ## The spread, drawn (2026-10-23)
 
-![Histograms of forecast minus reported wind speed, gust and direction at three leads](img/kept-wind-errors-2026-10-22.svg)
+![Histograms of forecast minus reported wind speed, gust, and direction at three leads](img/kept-wind-errors-2026-10-22.svg)
 
 The same pairs as the tables above, as histograms of forecast minus reported,
 one row per lead (`scripts/windErrorsData.ts`, with the comparison's own
@@ -214,11 +214,11 @@ alone did not:
 - **Speed** is one hump, centred a knot below the report (median −1 kt,
   the tallest bin −1 kt) rather than a few large misses pulling the mean
   down. At the latest issuance the forecast was below the report in 129
-  hours, above it in 56 and level in 38, nearly all within 4 kt either
+  hours, above it in 56, and level in 38, nearly all within 4 kt either
   way. At 24 hours ahead the median and the tallest bin are the same; the
   mean moves 0.4 kt further below (−1.2 kt), and fewer hours are above
   (130 below, 33 above).
-- **Gust** sits almost wholly right of zero at every lead (45, 50 and 46
+- **Gust** sits almost wholly right of zero at every lead (45, 50, and 46
   of 52 or 53 hours above), but spread from 0 to +12 kt with no single
   peak. That is the "consistent side, varying size" of "Gust, closer"
   above, drawn.

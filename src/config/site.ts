@@ -111,7 +111,7 @@ export const SITE: SiteConfig = {
     lat: 40.9502,
     lon: -95.9179,
     elevationFt: 1204,
-    // KPMV reports at 15, 35 and 55 past the hour. In IEM's archive of it
+    // KPMV reports at 15, 35, and 55 past the hour. In IEM's archive of it
     // from 2026-10-10 to 11-22 (data/parity/metar-*.jsonl.gz, 3,135
     // reports) the gap to the next report was 20 minutes in 3,110 of
     // 3,134, longer in 18, over 40 minutes in 4, the longest 6 h 5 min on
@@ -142,7 +142,7 @@ export const SITE: SiteConfig = {
 
 /**
  * The airports around the drop zone whose METARs a pilot reads beside
- * KPMV's, for the Pilots tab: Offutt, Eppley, Millard, Lincoln and Nebraska
+ * KPMV's, for the Pilots tab: Offutt, Eppley, Millard, Lincoln, and Nebraska
  * City. Each is in IEM's Nebraska ASOS network (`NE_ASOS`) under its id
  * without the K, so one IEM request returns all six (2026-10-03), and IEM's
  * record carries each station's position, from which distance and bearing

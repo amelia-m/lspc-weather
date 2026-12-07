@@ -1,6 +1,6 @@
 # Code review, 2026-11-20: the operational code
 
-A reading of the workflows, the scripts they run, the relay and the tests
+A reading of the workflows, the scripts they run, the relay, and the tests
 that exercise the scripts, against CLAUDE.md's description of each
 ("Gates"). Nothing under `src/` was changed; a finding that lives there is
 written down instead. One bug was fixed; the rest is listed in order of
@@ -189,7 +189,7 @@ the pattern is better written once the maintainer has seen the first.
 ### 7. The forecast keeper retries every failure, a daily-limit 429 included
 
 `scripts/forecastKeep.ts` lines 30-43: `json()` throws on any non-OK
-status and retries three times with 5 s and 10 s waits, so a 404, a 400
+status and retries three times with 5 s and 10 s waits, so a 404, a 400,
 and Open-Meteo's daily-limit 429 are all asked twice more.
 `cloudCoverFetch.py` (lines 126-141) gives up on a 4xx other than an
 ordinary 429 and on the "Daily API request limit" body, which is the

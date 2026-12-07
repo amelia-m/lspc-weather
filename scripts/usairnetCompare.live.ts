@@ -15,7 +15,7 @@
  * be wrong. The sky-parity check now guards the sky parse against
  * aviationweather.gov's decoder; this prints every field usairnet shows —
  * temperature, dew point, humidity, visibility, pressure, wind, cloud
- * layers, ceiling and flight rule — beside what the dashboard's own path
+ * layers, ceiling, and flight rule, beside what the dashboard's own path
  * (IEM and api.weather.gov, the newer report of the two, as
  * src/api/iem.ts's fetchObservation chooses) makes of the same report, so a
  * disagreement in any of them is in the log the same day. The record says

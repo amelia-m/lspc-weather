@@ -1,7 +1,7 @@
 /**
  * Say, from the surface-wind sampler's records, whether Open-Meteo's default
  * model for the drop zone changed yesterday: the sampler asks the default,
- * the HRRR by name and the RRFS by name each run and records whether the
+ * the HRRR by name, and the RRFS by name each run and records whether the
  * numbers were the same (`om.sameAsHrrr`, `om.sameAsRrfs`). Run daily by
  * parity-summary.yml, which opens one issue from the notice this writes.
  *

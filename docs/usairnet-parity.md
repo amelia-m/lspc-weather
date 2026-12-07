@@ -130,7 +130,7 @@ the sandbox since the same day.
 allowed (checked 2026-10-24; an earlier HEAD check here wrongly read as
 no header). So a browser could fetch it. But each file is 28 MB (NBH) or
 30 MB (NBS) for all stations. The KPMV block sat at the same byte offset,
-18,242,995, in the NBH files of 00, 01, 02 and 03Z that day, so a
+18,242,995, in the NBH files of 00, 01, 02, and 03Z that day, so a
 byte-range request could take only it. Nothing published says the offset
 holds, though; one station added or removed upstream of KPMV would move
 it. A workflow, or the TAF relay, could instead cut the block out and

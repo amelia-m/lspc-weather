@@ -363,7 +363,7 @@ export function parseTaf(
  * ------------------------------------------------------------------ */
 
 /** Resolve a bare UTC "DDHHMM" stamp to an epoch using the month/year of
- *  `referenceMs`, testing the previous, same and next month and keeping the
+ *  `referenceMs`, testing the previous, same and next month, and keeping the
  *  candidate closest to the reference. Day codes that do not exist in a
  *  candidate month are rejected rather than letting Date.UTC roll them over
  *  into the following month. A METAR's time group is the same code, read
@@ -632,7 +632,7 @@ export const OPEN_METEO_ALL_PRESSURE_LEVELS: readonly number[] = [
  * 290 ft up and 950 hPa from about 400 to 1,000 ft (1,200 ft in winter highs).
  * Without these heights the table drew a straight line from the 10 m wind to
  * the first level above ground through the canopy descent and pattern. Read
- * 2026-10-08 over the next 48 hours, Open-Meteo's own 80, 120 and 180 m
+ * 2026-10-08 over the next 48 hours, Open-Meteo's own 80, 120, and 180 m
  * winds differed from that line by a median of 1 to 3 kt and up to 9 kt.
  * They are the same forecast (Open-Meteo's `best_match`), not a measurement.
  * Which model levels Open-Meteo builds the 120 and 180 m values from has not
@@ -655,7 +655,7 @@ export const OPEN_METEO_HEIGHT_LEVELS_M = [80, 120, 180] as const;
 
 /** The hourly variables the winds-aloft request asks for: the 10 m wind and
  *  2 m temperature, the cloud cover (OPEN_METEO_CLOUD_VARIABLES), the
- *  canopy-layer heights, then wind, height and temperature at every
+ *  canopy-layer heights, then wind, height, and temperature at every
  *  pressure level. Built here, beside the list the
  *  normaliser reads, so the request and the reader cannot name different
  *  levels. Pure: a list of strings. */
@@ -677,7 +677,7 @@ export function openMeteoHourlyVariables(): string[] {
 
 /**
  * Open-Meteo's cloud cover, asked for with the winds (one request, the same
- * hours): the total, and the low, mid and high bands, each a percentage of
+ * hours): the total, and the low, mid, and high bands, each a percentage of
  * the sky. A model's cloud fraction, not a base: nothing here says where a
  * layer starts, so the Ceiling & sky card shows it beside the NWS sky cover
  * and never as a ceiling. Open-Meteo's documentation (open-meteo.com/en/docs,
@@ -908,7 +908,7 @@ function samplesAtIndex(data: RawOpenMeteo, idx: number): RawWindSample[] {
   // lapse rate. So the value is a real near-surface wind wearing a false
   // altitude, and the temperature is manufactured outright. Open-Meteo's own
   // docs say it plainly, on the GEM page: "If geopotential height is below
-  // ground, data should not be used." Evidence, measurements and the sources
+  // ground, data should not be used." Evidence, measurements, and the sources
   // that could not be read: docs/subsurface-pressure-levels.md.
   //
   // Compared against the model's surface height rather than the DZ's

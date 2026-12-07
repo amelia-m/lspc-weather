@@ -99,7 +99,7 @@ on that day's Offutt TAF, and failed when the decoder was broken on
 purpose (QNH 0.03 inHg off, the temperature times an hour late). A
 production build in Chromium, with the relay's answer stood in by that
 day's aviationweather.gov JSON, showed the column and the line at 1280,
-390 and 320 px, and no page scrolled sideways. Offutt's in-period wind
+390, and 320 px, and no page scrolled sideways. Offutt's in-period wind
 remark (`WND 18006KT AFT 2122`) is still listed under "Not decoded".
 
 When Offutt has no TAF in force, as over its weekend and holiday gaps, the
@@ -119,10 +119,10 @@ src/domain/sourceProvenance.ts, since 2026-10-21):
   feed".
 
 The chain records every station it passes over, a station with no TAF
-included, so the chip, the card and the source log read the same reasons
+included, so the chip, the card, and the source log read the same reasons
 rather than each working them out. Until then the chip said only "KOMA" in
 every case, so a broken relay would have looked like any other day. Checked in a
-production build on live data at 1280, 390 and 320 px: the no-relay chip
+production build on live data at 1280, 390, and 320 px: the no-relay chip
 wrapped onto three lines at 320 px, and no page scrolled sideways.
 
 Once the relay is set, the daily live-site check (`judgeLoad`,
@@ -179,7 +179,7 @@ the sandbox.
   straight after, got the TAF. From Cloudflare, aviationweather.gov is
   not behind that proxy.
 - A production build with `TAF_RELAY_URL` set to the local Worker, in
-  Chromium at 1280, 390 and 320 px on live data:
+  Chromium at 1280, 390, and 320 px on live data:
   - the policy listed the relay's origin, and nothing blocked the request;
   - the card showed KOFF's TAF issued 10:00Z, with "Data: AWC TAF · KOFF";
   - no page scrolled sideways.
@@ -237,7 +237,7 @@ load from then on.
 Read from Cloudflare's Workers docs on 2026-10-20: "Builds", "Build
 configuration", "Build watch paths", "Build branches", "workers.dev" and
 "Limits & pricing". Dashboard details are as the maintainer saw them on
-2026-10-21, 10-26 and 10-27; the docs' names lag the dashboard's.
+2026-10-21, 10-26, and 10-27; the docs' names lag the dashboard's.
 
 1. **Account.** Sign up at <https://dash.cloudflare.com/sign-up>; Workers
    starts on the Free plan. Turn on two-factor authentication: the account
@@ -266,7 +266,7 @@ configuration", "Build watch paths", "Build branches", "workers.dev" and
    GitHub; authorize Cloudflare's GitHub app for "Only select
    repositories", `amelia-m/lspc-weather`. The app asks for read access
    to metadata and read and write access to administration, checks,
-   code, deployments and pull requests on that repository (as installed
+   code, deployments, and pull requests on that repository (as installed
    2026-10-27): more than a build needs, used for build checks and
    deployment records. It is limited to the one repository and can be
    revoked under GitHub, Settings, Applications, Installed GitHub Apps.

@@ -33,14 +33,14 @@ section lists what was not read.
 
 ## Principles, with their sources
 
-### 1. Position on a common scale is read most accurately; length next; area, angle and shading worse
+### 1. Position on a common scale is read most accurately; length next; area, angle, and shading worse
 
 Cleveland and McGill, "Graphical Perception: Theory, Experimentation, and
 Application to the Development of Graphical Methods", *JASA* 1984
 (search summary; the paper is not on a reachable host): ten elementary
 perceptual tasks, ranked by the accuracy of the judgement they support,
 position along a common scale first, then position on non-aligned
-scales, length, angle and direction, area, volume, shading and colour
+scales, length, angle, and direction, area, volume, shading, and colour
 saturation. Heer and Bostock, "Crowdsourcing Graphical Perception", CHI
 2010 (search summary) replicated the position and length experiments on
 Mechanical Turk and found the ranking held. Later work (Hollands and
@@ -50,7 +50,7 @@ Nielsen Norman Group, "Dashboards: Making Charts and Graphs Easier to
 Understand" (Laubheimer, 2017; search summary) restates it for
 dashboards: 2D position and length are the two preattentive attributes
 that map onto quantity, so line and bar charts read quickly, and gauges,
-pies and radar charts, which rely on area and angle, do not.
+pies, and radar charts, which rely on area and angle, do not.
 
 The skill agrees ("Compare magnitude: bar/column", "Trend over time:
 line", and the ban on gauges and donuts).
@@ -67,7 +67,7 @@ Few, *Show Me the Numbers* (2004; search summaries of secondary notes
 and a 2012 workshop handout that cites it): tables when the display will
 be used to look up individual values, compare individual values, or when
 precise values are required; graphs when the message is in the shape of
-the data, patterns, trends and exceptions. Nothing here was read in the
+the data, patterns, trends, and exceptions. Nothing here was read in the
 book itself.
 
 What it means here: the reader acts on figures (a ceiling against the
@@ -114,7 +114,7 @@ data-ink", "revise and edit". The critics: Bateman et al., "Useful
 Junk?", CHI 2010 (search summary) found Holmes-style embellishment did
 not hurt comprehension and helped recall after two weeks, in a small
 study (20 people, a few charts) that did not measure reading values off
-the chart. Inbar, Tractinsky and Meyer, "Minimalism in information
+the chart. Inbar, Tractinsky, and Meyer, "Minimalism in information
 visualization: attitudes towards maximizing the data-ink ratio", ECCE
 2007 (search summary): people preferred Tufte's own non-minimal bar
 chart to his stripped one. Few, "The Chartjunk Debate", 2011 (search
@@ -176,7 +176,7 @@ band exists to keep eight hues apart, and these are two. The greys the
 Ceiling & sky card uses for every source (`--muted #93a1b0`,
 `--sky-cover #b3c2d1`) fail the chroma floor by design: they are not
 meant to carry identity by hue, and the validator says so ("reads
-gray"). Identity on that card is carried by position, track shape and
+gray"). Identity on that card is carried by position, track shape, and
 the row label, which is the secondary encoding WCAG 1.4.1 asks for
 anyway.
 
@@ -246,7 +246,7 @@ the key. Nothing to add; in particular no sun or moon glyph on the day
 blocks, where the block's heading already names the day and the shade
 names the night.
 
-### 8. Bar, area or band for a quantity with a "none" state
+### 8. Bar, area, or band for a quantity with a "none" state
 
 The guides (an Atlassian chart guide, storytellingwithdata, FlowingData;
 search summaries) agree on three things: bars and areas start at zero
@@ -523,7 +523,7 @@ the strip prints the weekday under the first hour of a new day
 The allowlist (CLAUDE.md) does not reach these hosts, so each is known
 only through a WebSearch result's summary, and the notes say so at every
 use: nngroup.com (the dashboards, clutter, low-contrast, glanceable-type,
-legibility and inclusive-design articles); w3.org and w3c.github.io (the
+legibility, and inclusive-design articles); w3.org and w3c.github.io (the
 WCAG 2 Understanding documents for 1.4.1, 1.4.3, 1.4.4 and 1.4.11);
 perceptualedge.com and Few's books (*Show Me the Numbers*, *Information
 Dashboard Design*, "The Chartjunk Debate", "Practical Rules for Using
@@ -532,11 +532,11 @@ Display of Quantitative Information*, *Envisioning Information*,
 *Beautiful Evidence*); Cleveland and McGill 1984 and Cleveland's *The
 Elements of Graphing Data*; Heer and Bostock 2010
 (homes.cs.washington.edu); Bateman et al. 2010 (vis.csail.mit.edu);
-Inbar, Tractinsky and Meyer 2007 (cris.bgu.ac.il); Brehmer et al. 2019
+Inbar, Tractinsky, and Meyer 2007 (cris.bgu.ac.il); Brehmer et al. 2019
 (arxiv.org); Bertin's *Semiology of Graphics* (only course summaries of
 its visual variables, which disagree with each other on the
 classification, so nothing here rests on it); WMO/TD-No. 1080, 1409 and
-1422 and WMO-No. 485 (old.wmo.int, preventionweb.net); meteoblue's help
+1422, and WMO-No. 485 (old.wmo.int, preventionweb.net); meteoblue's help
 pages; Apple's HIG typography page and Material's type scale (their
 minimum sizes unconfirmed). Not tried, on the rule not to work around a
 block.
@@ -545,4 +545,4 @@ Read today, in full or as described: the dataviz skill's references and
 validator (local); forecast.weather.gov's Hourly Weather Graph image for
 the DZ and weather.gov's two pages on it; weather.gov's NDFD metadata
 page; aviationweather.gov's GFA page; usairnet's KPMV page; and this
-repository's own cards, stylesheet and screenshots.
+repository's own cards, stylesheet, and screenshots.

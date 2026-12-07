@@ -17,7 +17,7 @@ import { PageFoot } from './PageFoot';
 
 /**
  * "How far the wind forecasts were from KPMV": histograms of forecast minus
- * reported wind speed, gust and direction, for the NWS forecasts the keeper
+ * reported wind speed, gust, and direction, for the NWS forecasts the keeper
  * saved hourly (by lead), the same forecast from NOAA's archive (by lead),
  * Open-Meteo's own archive of its forecasts (by run) and the surface-wind sample's Open-Meteo and NWS forecasts (by
  * source).

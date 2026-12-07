@@ -4,8 +4,8 @@ import { DATA_SOURCES, FAA_SECTIONAL_TILES } from '../config/sources';
 import { TILE_PX, tilesAround } from '../domain/slippyTiles';
 import { Panel } from './common/Panel';
 
-/** Zoom 10 shows about 25 miles across a card: Plattsmouth, Weeping Water and
- *  the edge of Offutt's airspace. One step out shows the Omaha, Offutt and
+/** Zoom 10 shows about 25 miles across a card: Plattsmouth, Weeping Water, and
+ *  the edge of Offutt's airspace. One step out shows the Omaha, Offutt, and
  *  Lincoln Class C areas; one step in, the field and its neighbours. */
 const DEFAULT_ZOOM = 10;
 

@@ -3,7 +3,7 @@
  * "The chart"): for each grid point and NWS issuance, the hours by each
  * side's band and the spread of forecast minus reported, grouped both ways.
  * The arithmetic is src/domain/ceilingHeights.ts, as for
- * scripts/ceilingSummary.ts; this file reads, joins and writes.
+ * scripts/ceilingSummary.ts; this file reads, joins, and writes.
  *
  *   npx tsx scripts/ceilingChartData.ts \
  *     --ceiling data/parity/ceiling-2026-04-01-to-2026-10-09.jsonl.gz \

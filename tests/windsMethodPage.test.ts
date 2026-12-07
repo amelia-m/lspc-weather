@@ -8,7 +8,7 @@ import { DATA_SOURCES } from '../src/config/sources';
 /* The Winds aloft card's method on its own page (#winds-method, since
  * 2026-11-22): the four notes the card used to fold, the field elevation
  * read from config, the links to his tool, the comparison doc and #parity,
- * and no limit, colour or verdict. */
+ * and no limit, colour, or verdict. */
 describe('WindsMethodPage', () => {
   const html = renderToStaticMarkup(createElement(WindsMethodPage));
 

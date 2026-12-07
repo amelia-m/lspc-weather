@@ -104,7 +104,7 @@ export const isSimSectionUrl = (url: string): boolean =>
  *     Such numbers are listed on the in-app #citations page for review instead.
  */
 /** 14 CFR 91.155's table for aircraft other than helicopters, and its (c),
- *  in one string, so the Ceiling & sky card's note, the citation's ref and
+ *  in one string, so the Ceiling & sky card's note, the citation's ref, and
  *  #citations A9 print the same rows (read through the eCFR 2026-11-03).
  *  Every row is here, day and night and both altitude bands, because the
  *  app reads neither the airspace class over the DZ nor which band the
@@ -176,7 +176,7 @@ export const USPA_SEPARATION_SECONDS = [
  *  C- and D-license holders: 2,500 feet AGL [S] (waiverable to no lower
  *  than 2,000 feet AGL)"). One table, so the citation's label, the drift
  *  card's note and Deploy default (`openingMinimum`), its lowest Deploy
- *  option, #citations A2 and the IFR/LIFR flag's comparison are all its
+ *  option, #citations A2, and the IFR/LIFR flag's comparison are all its
  *  figures: the 2,000 ft floor was once written in four places, and a
  *  correction to one would have left the others. The daily SIM check
  *  catches a change to 2-1 I's text; this is the one place to carry it. */
@@ -204,7 +204,7 @@ const ftAgl = (n: number): string => n.toLocaleString('en-US');
 
 /** The table in a sentence, in the pieces the drift card sets apart (the
  *  students' figure in bold, "S&TA" linked to the glossary), so the card,
- *  the citation's label and A2's claim are one wording: `lead`, then
+ *  the citation's label, and A2's claim are one wording: `lead`, then
  *  `rest`, then `sta`, then `tail`. */
 export const OPENING_ALTITUDES_WORDING = {
   lead: `students & A-license ${ftAgl(OPENING_ALTITUDES_FT_AGL.students)} ft AGL`,
@@ -354,14 +354,14 @@ export const CITATIONS = {
    * This used to link to the SIM contents page because the governing section
    * had not been identified. It has been now: 4-5 is "Weather", and its part B
    * ("Hazardous Weather") covers gust fronts, turbulence in gusty winds,
-   * spontaneously generating thunderstorms and dust devils, while part A
+   * spontaneously generating thunderstorms, and dust devils, while part A
    * ("Determining Winds") covers checking winds before and during the jump.
    * That is the section a reader wants behind "thunderstorms reported at the
    * station", so the citation now names it.
    *
    * It is still NOT a home for a number the app invented — see rule 3 above.
    * The flags that used to lean on it that way (ceiling, fog spread,
-   * precipitation and forecast-storm chance) have been removed rather than
+   * precipitation, and forecast-storm chance) have been removed rather than
    * relabelled, and pinning this citation to a real section does not license
    * bringing any of them back.
    */
@@ -534,7 +534,7 @@ export interface Thresholds {
    *
    * There is deliberately no earlier "watch" band. The one that used to sit a
    * couple of knots under this (and 3 mph under the posted waiver limits) was
-   * the app's own invention: no BSR, club waiver or reg defines an early-warning
+   * the app's own invention: no BSR, club waiver, or reg defines an early-warning
    * speed, so a reader had nothing to check it against.
    *
    * Meaningful where `hasWindLimit` holds: a published source puts a number
@@ -597,7 +597,7 @@ export interface Thresholds {
     citation: Citation;
     /** A fact about this drop zone that makes the lower limit bind nobody
      *  here, as a sentence with its source and date. The Surface wind
-     *  card, the hourly chart's legend and the flag each add it after
+     *  card, the hourly chart's legend, and the flag each add it after
      *  saying what they leave unchecked (`withNotHere`), so it is absent
      *  when the band is low enough to check the lower limit and nothing is
      *  left unchecked; `windGuidance` quotes both of the source's figures
@@ -1053,7 +1053,7 @@ export const JUMP_RUN_AIRSPEED_FACT = dzFact({
 });
 
 /** The one fact about this drop zone the Student profile's wind figures
- *  rest on, with its source and date, so the card, the flag and the
+ *  rest on, with its source and date, so the card, the flag, and the
  *  `#citations` asks all say the same thing and move together when an
  *  instructor confirms it (A1). Not an instructor's sign-off. */
 export const STUDENT_ROUND_RESERVE_FACT = dzFact({
@@ -1218,7 +1218,7 @@ export function resolveThresholds(id: WindProfileId): Thresholds {
  *  a flag reads it: BSR 2-1 H sets no ground-wind limit for any license, so
  *  the wind limits are the profile's alone. It moves one default, the drift
  *  card's Deploy box (`openingMinimum`), because 2-1 I sets a different
- *  minimum for A than for B, C and D. */
+ *  minimum for A than for B, C, and D. */
 export type License = 'A' | 'B' | 'C' | 'D';
 export const LICENSES: readonly License[] = ['A', 'B', 'C', 'D'];
 

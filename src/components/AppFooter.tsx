@@ -12,7 +12,7 @@ export function PageLink({ page }: { page: SitePage }): JSX.Element {
 }
 
 /** The dashboard's footer: where the data come from, with Open-Meteo's
- *  credit, its licence and the fact that its data are reworked here (the
+ *  credit, its licence, and the fact that its data are reworked here (the
  *  fuller statement is on `#about`); the names of the pages behind the
  *  dashboard; and a sign-off. Short on purpose: a page's description is on
  *  the page and on `#about`, not here. */

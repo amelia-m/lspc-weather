@@ -42,7 +42,7 @@ instants:
 - **night**: 2026-11-19T05:30Z, 11:30 PM Central the same Wednesday; the
   block starts at Thu 3am (04Z cycle) and crosses three.
 
-At 320, 390 and 1280 px, with the longest horizon on the toggle chosen
+At 320, 390, and 1280 px, with the longest horizon on the toggle chosen
 (36h for `days` and `strip`, 72h for `horizon` and `continue`) and every
 sideways strip scrolled to its end, plus the 390 px day view at the
 default 12h. Twenty-seven screenshots of the card alone, in
@@ -202,7 +202,7 @@ In `days` the toggle changes the strip only; the blocks below ignore it,
 so it is a control over a third of the card. In `horizon` and `continue`
 `72h` is the only way to the three-day data, and it looks like a longer
 horizon of the same forecast when it is a different one with wider
-columns, a new row and a new note (the notes grow from 346 to 391 words
+columns, a new row, and a new note (the notes grow from 346 to 391 words
 when it is chosen). The reader who never taps it never sees the three
 days.
 
@@ -285,7 +285,7 @@ table.
 ### B. Cloud profile (`cloud-profile.html`, `ceiling-sky-mock-cloud-profile-2026-11-18.png`)
 
 The band done the right way up: one 84 px height chart per day (7 px
-per 1,000 ft, gridlines at 3, 6 and 9 thousand), the NBM's base a bar
+per 1,000 ft, gridlines at 3, 6, and 9 thousand), the NBM's base a bar
 sitting at its height, the NBM's ceiling grey sky from that height to
 the top, the NWS ceiling a light tick while that forecast runs, the
 night columns shaded through the chart. Sky cover % printed above each

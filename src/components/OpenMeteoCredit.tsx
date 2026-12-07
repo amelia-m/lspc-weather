@@ -45,7 +45,7 @@ export function OpenMeteoCredit({
     );
   }
   if (scope === 'footer') {
-    // The credit, the licence and the fact of the change, in view on every
+    // The credit, the licence, and the fact of the change, in view on every
     // tab; what is changed, and how, is the 'dashboard' statement on #about.
     return (
       <>

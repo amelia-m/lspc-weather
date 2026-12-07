@@ -6,7 +6,7 @@ conditions, null and undefined handling (the repo's three-state values,
 `undefined` no figure and `null` "none"), time-zone and daylight-saving
 edges, unit conversions, rounding at boundaries, comments describing
 behaviour the code does not have, and tests that would pass with the code
-they name deleted. Nothing here adds a threshold, a colour or a word of
+they name deleted. Nothing here adds a threshold, a colour, or a word of
 judgement (CLAUDE.md, the governing rule); every change is a fix to what
 the code already asserts, or to a comment, each with a test proved by
 reverting the fix and watching it fail.
@@ -45,7 +45,7 @@ each time it lands.
 
 Fixed by dating the group as the FD bulletin's day codes are dated:
 `ddhhmmToEpoch` in `normalize.ts`, now exported, takes the candidate
-among the previous, same and next month nearest the reference. Test in
+among the previous, same, and next month nearest the reference. Test in
 `tests/usairnet.test.ts`, "dates a report from the last day of the month
 before…", both directions of the turn; with the old call restored it
 fails with the month-ahead instant.
@@ -149,7 +149,7 @@ choice for a west longitude and `nightIntervals`' day either side;
 `skyDays`' slot and `slotsLeft` arithmetic on the fall-back and
 spring-forward days; `chartSupplement.airacId` at a year's turn;
 `nbm.ts`'s day roll from a 23Z cycle; `normalize.ts`'s T-group and body
-temperature regexes against RVR, fractions and remarks; `parseFdWinds`'
+temperature regexes against RVR, fractions, and remarks; `parseFdWinds`'
 over-100-kt and implied-negative encodings; `durationToHours`;
 `gridpointFreshness`; `windsAloft.sampleAt`'s edge tests;
 `interpAngle`; `taf.ts`'s BECMG and PROB TEMPO handling and

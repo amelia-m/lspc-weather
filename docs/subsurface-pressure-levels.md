@@ -67,7 +67,7 @@ Deep-underground test points (Altiplano −16.5/−68.15, surface 3767 m; Lhasa
 Wind is flat — one value copied down three kilometres, exactly as the UPP
 comment describes. GFS's temperature matches `GAMMA` to two decimals.
 
-Two further observations: Open-Meteo does not mask, null or flag these levels,
+Two further observations: Open-Meteo does not mask, null, or flag these levels,
 and the underground wind is *not* the surface wind. At Lhasa the underground
 1000 hPa wind was 0.4 kt @ 270° while the 10 m wind was 1.7 kt @ 27° — 243°
 apart. At a low-elevation DZ the two look similar only because "the lowest level

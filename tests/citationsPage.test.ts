@@ -131,7 +131,7 @@ describe('CitationsPage', () => {
 describe('reader-facing text spells out pilot in command', () => {
   it('has no bare "PIC" anywhere in the app’s source outside comments', () => {
     // Every string and JSX text a reader can see is in src/: flag guidance,
-    // card text, citation notes and the checklist. Comments may use the
+    // card text, citation notes, and the checklist. Comments may use the
     // abbreviation; they are stripped first.
     const modules = import.meta.glob('../src/**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
     expect(Object.keys(modules).length).toBeGreaterThan(20);

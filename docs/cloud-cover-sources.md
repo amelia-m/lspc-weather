@@ -11,8 +11,8 @@ beside the NWS sky cover: do the two forecasts agree with each other, and
 with what KPMV reports, often enough to be worth showing both
 (`docs/open-questions.md`)? This page answers with six months of past
 records, gathered and compared on 2026-10-10. It says what was measured, how
-it was read and what is only inferred. It changes nothing on the dashboard
-and adds no threshold, colour or verdict. Whether both forecasts stay on the
+it was read, and what is only inferred. It changes nothing on the dashboard
+and adds no threshold, colour, or verdict. Whether both forecasts stay on the
 card was the maintainer's call: on 2026-10-10 they kept both, with a note
 on how each compared with KPMV, short and collapsed at their request. One
 line shows the "Ceilings" table's figures at 5/8 (cited to AC 00-45H) for
@@ -37,7 +37,7 @@ reported near, 4,482 hours:
 The NDFD archive stands in for api.weather.gov, which keeps no past
 forecasts. On 2026-10-10 the gridpoint API's `skyCover` for the drop zone
 (OAX 77,42) and the NDFD value at the nearest grid point, 0.87 km away,
-were the same in 46 of 46 hours, and the same at Seattle, Miami and
+were the same in 46 of 46 hours, and the same at Seattle, Miami, and
 Minneapolis. At Denver they differed, and the API's grid there was a day
 old (its `updateTime` was 2026-10-09T18:46Z). So these are the figures the
 API serves when its grid is current. Open-Meteo resolves both the live
@@ -104,7 +104,7 @@ The summary script is by hand and in no workflow. The fetch script is also
 run on GitHub's runners: by `.github/workflows/cloud-cover-fetch.yml` on
 dispatch (since 2026-10-11, when Open-Meteo's archive refused the sandbox),
 and weekly by `.github/workflows/ceiling-data-refresh.yml` for the ceiling,
-METAR, Open-Meteo wind and NDFD wind parts (`PARTS=…`), never for the sky
+METAR, Open-Meteo wind, and NDFD wind parts (`PARTS=…`), never for the sky
 cover compared here.
 
 ## What KPMV reported
@@ -222,14 +222,14 @@ reported:
 | not in the FAA's list (4: KOFF and three remote sites) | 4 | 0 |
 
 The station types are the FAA's (NASR AWOS file, 2026-10-01 cycle). The
-19 that never reported FEW are 16 AWOS-3, one AWOS-3P and two AWOS-3PT,
+19 that never reported FEW are 16 AWOS-3, one AWOS-3P, and two AWOS-3PT,
 KPMV among them, and all of them are AWOS. They share a report shape:
 
 - a report every 20 minutes;
 - a T group (temperature to a tenth) in the remarks;
 - no sea-level pressure.
 
-The six AWOS that reported FEW split two ways. KJYR, K4V9, KCSB and KGGF
+The six AWOS that reported FEW split two ways. KJYR, K4V9, KCSB, and KGGF
 also report every 20 minutes, but carry no T group. KEAR and KOLU report
 hourly with a sea-level pressure, as the ASOS do. So the 19 look like one
 family of units, and the registry's AWOS type does not tell them apart.
@@ -267,7 +267,7 @@ the maintainer's browser, from the list as last updated 2026-10-10 08:31Z;
 its API answers a script with 401, so it was not read from here. The AC
 defines an AWOS-3 without present-weather or thunderstorm sensors (those
 make it "AWOS III P", "T" or "P/T"). In September KPMV's reports carried
-precipitation types (228 reports with rain, drizzle or snow) and VCTS and
+precipitation types (228 reports with rain, drizzle, or snow) and VCTS and
 LTG remarks, which fits the WeatherCams listing. So the NASR file and the
 Chart Supplement look out of date on this point. Either way, a 3PT's extra
 sensors are for weather and lightning, not cloud, so the type does not

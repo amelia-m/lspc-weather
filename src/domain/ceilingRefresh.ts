@@ -23,7 +23,7 @@
  *   in its final form, and the day re-read in the overlap gives the same
  *   lines again.
  * - A run never builds a file from less than the published one holds
- *   (`shrinkage`): every source it named, every report, every issuance and
+ *   (`shrinkage`): every source it named, every report, every issuance, and
  *   every row's hours must still be there. Adding reports or forecasts only
  *   adds hours (an hour counts when both sides have it), so a fall means a
  *   file went missing or a fetch came back short, and the run stops.
@@ -89,7 +89,7 @@ export interface RefreshWindow {
    *  the wind side must not stop the ceiling refresh, so the workflow
    *  fetches the rest and fails the run at its end. */
   omWindMissing: boolean;
-  /** NDFD's wind, gust and direction, for the #wind-errors page's NWS
+  /** NDFD's wind, gust, and direction, for the #wind-errors page's NWS
    *  archive section (data/parity/ndfd-wgust-*, ndfd-wind-*), and whether
    *  that archive held nothing; independent of the ceiling, as above. */
   ndfdWind: FetchWindow | null;

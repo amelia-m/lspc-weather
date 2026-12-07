@@ -27,7 +27,7 @@ Drifting or blowing snow (`DRSN`, `BLSN`) is snow lifted by the wind and
 counts as neither (none in the archive).
 
 KPMV reports at :15, :35 and :55. From April to October 9, 2026 there
-were 4,460, 4,453 and 4,462 reports at those minutes, and 19 or fewer at
+were 4,460, 4,453 and 4,462 reports at those minutes, and 19, or fewer at
 any other (57 off those minutes from April to October 16, special
 reports among them). Its `P` amount runs from one :55 report to the next. On
 2026-10-15 the reports read `P0006` at 10:55, then `P0001`, `P0003` and
@@ -38,7 +38,7 @@ with a `P` group in two or more reports, the amount rose or held from
 ending at :55, five minutes ahead of the forecast's clock hour: a
 report at :56 to :59 gives its amount to the next hour, since it runs
 from the :55 report before it. The weather group is different. It is
-what was seen at the report's minute, so thunder, vicinity weather and
+what was seen at the report's minute, so thunder, vicinity weather, and
 precipitation codes count in the clock hour they were seen in, a special
 report at 16:58 in 16Z. An hour counts only when its
 :55 report is on record, since without it the hour's amount is not all

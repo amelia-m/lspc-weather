@@ -5,7 +5,7 @@ import { ICON } from '../config/sectionIcons';
 /**
  * The trial layout's bar (option C): five places, each a short page with an
  * address of its own. Links, not buttons, where the section bar's are
- * buttons: here a place is a page, so the back button, a reload and a
+ * buttons: here a place is a page, so the back button, a reload, and a
  * shared link all land on it. `#` for Now, since an empty href would be the
  * page's own address with whatever `#` it has.
  *

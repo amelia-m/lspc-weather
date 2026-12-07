@@ -11,7 +11,7 @@
  * the report is read here, one issue per failed check, labelled by it,
  * titled by the failed test, with the failure's own message in the body.
  *
- * Pure: the report, the run's URL and its date come in; the issues come
+ * Pure: the report, the run's URL, and its date come in; the issues come
  * out. scripts/liveIssue.ts reads and writes the files.
  */
 

@@ -46,7 +46,7 @@
  *    note goes on to the "With humidity" row, which that method leaves
  *    out.
  *  - MSL and WING LOADING: the cards use them only in figures, labels, a
- *    title and an input prompt.
+ *    title, and an input prompt.
  *  - SIM, which every SIM link already opens, and terms the app uses only in
  *    their everyday sense (drop zone, student, upwind, turbulence).
  */

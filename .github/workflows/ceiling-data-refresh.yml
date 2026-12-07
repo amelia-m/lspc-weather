@@ -15,7 +15,7 @@ name: Ceiling data refresh
 # same kept snapshots and reports plus the surface-wind sample's archives,
 # and fetches Open-Meteo's archived 10 m wind since the newest hour kept
 # (data/parity/om-wind-*) for the page's Open-Meteo section, and NOAA's
-# NDFD wind, gust and direction since the newest issuance kept
+# NDFD wind, gust, and direction since the newest issuance kept
 # (data/parity/ndfd-wind-*) for its NWS archive section.
 # A rebuild that holds less than the published file is not copied in
 # (windErrorsShrinkage), as the ceiling file's check does. The two are
@@ -144,7 +144,7 @@ jobs:
           mv "$RUNNER_TEMP/$name" "data/parity/$name"
           mkdir -p "$RUNNER_TEMP/trial" && cp "data/parity/$name" "$RUNNER_TEMP/trial/"
 
-      # NDFD's wind, gust and direction: three CONUS files an issuance,
+      # NDFD's wind, gust, and direction: three CONUS files an issuance,
       # about 140 MB together, four issuances a day. Wind side, as above.
       - name: Fetch NDFD wind, gust and direction
         id: ndfdwind

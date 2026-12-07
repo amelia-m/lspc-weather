@@ -42,7 +42,7 @@ export interface RrfsLog {
   cloud?: { rrfs: CloudPct; default: CloudPct };
 }
 
-/** One hour of Open-Meteo cloud cover: total, and the low, mid and high
+/** One hour of Open-Meteo cloud cover: total, and the low, mid, and high
  *  bands; null where not served. */
 export interface CloudPct {
   total: number | null;
@@ -170,7 +170,7 @@ export interface AltitudeSpread {
   spd: Spread;
 }
 
-/** Least, middle and most of a set of hours, to the tenth. */
+/** Least, middle, and most of a set of hours, to the tenth. */
 export interface HoursRange {
   n: number;
   min: number;
@@ -981,7 +981,7 @@ export const FIELD_SINCE_VERSION: Readonly<Record<string, number>> = {
   'sunset (min past midnight)': 3,
 };
 
-/** Per field: runs, agreements and the spread of the numeric gaps. */
+/** Per field: runs, agreements, and the spread of the numeric gaps. */
 function fieldTable(runs: readonly UsairnetRecord[]): UsairnetField[] {
   const fieldMap = new Map<string, { n: number; agree: number; deltas: number[] }>();
   for (const r of runs) {

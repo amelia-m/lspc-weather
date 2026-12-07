@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchWithRetry } from '../scripts/liveFetch';
 
 /* The live checks' fetch tries once more on a timeout (#147, #238) and,
- * since 2026-11-03, on a 502, 503 or 504 (#256: one 502 from
+ * since 2026-11-03, on a 502, 503, or 504 (#256: one 502 from
  * aviationweather.gov, gone the next day). Any other status is the
  * finding: a 404 is a link that no longer opens, and is not retried. */
 describe('fetchWithRetry', () => {

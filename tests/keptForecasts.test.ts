@@ -157,7 +157,7 @@ describe('summarizeInstants', () => {
     ];
     const [latest] = summarizeInstants(snaps, metars, 48);
     expect(latest.hours).toBe(3);
-    // 8 against 12, 6 and 0.
+    // 8 against 12, 6, and 0.
     expect(latest.speed?.mean).toBe(2);
     expect(latest.speedMeans).toEqual({ fc: 8, obs: 6 });
     // One hour gave a gust (15 against 20); two did not (15 against 6 and 0).
@@ -169,7 +169,7 @@ describe('summarizeInstants', () => {
     expect(latest.direction.from10kt?.mean).toBe(10);
     expect(latest.direction.under10kt?.mean).toBe(-10);
     expect(latest.temperature?.mean).toBe(0);
-    // 4.6 SM reads as 5: under 10 in all three hours, against 10, 5 and 10.
+    // 4.6 SM reads as 5: under 10 in all three hours, against 10, 5, and 10.
     expect(latest.visibility).toMatchObject({ hours: 3, reportedUnder: 1, forecastUnder: 3, bothUnder: 1 });
     expect(latest.visibility.spread?.mean).toBe(-3.33);
   });

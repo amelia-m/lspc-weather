@@ -51,7 +51,7 @@ export function visibilityCategory(sm: number): FlightCategory {
  * about the ceiling: no sky group at all, or a `BKN///` — a broken layer
  * whose height the sensor could not measure (see `ceilingState`).
  *
- * The AIM's "and/or" lets visibility alone establish MVFR, IFR or LIFR, so a
+ * The AIM's "and/or" lets visibility alone establish MVFR, IFR, or LIFR, so a
  * report with 2 SM and no usable ceiling is still IFR. It cannot establish
  * VFR: that needs a ceiling above 3,000 ft AND visibility above 5 miles, and
  * the first is unknown. `flightCategory` reads a null ceiling as "no ceiling"
@@ -66,7 +66,7 @@ export function observedFlightCategory(c: CurrentConditions): FlightCategory | n
 }
 
 /** The category when the ceiling is unknown: what visibility alone can
- *  establish (MVFR, IFR or LIFR), never VFR. Shared with the TAF card's
+ *  establish (MVFR, IFR, or LIFR), never VFR. Shared with the TAF card's
  *  periods (`periodFlightCategory`). */
 export function withoutCeiling(visibilitySm: number | null): FlightCategory | null {
   const byVisibility = flightCategory(null, visibilitySm);
@@ -78,7 +78,7 @@ export function withoutCeiling(visibilitySm: number | null): FlightCategory | nu
  * halves (AIM 7-1-7: a ceiling above 3,000 ft AND visibility over 5 miles),
  * so it is given only where both are forecast; inside the ceiling forecast
  * a null ceiling is NWS's "no ceiling". With one half forecast, that half
- * can still establish MVFR, IFR or LIFR, as for a report with no sky group
+ * can still establish MVFR, IFR, or LIFR, as for a report with no sky group
  * (`observedFlightCategory`); with neither, nothing. The two elements have
  * ended at the same hour in every forecast read to 2026-10-23
  * (docs/ceiling-heights.md, "The hourly table's flight category"), so this

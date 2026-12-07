@@ -1,6 +1,6 @@
 /* A card's folds: "Stats for nerds" (src/components/common/NerdStats.tsx:
  * comparisons between data sources and how a figure is worked out) and
- * "How to read this" (ReadingKey.tsx: a key to a table). Warnings, limits
+ * "How to read this" (ReadingKey.tsx: a key to a table). Warnings, limits,
  * and credits stay in view (the maintainer, 2026-11-25). */
 const FOLD = /<details class="nerd-stats">[\s\S]*?<\/details>/g;
 const KEY = /<details class="reading-key">[\s\S]*?<\/details>/g;

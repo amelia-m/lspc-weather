@@ -6,7 +6,7 @@
  * its MapServer description, read 2026-10-03, gives 256 px tiles in WKID
  * 3857 with levels 8 to 12). No map library: the card needs a fixed view
  * centred on the drop zone and a zoom step, which is a few lines of
- * arithmetic, and a library would bring its own CSS, events and a much
+ * arithmetic, and a library would bring its own CSS, events, and a much
  * larger bundle for a picture that does not pan.
  *
  * Pure: coordinates in, tile indices and pixel offsets out.

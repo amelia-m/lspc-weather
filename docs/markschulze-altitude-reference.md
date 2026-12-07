@@ -98,7 +98,7 @@ The bottom and top agreed; the band between did not, because 850 hPa sat near
 4,000 ft AGL and 700 hPa near 9,300, and the wind backed from 256° to 312°
 between them where the app had no sample. From then until 2026-10-08 the app
 asked for exactly the levels the tool itself samples below 18,000 ft — 1000, 975, 950, 925, 900, 850, 800, 750,
-700, 650, 600, 550 and 500 hPa, read from its `altFtRaw` that day
+700, 650, 600, 550, and 500 hPa, read from its `altFtRaw` that day
 (`OPEN_METEO_PRESSURE_LEVELS` in `src/domain/normalize.ts`) — so the two tables
 were built from the same pressure levels, and the widest gap in the 13,000 ft column is
 about 2,100 ft. Open-Meteo also serves 775 and 725 hPa (checked 2026-09-23);
@@ -277,14 +277,14 @@ at 0 ft. It should give `groundDir` exactly and `groundSpd` within 1 kt.
 
 ## Below the lowest pressure levels: the canopy-layer heights (2026-10-08)
 
-Since 2026-10-08 the app also asks Open-Meteo for its winds at 80, 120 and
+Since 2026-10-08 the app also asks Open-Meteo for its winds at 80, 120, and
 180 m above the model's ground (`OPEN_METEO_HEIGHT_LEVELS_M` in
 `src/domain/normalize.ts`). Where the lowest pressure levels sit depends on the
 day's pressure: at NE69 over the 92 days to 2026-10-08, 975 hPa ran from below
 ground to about 290 ft up and 950 hPa from about 400 to 1,000 ft, and to
 1,200 ft in the winter highs of Jan–Feb 2026. Before this the table drew a
 straight line from the 10 m wind to the first level above ground through the
-canopy layer. Over the 48 hours from 2026-10-08 01Z, Open-Meteo's own 80, 120
+canopy layer. Over the 48 hours from 2026-10-08 01Z, Open-Meteo's own 80, 120,
 and 180 m winds differed from that line by a median of 2.6, 2.3 and 1.2 kt,
 and by up to 7.0, 5.4 and 8.6 kt. They are the same forecast, not a
 measurement; 80 m is a native HRRR and GFS output, and which model levels
@@ -310,7 +310,7 @@ every row from 1,000 ft up within 1° and 1 kt.
 ## Two tables: this app's default and "As Schulze" (2026-10-08)
 
 From 2026-10-08 the default table also takes seven pressure levels the tool
-does not sample (875, 825, 775, 725, 675, 625 and 575 hPa,
+does not sample (875, 825, 775, 725, 675, 625, and 575 hPa,
 `OPEN_METEO_EXTRA_PRESSURE_LEVELS`). Read that day, each was served with
 values that are not the average of its neighbours, so they are model levels.
 Over the next 48 hours they moved the default table a median of under 0.5 kt,
@@ -484,7 +484,7 @@ autumn, about nine hours a day since the sampler ended. Output:
 | day, 7 AM to 7 PM | 172 | 6.7 kt | +1.3, 2.1 kt | +2.7, 3.0 kt | 94, 29, 49 |
 | 9 AM to 6 PM | 135 | 7.0 kt | +1.5, 2.2 kt | +2.4, 2.7 kt | 65, 26, 44 |
 
-At the landing area alone, 150 hours from 10-08: nearer in 98, 18 and 34,
+At the landing area alone, 150 hours from 10-08: nearer in 98, 18, and 34,
 the 10 m row +1.1 kt and his +3.6 (night +0.9 against +4.9). The old
 point's 156 hours are unchanged. So the finding of 10-18 holds over twice
 the landing-area hours: both rows above the measured wind, his by more,

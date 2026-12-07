@@ -131,7 +131,7 @@ jobs:
           [ ${#fresh[@]} -gt 0 ] || { echo "no surface-wind artifacts to archive"; exit 0; }
           npx tsx scripts/surfaceWindArchive.ts --fresh "${fresh[@]}" \
             --archives data/parity/surfacewind-*.jsonl.gz --out "data/parity/surfacewind-$(date -u +%Y-%m).jsonl.gz"
-      # The sampler asks Open-Meteo's default, the HRRR by name and the RRFS
+      # The sampler asks Open-Meteo's default, the HRRR by name, and the RRFS
       # by name each run. Open-Meteo says the HRRR goes with RRFSv2
       # (docs/rrfs-comparison-plan.md); once the default stops matching the
       # HRRR, or starts matching the RRFS, in most of a day's runs, this opens

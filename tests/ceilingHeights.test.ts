@@ -33,7 +33,7 @@ describe('forecastCeiling', () => {
   });
 
   it('bands the grid’s whole metres as the hundreds of feet they stand for', () => {
-    // The archive's 152, 305 and 914 m are 500, 1,000 and 3,000 ft: each
+    // The archive's 152, 305, and 914 m are 500, 1,000 and 3,000 ft: each
     // on a band's edge, and each a few tenths of a foot under it unrounded.
     expect([152, 305, 914].map((m) => forecastCeiling(m))).toEqual([500, 1000, 3000]);
     expect([152, 305, 914, 918].map((m) => bandOf(forecastCeiling(m) as number))).toEqual(['IFR', 'MVFR', 'MVFR', 'VFR']);

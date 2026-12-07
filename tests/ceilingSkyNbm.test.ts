@@ -11,7 +11,7 @@ import type { HourlyPoint, NbmForecast } from '../src/domain/types';
 
 /* The NBM's two bulletins on the Ceiling & sky card's day tables (since
  * 2026-11-18): the hourly one's base, the three-hourly one's sky cover,
- * ceiling and base, the heights drawn as a band the right way up, every
+ * ceiling, and base, the heights drawn as a band the right way up, every
  * figure printed, nothing flagged. A fixed clock: 2026-11-18 20:00Z, 2 PM
  * Central Standard Time. */
 const H = 3_600_000;
