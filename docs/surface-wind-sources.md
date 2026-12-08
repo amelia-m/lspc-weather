@@ -43,7 +43,7 @@ printed nothing).
 
 | name | what | read at | how a moment is read |
 |---|---|---|---|
-| `metar` | KPMV's latest report, IEM and api.weather.gov, the newer one (`chooseObservation`, as the dashboard picks it) | KPMV, about 11.5 mi ENE of the DZ | the report as fetched |
+| `metar` | KPMV's latest report, IEM and api.weather.gov, the newer one (`chooseObservation`, as the dashboard picks it) | KPMV, about 11 mi ENE of the DZ | the report as fetched |
 | `nws` | the NWS gridpoint forecast, the app's `fetchHourly` path | the DZ's grid cell (OAX 77,42) | the clock hour containing the moment |
 | `omHourly` | Open-Meteo hourly `wind_speed_10m`, `wind_direction_10m`, `wind_gusts_10m` (the app's winds request asks for the first two) | the DZ (Open-Meteo answers from 40.8628, -96.1168, model ground 355 m) | the nearest hour, as `normalizeOpenMeteo` picks it |
 | `om15` | Open-Meteo `minutely_15`, the same three variables | the DZ | the nearest 15-minute step |
@@ -71,7 +71,7 @@ sample every source had all seven reports. `current` has one valid time per
 run, so a report is paired with the first run whose `current` interval
 contains its observation time, when any does. Directions are compared only when the METAR gave one (not
 calm, not VRB); gusts only when both sides had one. The forecasts are for the
-DZ and the METAR is 11.5 mi away, so every difference below includes that
+DZ and the METAR is about 11 mi away, so every difference below includes that
 distance.
 
 ## The sample
@@ -307,7 +307,7 @@ beside the observed wind would see a figure the station did not report.
   reports one only when its rules call for it.
 - **Grid and place.** Open-Meteo answers from 40.8628, -96.1168 (model ground
   355 m), about 1.1 km from the landing area; NWS from its grid cell OAX
-  77,42. KPMV is 11.5 mi ENE. A forecast for the DZ set against KPMV's
+  77,42. KPMV is about 11 mi ENE. A forecast for the DZ set against KPMV's
   report differs by that distance as well as by forecast error.
 - **NWS update cadence.** One update in two hours, and at 02:44:33Z, eight
   minutes after the hourly product's newer `updateTime`, the gridpoint still
@@ -779,7 +779,7 @@ knot high, and on gusts Open-Meteo overshoots about twice as far as the
 NWS. Open-Meteo's `minutely_15` and `current` add nothing over its hourly
 value at this point, since all three are the same 15-minute series read
 at different times. Counts and spreads only, never a grade. Nothing on
-the dashboard changed. KPMV is 11.5 mi from the drop zone on different
+the dashboard changed. KPMV is about 11 mi from the drop zone on different
 ground, so part of every difference is the distance. One season is one
 season: the standing sampler is for the others, and for the kinds of
 weather three October weeks did not hold.

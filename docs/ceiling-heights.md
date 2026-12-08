@@ -539,7 +539,7 @@ hourly.
 
 The same reports, with the forecast read at the grid point nearest KPMV's
 coordinates (40.9484, -95.9174, the FAA's), 1.08 km from them, instead of
-at the drop zone's, about 11.5 miles away. This takes the distance between
+at the drop zone's, about 11 miles away. This takes the distance between
 forecast and station out of the comparison.
 
 | Issuance | Hours | Lead (h) | Both a ceiling | Forecast only | Reported only | Neither | Same band | Forecast − reported (ft): median, 10th–90th | Median size |
@@ -587,7 +587,7 @@ Forecast − reported (ft), median, by the forecast ceiling's band (hours both h
 - **A day ahead:** where it gave a ceiling above 3,000 ft, the reported
   one was a median 1,385 ft lower (1,315 at the drop zone's).
 
-So the 11.5 miles between the drop zone and KPMV account for little of
+So the roughly 11 miles between the drop zone and KPMV account for little of
 the difference between the forecast and the report: at KPMV's own point
 the counts move by up to 17 of about 4,500 hours and the medians by up to
 200 ft, not consistently in one direction.
@@ -738,6 +738,6 @@ units column stays inside the strip scrolled to its end.
 - **Season.** April to early October at one station, as before.
 - **The card's lead.** The rows here are four issuances a day; the card
   reads an API that updates about hourly.
-- **Distance.** KPMV is about 11.5 miles from the drop zone. The forecast
+- **Distance.** KPMV is about 11 miles from the drop zone. The forecast
   at the two grid points reads almost alike against KPMV's reports, but
   nothing here measures the sky over the drop zone itself.

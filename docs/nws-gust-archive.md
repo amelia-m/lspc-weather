@@ -299,7 +299,7 @@ decision stays the maintainer's (docs/open-questions.md). Since 2026-10-28 the S
 reads them as a standing note ("On the card", above); nothing that
 fires changed.
 
-KPMV is 11.5 miles from the drop zone, and the grid point is the drop
+KPMV is about 11 miles from the drop zone, and the grid point is the drop
 zone's, so part of every difference is the distance. How KPMV decides
 to report a gust is above, "How a gust gets into KPMV's report".
 

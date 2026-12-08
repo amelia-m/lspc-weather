@@ -37,10 +37,9 @@ describe('initialBearingDeg', () => {
 });
 
 describe('METAR_STATION_OFFSET', () => {
-  it('derives KPMV as ~11.5 mi ENE of the DZ from the configured coordinates', () => {
+  it('derives KPMV as about 11.4 mi ENE of the DZ from the configured coordinates', () => {
     // Guards the config: if either coordinate is edited, this catches a value
-    // that no longer matches the "east-northeast, roughly 12 miles" the site
-    // config documents.
+    // that no longer matches the "about 11 mi ENE" the cards print.
     expect(METAR_STATION_OFFSET.distanceMi).toBeGreaterThan(11);
     expect(METAR_STATION_OFFSET.distanceMi).toBeLessThan(12);
     expect(METAR_STATION_OFFSET.compass).toBe('ENE');

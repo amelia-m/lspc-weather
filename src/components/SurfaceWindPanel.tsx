@@ -141,7 +141,7 @@ export function SurfaceWindObserved({
       <WindHalfTitle title="Surface wind" kind="observed" note={whose} />
       {/* What the card is, said first (the maintainer, 2026-10-30: make it
           very clear): KPMV's latest METAR, a measurement at the station
-          11.5 mi from the DZ, not a forecast of either place. The forecast
+          about 11 mi from the DZ, not a forecast of either place. The forecast
           enters only through the Forecast flag and the hourly chart, which
           read the NWS gridpoint, and the table under this half, whose
           Surface row is a forecast too and says so there. Outside the reading below on

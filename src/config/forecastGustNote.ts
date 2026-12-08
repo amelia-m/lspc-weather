@@ -13,7 +13,7 @@
  * hour, against KPMV's report within 10 minutes of the hour. A test holds
  * each figure to that doc's table, cell for cell, so a later reading moves
  * the note or fails. Counts, not a correction: the flag reads the forecast
- * as issued, and nothing here changes what fires. KPMV is 11.5 mi from the
+ * as issued, and nothing here changes what fires. KPMV is about 11 mi from the
  * drop zone and decides a gust by its own rule (the doc, "How a gust gets
  * into KPMV's report"), so part of every difference is the distance and
  * part is the two answering different questions.
