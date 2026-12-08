@@ -48,12 +48,58 @@ export const NO_CLOUD_COVERS: readonly SkyCover[] = ['SKC', 'CLR', 'NSC', 'NCD']
  *  what a report with no sky group yields. Only the first is "no ceiling". */
 export type CeilingState = 'known' | 'height-unknown' | 'unreported';
 
-export function ceilingState(c: Pick<CurrentConditions, 'skyLayers'>): CeilingState {
-  if (c.skyLayers.length === 0) return 'unreported';
-  const heightless = c.skyLayers.some(
-    (l) => CEILING_COVERS.includes(l.cover) && l.baseFtAgl == null,
-  );
-  return heightless ? 'height-unknown' : 'known';
+/**
+ * The ceiling a report's layers establish, and what they establish about it:
+ * the one rule every feed, the TAF, and the archive chart's `reportedCeiling`
+ * read, so the figure and the state cannot part.
+ *
+ * From the METAR text (`ordered`), the ceiling is the first BKN, OVC, or VV
+ * layer, since a METAR lists its layers from the ground up; if that layer's
+ * height was not measured (`BKN///`) the ceiling is unknown, and a heightless
+ * layer above a measured ceiling leaves it known. Until 2026-12-08 every feed
+ * dropped heightless layers first and took the lowest of the rest, so
+ * `BKN/// OVC040` printed a 4,000 ft ceiling under a broken layer of unknown
+ * height. From a feed's decode, whose order for a heightless layer is not
+ * established (no saved fixture and none of 4,166 archived KPMV reports to
+ * 2026-11-29 holds one), any heightless ceiling layer makes it unknown.
+ * Returns the height as reported; the 12,000 ft top an automated station
+ * sees to is `reportedCeiling`'s.
+ */
+export function ceilingFromLayers(
+  layers: readonly SkyLayer[],
+  ordered: boolean,
+): { ftAgl: number | null; state: CeilingState } {
+  if (layers.length === 0) return { ftAgl: null, state: 'unreported' };
+  const ceilings = layers.filter((l) => CEILING_COVERS.includes(l.cover));
+  if (ceilings.length === 0) return { ftAgl: null, state: 'known' };
+  if (ordered) {
+    const first = ceilings[0];
+    return first.baseFtAgl == null ? { ftAgl: null, state: 'height-unknown' } : { ftAgl: first.baseFtAgl, state: 'known' };
+  }
+  if (ceilings.some((l) => l.baseFtAgl == null)) return { ftAgl: null, state: 'height-unknown' };
+  return { ftAgl: Math.min(...ceilings.map((l) => l.baseFtAgl!)), state: 'known' };
+}
+
+/** The report's layers in its own order and codes, for where the ceiling is
+ *  unknown but some layer was measured: "FEW008, BKN height not reported,
+ *  OVC040". Every layer is listed, FEW and SCT too, so no one figure reads
+ *  as the ceiling. Null where nothing in the report has a height, which the
+ *  card's "Height not reported" already says. */
+export function reportedLayersText(layers: readonly SkyLayer[]): string | null {
+  if (!layers.some((l) => l.baseFtAgl != null)) return null;
+  return layers
+    .map((l) =>
+      l.baseFtAgl != null
+        ? `${l.cover}${String(Math.round(l.baseFtAgl / 100)).padStart(3, '0')}`
+        : NO_CLOUD_COVERS.includes(l.cover)
+          ? l.cover
+          : `${l.cover} height not reported`,
+    )
+    .join(', ');
+}
+
+export function ceilingState(c: Pick<CurrentConditions, 'skyLayers' | 'skyFromText'>): CeilingState {
+  return ceilingFromLayers(c.skyLayers, c.skyFromText === true).state;
 }
 
 const SKY_COVERS: readonly SkyCover[] = ['SKC', 'CLR', 'NSC', 'NCD', 'FEW', 'SCT', 'BKN', 'OVC', 'VV'];
@@ -79,10 +125,7 @@ export function normalizeMetar(m: RawMetar): CurrentConditions {
   }));
   const rawSky = m.rawOb ? parseSkyGroups(m.rawOb) : [];
   const skyLayers = rawSky.length > 0 ? rawSky : decodedSky;
-
-  const ceiling = skyLayers
-    .filter((l) => CEILING_COVERS.includes(l.cover) && l.baseFtAgl != null)
-    .reduce<number | null>((min, l) => (min == null ? l.baseFtAgl : Math.min(min, l.baseFtAgl!)), null);
+  const ceiling = ceilingFromLayers(skyLayers, rawSky.length > 0).ftAgl;
 
   return {
     station: m.icaoId,
@@ -96,6 +139,7 @@ export function normalizeMetar(m: RawMetar): CurrentConditions {
     },
     visibilitySm: parseVisibility(m.visib),
     skyLayers,
+    skyFromText: rawSky.length > 0,
     ceilingFtAgl: ceiling,
     tempC: m.temp ?? null,
     dewpointC: m.dewp ?? null,
@@ -213,9 +257,7 @@ export function normalizeNwsObservation(
   }));
   const skyLayers: SkyLayer[] = rawSky.length > 0 ? rawSky : decodedSky;
   const skyDecode = compareSkyDecodes(rawSky, decodedSky);
-  const ceiling = skyLayers
-    .filter((l) => CEILING_COVERS.includes(l.cover) && l.baseFtAgl != null)
-    .reduce<number | null>((min, l) => (min == null ? l.baseFtAgl : Math.min(min, l.baseFtAgl!)), null);
+  const ceiling = ceilingFromLayers(skyLayers, rawSky.length > 0).ftAgl;
 
   // The temperatures come from the METAR text, as the sky and the altimeter
   // do, and the pair from the decode only when the text has none. Of 500
@@ -254,6 +296,7 @@ export function normalizeNwsObservation(
     // decode keeps them; rounded to a tenth, 1/4 SM read 0.3.
     visibilitySm: p.visibility?.value != null ? Math.round(mToSm(p.visibility.value) * 16) / 16 : null,
     skyLayers,
+    skyFromText: rawSky.length > 0,
     ceilingFtAgl: ceiling,
     skyDecode,
     tempC: temps.tempC,

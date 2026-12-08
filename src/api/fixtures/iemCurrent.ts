@@ -38,6 +38,29 @@ export const IEM_CURRENT_IFR_FIXTURE: RawIemCurrents = {
   ],
 };
 
+/** A report whose first ceiling layer has no measured height, under a
+ *  measured overcast: `BKN/// OVC040`. None of 4,166 archived KPMV reports
+ *  to 2026-11-29 carries one, so no live page has shown it; this is how the
+ *  card's "Height not reported" and its list of the reported layers, and
+ *  the overcast flag naming the broken layer below it, are seen in a
+ *  browser. A fixture build shows it when built with
+ *  `VITE_FIXTURE_SCENARIO=heightless` (2026-12-08). */
+export const IEM_CURRENT_HEIGHTLESS_FIXTURE: RawIemCurrents = {
+  data: [
+    {
+      ...IEM_CURRENT_IFR_FIXTURE.data![0]!,
+      raw: 'KPMV 271320Z AUTO 16006KT 10SM BKN/// OVC040 12/08 A2996 RMK AO2 T01170083',
+      dwpf: 46.9,
+      vsby: 10,
+      wxcodes: null,
+      skyc1: 'BKN',
+      skyl1: null,
+      skyc2: 'OVC',
+      skyl2: 4000,
+    },
+  ],
+};
+
 /** Sample IEM currents answer for KPMV, the shape of
  *  api/1/currents.json?station=PMV&network=NE_ASOS. The same sky, wind and
  *  temperatures as the NWS fixture, one report later (5 min ago against its
@@ -73,4 +96,8 @@ const IEM_CURRENT_FAIR_FIXTURE: RawIemCurrents = {
 /** The report a fixture build shows: the fair one, unless the build asked
  *  for the low one. Tests leave the variable unset and get the fair one. */
 export const IEM_CURRENT_FIXTURE: RawIemCurrents =
-  import.meta.env.VITE_FIXTURE_SCENARIO === 'ifr' ? IEM_CURRENT_IFR_FIXTURE : IEM_CURRENT_FAIR_FIXTURE;
+  import.meta.env.VITE_FIXTURE_SCENARIO === 'ifr'
+    ? IEM_CURRENT_IFR_FIXTURE
+    : import.meta.env.VITE_FIXTURE_SCENARIO === 'heightless'
+      ? IEM_CURRENT_HEIGHTLESS_FIXTURE
+      : IEM_CURRENT_FAIR_FIXTURE;

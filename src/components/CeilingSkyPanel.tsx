@@ -1,6 +1,6 @@
 import type { CurrentConditions, HourlyPoint, NbmForecast, OpenMeteoCloudHour } from '../domain/types';
 import { observedFlightCategory } from '../domain/flightCategory';
-import { ceilingState, type CeilingState } from '../domain/normalize';
+import { ceilingState, reportedLayersText, type CeilingState } from '../domain/normalize';
 import { DATA_SOURCES } from '../config/sources';
 import { CITATIONS, FAR_91155_ROWS, visibilityFigure, visibilityFigures, type Thresholds, type VisibilityThresholds } from '../config/thresholds';
 import { METAR_STATION_OFFSET, SITE, repoDoc } from '../config/site';
@@ -109,13 +109,22 @@ export function CeilingSkyPanel({
               ceiling layer whose height the sensor could not measure) and an
               observation with no sky group at all are different things and
               must not read as the better one. */}
-          {current?.ceilingFtAgl != null
-            ? `${current.ceilingFtAgl.toLocaleString()} ft AGL`
-            : current
-              ? CEILING_LABEL[ceilingState(current)]
-              : '—'}
+          {current == null
+            ? '—'
+            : ceilingState(current) === 'known' && current.ceilingFtAgl != null
+              ? `${current.ceilingFtAgl.toLocaleString()} ft AGL`
+              : CEILING_LABEL[ceilingState(current)]}
         </span>
       </div>
+      {/* Where the ceiling is unknown because its layer was not measured,
+          the layers the report did measure, in its order and codes: until
+          2026-12-08 `BKN/// OVC040` printed "4,000 ft AGL" here, the
+          overcast taken for the ceiling under a broken layer of unknown
+          height. A list of every layer, not one figure, so none reads as
+          the ceiling. */}
+      {current != null && ceilingState(current) === 'height-unknown' && reportedLayersText(current.skyLayers) != null && (
+        <p className="muted small ceil-layers">Reported layers: {reportedLayersText(current.skyLayers)}</p>
+      )}
       {category != null && category !== 'VFR' && (
         // Naming the regulation and rendering no link left the reader with a
         // section number and nowhere to check it, the citation layer exists

@@ -301,14 +301,37 @@ export function evaluateAdvisories(
           null,
         );
       const lower = lowest != null && (base == null || lowest.baseFtAgl < base) ? lowest : null;
+      // Cloud layers whose height was not measured, below the measured
+      // overcast: in the text's order where the layers came from it (an
+      // `OVC///` under `OVC040` among them), anywhere where they came from a
+      // decode, whose order for such a layer is not established. Until
+      // 2026-12-08 the lowest-layer sentence skipped them, and the closed
+      // flag bar, which shows the value alone, read "Overcast at 4,000 ft
+      // AGL" under a broken layer of unknown height.
+      const firstMeasuredOvc = current.skyLayers.findIndex((l) => l.cover === 'OVC' && l.baseFtAgl != null);
+      const below = current.skyFromText === true && firstMeasuredOvc >= 0 ? current.skyLayers.slice(0, firstMeasuredOvc) : current.skyLayers;
+      const heightless = below.filter(
+        (l) => ['FEW', 'SCT', 'BKN', 'VV', ...(base != null ? ['OVC'] : [])].includes(l.cover) && l.baseFtAgl == null,
+      );
+      const COVER_WORD: Record<string, string> = { FEW: 'few', SCT: 'scattered', BKN: 'broken', OVC: 'overcast', VV: 'obscured (VV)' };
+      const fromText = current.skyFromText === true;
+      const heightlessCeiling = heightless.find((l) => CEILING_COVERS.includes(l.cover));
+      const words = [...new Set(heightless.map((l) => COVER_WORD[l.cover]))];
       // The rule first, in a sentence, then anything the flag's figure does
-      // not show: a layer lower than the overcast. Those are the lead. The
-      // clearances and the report's own words open from the flag (the
-      // maintainer, 2026-12-04, of this card at 45 words with nothing
-      // folded: "too big/wordy").
+      // not show: a layer lower than the overcast. Those are the lead, one
+      // sentence for any number of heightless layers, so it stays under the
+      // 40 words a lead may run to. The clearances and the report's own
+      // words open from the flag (the maintainer, 2026-12-04, of this card
+      // at 45 words with nothing folded: "too big/wordy").
       const overcastRule = '14 CFR 105.17 bars parachute operations into or through a cloud.';
       const overcastLead =
-        overcastRule + (lower != null ? ` The lowest cloud reported is ${lower.cover} at ${ft(lower.baseFtAgl)}, under the overcast.` : '');
+        overcastRule +
+        (lower != null
+          ? ` The lowest ${heightless.length > 0 ? 'measured ' : ''}cloud reported is ${lower.cover} at ${ft(lower.baseFtAgl)}, under the overcast.`
+          : '') +
+        (words.length === 0
+          ? ''
+          : ` ${words.length === 1 ? 'A layer' : 'Layers'} of unknown height ${words.length === 1 ? 'is' : 'are'} ${fromText ? 'reported below it' : 'also reported'}: ${words.join(', ')}.`);
       const overcastGuidance =
         `${overcastLead} It requires staying at least 500 ft below cloud under 10,000 ft MSL, 1,000 ft at or above (the field is at ${ft(SITE.dz.elevationFt)} MSL). ` +
         (base != null
@@ -319,7 +342,11 @@ export function evaluateAdvisories(
         basis: 'report',
         level: OVERCAST_LEVEL,
         metric: 'Sky cover',
-        value: base != null ? `Overcast at ${ft(base)} AGL` : 'Overcast, base not reported',
+        value:
+          (base != null ? `Overcast at ${ft(base)} AGL` : 'Overcast, base not reported') +
+          (heightlessCeiling != null
+            ? `, ${COVER_WORD[heightlessCeiling.cover]} layer ${fromText ? 'below it of unknown height' : 'of unknown height also reported'}`
+            : ''),
         guidance: overcastGuidance,
         lead: overcastLead,
         citations: [CITATIONS.far10517],

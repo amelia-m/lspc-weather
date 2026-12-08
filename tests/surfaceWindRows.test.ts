@@ -253,7 +253,7 @@ describe('the forecast-gust note', () => {
     expect(more).toMatch(/^<details class="more-info"><summary class="small">More on this limit<\/summary>/);
     const said = more.replace(/<[^>]+>/g, '');
     expect(said).toContain('A lower limit, 8.7 kt, is published for solo students on round reserves.');
-    expect(said).toContain('No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
+    expect(said).toContain('No student rig at LSPC carries a round reserve (LSPC’s rigger coordinator, as confirmed by the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
     // Its source is with it.
     expect(more).toContain('USPA SIM, Section 2-1 (BSR)');
     const seen = inView(html).replace(/<[^>]+>/g, '');

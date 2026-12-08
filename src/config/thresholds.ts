@@ -1056,8 +1056,11 @@ export const JUMP_RUN_AIRSPEED_FACT = dzFact({
  *  rest on, with its source and date, so the card, the flag, and the
  *  `#citations` asks all say the same thing and move together when an
  *  instructor confirms it (A1). Not an instructor's sign-off. */
+// Whose word it is: LSPC's rigger coordinator's, which the maintainer
+// confirmed with them on 2026-10-26; she does not speak for LSPC (her word,
+// 2026-12-08, naming the role on the page: "sure").
 export const STUDENT_ROUND_RESERVE_FACT = dzFact({
-  source: 'the maintainer',
+  source: 'LSPC’s rigger coordinator, as confirmed by the maintainer',
   date: '2026-10-26',
   claim: 'no student rig at LSPC carries a round reserve',
   consequence: 'so it binds no student here',
@@ -1082,7 +1085,7 @@ const STUDENT: Thresholds = {
   // `windBandCaveat`, because it is about the
   // app's band, which Settings can move, and this one is about the BSR, which
   // it cannot. Whether to model canopy type waited on whether any student
-  // rig here has a round reserve; the maintainer's word on 2026-10-26 is
+  // rig here has a round reserve; the rigger coordinator's word on 2026-10-26 is
   // that none does (STUDENT_ROUND_RESERVE_FACT; docs/open-questions.md,
   // "Settled: the Student profile models no canopy type, and needs none"),
   // so the figure is named with that fact beside it and no canopy model is

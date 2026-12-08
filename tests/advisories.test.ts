@@ -720,7 +720,7 @@ describe('an empty advisory list is not an all-clear', () => {
       expect(kt).toContain('A lower limit, 8.7 kt, is published for solo students on round reserves.');
       // The figure is the BSR's; that it binds nobody here is the club's
       // fact, dated, after what the band leaves unchecked.
-      expect(kt).toContain('The band and flag use 12 kt, the ram-air figure rounded down to whole knots, so neither checks it. No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
+      expect(kt).toContain('The band and flag use 12 kt, the ram-air figure rounded down to whole knots, so neither checks it. No student rig at LSPC carries a round reserve (LSPC’s rigger coordinator, as confirmed by the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
       expect(kt).toContain(CITATIONS.uspaStudentWinds.url);
       expect(note(windPanel(t, 'Student', 'mph', current))).toContain('A lower limit, 10 mph,');
     }
@@ -963,6 +963,26 @@ describe('a live observation whose API decode is empty', () => {
     expect(metar).toMatch(/<dd>BKN<\/dd>/);
   });
 
+  it('says "Height not reported", not the overcast above it, for a heightless broken layer under an overcast', () => {
+    // Until 2026-12-08 this printed "4,000 ft AGL": the broken layer was
+    // dropped and the overcast taken for the ceiling.
+    const under = live('KPMV 230355Z AUTO 08003KT 10SM BKN/// OVC040 15/13 A3028 RMK AO2');
+    const sky = markup(createElement(CeilingSkyPanel, { current: under, hourly: [] }));
+    expect(sky).toContain('Height not reported');
+    expect(sky).not.toContain('4,000 ft AGL');
+    expect(sky).toContain('Reported layers: BKN height not reported, OVC040');
+    expect(sky).not.toContain('VFR');
+  });
+
+  it('asks what the layers establish before printing a ceiling figure, whatever figure an observation carries', () => {
+    // An observation built elsewhere (a cached record, another reader)
+    // carrying the old reading of the same layers.
+    const stale = { ...live('KPMV 230355Z AUTO 08003KT 10SM BKN/// OVC040 15/13 A3028 RMK AO2'), ceilingFtAgl: 4000 };
+    const sky = markup(createElement(CeilingSkyPanel, { current: stale, hourly: [] }));
+    expect(sky).toContain('Height not reported');
+    expect(sky).not.toContain('4,000 ft AGL');
+  });
+
   it('says "Not reported" rather than "Clear" or "No ceiling" when there is no sky group, and shows no VFR pill', () => {
     const metar = markup(createElement(MetarPanel, { current: unreported, unit: 'kt', onUnitChange: () => {} }));
     expect(metar).toContain('Not reported');
@@ -987,7 +1007,7 @@ describe('a limit edited in Settings is not presented as the published one', () 
     const g = wind(withOverrides(DEFAULT_THRESHOLDS.student))?.guidance ?? '';
     expect(g).toContain('On round reserves the maximum is 8.7 kt.');
     expect(g).toContain(
-      'The band and flag use 12 kt, the ram-air figure rounded down to whole knots; nothing on this page flags the lower limit for solo students on round reserves. No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.',
+      'The band and flag use 12 kt, the ram-air figure rounded down to whole knots; nothing on this page flags the lower limit for solo students on round reserves. No student rig at LSPC carries a round reserve (LSPC’s rigger coordinator, as confirmed by the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.',
     );
   });
 
