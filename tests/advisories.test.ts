@@ -720,7 +720,7 @@ describe('an empty advisory list is not an all-clear', () => {
       expect(kt).toContain('A lower limit, 8.7 kt, is published for solo students on round reserves.');
       // The figure is the BSR's; that it binds nobody here is the club's
       // fact, dated, after what the band leaves unchecked.
-      expect(kt).toContain('The band and flag use 12 kt, the ram-air figure rounded down to whole knots, so neither checks it. No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
+      expect(kt).toContain('The band and flag use 12 kt, the ram-air figure rounded down to whole knots, so neither checks it. No student rig at LSPC carries a round reserve (LSPC’s rigger coordinator, as confirmed by the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
       expect(kt).toContain(CITATIONS.uspaStudentWinds.url);
       expect(note(windPanel(t, 'Student', 'mph', current))).toContain('A lower limit, 10 mph,');
     }
@@ -1007,7 +1007,7 @@ describe('a limit edited in Settings is not presented as the published one', () 
     const g = wind(withOverrides(DEFAULT_THRESHOLDS.student))?.guidance ?? '';
     expect(g).toContain('On round reserves the maximum is 8.7 kt.');
     expect(g).toContain(
-      'The band and flag use 12 kt, the ram-air figure rounded down to whole knots; nothing on this page flags the lower limit for solo students on round reserves. No student rig at LSPC carries a round reserve (the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.',
+      'The band and flag use 12 kt, the ram-air figure rounded down to whole knots; nothing on this page flags the lower limit for solo students on round reserves. No student rig at LSPC carries a round reserve (LSPC’s rigger coordinator, as confirmed by the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.',
     );
   });
 

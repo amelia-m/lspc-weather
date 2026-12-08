@@ -38,7 +38,7 @@ reserves; this app models no canopy type, so it acts on the first only.
 Naming the second without saying that advertised a limit nothing checks, the
 all-clear failure. Keep the sourced figure, say which one the band and flag
 use. Since 2026-10-26 the card, the chart's legend and the flag also say, on
-the maintainer's word of that day, that no student rig at LSPC carries a
+the word of LSPC's rigger coordinator, as the maintainer confirmed it that day (the role named on the page since 2026-12-08, her "sure"; she does not speak for LSPC), that no student rig at LSPC carries a
 round reserve (`STUDENT_ROUND_RESERVE_FACT`, one constant for the card and
 the `#citations` asks): a fact about the DZ, dated and attributed, beside the
 source's figure, not in place of it; the precedent for attributed text that
