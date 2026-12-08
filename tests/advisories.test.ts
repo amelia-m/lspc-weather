@@ -963,6 +963,26 @@ describe('a live observation whose API decode is empty', () => {
     expect(metar).toMatch(/<dd>BKN<\/dd>/);
   });
 
+  it('says "Height not reported", not the overcast above it, for a heightless broken layer under an overcast', () => {
+    // Until 2026-12-08 this printed "4,000 ft AGL": the broken layer was
+    // dropped and the overcast taken for the ceiling.
+    const under = live('KPMV 230355Z AUTO 08003KT 10SM BKN/// OVC040 15/13 A3028 RMK AO2');
+    const sky = markup(createElement(CeilingSkyPanel, { current: under, hourly: [] }));
+    expect(sky).toContain('Height not reported');
+    expect(sky).not.toContain('4,000 ft AGL');
+    expect(sky).toContain('Reported layers: BKN height not reported, OVC040');
+    expect(sky).not.toContain('VFR');
+  });
+
+  it('asks what the layers establish before printing a ceiling figure, whatever figure an observation carries', () => {
+    // An observation built elsewhere (a cached record, another reader)
+    // carrying the old reading of the same layers.
+    const stale = { ...live('KPMV 230355Z AUTO 08003KT 10SM BKN/// OVC040 15/13 A3028 RMK AO2'), ceilingFtAgl: 4000 };
+    const sky = markup(createElement(CeilingSkyPanel, { current: stale, hourly: [] }));
+    expect(sky).toContain('Height not reported');
+    expect(sky).not.toContain('4,000 ft AGL');
+  });
+
   it('says "Not reported" rather than "Clear" or "No ceiling" when there is no sky group, and shows no VFR pill', () => {
     const metar = markup(createElement(MetarPanel, { current: unreported, unit: 'kt', onUnitChange: () => {} }));
     expect(metar).toContain('Not reported');

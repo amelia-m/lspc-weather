@@ -24,7 +24,7 @@ How often: none of 4,166 archived KPMV reports to 2026-11-29 carries a heightles
 ## What changes on the page
 
 1. **The Ceiling & sky card.** It asks the state before printing a figure (R5): "Height not reported" when unknown. Under it, where the report has any layer with a height, one line lists the reported layers as the report gives them, in its order and codes, every layer including FEW and SCT: "Reported layers: FEW008, BKN height not reported, OVC040" (R6). It is labelled as the report's layers, not as a ceiling, and is not drawn for a lone heightless layer (which the first line already says).
-2. **Flight category.** Unchanged for a heightless first ceiling layer (none, as now). It does change for `OVC005 BKN///`: withheld today, LIFR after, and the flight-category flag starts to fire on it. That is the rule applied (the ceiling is known), and it is tested (R3).
+2. **Flight category.** Unchanged for a heightless first ceiling layer (none, as now). It does change for `OVC005 BKN///`: withheld today, IFR after, and the flight-category flag starts to fire on it. That is the rule applied (the ceiling is known), and it is tested (R3).
 3. **The TAF.** A period whose first ceiling layer has no height gets no ceiling and is treated as `withoutCeiling` in `periodFlightCategory` (`taf.ts`), so it can show MVFR, IFR, or LIFR from visibility but never VFR. Today `P6SM BKN/// OVC040` reads VFR, which the plan review confirmed (R1).
 4. **The overcast flag.** Where a heightless ceiling layer sits below the overcast in report order, the flag's value says so: "Overcast at 4,000 ft AGL, broken layer below it of unknown height". The closed flag bar shows the value only, not the lead, so the lead alone would hide it (R4). The lead's "lowest cloud" sentence names it too. The trigger is unchanged. A heightless FEW or SCT below is named the same way in the lead (R10), not in the value.
 
@@ -43,7 +43,7 @@ How often: none of 4,166 archived KPMV reports to 2026-11-29 carries a heightles
 - Each feed twice: once through the text (`BKN/// OVC040` gives null and "height-unknown"; `OVC005 BKN///` gives 500 and "known"), once decode-only with no sky group in the text, for IEM (`skyc`/`skyl`), aviationweather.gov (`clouds`), and api.weather.gov (`cloudLayers`) (R2).
 - One test that `ceilingFtAgl`, `ceilingState`, `reportedCeiling`, and the TAF's ceiling agree on the same layers (R5).
 - The card: `BKN/// OVC040` renders "Height not reported" and the reported-layers line, and no "4,000 ft AGL" as the ceiling.
-- The flag: the overcast flag's value names the broken layer of unknown height; the flight-category flag fires LIFR on `OVC005 BKN///` (R3).
+- The flag: the overcast flag's value names the broken layer of unknown height; the flight-category flag fires IFR on `OVC005 BKN///` (R3; the review said LIFR, but 500 ft is IFR).
 - The TAF: a period `P6SM BKN/// OVC040` has no ceiling and no VFR (R1).
 - Extend the tests that already cover the case (`advisories.test.ts` "Height not reported", `flightCategory.test.ts` BKN///, `ceilingHeights.test.ts` reportedCeiling) rather than writing parallel ones.
 

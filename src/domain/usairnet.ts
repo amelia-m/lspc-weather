@@ -280,7 +280,10 @@ export function cloudsInTheirWords(layers: SkyLayer[]): string {
 }
 
 /** Lowest broken/overcast/obscured base in usairnet's cloud string, as their
- *  page implies a ceiling; they do not print one. */
+ *  page implies a ceiling; they do not print one. Not `ceilingFromLayers`
+ *  (src/domain/normalize.ts): their page prints only layers with a height, so
+ *  a layer of unknown height never reaches this string, and this figure is
+ *  for the comparison page alone, which shows no flag from it (2026-12-08). */
 export function ceilingFromTheirClouds(clouds: string | null): number | null {
   if (!clouds) return null;
   let lowest: number | null = null;

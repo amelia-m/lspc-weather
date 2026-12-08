@@ -19,9 +19,10 @@
  *
  * The decode records what each group states and leaves the unstated elements
  * null, so the table can print them blank rather than invent a value. The
- * one derived figure, the ceiling, is the lowest broken, overcast, or
- * vertical-visibility layer in the stated sky, the same rule the METAR side
- * uses. Time groups are day-of-month and hour, sometimes minutes, with no
+ * one derived figure, the ceiling, is the first broken, overcast, or
+ * vertical-visibility layer in the stated sky, and no figure when that layer's
+ * height is not stated (`BKN///`): the same rule as the METAR text
+ * (`ceilingFromLayers`, 2026-12-08). Time groups are day-of-month and hour, sometimes minutes, with no
  * month; the month and year come from the issuance time, and a day more than
  * fifteen below the issuance day is read as next month (a TAF issued on the
  * 30th that runs to the 1st; see `resolveTafTime`).
@@ -34,6 +35,7 @@
 import { flightCategory, withoutCeiling, type FlightCategory } from './flightCategory';
 import type { SkyCover, SkyLayer , TafPassedOver } from './types';
 import { M_PER_SM, round } from './units';
+import { ceilingFromLayers } from './normalize';
 
 export type TafChange = 'BASE' | 'FM' | 'TEMPO' | 'BECMG' | 'PROB';
 
@@ -131,7 +133,6 @@ const WIND_SHEAR = /^WS\d{3}\/\d{3}\d{2,3}KT$/;
  */
 const QNH = /^QNH(\d{4})INS$/;
 const TEMP_GROUP = /^(TX|TN)(M?)(\d{2})\/(\d{2})(\d{2})Z$/;
-const CEILING: readonly SkyCover[] = ['BKN', 'OVC', 'VV'];
 const KT_PER_MPS = 1.943844;
 
 /** Resolve a TAF day/hour[/minute] against the issuance time. TAF groups name
@@ -208,10 +209,10 @@ export function visibilityOf(token: string, next?: string): { sm: number; plus: 
   return frac ? { sm: Number(token) + Number(frac[1]) / Number(frac[2]), plus: false, tokens: 2 } : null;
 }
 
+/** A period's ceiling, by the METAR's rule (`ceilingFromLayers`): a TAF's
+ *  sky groups are in the text's order, lowest first. */
 function ceilingOf(layers: SkyLayer[]): number | null {
-  return layers
-    .filter((l) => CEILING.includes(l.cover) && l.baseFtAgl != null)
-    .reduce<number | null>((min, l) => (min == null ? l.baseFtAgl : Math.min(min, l.baseFtAgl!)), null);
+  return ceilingFromLayers(layers, true).ftAgl;
 }
 
 function emptyPeriod(change: TafChange): TafPeriod {
@@ -519,7 +520,12 @@ export function periodFlightCategory(periods: TafPeriod[], index: number): Fligh
   const base = p.change === 'BASE' || p.change === 'FM' ? null : prevailingFor(periods, index - 1);
   const skySource = p.skyLayers != null ? p : base?.skyLayers != null ? base : null;
   const vis = p.visibilitySm ?? base?.visibilitySm ?? null;
-  if (skySource) return flightCategory(skySource.ceilingFtAgl, vis);
+  // A stated sky whose first ceiling layer has no height says nothing about
+  // the ceiling, so it is read as no sky at all: never VFR (until 2026-12-08
+  // `P6SM BKN/// OVC040` read VFR, the heightless layer taken for none).
+  if (skySource && ceilingFromLayers(skySource.skyLayers!, true).state !== 'height-unknown') {
+    return flightCategory(skySource.ceilingFtAgl, vis);
+  }
   return withoutCeiling(vis);
 }
 

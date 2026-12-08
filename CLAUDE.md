@@ -181,7 +181,16 @@ they were colour and text rather than flags.
   (`skyDecode`, amber when missing or disagreeing), and
   `.github/workflows/sky-parity.yml` compares the parse against
   aviationweather.gov's decoder daily. `normalizeIemCurrent` reads IEM's
-  record in the same order.
+  record in the same order. Since 2026-12-08 the ceiling is the first
+  broken, overcast or VV layer in the text (`ceilingFromLayers`, one rule for
+  the three feeds and the TAF), and when that layer's height is not reported
+  (`BKN///`) there is no ceiling figure and no flight category: the card says
+  "Height not reported" and lists the layers, and the overcast flag names the
+  broken layer below it. A lower layer with a height still sets the ceiling
+  (`OVC005 BKN///` is 500 ft). From a decode alone, whose order is not known,
+  any heightless ceiling layer withholds it. None of 4,166 archived KPMV
+  reports to 2026-11-29 had one; `VITE_FIXTURE_SCENARIO=heightless` shows it
+  (docs/plans/2026-12-08-heightless-ceiling.md).
 - **The observation is read from IEM first, NWS second, and the newer report
   wins** (`src/domain/iem.ts`, `src/api/iem.ts`), polled every 2 minutes.
   Timed 2026-09-27: IEM had each KPMV report 4 to 6 minutes after it was

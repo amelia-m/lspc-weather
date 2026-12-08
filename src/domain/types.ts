@@ -55,12 +55,19 @@ export interface CurrentConditions {
    *  The cards say "Not reported" for it and withhold the VFR label, which
    *  needs a ceiling to be established. */
   skyLayers: SkyLayer[];
-  /** Lowest BKN/OVC/VV layer base, ft AGL. null means no ceiling could be
-   *  computed, which is NOT the same as "no ceiling": a `BKN///` (a broken
-   *  layer whose height the sensor could not measure) and a report with no
-   *  sky group both leave it null. `ceilingState()` in normalize.ts says
-   *  which; the cards and `observedFlightCategory` go through it. */
+  /** The ceiling, ft AGL, as `ceilingFromLayers` (normalize.ts) reads the
+   *  layers: from the text, the first BKN/OVC/VV layer in report order; from
+   *  a decode, the lowest, unless any is heightless. null means no ceiling
+   *  could be established, which is NOT the same as "no ceiling": a `BKN///`
+   *  (a broken layer whose height the sensor could not measure) as the first
+   *  ceiling layer, and a report with no sky group, both leave it null.
+   *  `ceilingState()` says which; the cards and `observedFlightCategory` go
+   *  through it. */
   ceilingFtAgl: number | null;
+  /** Whether `skyLayers` came from the METAR text, so are in report order
+   *  (lowest first). Absent or false: from a feed's decode, whose order for a
+   *  heightless layer is not established, so the strict rule applies. */
+  skyFromText?: boolean;
   /** Set by normalizeNwsObservation, which has two decodes to compare. Absent
    *  on the aviationweather path (normalizeMetar), which has one. */
   skyDecode?: SkyDecodeCheck;
