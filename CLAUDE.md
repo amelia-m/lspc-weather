@@ -182,7 +182,7 @@ they were colour and text rather than flags.
   `.github/workflows/sky-parity.yml` compares the parse against
   aviationweather.gov's decoder daily. `normalizeIemCurrent` reads IEM's
   record in the same order. Since 2026-12-08 the ceiling is the first
-  broken, overcast or VV layer in the text (`ceilingFromLayers`, one rule for
+  broken, overcast, or VV layer in the text (`ceilingFromLayers`, one rule for
   the three feeds and the TAF), and when that layer's height is not reported
   (`BKN///`) there is no ceiling figure and no flight category: the card says
   "Height not reported" and lists the layers, and the overcast flag names the

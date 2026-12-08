@@ -121,9 +121,49 @@ describe('what the page says', () => {
   it('names the broken layer of unknown height in the overcast flag’s value, which the closed flag bar shows alone', () => {
     const overcast = flags(read('BKN/// OVC040')).find((a) => a.id === 'overcast');
     expect(overcast?.value).toBe('Overcast at 4,000 ft AGL, broken layer below it of unknown height');
-    expect(overcast?.lead).toContain('A broken layer of unknown height is reported below it.');
+    expect(overcast?.lead).toContain('A layer of unknown height is reported below it: broken.');
     // A plain overcast says nothing of one.
     expect(flags(read('OVC040')).find((a) => a.id === 'overcast')?.value).toBe('Overcast at 4,000 ft AGL');
+  });
+
+  /* Found by the local review of 2026-12-08: the first cut called a measured
+   * layer "the lowest cloud" above a heightless one, left an `OVC///` under a
+   * measured overcast unnamed, and ran one sentence per heightless layer. */
+  it('does not call a measured layer the lowest cloud when a heightless one is below it', () => {
+    const lead = flags(read('BKN/// FEW050 OVC080')).find((a) => a.id === 'overcast')!.lead!;
+    expect(lead).toContain('The lowest measured cloud reported is FEW at 5,000 ft');
+    expect(lead).not.toContain('The lowest cloud reported');
+  });
+
+  it('names an overcast of unknown height below a measured one', () => {
+    expect(flags(read('OVC/// OVC040')).find((a) => a.id === 'overcast')?.value).toBe(
+      'Overcast at 4,000 ft AGL, overcast layer below it of unknown height',
+    );
+  });
+
+  it('says "also reported", not "below it", where the layers came from a decode whose order is unknown', () => {
+    const decoded = normalizeNwsObservation(
+      {
+        properties: {
+          timestamp: '2026-12-08T17:55:00+00:00',
+          visibility: { unitCode: 'wmoUnit:m', value: 16090 },
+          cloudLayers: [
+            { amount: 'OVC', base: { unitCode: 'wmoUnit:m', value: 1219.2 } },
+            { amount: 'BKN', base: { unitCode: 'wmoUnit:m', value: null } },
+          ],
+        },
+      },
+      'KPMV',
+    );
+    const overcast = flags(decoded).find((a) => a.id === 'overcast')!;
+    expect(overcast.value).toBe('Overcast at 4,000 ft AGL, broken layer of unknown height also reported');
+    expect(overcast.lead).toContain('A layer of unknown height is also reported: broken.');
+  });
+
+  it('keeps the lead under 40 words with several heightless layers', () => {
+    const lead = flags(read('FEW020 FEW/// SCT/// BKN/// OVC040')).find((a) => a.id === 'overcast')!.lead!;
+    expect(lead).toContain('Layers of unknown height are reported below it: few, scattered, broken.');
+    expect(lead.split(/\s+/).length).toBeLessThanOrEqual(40);
   });
 
   it('fires the flight-category flag on a ceiling a heightless layer above it does not hide', () => {
