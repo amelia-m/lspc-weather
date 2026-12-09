@@ -153,8 +153,8 @@ describe('evaluateAdvisories', () => {
    * storm 5 to 10 miles off, was worded "reported at the station". */
   it('says where the report puts a thunderstorm: at the station, or in the vicinity', () => {
     expect(
-      ['+TSRA', '-VCTSRA', 'VCTS BR', 'VCTS TSRA', '-RA', 'TSNO', 'TSGR'].map(thunderstormWhere),
-    ).toEqual(['station', 'vicinity', 'vicinity', 'station', null, null, 'station']);
+      ['+TSRA', '-VCTSRA', 'VCTS BR', 'VCTS TSRA', '-RA', 'TSNO', 'TSGR', 'BR,TSRA', '-RA,VCTS'].map(thunderstormWhere),
+    ).toEqual(['station', 'vicinity', 'vicinity', 'station', null, null, 'station', 'station', 'vicinity']);
     const precip = (wx: string) =>
       markup(createElement(PrecipPanel, { current: normalizeMetar({ ...METAR_FIXTURE[0], wxString: wx }), hourly: [] }));
     expect(precip('VCTS')).toContain('thunderstorm reported in the vicinity, 5 to 10 statute miles from the station');

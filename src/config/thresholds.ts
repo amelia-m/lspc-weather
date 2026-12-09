@@ -380,7 +380,7 @@ export const CITATIONS = {
   },
   fmh1Obs: {
     source: 'Federal Meteorological Handbook No. 1, Surface Weather Observations and Reports (FCM-H1-2019)',
-    ref: '5.4.4, Wind Gust and Squall; 8.x, “in the vicinity of the station” between 5 and 10 statute miles; 12.6.9 c, SKC (manual) and CLR (automated, none at or below 12,000 feet)',
+    ref: '5.4.4, Wind Gust and Squall; 8.5 (p. 8-4), “in the vicinity of the station” when between 5 and 10 statute miles; 12.6.9 c, SKC (manual) and CLR (automated, none at or below 12,000 feet)',
     url: 'https://www.icams-portal.gov/resources/ofcm/fmh/FMH1/fmh1_2019.pdf',
     note: 'Read on 2026-12-09 in the linked PDF (July 2019), pages 5-1, 8-4, and 12-6.',
   },

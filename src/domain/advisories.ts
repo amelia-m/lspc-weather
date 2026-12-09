@@ -103,8 +103,11 @@ export const OVERCAST_LEVEL: AdvisoryLevel = 'watch';
 export function thunderstormWhere(wx: string | null | undefined): 'station' | 'vicinity' | null {
   if (!wx) return null;
   // Present-weather groups only (`TS`, `+TSRA`, `VCTS`, `TSGR`), so a remark
-  // such as `TSNO` (sensor not operating) never reads as a storm.
-  const groups = wx.trim().split(/\s+/).filter((g) => /^[+-]?(VC)?TS[A-Z]*$/.test(g) && g !== 'TSNO');
+  // such as `TSNO` (sensor not operating) never reads as a storm. IEM sends
+  // its codes as one string (in the 11 of 229 stations reporting weather
+  // when sampled 2026-12-09, one code each, so its separator for two was not
+  // seen): commas split as spaces do.
+  const groups = wx.trim().split(/[\s,]+/).filter((g) => /^[+-]?(VC)?TS[A-Z]*$/.test(g) && g !== 'TSNO');
   if (groups.length === 0) return null;
   return groups.some((g) => !g.includes('VC')) ? 'station' : 'vicinity';
 }
