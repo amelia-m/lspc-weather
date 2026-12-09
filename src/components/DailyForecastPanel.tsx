@@ -12,6 +12,7 @@ import { HourlyKey } from './HourlyKey';
 import { reachChange } from './forecastReach';
 import { fmtTime, localDateKey } from './format';
 import type { Thresholds } from '../config/thresholds';
+import { weatherCode } from './weatherCode';
 
 /** 10-day outlook: daily sky, temps, wind/gust maxima, dominant wind direction,
  *  and precip chance.
@@ -401,20 +402,3 @@ function meanSkyCoverPct(points: HourlyPoint[] | undefined): number | null {
   return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
 }
 
-/** WMO weather interpretation codes → compact icon + label. Open-Meteo's own
- *  codes only; nothing in this app derives one. */
-function weatherCode(code: number | null): { icon: string; label: string } {
-  if (code == null) return { icon: '·', label: '—' };
-  if (code === 0) return { icon: '☀️', label: 'Clear' };
-  if (code === 1) return { icon: '🌤️', label: 'Mostly clear' };
-  if (code === 2) return { icon: '⛅', label: 'Partly cloudy' };
-  if (code === 3) return { icon: '☁️', label: 'Overcast' };
-  if (code === 45 || code === 48) return { icon: '🌫️', label: 'Fog' };
-  if (code >= 51 && code <= 57) return { icon: '🌦️', label: 'Drizzle' };
-  if (code >= 61 && code <= 67) return { icon: '🌧️', label: 'Rain' };
-  if (code >= 71 && code <= 77) return { icon: '🌨️', label: 'Snow' };
-  if (code >= 80 && code <= 82) return { icon: '🌦️', label: 'Showers' };
-  if (code === 85 || code === 86) return { icon: '🌨️', label: 'Snow showers' };
-  if (code >= 95) return { icon: '⛈️', label: 'Thunderstorm' };
-  return { icon: '·', label: `Code ${code}` };
-}

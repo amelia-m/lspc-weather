@@ -8,6 +8,8 @@ import {
   isOwnLimit,
   visibilityGuidance,
   visibilityRowsUnder,
+  metarGustNote,
+  windCautionReadingKt,
   type Thresholds,
 } from '../config/thresholds';
 import { fmtLimitSpeed, fmtSpeed, speedsInUnit, type SpeedUnit, fmtVisibilitySm } from './units';
@@ -91,6 +93,21 @@ export const FLIGHT_CATEGORY_LEVEL: Record<Exclude<FlightCategory, 'VFR'>, Advis
 };
 export const OVERCAST_LEVEL: AdvisoryLevel = 'watch';
 
+/** Where a report's weather group puts a thunderstorm: at the station
+ *  (`TS`, `+TSRA`), only in the vicinity (`VCTS`, 5 to 10 statute miles
+ *  away; the ASOS User's Guide, p. 32, read 2026-12-09), or nowhere. Until
+ *  2026-12-09 the flag said "reported at the station" for a `VCTS` too
+ *  (the review of 2026-12-08, item 9): the trigger is unchanged, the words
+ *  are the report's. */
+export function thunderstormWhere(wx: string | null | undefined): 'station' | 'vicinity' | null {
+  if (!wx) return null;
+  // Present-weather groups only (`TS`, `+TSRA`, `VCTS`, `TSGR`), so a remark
+  // such as `TSNO` (sensor not operating) never reads as a storm.
+  const groups = wx.trim().split(/\s+/).filter((g) => /^[+-]?(VC)?TS[A-Z]*$/.test(g) && g !== 'TSNO');
+  if (groups.length === 0) return null;
+  return groups.some((g) => !g.includes('VC')) ? 'station' : 'vicinity';
+}
+
 export function evaluateAdvisories(
   snapshot: WeatherSnapshot,
   thresholds: Thresholds,
@@ -126,12 +143,16 @@ export function evaluateAdvisories(
     // The one exception to "published or nothing" is the reader's own limit,
     // set in Settings on Licensed (`isOwnLimit`): theirs to set and theirs to
     // check, and every sentence the flag carries says so.
-    if (hasWindLimit(thresholds) && (speedKt != null || gustKt != null)) {
+    //
+    // On a waiver tier the caution reads the steady wind alone and the gust
+    // goes to the gust ceiling below (`windCautionSteadyOnly`).
+    const effectiveKt = windCautionReadingKt(thresholds, speedKt, gustKt);
+    if (hasWindLimit(thresholds) && effectiveKt != null) {
       const limitKt = thresholds.windCautionKt;
-      const effectiveKt = Math.max(speedKt ?? -Infinity, gustKt ?? -Infinity);
       if (effectiveKt >= limitKt) {
         // Gust-driven: the gust crossed the limit but the sustained speed did not.
-        const gustDriven = gustKt != null && gustKt >= limitKt && (speedKt == null || speedKt < limitKt);
+        const gustDriven =
+          !thresholds.windCautionSteadyOnly && gustKt != null && gustKt >= limitKt && (speedKt == null || speedKt < limitKt);
         out.push({
           id: 'surface-wind',
           basis: 'report',
@@ -202,10 +223,14 @@ export function evaluateAdvisories(
           ? `Gusts are at or above the gust ceiling you set in Settings, which only you can check. ${speedsInUnit(thresholds.windGuidance, unit)}`
           : isEdited(thresholds, 'gustCautionKt') && thresholds.published?.gustCautionKt != null
             ? `Gusts are at or above the gust ceiling edited in Settings; the LSPC waiver's ceiling for this experience tier is ${fmtLimitSpeed(thresholds.published.gustCautionKt, unit)} (gusts measured over the last 30 min).`
-            : 'Gusts are at or above the LSPC waiver gust ceiling for this experience tier (gusts measured over the last 30 min).',
+            : `Gusts are at or above the LSPC waiver gust ceiling for this experience tier (gusts measured over the last 30 min). ${metarGustNote(unit)}`,
         // On an own ceiling the link backs the guidance's account of the
         // BSR (no ground-wind limit for licensed jumpers), not the figure.
-        citations: [thresholds.windCitation],
+        // The waiver's own ceiling also cites what a report's gust is.
+        citations:
+          isOwnLimit(thresholds, 'gustCautionKt') || isEdited(thresholds, 'gustCautionKt')
+            ? [thresholds.windCitation]
+            : [thresholds.windCitation, CITATIONS.asosGuide],
       });
     }
 
@@ -354,7 +379,8 @@ export function evaluateAdvisories(
     }
 
     // --- Thunderstorm in present weather ---
-    if (current.wxString && /TS/.test(current.wxString)) {
+    const thunder = thunderstormWhere(current.wxString);
+    if (current.wxString && thunder != null) {
       out.push({
         id: 'thunderstorm',
         basis: 'report',
@@ -365,8 +391,11 @@ export function evaluateAdvisories(
         // thunderstorms generating spontaneously and the turbulence that comes
         // with convection. The flag invents no number; it fires on TS in the
         // METAR: so the citation carries the practice, not a trigger.
-        guidance: 'Thunderstorms reported at the station: convective hazard for aircraft and canopies.',
-        citations: [CITATIONS.uspaWeather],
+        guidance:
+          thunder === 'station'
+            ? 'Thunderstorm reported at the station: convective hazard for aircraft and canopies.'
+            : 'Thunderstorm reported in the vicinity (VC): lightning 5 to 10 miles from the station, not at it. Convective hazard for aircraft and canopies.',
+        citations: thunder === 'station' ? [CITATIONS.uspaWeather] : [CITATIONS.uspaWeather, CITATIONS.asosGuide],
       });
     }
   }
@@ -488,9 +517,10 @@ export function forecastWindAdvisories(
     `A forecast, not a reading: the ${metric} flag fires if ${SITE.metarStation.id} reports it.`;
 
   if (hasWindLimit(t)) {
-    const over = hours.filter((h) => Math.max(h.wind ?? -Infinity, h.gust ?? -Infinity) >= t.windCautionKt);
+    const read = (h: { wind: number | null; gust: number | null }): number => windCautionReadingKt(t, h.wind, h.gust) ?? -Infinity;
+    const over = hours.filter((h) => read(h) >= t.windCautionKt);
     if (over.length > 0) {
-      const peak = Math.max(...over.map((h) => Math.max(h.wind ?? -Infinity, h.gust ?? -Infinity)));
+      const peak = Math.max(...over.map(read));
       const which = isOwnLimit(t, 'windCautionKt')
         ? 'your own limit, set in Settings'
         : isEdited(t, 'windCautionKt')
@@ -512,7 +542,7 @@ export function forecastWindAdvisories(
         // when no observed flag is listed. The secondary citation (the
         // waiver rule) went with the waiver sentence.
         guidance:
-          `The NWS hourly forecast for the drop zone, gusts included, is at or above ${fmtLimitSpeed(t.windCautionKt, unit)}, ` +
+          `The NWS hourly forecast${t.windCautionSteadyOnly ? '’s steady wind for the drop zone' : ' for the drop zone, gusts included,'} is at or above ${fmtLimitSpeed(t.windCautionKt, unit)}, ` +
           `${which}, in these hours of the next ${FORECAST_FLAG_HOURS}. ${asForecast('Surface wind')} ${firstSentence(speedsInUnit(t.windGuidance, unit))} ` +
           `The same ${fmtLimitSpeed(t.windCautionKt, unit)} band as the Wind card` +
           (lowerLimitUnchecked(t) && t.windBandCaveat ? ', which says what it leaves unchecked.' : '.'),

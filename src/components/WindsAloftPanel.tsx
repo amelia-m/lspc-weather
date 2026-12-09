@@ -163,7 +163,8 @@ export function WindsAloftPanel({
   // mode"): the report's speed and gust, and the forecast's Surface row.
   // The same limits, in the same words and colours, as the bar of the
   // card's observed half. The wind limit is held to the higher of wind and gust, so
-  // it is ticked on every one of those bars; the gust ceiling is held to
+  // it is ticked on every one of those bars (on a waiver tier, held to the
+  // steady wind alone, not on the gust's: windCautionSteadyOnly); the gust ceiling is held to
   // the gust, so on the gust's bar alone. Not on the Surface row of the "As
   // Schulze" view: that row is his line through pressure levels read at
   // 0 ft, a wind a couple of hundred feet up
@@ -435,7 +436,7 @@ export function WindsAloftPanel({
                     gusting
                   </td>
                   <td className="aloft-speed">{figure(observedCells.gust)}</td>
-                  {speedBar(observed.wind.gustKt, limitMarks)}
+                  {speedBar(observed.wind.gustKt, limits?.windCautionSteadyOnly ? limitMarks.filter((m) => m.kind === 'gust') : limitMarks)}
                   <td />
                 </tr>
               )}

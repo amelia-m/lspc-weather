@@ -1057,7 +1057,7 @@ export function dominantWindDirectionDeg(
  * Re-expressing the cover buckets in the okta FEW/SCT/BKN/OVC boundaries the
  * ceiling card uses (25/50/88 %) would have made the CUT POINTS sourced, but
  * not the claim: those categories describe an observed layer's amount, no
- * source maps one onto a WMO code, and the outlook's words ("Mostly clear",
+ * source maps one onto a WMO code, and the outlook's words ("Mainly clear",
  * "Partly cloudy") are not the okta words either. A day mean of model total
  * cover is not a METAR cloud amount, so it is printed as the percentage it is.
  */

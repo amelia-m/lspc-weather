@@ -365,6 +365,16 @@ export const CITATIONS = {
    * relabelled, and pinning this citation to a real section does not license
    * bringing any of them back.
    */
+  /** How an automated station decides what a METAR says of a gust, a
+   *  thunderstorm, and a clear sky: read for the thunderstorm flag's "in the
+   *  vicinity", the waiver's gust-ceiling note, and "none below 12,000 ft"
+   *  for an automated CLR (2026-12-09). */
+  asosGuide: {
+    source: 'ASOS User’s Guide (NOAA, FAA, and the Department of Defense, March 1998)',
+    ref: '3.2.2.2a, Gusts; sky condition: Clear (CLR) below 12,000 feet; lightning: TS within 5 miles, VCTS from 5 to 10 miles',
+    url: 'https://www.weather.gov/media/asos/aum-toc.pdf',
+    note: 'Read on weather.gov on 2026-12-09, pages 16, 25, and 32; a guide of 1998, not a current standard, and KPMV’s own processing was not checked against it.',
+  },
   uspaWeather: {
     source: 'USPA SIM, Section 4-5 (Weather)',
     ref: 'SIM 4-5 B, Hazardous Weather: gust fronts, turbulence, thunderstorms, dust devils',
@@ -546,6 +556,17 @@ export interface Thresholds {
   windCautionKt: number;
   /** Absolute gust ceiling, knots (LSPC waiver). undefined = no absolute rule. */
   gustCautionKt?: number;
+  /**
+   * Whether the wind caution is held to the steady wind alone. A waiver tier
+   * posts two columns, "max sustained wind" and "gusts less than", so its
+   * gust is held to the gust ceiling and its steady wind to the sustained
+   * figure (the maintainer, 2026-12-09: "y", to holding each to its own
+   * column). Until that day a 17 kt gust on 21+ raised a caution at the
+   * 18 mph sustained figure though it was under the 20 mph ceiling.
+   * Everywhere else (the BSR's maximum ground winds, a reader's own limit)
+   * the caution reads the higher of wind and gust.
+   */
+  windCautionSteadyOnly?: boolean;
   /**
    * Guidance sentence and its citation for the profile's surface wind.
    *
@@ -1174,9 +1195,34 @@ export const WAIVER_TIERS: WaiverTier[] = [
   { id: 'waiver:21+', label: '21+ jumps', windMph: 18, gustMph: 20 },
 ];
 
+/** What a METAR's gust is, beside a ceiling set on gusts over a longer
+ *  window (the maintainer, 2026-12-09, "y", to a line in view beside the
+ *  gust ceiling; the review of 2026-12-08, item 8). From the ASOS User's
+ *  Guide, 3.2.2.2a (`CITATIONS.asosGuide`), read that day: the report's
+ *  gust is the highest 5-second wind of the last 10 minutes, and is
+ *  reported only when it beats the 10-minute lull by 10 kt or more and the
+ *  2-minute average by 3 kt, 14 kt at least. A figure about the report, not
+ *  a limit: it moves no flag. In the reader's unit, as every wind flag is. */
+// The source's 10 kt printed to a tenth in mph (11.5): whole miles per hour
+// would say 12, more than the rule asks.
+const KT_TO_MPH = 1.150779;
+export function metarGustNote(unit: SpeedUnit): string {
+  return `A report gives a gust only when the highest 5-second wind of the last 10 minutes beats that period’s lull by ${unit === 'kt' ? '10 kt' : `${(10 * KT_TO_MPH).toFixed(1)} mph`} or more, so it can miss gusts a 30-minute ceiling counts.`;
+}
+
+/** The reading a profile's wind caution is held to: the higher of wind and
+ *  gust, or the steady wind alone on a waiver tier (`windCautionSteadyOnly`).
+ *  Null when the reading it needs is missing. */
+export function windCautionReadingKt(t: Thresholds, speedKt: number | null, gustKt: number | null): number | null {
+  if (t.windCautionSteadyOnly) return speedKt;
+  if (speedKt == null && gustKt == null) return null;
+  return Math.max(speedKt ?? -Infinity, gustKt ?? -Infinity);
+}
+
 function waiverThresholds(tier: WaiverTier): Thresholds {
   return {
     ...STUDENT,
+    windCautionSteadyOnly: true,
     // The posted policy states one wind figure and one gust ceiling per tier;
     // both are transcribed as-is. The earlier "watch" band this used to derive
     // (posted limit − 3 mph) appears nowhere on the sign, so it is gone.

@@ -1,7 +1,16 @@
 import type { CurrentConditions } from '../domain/types';
 import type { ReactNode } from 'react';
 import { fmtLimitSpeed, fmtSpeed, round, toSpeed, type SpeedUnit } from '../domain/units';
-import { CITATIONS, EDITABLE_LIMITS, isEdited, isOwnLimit, ownLimits, type Thresholds } from '../config/thresholds';
+import {
+  CITATIONS,
+  EDITABLE_LIMITS,
+  isEdited,
+  isOwnLimit,
+  metarGustNote,
+  ownLimits,
+  windCautionReadingKt,
+  type Thresholds,
+} from '../config/thresholds';
 import { lowerLimitPublished, lowerLimitUnchecked, windBandUse, withNotHere } from '../domain/advisories';
 import { METAR_STATION_OFFSET, SITE } from '../config/site';
 import { describeWind, fmtClock, windCells } from './format';
@@ -98,9 +107,10 @@ export function SurfaceWindObserved({
     m.kind === 'wind'
       ? {
           ...m,
-          // The caution is held to the higher of the two, as its flag is.
-          heldTo: 'wind or gust',
-          readingKt: speed == null ? null : gust != null ? Math.max(speed, gust) : speed,
+          // The caution is held to the higher of the two, as its flag is, or
+          // on a waiver tier to the steady wind alone (windCautionSteadyOnly).
+          heldTo: t.windCautionSteadyOnly ? 'wind' : 'wind or gust',
+          readingKt: speed == null ? null : windCautionReadingKt(t, speed, gust),
           readingName: 'no wind reported',
         }
       : { ...m, heldTo: 'gust', readingKt: gust, readingName: 'no gust reported' },
@@ -226,6 +236,15 @@ export function SurfaceWindObserved({
                 <LimitCheck key={l.markClass} limit={l} unit={unit} />
               ))}
             </ul>
+          )}
+          {/* In view beside a posted gust ceiling, since "no gust reported"
+              beside it reads as no gust: a report's gust window is 10
+              minutes and needs a 10 kt swing (metarGustNote). Not on a
+              reader's own ceiling, which names no window. */}
+          {t.gustCautionKt != null && !gustOwn && t.windLimitCitation === CITATIONS.lspcWaiver && (
+            <p className="muted small metar-gust-note">
+              {metarGustNote(unit)} <SourceLink citation={CITATIONS.asosGuide} />
+            </p>
           )}
           {t.windLimitCitation && (
             <>

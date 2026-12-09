@@ -4,7 +4,8 @@ import { hasWindLimit, isEdited, isOwnLimit, type Thresholds } from '../config/t
 /** A wind limit of the profile, as a card names and marks it. */
 export interface WindLimitMark {
   /** Which limit: the wind limit (held to the higher of wind and gust, as
-   *  its flag is) or the gust ceiling (held to the gust). */
+   *  its flag is, or the steady wind alone on a waiver tier) or the gust
+   *  ceiling (held to the gust). */
   kind: 'wind' | 'gust';
   /** "Caution ≥ 15.6 kt", "Your gust ceiling 20 kt (edited)". */
   label: string;

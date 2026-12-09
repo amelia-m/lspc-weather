@@ -1,5 +1,6 @@
 import type { CurrentConditions, HourlyPoint } from '../domain/types';
 import { round } from '../domain/units';
+import { thunderstormWhere } from '../domain/advisories';
 import { DATA_SOURCES } from '../config/sources';
 import { Panel } from './common/Panel';
 import { fmtShortHour, fmtTime } from './format';
@@ -65,7 +66,8 @@ export function PrecipPanel({
       {wx && (
         <p className="muted small">
           Now at {current?.station}: <strong>{wx}</strong>
-          {/TS/.test(wx) && ': thunderstorm reported'}
+          {thunderstormWhere(wx) === 'station' && ': thunderstorm reported at the station'}
+          {thunderstormWhere(wx) === 'vicinity' && ': thunderstorm reported in the vicinity, 5 to 10 miles from the station'}
         </p>
       )}
       {upcoming.length === 0 ? (
