@@ -288,7 +288,7 @@ export const READING_LOG: SourceReading[] = [
   },
   {
     kind: 'cited',
-    section: 'FMH-1, 5.4.4 (Wind Gust and Squall), 8.x (vicinity), and 12.6.9 (sky condition)',
+    section: 'FMH-1, 5.4.4 (Wind Gust and Squall), 8.5 (Present Weather Reporting Standards, the vicinity), and 12.6.9 (sky condition)',
     citations: ['fmh1Obs'],
     lastRead: '2026-12-09',
     edition: 'FCM-H1-2019, July 2019',
