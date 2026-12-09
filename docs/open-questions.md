@@ -11,6 +11,8 @@ heading, then deleted; the repository history is the record.
 
 ## Decided for her to confirm, 2026-12-09
 
+**Landed 2026-12-09 as #383 (35a81c0):** the deploy and both legs of the live-site check passed on a runner (run 48212203959), the new no-weather rule included; the live leg sent Open-Meteo 34 requests, about 180 calls, where a run was 24 and about 127 (why it is more was not looked into). The deployed script (`index-COrN5Bin.js`), fetched that day, holds the Canopy pointer's sentence, the new GPS caption, and "on a true bearing of"; the page was not looked at in a browser after the deploy. The timeout note has not yet met a timed-out run.
+
 Her word that day: "for outstanding items that are questions, if there is a strong recommendation or an easy revert, log those decisions and dispatch agents to do a first pass and I'll confirm later". Each line is the decision, why, and how to take it back. Agents built the code items on local branches under a contract she was shown; the results are under "Done 2026-12-09" once merged.
 
 1. **Issue #375 closed** with a line naming #376. Why: nothing left to fix, and an open `live-site` issue collects later, unrelated failures. Undo: reopen it.
