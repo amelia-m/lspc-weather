@@ -339,7 +339,7 @@ export function disclaimerWalkFaults(w: DisclaimerWalk, ackLabel: string): strin
  * is the runner's address and a note (8 of a month's 15 failed runs,
  * docs/live-checks-tally.md); every load timing out is either Open-Meteo
  * down for everyone or a request of ours too slow to answer, and a green
- * run would hide both (the maintainer, 2026-12-10, asked what the note
+ * run would hide both (the maintainer, 2026-12-09, asked what the note
  * costs and took this middle course). False when the run loaded no page
  * that shows weather. A refusal (the 429) is not a timeout and never
  * counts here: that one is the address's allowance, and stays a note.

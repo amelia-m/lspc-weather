@@ -22,7 +22,7 @@ import type { UsageOutcome } from '../domain/openMeteoUsage';
 /** Open-Meteo can be slow from mobile networks (field reports of 12 s
  *  aborts while the NWS endpoints answered fine), so it gets 20 s where
  *  the default is 12. One second try after a network failure or a 5xx, and
- *  none after our own timeout (the maintainer, 2026-12-10; three attempts
+ *  none after our own timeout (the maintainer, 2026-12-09; three attempts
  *  until then): by its server's source a request it took in is charged
  *  when it finishes, whoever is still waiting, and an address is served one
  *  request at a time, so asking again after 20 s queued a second 9.6-call
