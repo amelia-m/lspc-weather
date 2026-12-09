@@ -105,6 +105,10 @@ export interface HourNavBox {
 export interface LoadVerdict {
   faults: string[];
   notes: string[];
+  /** A row read from Open-Meteo was in error on this load and passed as a
+   *  timeout note (`isOpenMeteoTimeout`). Kept so the run can tell one slow
+   *  load from Open-Meteo answering nobody (`openMeteoNeverAnswered`). */
+  openMeteoTimedOut?: boolean;
 }
 
 export interface JudgeOptions {
@@ -117,6 +121,7 @@ export interface JudgeOptions {
 export function judgeLoad(o: LoadObservation, opts: JudgeOptions = {}): LoadVerdict {
   const faults: string[] = [];
   const notes: string[] = [];
+  let timedOut = false;
   for (const e of o.pageErrors) faults.push(`script error: ${e}`);
   if (o.crashed) faults.push('the error screen is showing');
   for (const f of o.ownFailures) faults.push(`site file not served: ${f}`);
@@ -160,7 +165,10 @@ export function judgeLoad(o: LoadObservation, opts: JudgeOptions = {}): LoadVerd
     // is the browser's "Failed to fetch", which names no host and is also
     // what a CORS refusal or a blocked request reads as, so the note rests
     // on what the load saw of Open-Meteo's requests (`isOpenMeteoTimeout`).
-    else if (s.state === 'error' && isOpenMeteoTimeout(s, o.otherFailures)) notes.push(`${s.name}: ${s.meta} (Open-Meteo timed out from this address; not the site)`);
+    else if (s.state === 'error' && isOpenMeteoTimeout(s, o.otherFailures)) {
+      notes.push(`${s.name}: ${s.meta} (Open-Meteo timed out from this address; not the site)`);
+      timedOut = true;
+    }
     else if (s.state === 'error') faults.push(`${s.name}: ${s.meta}`);
     else if (s.state === 'pending') faults.push(`${s.name}: still loading when the check stopped waiting`);
     // A stale or idle source can be the station or the forecast office
@@ -188,7 +196,7 @@ export function judgeLoad(o: LoadObservation, opts: JudgeOptions = {}): LoadVerd
   if (asked) faults.push(asked);
   for (const f of o.otherFailures) notes.push(`other host: ${f}`);
   for (const e of o.consoleErrors) notes.push(`console: ${e}`);
-  return { faults, notes };
+  return timedOut ? { faults, notes, openMeteoTimedOut: true } : { faults, notes };
 }
 
 /** A Data health row's error text that is Open-Meteo answering 429, as
@@ -323,4 +331,19 @@ export function disclaimerWalkFaults(w: DisclaimerWalk, ackLabel: string): strin
   if (w.lineAfterReload === false) faults.push('the tap did not hold over a reload');
   if (!w.reopened) faults.push('"Read in full" did not open it again');
   return faults;
+}
+
+/**
+ * Whether the run saw Open-Meteo answer none of the pages that show
+ * weather: every such load passed only by the timeout note. One slow load
+ * is the runner's address and a note (8 of a month's 15 failed runs,
+ * docs/live-checks-tally.md); every load timing out is either Open-Meteo
+ * down for everyone or a request of ours too slow to answer, and a green
+ * run would hide both (the maintainer, 2026-12-10, asked what the note
+ * costs and took this middle course). False when the run loaded no page
+ * that shows weather. A refusal (the 429) is not a timeout and never
+ * counts here: that one is the address's allowance, and stays a note.
+ */
+export function openMeteoNeverAnswered(weatherLoads: readonly Pick<LoadVerdict, 'openMeteoTimedOut'>[]): boolean {
+  return weatherLoads.length > 0 && weatherLoads.every((v) => v.openMeteoTimedOut === true);
 }

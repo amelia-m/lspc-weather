@@ -9,9 +9,14 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
-## Open, 2026-12-10: should the app try Open-Meteo again after its own timeout?
+## Check in with her, 2026-12-11 (she asked: "I'm tired and I'm not sure, go with your recommendation and log a check in with me tomorrow")
 
-She asked whether to change the retry rate, after a live-site run sent 34 requests for 24. The app waits 20 s for Open-Meteo and then asks again, up to twice. By the server's source a request it took in is charged when it finishes, whoever is still waiting, and an address is served one request at a time, so a second try after a timeout queues behind the first and can be charged again (docs/open-meteo-terms.md, "An attempt nobody waited for"; the charge for an abandoned request is read from the code, not measured). Recommended: no second try after the app's own timeout, one after a network failure or a 5xx; the card then says the winds are stale or missing until the ten-minute refresh or a tap on Refresh. The cost: a reader on a slow moment waits for that instead of a silent second try. Hers to say; nothing built.
+Two things built on 2026-12-10 at her word, for her to look at again rested:
+
+1. **The live-site check's timeout note, with a limit.** One load timing out on Open-Meteo is a note; the run fails when every load that shows weather timed out (`openMeteoNeverAnswered`, src/domain/liveSite.ts). What she weighs: a green run still does not say Open-Meteo answered every page, only at least one. Undo: the rule, or the note itself.
+2. **No second try after the app's own timeout** (her "y" and "go"): Open-Meteo is asked once more after a network failure or a 5xx, not after the 20 s timeout; three attempts until then (`OPEN_METEO_OPTS`, src/api/openMeteo.ts). What she weighs, found while building: the 20 s and the extra tries were put in for phones on a weak signal at the drop zone, and on such a phone the winds card will now more often say stale or missing until the ten-minute refresh or a tap on Refresh. Undo: one line.
+
+And one question of hers, answered and not built: **the ten-minute refresh, as seven?** Each reader's timer starts when they open the page, so the refresh already falls at a different minute of the hour for each reader; seven would not shift it further, and would cost 43% more Open-Meteo calls per open tab (about 1,500 a day at ten minutes, about 2,200 at seven, against 10,000 for an address that a drop zone's wifi shares). Recommended in its place, if the aim is to recover sooner after a failed fetch: keep ten, and after a winds fetch that failed ask once more in three minutes. Hers to say.
 
 ## Decided for her to confirm, 2026-12-09
 
