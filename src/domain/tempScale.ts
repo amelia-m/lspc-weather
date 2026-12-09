@@ -1,6 +1,6 @@
 /**
- * A temperature as a colour: one fixed scale from violet through blue and
- * teal to green, with a yellow-green at the hot end.
+ * A temperature as a colour: one fixed scale from violet through blue, teal
+ * and green to yellow, with orange at the hot end.
  *
  * The maintainer, 2026-12-03, of funjumpr's winds table ("I like the color
  * scaling on the temp") and of two mock-ups, this one nearer theirs: "b".
@@ -22,7 +22,14 @@
  * The green is hers to have: on the Surface wind card a green end "read as
  * 'fine'" and came off (2026-10-10), which was put to her with the mock-ups.
  * Here it is one stretch of a scale whose key says the colour is
- * temperature only. The wind speeds beside it stay uncoloured: funjumpr's
+ * temperature only. The orange end is hers too (2026-12-09: "it's
+ * temperature so orange is fine. it's pretty standard coloring"), put to
+ * her knowing the flags' Watch is an orange; it stops short of red, the
+ * Caution colour. The same day the cold end moved from -40 °C to -30 °C
+ * (her word, "I don't think we need to go to -40"): the pressure levels the
+ * table samples are below 18,000 ft (OPEN_METEO_PRESSURE_LEVELS), and a
+ * standard day at 18,000 ft MSL is -21 °C, and anything colder keeps the
+ * end's violet with its figure printed. The wind speeds beside it stay uncoloured: funjumpr's
  * run orange to red, a colour-as-judgement this app removed from the winds
  * aloft.
  *
@@ -35,12 +42,13 @@ export type Rgb = readonly [number, number, number];
  *  Between two stops the colour is a straight line from one to the other;
  *  below the first and above the last it is theirs. */
 export const TEMP_SCALE_STOPS: readonly (readonly [number, Rgb])[] = [
-  [-40, [186, 130, 255]],
-  [-20, [130, 150, 255]],
+  [-30, [186, 130, 255]],
+  [-15, [130, 150, 255]],
   [0, [70, 170, 255]],
   [10, [60, 200, 190]],
   [25, [70, 210, 110]],
-  [38, [220, 220, 90]],
+  [33, [225, 215, 75]],
+  [38, [255, 150, 60]],
 ];
 
 /** The colour of a temperature on the scale. */

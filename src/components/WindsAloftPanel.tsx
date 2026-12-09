@@ -590,7 +590,7 @@ export function WindsAloftPanel({
 
 /** The temperatures the key's bar is labelled at, °C: the scale's ends,
  *  freezing, and two between, spaced so five labels fit a 320 px card. */
-const KEY_MARKS_C: readonly number[] = [TEMP_SCALE_STOPS[0]![0], -20, 0, 20, TEMP_SCALE_STOPS[TEMP_SCALE_STOPS.length - 1]![0]];
+const KEY_MARKS_C: readonly number[] = [TEMP_SCALE_STOPS[0]![0], -15, 0, 20, TEMP_SCALE_STOPS[TEMP_SCALE_STOPS.length - 1]![0]];
 
 /** A face at each end of the key and an ice cube at freezing (the
  *  maintainer, 2026-12-09: "put an emoji at each end and an ice cube at
