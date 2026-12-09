@@ -5,6 +5,7 @@ import { evaluateAdvisories, thunderstormWhere } from '../src/domain/advisories'
 import { AdvisoryPanel } from '../src/components/AdvisoryPanel';
 import { CeilingSkyPanel } from '../src/components/CeilingSkyPanel';
 import { MetarPanel } from '../src/components/MetarPanel';
+import { PrecipPanel } from '../src/components/PrecipPanel';
 import { SurfaceWindObserved } from '../src/components/SurfaceWindPanel';
 import { SettingsPanel } from '../src/components/SettingsPanel';
 import {
@@ -151,13 +152,13 @@ describe('evaluateAdvisories', () => {
   /* Regression, 2026-12-09 (the review of 2026-12-08, item 9): a VCTS, a
    * storm 5 to 10 miles off, was worded "reported at the station". */
   it('says where the report puts a thunderstorm: at the station, or in the vicinity', () => {
-    expect([thunderstormWhere('+TSRA'), thunderstormWhere('-VCTSRA'), thunderstormWhere('VCTS BR'), thunderstormWhere('VCTS TSRA'), thunderstormWhere('-RA')]).toEqual([
-      'station',
-      'vicinity',
-      'vicinity',
-      'station',
-      null,
-    ]);
+    expect(
+      ['+TSRA', '-VCTSRA', 'VCTS BR', 'VCTS TSRA', '-RA', 'TSNO', 'TSGR'].map(thunderstormWhere),
+    ).toEqual(['station', 'vicinity', 'vicinity', 'station', null, null, 'station']);
+    const precip = (wx: string) =>
+      markup(createElement(PrecipPanel, { current: normalizeMetar({ ...METAR_FIXTURE[0], wxString: wx }), hourly: [] }));
+    expect(precip('VCTS')).toContain('thunderstorm reported in the vicinity, 5 to 10 miles from the station');
+    expect(precip('TSRA')).toContain('thunderstorm reported at the station');
     const flagOn = (wx: string) =>
       evaluateAdvisories(snapshot({ current: normalizeMetar({ ...METAR_FIXTURE[0], wxString: wx }) }), DEFAULT_THRESHOLDS.student, now).find((a) => a.id === 'thunderstorm');
     expect(flagOn('VCTS')?.guidance).toContain('in the vicinity (VC): lightning 5 to 10 miles from the station, not at it');
@@ -996,6 +997,10 @@ describe('a live observation whose API decode is empty', () => {
     // An automated report with clouds but no ceiling says the same of the ceiling.
     const few = live('KPMV 230355Z AUTO 08003KT 10SM FEW050 15/13 A3028 RMK AO2');
     expect(markup(createElement(CeilingSkyPanel, { current: few, hourly: [] }))).toContain('None below 12,000 ft');
+    // A record with no report text (api.weather.gov serves some) is taken
+    // as automated: the narrower claim.
+    const textless = { ...live('KPMV 230355Z AUTO 08003KT 10SM FEW050 15/13 A3028 RMK AO2'), raw: '' };
+    expect(markup(createElement(CeilingSkyPanel, { current: textless, hourly: [] }))).toContain('None below 12,000 ft');
     // An observer's SKC is a clear sky, and says so.
     const skc = live('KPMV 230355Z 08003KT 10SM SKC 15/13 A3028');
     expect(markup(createElement(CeilingSkyPanel, { current: skc, hourly: [] }))).toContain('No ceiling');

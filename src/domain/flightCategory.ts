@@ -19,7 +19,8 @@ const RANK: Record<FlightCategory, number> = { VFR: 0, MVFR: 1, IFR: 2, LIFR: 3 
  *   LIFR  ceiling < 500   OR vis < 1
  * The overall category is the more restrictive of the ceiling and visibility
  * categories. A null ceiling means "no ceiling" (unlimited); a null visibility
- * is unknown. Returns null when neither is usable.
+ * is unknown. VFR needs both halves, so with the visibility unknown the
+ * result is MVFR, IFR, or LIFR from the ceiling, or null.
  *
  * With the visibility unknown, the ceiling alone can establish MVFR, IFR, or
  * LIFR but not VFR, which needs visibility over 5 miles as well. Until

@@ -22,13 +22,17 @@ const visibilityEdited = (t: VisibilityThresholds): boolean => {
   return firesSm !== publishedSm;
 };
 
-/** Whether the report's sky is an automated station's, whose sensor sees no
- *  higher than 12,000 ft (ASOS User's Guide, p. 25, read 2026-12-09): a CLR,
- *  or AUTO in the report. "No ceiling" there said more than the report does;
- *  until 2026-12-09 it was printed under an exit at 13,000 ft at some drop
- *  zones. */
+/** Whether the report's sky may be an automated station's, whose sensor
+ *  sees no higher than 12,000 ft (ASOS User's Guide, p. 25, read
+ *  2026-12-09). Only an observer's report says more: an SKC, or report text
+ *  without AUTO. A record with no text (api.weather.gov serves some, 4 of 40
+ *  at KPMV) is taken as automated, the narrower claim. "No ceiling" said
+ *  more than the report does; until 2026-12-09 it was printed under an exit
+ *  at 13,000 ft at some drop zones. */
 function automatedSky(c: CurrentConditions): boolean {
-  return c.skyLayers.some((l) => l.cover === 'CLR') || /\bAUTO\b/.test(c.raw);
+  if (c.skyLayers.some((l) => l.cover === 'SKC')) return false;
+  if (c.skyLayers.some((l) => l.cover === 'CLR')) return true;
+  return c.raw.trim() === '' || /\bAUTO\b/.test(c.raw);
 }
 
 /** What the Ceiling line says when no ceiling height could be computed. */

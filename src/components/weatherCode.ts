@@ -10,7 +10,7 @@
 export function weatherCode(code: number | null): { icon: string; label: string } {
   if (code == null) return { icon: '·', label: '—' };
   if (code === 0) return { icon: '☀️', label: 'Clear' };
-  if (code === 1) return { icon: '🌤️', label: 'Mostly clear' };
+  if (code === 1) return { icon: '🌤️', label: 'Mainly clear' };
   if (code === 2) return { icon: '⛅', label: 'Partly cloudy' };
   if (code === 3) return { icon: '☁️', label: 'Overcast' };
   if (code === 45 || code === 48) return { icon: '🌫️', label: 'Fog' };

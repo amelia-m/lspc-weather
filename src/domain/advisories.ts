@@ -101,7 +101,9 @@ export const OVERCAST_LEVEL: AdvisoryLevel = 'watch';
  *  are the report's. */
 export function thunderstormWhere(wx: string | null | undefined): 'station' | 'vicinity' | null {
   if (!wx) return null;
-  const groups = wx.trim().split(/\s+/).filter((g) => /TS/.test(g));
+  // Present-weather groups only (`TS`, `+TSRA`, `VCTS`, `TSGR`), so a remark
+  // such as `TSNO` (sensor not operating) never reads as a storm.
+  const groups = wx.trim().split(/\s+/).filter((g) => /^[+-]?(VC)?TS[A-Z]*$/.test(g) && g !== 'TSNO');
   if (groups.length === 0) return null;
   return groups.some((g) => !g.includes('VC')) ? 'station' : 'vicinity';
 }
@@ -540,7 +542,7 @@ export function forecastWindAdvisories(
         // when no observed flag is listed. The secondary citation (the
         // waiver rule) went with the waiver sentence.
         guidance:
-          `The NWS hourly forecast for the drop zone, ${t.windCautionSteadyOnly ? 'steady wind' : 'gusts included'}, is at or above ${fmtLimitSpeed(t.windCautionKt, unit)}, ` +
+          `The NWS hourly forecast${t.windCautionSteadyOnly ? '’s steady wind for the drop zone' : ' for the drop zone, gusts included,'} is at or above ${fmtLimitSpeed(t.windCautionKt, unit)}, ` +
           `${which}, in these hours of the next ${FORECAST_FLAG_HOURS}. ${asForecast('Surface wind')} ${firstSentence(speedsInUnit(t.windGuidance, unit))} ` +
           `The same ${fmtLimitSpeed(t.windCautionKt, unit)} band as the Wind card` +
           (lowerLimitUnchecked(t) && t.windBandCaveat ? ', which says what it leaves unchecked.' : '.'),

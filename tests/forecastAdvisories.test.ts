@@ -77,7 +77,7 @@ describe('forecast wind flags', () => {
     // here too and the run read 10am to 9pm, to 28 kt.
     expect(wind?.level).toBe('forecast');
     expect(wind?.value).toBe('1pm–4pm, to 16 kt');
-    expect(wind?.guidance).toContain('steady wind, is at or above 15.6 kt');
+    expect(wind?.guidance).toContain('The NWS hourly forecast’s steady wind for the drop zone is at or above 15.6 kt');
   });
 
   it('reads only the coming 12 hours, the hour in progress included', () => {
