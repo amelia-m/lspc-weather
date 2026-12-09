@@ -28,7 +28,8 @@ import type { UsageOutcome } from '../domain/openMeteoUsage';
  *  request at a time, so asking again after 20 s queued a second 9.6-call
  *  request behind the first (docs/open-meteo-terms.md, "An attempt nobody
  *  waited for"). After a timeout the card keeps its last answer, marked
- *  stale, until the next refresh or a tap on Refresh. */
+ *  stale, and the page's quick refresh asks once more 45 s later
+ *  (QUICK_RETRY_MS, src/hooks/useWeatherData.ts). */
 export const OPEN_METEO_OPTS = { timeoutMs: 20_000, retries: 1, retryTimeouts: false } as const;
 
 /** The fetch options for one URL: the shared ones, plus the counter that
