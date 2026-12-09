@@ -185,14 +185,16 @@ describe('the jump run over the aerial image', () => {
     const html = map(230);
     // 42.2 px of tiles at zoom 14, drawn at the image's scale.
     expect(html).toContain(`class="jumprun-scale" style="width:${(feetToPixels(1000, SITE.gpsPin.lat, 14) * IMAGE_SCALE).toFixed(1)}px"`);
-    // The GPS point is the maintainer's belief, and the key says so and when.
+    // The GPS point is a belief, the maintainer's and an instructor's (her
+    // word of 2026-11-27), and the key says whose, when, and what it was
+    // not held to.
     expect(html).toContain(
-      'Blue cross: the drop zone’s GPS point, as the maintainer believes it (2026-11-24; not confirmed against a pilot’s GPS). Orange ring: the landing area.',
+      'Blue cross: the drop zone’s GPS point, as the maintainer and an instructor believe it (2026-11-27; not confirmed against a pilot’s GPS). Orange ring: the landing area.',
     );
     expect(html).toContain('The bearing only: where the run lies and exits start is the spotter’s and the pilot’s.');
     expect(html).toContain('>USDA, USGS The National Map: Orthoimagery</a>');
-    expect(html).toContain('with a line through the drop zone’s GPS point on a bearing of 230° SW');
-    expect(map(0)).toContain('GPS point on a bearing of 360° N');
+    expect(html).toContain('with a line through the drop zone’s GPS point on a true bearing of 230° SW');
+    expect(map(0)).toContain('GPS point on a true bearing of 360° N');
   });
 
   const offsetMap = (trackDeg: number, tenths: number, towardDeg: number) =>
@@ -232,7 +234,7 @@ describe('the jump run over the aerial image', () => {
     expect(html.indexOf('Offset toward')).toBeGreaterThan(html.indexOf('class="jumprun-frame"'));
     expect(html).toContain('<option value="0" selected="">north</option>');
     expect(html).toContain('<option value="225">south-west</option>');
-    expect(html).toContain('with a line through a point 0.1 nm north of the GPS point on a bearing of 270° W');
+    expect(html).toContain('with a line through a point 0.1 nm north of the GPS point on a true bearing of 270° W');
     expect(html).toContain('Diamond: a point 0.1 nm north of the GPS point. Ticks: every 0.1 nautical mile from the diamond.');
     expect(html).toContain('The bearing and offset only:');
     // East of the point is to the right.
@@ -282,7 +284,7 @@ describe('the jump run over the aerial image', () => {
     const level = (agl: number): WindsAloftLevel => ({ altitudeFtAgl: agl, altitudeFtMsl: agl + 1182, directionDeg: 270, speedKt: 35, tempC: -5 });
     const html = renderToStaticMarkup(createElement(ExitSeparation, { levels: [level(10000)], exitFtAgl: 10000 }));
     expect(html.indexOf('jumprun-frame')).toBeGreaterThan(html.indexOf('<select'));
-    expect(html).toContain('GPS point on a bearing of 270° W');
+    expect(html).toContain('GPS point on a true bearing of 270° W');
     const none = renderToStaticMarkup(createElement(ExitSeparation, { levels: [level(10000)], exitFtAgl: 12500 }));
     expect(none).not.toContain('jumprun');
   });

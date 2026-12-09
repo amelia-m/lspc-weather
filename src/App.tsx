@@ -54,6 +54,7 @@ import { DensityAltitudePanel } from './components/DensityAltitudePanel';
 import { SunPanel } from './components/SunPanel';
 import { WingLoadingPanel } from './components/WingLoadingPanel';
 import { CanopyRiskPanel } from './components/CanopyRiskPanel';
+import { CanopyPointer } from './components/CanopyPointer';
 import { AboutPage } from './components/AboutPage';
 import { SharePage } from './components/SharePage';
 import { SectionBar } from './components/SectionBar';
@@ -512,6 +513,11 @@ export default function App(): JSX.Element {
           </CardAnchor.Provider>
         ))}
       </MasonryGrid>
+
+      {/* Where the Wing loading card went, said once where it was: the foot
+          of the Jumpers tab's cards, and outside the grid, whose children
+          stay the cards. */}
+      {view === 'jumpers' && <CanopyPointer />}
 
       {VIEW_SHOWS_WEATHER[view] && dataHealth}
 
