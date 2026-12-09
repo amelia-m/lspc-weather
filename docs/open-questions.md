@@ -13,6 +13,8 @@ heading, then deleted; the repository history is the record.
 
 Two things built on 2026-12-09 at her word, for her to look at again rested:
 
+Both landed as #385 (d2069c5) that day; the deploy and both legs of the live-site check passed (run 48231330056, Open-Meteo answering all 24 requests, no timeout met). A reminder is set for 2026-12-09 at 10:00 Central in this session.
+
 1. **The live-site check's timeout note, with a limit.** One load timing out on Open-Meteo is a note; the run fails when every load that shows weather timed out (`openMeteoNeverAnswered`, src/domain/liveSite.ts). What she weighs: a green run still does not say Open-Meteo answered every page, only at least one. Undo: the rule, or the note itself.
 2. **No second try after the app's own timeout** (her "y" and "go"): Open-Meteo is asked once more after a network failure or a 5xx, not after the 20 s timeout; three attempts until then (`OPEN_METEO_OPTS`, src/api/openMeteo.ts). What she weighs, found while building: the 20 s and the extra tries were put in for phones on a weak signal at the drop zone, and on such a phone the winds card will now more often say stale or missing until the ten-minute refresh or a tap on Refresh. Undo: one line.
 
