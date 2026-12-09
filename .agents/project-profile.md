@@ -17,7 +17,7 @@ Amelia, 2026-11-23: "Y to attribution trailers".
 
 ## Pushing and merging
 
-**Committing and pushing: delegated.** Amelia, 2026-11-25: "For this project you can commit and push without my confirmation". An agent may commit and push to its own working branch without asking, after the four gates and a clean local review (the global rule's condition for a delegated push). Not a force-push, and not a push to `main` or any other branch: those still wait for her.
+**Committing and pushing: delegated.** Amelia, 2026-11-25: "For this project you can commit and push without my confirmation". An agent may commit and push to its own working branch without asking, after the four gates and a clean local review (the global rule's condition for a delegated push). Not a force-push, and not a push to `main` or any other branch: those still wait for her. (She approved one force-push of the working branch on 2026-12-06, to reset it to `main`; each is still asked for.)
 
 **Opening a pull request and merging it: delegated.** Amelia, 2026-11-25: "Yes", in answer to the agent's "If you'd like me to open and merge pull requests after a clean review too, say so and I'll record that the same way." An agent may open a pull request from its working branch and merge it without asking when all of these hold: the four gates pass on the pushed head, a local review from the global table is clean (its findings and what was done about each in the PR body), and CI is green on that head. A review finding left open that changes what a reader sees or does is not clean: it goes to her first.
 
@@ -40,7 +40,7 @@ A personal project: one open list, `docs/open-questions.md`, committed. Findings
 ## Housekeeping the global rules ask about
 
 - **Markdown wrapping.** Settled as practised (2026-12-06): a paragraph written or edited is one source line; the older hard-wrapped paragraphs stay as they are until edited, and no file is reflowed whole.
-- **`.gitattributes`:** none in the repository. Not part of the finalising: adding one renormalises every file and is its own change, hers to ask for.
+- **`.gitattributes`:** added 2026-12-09 as its own commit (`* text=auto eol=lf`, binaries named), logged for her to confirm; renormalising changed no file, every text file being LF already.
 - **`_scratch/`:** settled as practised (2026-12-06): drafts, mock-ups, and one-off scripts go in `_scratch/` at the repository's root, which is in `.gitignore`.
 - **R and Air:** no R code; does not apply.
 - **Unattended work:** a personal repository, so the global rule allows building on a local branch without check-ins when nothing is pushed, deleted, installed or sent.

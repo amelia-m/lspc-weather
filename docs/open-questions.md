@@ -9,14 +9,30 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
-## Open now (2026-12-07)
+## Decided for her to confirm, 2026-12-09
+
+Her word that day: "for outstanding items that are questions, if there is a strong recommendation or an easy revert, log those decisions and dispatch agents to do a first pass and I'll confirm later". Each line is the decision, why, and how to take it back. Agents built the code items on local branches under a contract she was shown; the results are under "Done 2026-12-09" once merged.
+
+1. **Issue #375 closed** with a line naming #376. Why: nothing left to fix, and an open `live-site` issue collects later, unrelated failures. Undo: reopen it.
+2. **A timeout of the winds request to Open-Meteo is a note of the live-site check, as its 429 is.** Why: 8 of the month's 15 failed runs were that one request timing out from the runner, the rest of each run passing, none the site's (docs/live-checks-tally.md). Undo: one rule in src/domain/liveSite.ts.
+3. **`.gitattributes` added** (her global rule asks every repository to carry one). Undo: delete the file; no other file changed.
+4. **The project profile notes the one force-push she approved**; the rule itself is unchanged.
+5. **The jump run's bearing box says "true"**: the forecast winds it is worked against are in degrees true, and a magnetic bearing here differs by 2°, under the box's 10° steps. Undo: the label's word.
+6. **The GPS point's caption names the instructor's agreement** (her word of 2026-11-27: "Plus sign looks right and an instructor also agrees it looks right"), still "not confirmed against a pilot's GPS". Undo: the caption's sentence.
+7. **A one-line pointer to the Canopy tab at the foot of the Jumpers tab**, where the Wing loading card was until 2026-11-25. Undo: remove the line.
+8. **A standing check that a page without weather asks no weather host anything**, in the live-site check. No decision of hers needed; listed since it changes what the check fails on.
+9. **A shorter CLAUDE.md is proposed, not applied:** docs/claude-md-cut-proposal-2026-12-09.md holds the proposed text and a list of what it drops. Hers to accept, edit, or refuse.
+
+Not decided, no strong case either way, still hers: the Pilots card's name, speed bars on a 320 px phone, the ">" mark, the slate band, the card-wording proposal's remaining cards, a print layout for the Share page. In the copy of this dashboard (another session's to build): what a "yes" to the round-reserve question prints (recommended: the drop zone's own dated sentence, in view, beside the 10 mph figure) and the plain sentence for a "no" off this site (recommended: keep it).
+
+## Open now (2026-12-07, updated 12-09)
 
 Waiting on the maintainer unless it says otherwise. Each is the question as it was put.
 
 1. **The copy of this dashboard.** The session working on it brought this dashboard's #360 to #372 over and named the commit to build on (its messages of 2026-12-07; not her word here). Built there by this session that day, on a branch of its own and pushed: the round-reserve fact as a setup question (the question printed by the setup report, the answer held in the drop zone's config, the 10 mph note folded only on a dated "no" and in view otherwise; this dashboard's pages unchanged by it). Taken in the same day: the copy's main branch holds this session's commit (checked with git from here). Waiting: three questions for her in that repository's open list (what a "yes" should print, the other drop zone's answer, the sentence's wording off this site). Her answer to one, 2026-12-07: the other drop zone's answer is not known ("no"), so its page keeps the note in view; for her to relay there.
-2. **The project profile says the working branch is never force-pushed** ("Not a force-push"), and on 2026-12-06 she approved one, to reset it to `main`. Should the profile's line say a reset of the working branch to `main` may be asked for, or stay as it is?
-3. **`.gitattributes`:** none here; adding one renormalises every file and is its own change, hers to ask for.
-4. **A timeout of the winds request in the live-site check: a note, as the 429 became, or still a failure?** Eight of the month's 15 failed runs were that one request timing out from the runner, the rest of the run passing (docs/live-checks-tally.md, taken again 2026-12-07).
+2. **(Decided 2026-12-09, above.)** ~~The project profile and the force-push.~~
+3. **(Decided 2026-12-09, above.)** ~~`.gitattributes`.~~
+4. **(Decided 2026-12-09, above.)** ~~A timeout of the winds request.~~
 5. **Em dashes: swept from prose, 2026-12-07** (her word: "em dashes are okay for a missing figure (eg in a table) but I generally do not want them in prose"). 417 replaced by a colon, a comma, or a semicolon, by a script reading each one's sentence (`_scratch/emdash-apply.py`), the reader-facing ones then read and 18 put right by hand. Kept: the 149 that stand for a missing figure (and the Data health key that explains one), 15 inside quotations of a source or of the site's earlier words, and the test text and saved pages that are other sites' own. The punctuation in old comments and docs was chosen by rule and not read line by line: some colons there would read better as commas. The page titles now read "LSPC Weather: Skydiving conditions for NE69" and "Ceiling forecast errors: LSPC Weather"; the Settings labels "Wind: caution" and "Visibility: caution". Merged as #377 (3e8a22b); the deploy and the live-site check passed, and the deployed page's title and script (`index-DUZWKveq.js`), fetched that day, hold the new words and none of the old.
 6. **The station's distance, made one figure, 2026-12-08** (her word: "make them correct and consistent"). The two points in `src/config/site.ts` are 11.38 mi apart on 061° (`METAR_STATION_OFFSET`), which the cards print as "11 mi ENE". The README's "~12 mi" and "11.5 mi", two comments, a test's title, and 11 places in six docs now say "about 11 mi"; 11.5 was the distance from the drop zone's point before it moved to the landing area on 2026-10-08. Left: a test of the distance formula on the airport's own point, and this file's and CLAUDE.md's dated records of the earlier figures.
 7. **The Oxford-comma sweep of comments and docs stays** (her word, 2026-12-08: "keep"; it went past her "B" of 2026-12-06, reader-facing text only). 349 commas, commit a0917e5 in #374. Not swept: this file's and CLAUDE.md's older entries, the talk, and lists with a comma or full stop inside an item.
