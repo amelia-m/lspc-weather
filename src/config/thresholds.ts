@@ -415,6 +415,25 @@ export const CITATIONS = {
     note: SIM_READ_NOTE,
   },
   /**
+   * USPA's two Parachutist articles on jumping in the cold, for a standing
+   * note under the Winds aloft temperatures (the maintainer, 2026-12-09:
+   * "y"). Advice, not a rule: neither sets a temperature, and the note
+   * prints none, so the page draws no line between a warm day and a cold
+   * one. Shown on every day for that reason.
+   */
+  uspaWinterWarm: {
+    source: 'USPA, Parachutist, December 2018',
+    ref: 'Staying Warm and Safe on the Winter Jumps',
+    url: 'https://www.uspa.org/staying-warm-and-safe-on-the-winter-jumps',
+    note: 'Read on 2026-12-09 at uspa.org, the article as served (published 2018-12-01): gloves warm yet thin enough to work risers, handles, and the visor; practising emergency procedures fully geared; a full-face helmet’s fogging. It sets no temperature.',
+  },
+  uspaWinterSafetyCheck: {
+    source: 'USPA, Parachutist, November 2019',
+    ref: 'Safety Check: Winter Jumping',
+    url: 'https://www.uspa.org/safety-check-winter-jumping',
+    note: 'Read on 2026-12-09 at uspa.org, the article as served (published 2019-11-01): a face shield that fogs in the plane ices over in freefall; gloves and outerwear must leave every handle usable. It sets no temperature.',
+  },
+  /**
    * USPA's table of seconds between exits by the aircraft's ground speed
    * (`USPA_SEPARATION_SECONDS`), on the Category F page of its online
    * ground school, which uspa.org files under the Skydiver's Information

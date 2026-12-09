@@ -126,6 +126,11 @@ describe('onUspa', () => {
   });
 });
 
+const USPA_ARTICLES = new Set([
+  'https://www.uspa.org/staying-warm-and-safe-on-the-winter-jumps',
+  'https://www.uspa.org/safety-check-winter-jumping',
+]);
+
 describe('USPA SIM citations', () => {
   const sim = entries.filter(([, c]) => onUspa(c.url));
 
@@ -143,6 +148,11 @@ describe('USPA SIM citations', () => {
     // anchors. The Drift card cites Category F's table of separation times,
     // and the daily SIM check holds that table's rows, which is the guard
     // against rot a part's fingerprint gives a section link.
+    // And two Parachutist articles on jumping in the cold, named here one by
+    // one (2026-12-09): a standing note under the Winds aloft temperatures
+    // cites them, and the daily link check (scripts/pilotLinks.live.ts)
+    // holds each to its own words, as it does the Canopy Risk Quotient page.
+    if (USPA_ARTICLES.has(citation.url)) return;
     expect(citation.url).toMatch(
       /^https:\/\/www\.uspa\.org\/(sim(\/\d+-\d+(#\d+[A-Z][A-Za-z0-9]*)?)?|skydiveschool\/[a-h])$/,
     );
@@ -176,7 +186,7 @@ describe('USPA SIM citations', () => {
     // authoritative: but it has to be visibly deliberate, not an oversight.
     for (const [key, citation] of sim) {
       // A ground-school page is a page of its own, not the contents page.
-      if (isSimSectionUrl(citation.url) || /\/skydiveschool\/[a-h]$/.test(citation.url)) continue;
+      if (isSimSectionUrl(citation.url) || /\/skydiveschool\/[a-h]$/.test(citation.url) || USPA_ARTICLES.has(citation.url)) continue;
       expect(citation.note, `${key} links to the SIM index without saying why`).toMatch(
         /not been identified/,
       );
