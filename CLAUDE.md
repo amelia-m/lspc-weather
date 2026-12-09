@@ -201,6 +201,11 @@ they were colour and text rather than flags.
   two, which replaced the 1998 ASOS User's Guide after a day); an
   observer's `SKC` is still "Clear". A `VCTS` is worded as in the vicinity,
   5 to 10 statute miles off (FMH-1 p. 8-4), not "at the station".
+  Since 2026-12-09 the NWS fallback reads the wind and the visibility from
+  the text first too (`windFromRaw`, `visibilityFromRaw`; the decode only
+  where the text has none in knots or statute miles, or an `M` figure),
+  held to IEM's decode of 34,305 KPMV and KP08 reports with no
+  disagreement (docs/metar-text-wind.md).
 - **The observation is read from IEM first, NWS second, and the newer report
   wins** (`src/domain/iem.ts`, `src/api/iem.ts`), polled every 2 minutes.
   Timed 2026-09-27: IEM had each KPMV report 4 to 6 minutes after it was

@@ -45,3 +45,7 @@ Mesonet records beside them are not Open-Meteo's.
 Open-Meteo asks researchers who use its data to cite it:
 Zippenfenig, P. (2023). Open-Meteo.com Weather API [Computer software].
 Zenodo. https://doi.org/10.5281/ZENODO.7970649
+
+## IEM's ASOS archive
+
+`iem-asos-<station>-<from>-to-<to>.csv.gz`: IEM's ASOS download (`asos.py`) of KPMV's and KP08's reports with IEM's decoded wind, gust, and visibility beside each METAR, fetched 2026-12-09, for `scripts/metarTextVsDecode.ts` (docs/metar-text-wind.md).

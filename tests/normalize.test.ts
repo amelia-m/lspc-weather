@@ -143,14 +143,15 @@ describe('normalizeNwsObservation', () => {
 
   it('maps a null wind-speed value (sensor failed QC) to null, not calm', () => {
     const obs = {
-      properties: { ...OBSERVATION_FIXTURE.properties, windSpeed: { value: null } },
+      // A text with no wind group, so the decode is read (windFromRaw).
+      properties: { ...OBSERVATION_FIXTURE.properties, rawMessage: 'KPMV 271300Z AUTO 10SM FEW035 28/19 A2996 RMK AO2', windSpeed: { value: null } },
     };
     const c = normalizeNwsObservation(obs, 'KPMV');
     expect(c.wind.speedKt).toBeNull();
   });
 
   it('maps an absent windSpeed field to null, not calm', () => {
-    const props = { ...OBSERVATION_FIXTURE.properties };
+    const props = { ...OBSERVATION_FIXTURE.properties, rawMessage: 'KPMV 271300Z AUTO 10SM FEW035 28/19 A2996 RMK AO2' };
     delete props.windSpeed;
     const c = normalizeNwsObservation({ properties: props }, 'KPMV');
     expect(c.wind.speedKt).toBeNull();
@@ -160,6 +161,7 @@ describe('normalizeNwsObservation', () => {
     const obs = {
       properties: {
         ...OBSERVATION_FIXTURE.properties,
+        rawMessage: 'KPMV 271300Z AUTO 10SM FEW035 28/19 A2996 RMK AO2',
         windSpeed: { unitCode: 'wmoUnit:km_h-1', value: 0 },
       },
     };
