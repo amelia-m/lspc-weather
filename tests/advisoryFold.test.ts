@@ -211,7 +211,7 @@ describe('a flag’s guidance in two parts', () => {
     // The waiver's gust flag folds one sentence: what a report's gust is
     // (2026-12-09), detail beside a figure the flag already shows.
     expect(guidanceParts(flag(WAIVER, 'gust-limit')).rest).toBe(
-      'A report gives a gust only when the highest 5-second wind of the last 10 minutes beats that period’s lull by 10 kt or more, so it can miss gusts a 30-minute ceiling counts.',
+      'A report gives a gust only when the wind over the last 10 minutes varies by 10 kt or more between peaks and lulls, so it can miss gusts a 30-minute ceiling counts.',
     );
   });
 

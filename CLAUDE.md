@@ -194,11 +194,13 @@ they were colour and text rather than flags.
   with a sky and no visibility gets no VFR either (`flightCategory`: the
   ceiling alone can give MVFR, IFR, or LIFR; the maintainer's "y"); 10 of
   17,553 KPMV reports from 2026-04-01 to 12-06 had no visibility group, none
-  with a ceiling, one a `CLR`. An automated sky says "None below 12,000 ft"
-  on the Ceiling line and "No cloud detected below 12,000 ft" for a `CLR`
-  (the ASOS User's Guide, p. 25, `CITATIONS.asosGuide`, read 2026-12-09); an
+  with a ceiling, one a `CLR`. An automated sky says "None at or below 12,000 ft"
+  on the Ceiling line and "No cloud detected at or below 12,000 ft" for a `CLR`
+  (FMH-1 12.6.9 c and FAA-H-8083-28B p. 24-16, `CITATIONS.fmh1Obs` and
+  `faaMetarObs`, read 2026-12-09; the gust note and `VCTS` rest on the same
+  two, which replaced the 1998 ASOS User's Guide after a day); an
   observer's `SKC` is still "Clear". A `VCTS` is worded as in the vicinity,
-  5 to 10 miles off (same guide, p. 32), not "at the station".
+  5 to 10 statute miles off (FMH-1 p. 8-4), not "at the station".
 - **The observation is read from IEM first, NWS second, and the newer report
   wins** (`src/domain/iem.ts`, `src/api/iem.ts`), polled every 2 minutes.
   Timed 2026-09-27: IEM had each KPMV report 4 to 6 minutes after it was

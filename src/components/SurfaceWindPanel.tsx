@@ -239,11 +239,12 @@ export function SurfaceWindObserved({
           )}
           {/* In view beside a posted gust ceiling, since "no gust reported"
               beside it reads as no gust: a report's gust window is 10
-              minutes and needs a 10 kt swing (metarGustNote). Not on a
+              minutes and needs a 10 kt swing (metarGustNote; the FAA's
+              handbook linked, FMH-1 beside it on #citations). Not on a
               reader's own ceiling, which names no window. */}
           {t.gustCautionKt != null && !gustOwn && t.windLimitCitation === CITATIONS.lspcWaiver && (
             <p className="muted small metar-gust-note">
-              {metarGustNote(unit)} <SourceLink citation={CITATIONS.asosGuide} />
+              {metarGustNote(unit)} <SourceLink citation={CITATIONS.faaMetarObs} />
             </p>
           )}
           {t.windLimitCitation && (

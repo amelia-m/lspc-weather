@@ -280,11 +280,19 @@ export const READING_LOG: SourceReading[] = [
   },
   {
     kind: 'cited',
-    section: 'ASOS User’s Guide, 3.2.2.2a (Gusts), the sky condition section, and the lightning section',
-    citations: ['asosGuide'],
+    section: 'FAA-H-8083-28B, Aviation Weather Handbook, 24.4.3.5.1 (Wind Gust), the sky condition coding, and the TAF weather table',
+    citations: ['faaMetarObs'],
     lastRead: '2026-12-09',
-    edition: 'March 1998',
-    how: 'the PDF on weather.gov, read as text, pages 16, 25, and 32',
+    edition: 'FAA-H-8083-28B, signed April 2, 2026',
+    how: 'the linked PDF on faa.gov, read as text, pages 3-14, 24-10, and 24-16',
+  },
+  {
+    kind: 'cited',
+    section: 'FMH-1, 5.4.4 (Wind Gust and Squall), 8.x (vicinity), and 12.6.9 (sky condition)',
+    citations: ['fmh1Obs'],
+    lastRead: '2026-12-09',
+    edition: 'FCM-H1-2019, July 2019',
+    how: 'the linked PDF on icams-portal.gov, read as text, pages 5-1, 8-4, and 12-6',
   },
   {
     kind: 'cited',

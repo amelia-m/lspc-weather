@@ -97,9 +97,9 @@ describe('Surface wind card', () => {
    * rule is in view beside it, in the reader's unit, on a waiver tier only. */
   it('says beside a waiver gust ceiling what a report’s gust is, in view', () => {
     const plain = (html: string) => html.replace(/<!-- -->/g, '');
-    expect(plain(card(10, null))).toContain('beats that period’s lull by 10 kt or more, so it can miss gusts a 30-minute ceiling counts.');
-    expect(plain(card(10, null, 'waiver:21+', 'mph'))).toContain('lull by 11.5 mph or more');
-    expect(card(10, null, 'student')).not.toContain('lull by');
+    expect(plain(card(10, null))).toContain('varies by 10 kt or more between peaks and lulls, so it can miss gusts a 30-minute ceiling counts.');
+    expect(plain(card(10, null, 'waiver:21+', 'mph'))).toContain('varies by 11.5 mph or more');
+    expect(card(10, null, 'student')).not.toContain('peaks and lulls');
   });
 
   it('says "at or above" on the limit, which the flag counts as reached', () => {
