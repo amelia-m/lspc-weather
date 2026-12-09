@@ -9,6 +9,7 @@ import {
   resetHeldGrids,
   type ResolvedGridpoint,
 } from '../src/api/nws';
+import { OPEN_METEO_OPTS } from '../src/api/openMeteo';
 import type { RawGridpoint } from '../src/domain/normalize';
 import { NoCurrentTafError } from '../src/api/tafChain';
 
@@ -347,6 +348,36 @@ describe('fetchJson timeout', () => {
     expect((err as Error).message).toContain('api.open-meteo.com');
     expect(fetchMock).toHaveBeenCalledTimes(2); // timeout is transient → retried
   });
+});
+
+describe('Open-Meteo’s fetch options: no second try after our own timeout', () => {
+  const never = () =>
+    vi.fn(
+      (_url: string, init?: { signal?: AbortSignal }) =>
+        new Promise((_res, rej) => {
+          init?.signal?.addEventListener('abort', () => rej(new DOMException('The operation was aborted.', 'AbortError')));
+        }),
+    );
+
+  it('asks once when the request times out, and still says it timed out', async () => {
+    const fetchMock = never();
+    vi.stubGlobal('fetch', fetchMock);
+    const err = await fetchJson('https://api.open-meteo.com/v1/forecast', { ...OPEN_METEO_OPTS, timeoutMs: 30 }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(TimeoutError);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks once more after a network failure or a 5xx, and no more than that', async () => {
+    const down = vi.fn(() => Promise.reject(new TypeError('Failed to fetch')));
+    vi.stubGlobal('fetch', down);
+    await fetchJson('https://api.open-meteo.com/v1/forecast', OPEN_METEO_OPTS).catch(() => undefined);
+    expect(down).toHaveBeenCalledTimes(2);
+    const busy = vi.fn(() => Promise.resolve(new Response('', { status: 503 })));
+    vi.stubGlobal('fetch', busy);
+    await fetchJson('https://api.open-meteo.com/v1/forecast', OPEN_METEO_OPTS).catch(() => undefined);
+    expect(busy).toHaveBeenCalledTimes(2);
+  });
+
 });
 
 describe('fetchTaf query forms', () => {

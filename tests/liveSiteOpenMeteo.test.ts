@@ -6,6 +6,7 @@ import {
   WEATHER_HOSTS,
   isOpenMeteoTimeout,
   judgeLoad,
+  openMeteoNeverAnswered,
   weatherHostOf,
   weatherRequestFault,
   type LoadObservation,
@@ -38,9 +39,10 @@ const clean: LoadObservation = {
 const TIMED_OUT = 'net::ERR_TIMED_OUT https://api.open-meteo.com/v1/forecast?…';
 const FAILED = 'net::ERR_FAILED https://api.open-meteo.com/v1/forecast?…';
 
+const load = (name: string, meta: string, otherFailures: string[] = []) =>
+  judgeLoad({ ...clean, otherFailures, sources: [{ name, state: 'error', meta }] });
+
 describe('Open-Meteo timing out from the check’s address', () => {
-  const load = (name: string, meta: string, otherFailures: string[] = []) =>
-    judgeLoad({ ...clean, otherFailures, sources: [{ name, state: 'error', meta }] });
 
   // docs/live-checks-tally.md, "Taken again, 2026-12-07": 8 of a month's 15
   // failed runs were this, each failing the check for nothing of the site's.
@@ -149,5 +151,23 @@ describe('a page that shows no weather asking a weather host', () => {
     expect(judgeLoad({ ...clean, weatherRequests: asked }).faults).toEqual([]);
     expect(judgeLoad({ ...clean, showsWeather: false, weatherRequests: [] }).faults).toEqual([]);
     expect(weatherRequestFault(false, [])).toBeNull();
+  });
+});
+
+describe('a run in which Open-Meteo answered no page', () => {
+  it('is told from the loads themselves: a timeout note marks its load, an answered load and a faulted one do not', () => {
+    expect(load('Winds aloft', 'error: Failed to fetch', [TIMED_OUT]).openMeteoTimedOut).toBe(true);
+    expect(judgeLoad(clean).openMeteoTimedOut).toBeUndefined();
+    expect(load('Winds aloft', 'error: Failed to fetch', [FAILED]).openMeteoTimedOut).toBeUndefined();
+  });
+
+  it('fails when every load that shows weather passed only by the timeout note', () => {
+    expect(openMeteoNeverAnswered([{ openMeteoTimedOut: true }, { openMeteoTimedOut: true }])).toBe(true);
+  });
+
+  it('is a note still when one load was answered, or the run loaded no page that shows weather', () => {
+    expect(openMeteoNeverAnswered([{ openMeteoTimedOut: true }, {}])).toBe(false);
+    expect(openMeteoNeverAnswered([{}, {}])).toBe(false);
+    expect(openMeteoNeverAnswered([])).toBe(false);
   });
 });

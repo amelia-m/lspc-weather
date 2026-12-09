@@ -45,6 +45,7 @@
 import {
   disclaimerWalkFaults,
   judgeLoad,
+  openMeteoNeverAnswered,
   pagePasses,
   weatherHostOf,
   type DisclaimerWalk,
@@ -505,6 +506,9 @@ const live = STUB_OPEN_METEO
   : `Open-Meteo is asked live where the site asks it: on live data, about ${Math.round(WEATHER_PAGES * WIDTHS.length * openMeteoLoadCost())} of its calls for every page at every width; a fixture build asks nothing.`;
 console.log(live);
 let failed = 0;
+// The verdict that stood for each load of a page that shows weather, for
+// the run's one rule about Open-Meteo (openMeteoNeverAnswered).
+const weatherVerdicts: LoadVerdict[] = [];
 // LIVE_PAGES names the pages to check, by name, comma-separated: for trying
 // a check on one page from the sandbox. The workflow never sets it, so it
 // checks them all.
@@ -522,6 +526,7 @@ for (const page of ONLY ? PAGES.filter((p) => ONLY.includes(p.name)) : PAGES) {
     }
     const pass = pagePasses(verdicts);
     if (!pass) failed++;
+    if (!page.path.endsWith('.html') && routeShowsWeather(routeOf(hashOf(page.path)))) weatherVerdicts.push(verdicts[verdicts.length - 1]);
     console.log(`${pass ? 'ok  ' : 'FAIL'} ${page.name} at ${width} px${verdicts.length > 1 ? ` (${verdicts.length} loads)` : ''}`);
     verdicts.forEach((v, i) => {
       const tag = verdicts.length > 1 ? `load ${i + 1} ` : '';
@@ -538,5 +543,10 @@ console.log(
     ? `${openMeteoStubbed} Open-Meteo requests answered from test data, none sent.`
     : `${openMeteoSent} Open-Meteo requests sent, about ${Math.round(openMeteoSentCalls)} of its calls.`,
 );
-console.log(failed ? `${failed} page and width combinations failed on both loads.` : 'Every page passed at every width.');
-process.exit(failed ? 1 : 0);
+// One slow load is a note; Open-Meteo answering no page at all is not.
+const neverAnswered = openMeteoNeverAnswered(weatherVerdicts);
+if (neverAnswered) {
+  console.log(`FAIL Open-Meteo timed out on every one of the ${weatherVerdicts.length} loads that show weather: down for everyone, or a request too slow to answer. No winds table was looked at.`);
+}
+console.log(failed ? `${failed} page and width combinations failed on both loads.` : neverAnswered ? 'Every page passed its own checks, and the run fails on Open-Meteo answering none.' : 'Every page passed at every width.');
+process.exit(failed || neverAnswered ? 1 : 0);

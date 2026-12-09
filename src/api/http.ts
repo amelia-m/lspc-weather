@@ -46,6 +46,13 @@ export async function fetchJson<T>(
     timeoutMs?: number;
     headers?: Record<string, string>;
     retries?: number;
+    /** Whether an attempt this function gave up on at `timeoutMs` is tried
+     *  again. True by default. False for Open-Meteo (src/api/openMeteo.ts):
+     *  its server charges a request it took in when it finishes, whoever is
+     *  still waiting, and serves an address one request at a time, so a
+     *  second try after our own timeout queues behind the first and can be
+     *  charged again (docs/open-meteo-terms.md). */
+    retryTimeouts?: boolean;
     cache?: RequestCache;
     /** Called once per attempt with how it ended (answered; rejected with
      *  an HTTP error; timed out here; unreachable, a network or CORS
@@ -58,7 +65,7 @@ export async function fetchJson<T>(
     onAttempt?: (outcome: 'answered' | 'rejected' | 'timeout' | 'unreachable', headers?: Headers) => void;
   } = {},
 ): Promise<T> {
-  const { timeoutMs = 12_000, headers = {}, retries = 1, cache, onAttempt } = opts;
+  const { timeoutMs = 12_000, headers = {}, retries = 1, retryTimeouts = true, cache, onAttempt } = opts;
   let lastErr: unknown;
   for (let attempt = 0; attempt <= retries; attempt++) {
     let reported = false;
@@ -94,6 +101,7 @@ export async function fetchJson<T>(
       // won't help, so fail fast. Retry only transient failures (5xx, network,
       // timeout).
       if (err instanceof HttpError && err.status >= 400 && err.status < 500) break;
+      if (isAbort(err) && !retryTimeouts) break;
       if (attempt < retries) await delay(500 * 2 ** attempt);
     } finally {
       clearTimeout(timer);
