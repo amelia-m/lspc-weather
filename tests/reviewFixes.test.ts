@@ -60,10 +60,14 @@ describe('the NWS observation', () => {
     // NWS encodes 10 SM as 16090 m (a sixteenth short of 16093 m) and
     // 1/4 SM as 402 m; rounded to a tenth, a quarter mile read 0.3, and
     // the IEM path, which keeps the decode's 0.25, disagreed with it.
-    expect(obs({ visibility: { unitCode: 'wmoUnit:m', value: 16090 } }).visibilitySm).toBe(10);
-    expect(obs({ visibility: { unitCode: 'wmoUnit:m', value: 402 } }).visibilitySm).toBe(0.25);
-    expect(obs({ visibility: { unitCode: 'wmoUnit:m', value: 2012 } }).visibilitySm).toBe(1.25);
-    expect(obs({ visibility: { unitCode: 'wmoUnit:m', value: 1207 } }).visibilitySm).toBe(0.75);
+    // The decode is read only where the text has no visibility in statute
+    // miles (visibilityFromRaw), so these reports have none.
+    const noVis = (value: number) =>
+      obs({ rawMessage: 'KPMV 271300Z AUTO 19012KT FEW035 28/19 A2996 RMK AO2', visibility: { unitCode: 'wmoUnit:m', value } }).visibilitySm;
+    expect(noVis(16090)).toBe(10);
+    expect(noVis(402)).toBe(0.25);
+    expect(noVis(2012)).toBe(1.25);
+    expect(noVis(1207)).toBe(0.75);
   });
 });
 

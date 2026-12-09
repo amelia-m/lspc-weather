@@ -271,6 +271,11 @@ export function normalizeNwsObservation(
   // could not be read from here.
   const temps = tempsFromRaw(raw) ?? { tempC: p.temperature?.value ?? null, dewpointC: p.dewpoint?.value ?? null };
 
+  // The wind and the visibility from the text too, the decode only where the
+  // text has none in knots or statute miles (windFromRaw, visibilityFromRaw).
+  const textWind = windFromRaw(raw);
+  const textVisibilitySm = visibilityFromRaw(raw);
+
   const wxString =
     (p.presentWeather ?? [])
       .map((w) => w.rawString)
@@ -281,7 +286,7 @@ export function normalizeNwsObservation(
     station: stationIdFromUrl(p.station) ?? fallbackStationId,
     observedAt: Date.parse(p.timestamp),
     raw,
-    wind: {
+    wind: textWind ?? {
       // Calm has no direction (SurfaceWind): NWS's decode gives calm 0°,
       // which no card shows, and the IEM path already nulls it.
       directionDeg:
@@ -294,7 +299,7 @@ export function normalizeNwsObservation(
     // To the sixteenth of a mile the METAR's fractions are in (1/4 SM is
     // 402 m; NWS encodes 10 SM as 16090 m, a sixteenth short), as IEM's
     // decode keeps them; rounded to a tenth, 1/4 SM read 0.3.
-    visibilitySm: p.visibility?.value != null ? Math.round(mToSm(p.visibility.value) * 16) / 16 : null,
+    visibilitySm: textVisibilitySm ?? (p.visibility?.value != null ? Math.round(mToSm(p.visibility.value) * 16) / 16 : null),
     skyLayers,
     skyFromText: rawSky.length > 0,
     ceilingFtAgl: ceiling,
@@ -334,6 +339,49 @@ export function altimeterFromRaw(raw: string): number | null {
   const q = /\bQ(\d{3,4})\b/.exec(raw);
   if (q) return round2(hpaToInHg(Number(q[1])));
   return null;
+}
+
+/** The report's body, without its remarks: a remark such as a peak wind
+ *  (`PK WND 21030/1855`) or a tower visibility never reads as the report's. */
+const metarBody = (raw: string): string => raw.split(/\sRMK\s/)[0];
+
+/**
+ * The wind group from the METAR text (`21018G27KT`, `VRB04KT`, `00000KT`),
+ * in knots: direction null for a calm or variable wind, gust null where the
+ * group has none. Null where the body has no wind group in knots (`/////KT`,
+ * a missing group, another unit), so the caller falls back to its decode.
+ * The NWS path read the wind only from api.weather.gov's decode, which
+ * missed it at KP08 on 2026-12-01 while the text had it; a missed wind
+ * there shows "not reported" and raises no wind flag (the review of
+ * 2026-12-08, item 2; the maintainer's "y", 2026-12-09). Held to IEM's
+ * decode of 34,305 KPMV and KP08 reports (docs/metar-text-wind.md).
+ */
+export function windFromRaw(raw: string): { directionDeg: number | null; speedKt: number; gustKt: number | null } | null {
+  const m = metarBody(raw).match(/(?:^|\s)(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT(?=\s|$)/);
+  if (!m) return null;
+  const speedKt = Number(m[2]);
+  return {
+    directionDeg: m[1] === 'VRB' || speedKt === 0 ? null : Number(m[1]),
+    speedKt,
+    gustKt: m[3] !== undefined ? Number(m[3]) : null,
+  };
+}
+
+/**
+ * The prevailing visibility from the METAR text, in statute miles: `10SM`,
+ * `1/2SM`, `1 1/2SM`. Null where the body has none in statute miles, and for
+ * an `M` (less than) figure such as `M1/4SM`, whose bare number would read
+ * as more than the report says: the caller falls back to its decode.
+ */
+export function visibilityFromRaw(raw: string): number | null {
+  const m = metarBody(raw).match(/(?:^|\s)(?:(\d{1,2}) )?(\d{1,2})(?:\/(\d{1,2}))?SM(?=\s|$)/);
+  if (!m) return null;
+  const whole = m[1] !== undefined ? Number(m[1]) : 0;
+  const part = m[3] !== undefined ? Number(m[2]) / Number(m[3]) : Number(m[2]);
+  // `1 1/2SM` is one and a half; a bare `1 5SM` is not a visibility.
+  if (m[1] !== undefined && m[3] === undefined) return null;
+  const sm = whole + part;
+  return Number.isFinite(sm) ? sm : null;
 }
 
 /**
