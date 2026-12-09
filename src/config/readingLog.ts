@@ -344,6 +344,22 @@ export const READING_LOG: SourceReading[] = [
   },
   {
     kind: 'cited',
+    section: 'USPA, Parachutist: Staying Warm and Safe on the Winter Jumps',
+    citations: ['uspaWinterWarm'],
+    lastRead: '2026-12-09',
+    edition: 'the online article, published 2018-12-01',
+    how: 'the article as uspa.org served it',
+  },
+  {
+    kind: 'cited',
+    section: 'USPA, Parachutist: Safety Check, Winter Jumping',
+    citations: ['uspaWinterSafetyCheck'],
+    lastRead: '2026-12-09',
+    edition: 'the online article, published 2019-11-01',
+    how: 'the article as uspa.org served it',
+  },
+  {
+    kind: 'cited',
     section: 'USPA Skydive School, Category F: Exit Separation',
     citations: ['uspaCategoryF'],
     lastRead: '2026-12-01',

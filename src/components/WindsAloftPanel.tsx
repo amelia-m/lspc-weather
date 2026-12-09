@@ -592,6 +592,17 @@ export function WindsAloftPanel({
  *  freezing, and two between, spaced so five labels fit a 320 px card. */
 const KEY_MARKS_C: readonly number[] = [TEMP_SCALE_STOPS[0]![0], -20, 0, 20, TEMP_SCALE_STOPS[TEMP_SCALE_STOPS.length - 1]![0]];
 
+/** A face at each end of the key and an ice cube at freezing (the
+ *  maintainer, 2026-12-09: "put an emoji at each end and an ice cube at
+ *  32 F/0C"). On a row of the key's own, never in the table: each end is where
+ *  the colour stops changing and freezing is water's, so no figure the app
+ *  chose gains a mark, and no reading gains one. */
+const KEY_MARK_EMOJI: Readonly<Record<number, string>> = {
+  [KEY_MARKS_C[0]!]: '🥶',
+  0: '🧊',
+  [KEY_MARKS_C[KEY_MARKS_C.length - 1]!]: '🥵',
+};
+
 /**
  * The key to the temperatures' colour (src/domain/tempScale.ts): the whole
  * scale as a bar, labelled in the card's unit, and a line saying what the
@@ -601,6 +612,19 @@ const KEY_MARKS_C: readonly number[] = [TEMP_SCALE_STOPS[0]![0], -20, 0, 20, TEM
 function TempScaleKey({ unit }: { unit: TempUnit }): JSX.Element {
   return (
     <div className="temp-scale">
+      {/* Its own row above the bar: on the labels' row the hot end's face ran
+       *  into the next label at 320 px. */}
+      <div className="temp-scale-marks temp-scale-emoji" aria-hidden="true">
+        {KEY_MARKS_C.filter((c) => KEY_MARK_EMOJI[c]).map((c, i, all) => (
+          <span
+            key={c}
+            className={i === 0 ? 'temp-scale-first' : i === all.length - 1 ? 'temp-scale-last' : undefined}
+            style={{ left: `${tempScalePercent(c).toFixed(1)}%` }}
+          >
+            {KEY_MARK_EMOJI[c]}
+          </span>
+        ))}
+      </div>
       <div className="temp-scale-bar" style={{ background: tempScaleGradient() }} aria-hidden="true" />
       <div className="temp-scale-marks" aria-hidden="true">
         {KEY_MARKS_C.map((c, i) => (
@@ -614,6 +638,11 @@ function TempScaleKey({ unit }: { unit: TempUnit }): JSX.Element {
         ))}
       </div>
       <p className="muted small">The temperatures&rsquo; colour is temperature only, on one fixed scale. It marks no limit.</p>
+      <p className="muted small winter-note">
+        In the cold, USPA advises gloves thin enough to work handles, risers, and the visor, and practising emergency procedures fully
+        geared; it warns that a visor that fogs in the plane can ice over in freefall. Sources: <SourceLink citation={CITATIONS.uspaWinterWarm} /> and{' '}
+        <SourceLink citation={CITATIONS.uspaWinterSafetyCheck} />
+      </p>
     </div>
   );
 }

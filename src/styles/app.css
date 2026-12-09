@@ -1510,6 +1510,11 @@ a.sim-term {
   transform: translateX(-50%);
   white-space: nowrap;
 }
+.temp-scale-emoji {
+  margin: 0 0 2px;
+  font-size: 0.9rem;
+  line-height: 1;
+}
 .temp-scale-marks .temp-scale-first {
   transform: none;
 }
