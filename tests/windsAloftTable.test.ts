@@ -5,6 +5,7 @@ import { WindsAloftPanel } from '../src/components/WindsAloftPanel';
 import { normalizeMetar } from '../src/domain/normalize';
 import { METAR_FIXTURE } from '../src/api/fixtures/metar';
 import { tempColour } from '../src/domain/tempScale';
+import { inView } from './support/fold';
 
 /* The Winds aloft table's rows since 2026-12-03 (the maintainer, of
  * funjumpr's table): each temperature in the colour of a fixed scale, the
@@ -177,8 +178,34 @@ describe('the temperature scale’s key', () => {
     expect(k.replace(/<[^>]+>/g, ' ')).toContain('The temperatures’ colour is temperature only, on one fixed scale. It marks no limit.');
   });
 
+  it('puts a face at each end of the key and an ice cube at freezing, above the bar, in neither unit’s labels', () => {
+    // The maintainer, 2026-12-09. Above the bar, not on the labels' row, which
+    // ran out of room at 320 px; and only in the key, never in the table.
+    for (const unit of ['F', 'C'] as const) {
+      const html = card({ tempUnit: unit });
+      const row = /<div class="temp-scale-marks temp-scale-emoji"[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? '';
+      expect([...row.matchAll(/style="left:([\d.]+)%">([^<]+)</g)].map((m) => `${m[2]} at ${m[1]}`)).toEqual(['🥶 at 0.0', '🧊 at 51.3', '🥵 at 100.0']);
+      expect(html.indexOf('temp-scale-emoji')).toBeLessThan(html.indexOf('temp-scale-bar'));
+      const table = html.slice(html.indexOf('<table'), html.indexOf('</table>'));
+      expect(table).not.toMatch(/🥶|🧊|🥵/u);
+    }
+  });
+
+  it('carries USPA’s advice on jumping in the cold in view under the key, citing both articles and printing no temperature of its own', () => {
+    // The maintainer, 2026-12-09: "y". Neither article sets a temperature,
+    // so the note shows on every day and draws no line between warm and cold.
+    const html = inView(card());
+    const i = html.indexOf('winter-note');
+    expect(i).toBeGreaterThan(html.indexOf('<div class="temp-scale">'));
+    const note = html.slice(i, html.indexOf('</p>', i));
+    expect(note.replace(/<[^>]+>/g, '')).toContain('In the cold, USPA advises gloves thin enough to work handles, risers, and the visor');
+    expect(note).toContain('href="https://www.uspa.org/staying-warm-and-safe-on-the-winter-jumps"');
+    expect(note).toContain('href="https://www.uspa.org/safety-check-winter-jumping"');
+    expect(note.replace(/<[^>]+>/g, '')).not.toMatch(/°|\d+\s*(F|C)\b/);
+  });
+
   it('labels the bar in the card’s unit, the ends inside the card', () => {
-    const marks = (html: string): string[] => [...key(html).matchAll(/<span(?: class="(temp-scale-first|temp-scale-last)")? style="left:([\d.]+)%">([^<]+)<\/span>/g)].map((m) => `${m[3]} at ${m[2]}${m[1] ? ` (${m[1]})` : ''}`);
+    const marks = (html: string): string[] => [...key(html).slice(key(html).indexOf('temp-scale-bar')).matchAll(/<span(?: class="(temp-scale-first|temp-scale-last)")? style="left:([\d.]+)%">([^<]+)<\/span>/g)].map((m) => `${m[3]} at ${m[2]}${m[1] ? ` (${m[1]})` : ''}`);
     expect(marks(card())).toEqual(['-40°F at 0.0 (temp-scale-first)', '-4°F at 25.6', '32°F at 51.3', '68°F at 76.9', '100°F at 100.0 (temp-scale-last)']);
     expect(marks(card({ tempUnit: 'C' }))).toEqual(['-40°C at 0.0 (temp-scale-first)', '-20°C at 25.6', '0°C at 51.3', '20°C at 76.9', '38°C at 100.0 (temp-scale-last)']);
   });

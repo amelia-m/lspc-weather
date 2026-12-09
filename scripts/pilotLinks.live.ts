@@ -16,6 +16,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { USPA_CANOPY_RISK_QUOTIENT } from '../src/config/canopies';
+import { CITATIONS } from '../src/config/thresholds';
 import { pilotLinks } from '../src/config/sources';
 import { fetchWithRetry } from './liveFetch';
 
@@ -60,5 +61,23 @@ describe('the Canopy tab’s link', () => {
     expect(res.status).toBe(200);
     expect(body).not.toContain('404 Error Page');
     expect(body).toContain('Calculate Your Canopy Risk Quotient');
+  });
+});
+
+// The Winds aloft card's note on jumping in the cold cites two Parachutist
+// articles (2026-12-09). Each must still open the article, with the advice
+// the note repeats: a page that moved or changed its words fails here.
+describe('the winter-jumping articles', () => {
+  it.each([
+    [CITATIONS.uspaWinterWarm, 'Staying Warm and Safe on the Winter Jumps', 'enough to allow sufficient finger dexterity'],
+    [CITATIONS.uspaWinterSafetyCheck, 'Winter Jumping', 'ices over in a cold freefall'],
+  ])('opens %s', async (citation, title, words) => {
+    const res = await fetchWithRetry(citation.url, { headers: { 'user-agent': UA }, redirect: 'follow' }, 20_000);
+    const body = await res.text();
+    console.log(`${citation.ref}: ${citation.url} -> ${res.status} ${res.url}`);
+    expect(res.status).toBe(200);
+    expect(body).not.toContain('404 Error Page');
+    expect(body).toContain(title);
+    expect(body).toContain(words);
   });
 });
