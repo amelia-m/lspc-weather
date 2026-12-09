@@ -14,6 +14,7 @@
  * retry; docs/open-questions.md, "Live-site smoke test").
  */
 import { TAF_RELAY_FAILED } from './sourceProvenance';
+import { connectSources } from '../config/tafRelay';
 
 /** One source on the Data health card, as its list item showed it. */
 export interface SourceRow {
@@ -56,6 +57,13 @@ export interface LoadObservation {
   sources: SourceRow[] | null;
   /** The page's own checks: the radar image drew, the summary loaded. */
   checks: { name: string; ok: boolean; detail?: string }[];
+  /** Whether the page draws anything from the weather feeds
+   *  (`routeShowsWeather`); absent for a page the app's routes do not
+   *  cover (the static pages), of which the rule below asks nothing. */
+  showsWeather?: boolean;
+  /** The weather host of each request the page made to one (`weatherHostOf`),
+   *  an entry a request, over the whole load, a reload included. */
+  weatherRequests?: string[];
 }
 
 /** One element past the viewport's edge: its tag, id, and classes as a
@@ -145,6 +153,14 @@ export function judgeLoad(o: LoadObservation, opts: JudgeOptions = {}): LoadVerd
     // own address. Any other error on the row, a 500 or a parse failure,
     // is still a fault.
     else if (s.state === 'error' && isOpenMeteoRefusal(s.meta)) notes.push(`${s.name}: ${s.meta} (Open-Meteo refused this address; its limit, not the site)`);
+    // And so is Open-Meteo not answering the check's address in time, since
+    // 2026-12-09: 8 of the 15 runs that failed from 2026-11-07 to 12-06 were
+    // the winds request timing out from the runner, the rest of each run
+    // passing, none the site's (docs/live-checks-tally.md). The row's text
+    // is the browser's "Failed to fetch", which names no host and is also
+    // what a CORS refusal or a blocked request reads as, so the note rests
+    // on what the load saw of Open-Meteo's requests (`isOpenMeteoTimeout`).
+    else if (s.state === 'error' && isOpenMeteoTimeout(s, o.otherFailures)) notes.push(`${s.name}: ${s.meta} (Open-Meteo timed out from this address; not the site)`);
     else if (s.state === 'error') faults.push(`${s.name}: ${s.meta}`);
     else if (s.state === 'pending') faults.push(`${s.name}: still loading when the check stopped waiting`);
     // A stale or idle source can be the station or the forecast office
@@ -168,6 +184,8 @@ export function judgeLoad(o: LoadObservation, opts: JudgeOptions = {}): LoadVerd
     }
   }
   for (const c of o.checks) if (!c.ok) faults.push(`${c.name}${c.detail ? `: ${c.detail}` : ''}`);
+  const asked = weatherRequestFault(o.showsWeather, o.weatherRequests ?? []);
+  if (asked) faults.push(asked);
   for (const f of o.otherFailures) notes.push(`other host: ${f}`);
   for (const e of o.consoleErrors) notes.push(`console: ${e}`);
   return { faults, notes };
@@ -176,6 +194,80 @@ export function judgeLoad(o: LoadObservation, opts: JudgeOptions = {}): LoadVerd
 /** A Data health row's error text that is Open-Meteo answering 429, as
  *  `fetchJson` words it ("error: HTTP 429 for api.open-meteo.com"). */
 export const isOpenMeteoRefusal = (meta: string): boolean => /\bHTTP 429\b.*\bopen-meteo\.com\b/.test(meta);
+
+/** The Data health rows read from Open-Meteo, by the names the card gives
+ *  them (DataFreshness's labels; a test holds this list to the card). A
+ *  failed request does not say which row it fed, so the timeout rule is
+ *  asked of these rows only: the same "Failed to fetch" on the NWS row is
+ *  another host's failure, whatever Open-Meteo did on that load. */
+export const OPEN_METEO_ROWS: readonly string[] = ['Winds aloft', '10-day outlook'];
+
+const OPEN_METEO_API_HOST = 'api.open-meteo.com';
+/** One of the load's other-host failures (`"<why> <url>"`, as the script
+ *  writes them) that is a request to Open-Meteo's API failing in the
+ *  network; the first group is Chromium's reason. An HTTP status is not
+ *  matched: the app words that on the row itself. */
+const OPEN_METEO_NET_FAILURE = new RegExp(`^(net::\\S+) https://${OPEN_METEO_API_HOST.replace(/\./g, '\\.')}/`);
+
+/**
+ * Whether a Data health row in error is Open-Meteo timing out, on evidence
+ * that it was Open-Meteo and that it was a timeout. Two forms:
+ *
+ * - the row's own text names both, the app's timeout ("Request timed out
+ *   after 20 s (api.open-meteo.com)", `TimeoutError` in src/api/http.ts);
+ * - the row reads "Failed to fetch", the browser's word for a request that
+ *   got no answer, and the load's failed requests show Open-Meteo's timing
+ *   out (`net::ERR_TIMED_OUT`) and none of its requests failing any other
+ *   way. A request refused for CORS or reset fails as another reason, and
+ *   then the row stays a fault: with both on one load, nothing says which
+ *   attempt the row's error came from.
+ *
+ * Any other text on the row (an HTTP 500, a parse failure) is not a
+ * timeout, whatever else timed out on the load.
+ */
+export function isOpenMeteoTimeout(row: Pick<SourceRow, 'name' | 'meta'>, otherFailures: readonly string[]): boolean {
+  if (!OPEN_METEO_ROWS.includes(row.name)) return false;
+  if (/\btimed out\b.*\bapi\.open-meteo\.com\b/.test(row.meta)) return true;
+  if (!/\bFailed to fetch\b/.test(row.meta)) return false;
+  const reasons = otherFailures.flatMap((f) => OPEN_METEO_NET_FAILURE.exec(f)?.[1] ?? []);
+  return reasons.length > 0 && reasons.every((r) => r === 'net::ERR_TIMED_OUT');
+}
+
+/** The hosts the dashboard reads weather from: the APIs its fetchers call
+ *  (the build's connect-src list, so a host added there is watched here)
+ *  and the radar loop's image host, which is an `<img>` and in no fetcher. */
+export const WEATHER_HOSTS: readonly string[] = [...connectSources().map((origin) => new URL(origin).host), 'radar.weather.gov'];
+
+/** The weather host a request's address is on, or null for any other
+ *  address (the site's own files, the map tiles, the page count). */
+export function weatherHostOf(url: string, hosts: readonly string[] = WEATHER_HOSTS): string | null {
+  let host: string;
+  try {
+    host = new URL(url).host;
+  } catch {
+    return null;
+  }
+  return hosts.includes(host) ? host : null;
+}
+
+/**
+ * The fault for a page that shows no weather and asked a weather host all
+ * the same, naming each host and how often; null when it asked none, or
+ * when the page shows weather or is not one of the app's.
+ *
+ * Why it is a fault: such a page fetching "to have it ready" spends a
+ * reader's Open-Meteo calls (10.6 a visit) on figures the page never draws,
+ * the cost the maintainer had removed on 2026-12-06 (`routeShowsWeather`,
+ * src/config/views.ts). Nothing on the page shows the request, so only a
+ * count of them can see it come back.
+ */
+export function weatherRequestFault(showsWeather: boolean | undefined, requests: readonly string[]): string | null {
+  if (showsWeather !== false || requests.length === 0) return null;
+  const counts = new Map<string, number>();
+  for (const h of requests) counts.set(h, (counts.get(h) ?? 0) + 1);
+  const said = [...counts].map(([h, n]) => `${h} (${n} ${n === 1 ? 'request' : 'requests'})`);
+  return `a page that shows no weather asked a weather host: ${said.join(', ')}`;
+}
 
 /** A page at a width passes when any of its loads had no fault: the check
  *  loads a failing page once more before counting it, so one dropped

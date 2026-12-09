@@ -25,6 +25,12 @@ Her word that day: "for outstanding items that are questions, if there is a stro
 
 Not decided, no strong case either way, still hers: the Pilots card's name, speed bars on a 320 px phone, the ">" mark, the slate band, the card-wording proposal's remaining cards, a print layout for the Share page. In the copy of this dashboard (another session's to build): what a "yes" to the round-reserve question prints (recommended: the drop zone's own dated sentence, in view, beside the 10 mph figure) and the plain sentence for a "no" off this site (recommended: keep it).
 
+## Done 2026-12-09: two rules of the live-site check (decisions 2 and 8 above; on a local branch, not pushed)
+
+- **Open-Meteo timing out is a note** (`isOpenMeteoTimeout`, src/domain/liveSite.ts). Asked of the Winds aloft and 10-day outlook rows only, and only on evidence: the row's text names the timeout and api.open-meteo.com, or the row reads "Failed to fetch" and every Open-Meteo request the load saw fail was `net::ERR_TIMED_OUT`. "Failed to fetch" alone, a CORS-style `net::ERR_FAILED`, a timeout mixed with another failure, and any HTTP error stay faults. Not seen on a runner: no timed-out run has happened since, so the rule rests on the tally's wording of the failures and on tests.
+- **A page that shows no weather and asks a weather host fails** (`weatherRequestFault`, `WEATHER_HOSTS`), on Canopy, Citations, Parity, Wind errors, Winds method, About, and Share; Ceiling errors and the Talk are not asked (not the app's routes). Counted over the whole load, Canopy's reload included.
+- **Checked:** tests/liveSiteOpenMeteo.test.ts, each rule broken in turn and its test seen to fail. In a browser, Open-Meteo answered from the test data throughout: the fixture build passed all 13 pages at three widths; a live-data build passed the seven no-weather pages with no weather request counted; the same build with `routeShowsWeather` forced true failed Canopy and About at every width, naming four hosts (About: api.open-meteo.com 2 requests, api.weather.gov 5, the relay 6, IEM 1).
+
 ## Open now (2026-12-07, updated 12-09)
 
 Waiting on the maintainer unless it says otherwise. Each is the question as it was put.
