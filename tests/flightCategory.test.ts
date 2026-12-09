@@ -72,6 +72,18 @@ describe('observedFlightCategory', () => {
     expect(observedFlightCategory(obs('KPMV 230355Z AUTO 08003KT 10SM FEW/// 15/13 A3028', 16090))).toBe('VFR');
   });
 
+  /* Regression, 2026-12-09: a ceiling with no visibility group read VFR
+   * (the review of 2026-12-08, item 3). VFR needs both halves; the ceiling
+   * alone can still establish MVFR, IFR, or LIFR. The visibility is the
+   * decode's here (null), as both feeds read it today. */
+  it('never returns VFR from a report with a sky but no visibility', () => {
+    expect(observedFlightCategory(obs('KPMV 230355Z AUTO 08003KT OVC050 15/13 A3028', null))).toBeNull();
+    // The one such KPMV report in 17,553 to 2026-12-06 had a clear sky.
+    expect(observedFlightCategory(obs('KPMV 221515Z AUTO CLR RMK AO2 PWINO TSNO', null))).toBeNull();
+    expect(observedFlightCategory(obs('KPMV 230355Z AUTO 08003KT OVC008 15/13 A3028', null))).toBe('IFR');
+    expect(flightCategory(2500, null)).toBe('MVFR');
+  });
+
   it('still classifies below VFR on visibility alone when the sky is unreported', () => {
     expect(observedFlightCategory(obs('KPMV 230355Z AUTO 08003KT 2SM BR 15/13 A3028', 3219))).toBe('IFR');
   });

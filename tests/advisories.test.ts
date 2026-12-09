@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { evaluateAdvisories } from '../src/domain/advisories';
+import { evaluateAdvisories, thunderstormWhere } from '../src/domain/advisories';
 import { AdvisoryPanel } from '../src/components/AdvisoryPanel';
 import { CeilingSkyPanel } from '../src/components/CeilingSkyPanel';
 import { MetarPanel } from '../src/components/MetarPanel';
@@ -146,6 +146,23 @@ describe('evaluateAdvisories', () => {
     const fc = out.find((a) => a.id === 'flight-category');
     expect(fc?.level).toBe('watch');
     expect(fc?.value).toContain('MVFR');
+  });
+
+  /* Regression, 2026-12-09 (the review of 2026-12-08, item 9): a VCTS, a
+   * storm 5 to 10 miles off, was worded "reported at the station". */
+  it('says where the report puts a thunderstorm: at the station, or in the vicinity', () => {
+    expect([thunderstormWhere('+TSRA'), thunderstormWhere('-VCTSRA'), thunderstormWhere('VCTS BR'), thunderstormWhere('VCTS TSRA'), thunderstormWhere('-RA')]).toEqual([
+      'station',
+      'vicinity',
+      'vicinity',
+      'station',
+      null,
+    ]);
+    const flagOn = (wx: string) =>
+      evaluateAdvisories(snapshot({ current: normalizeMetar({ ...METAR_FIXTURE[0], wxString: wx }) }), DEFAULT_THRESHOLDS.student, now).find((a) => a.id === 'thunderstorm');
+    expect(flagOn('VCTS')?.guidance).toContain('in the vicinity (VC): lightning 5 to 10 miles from the station, not at it');
+    expect(flagOn('VCTS')?.citations).toContain(CITATIONS.asosGuide);
+    expect(flagOn('TSRA')?.guidance).toContain('reported at the station');
   });
 
   it('flags a thunderstorm from present weather', () => {
@@ -298,13 +315,25 @@ describe('evaluateAdvisories', () => {
     expect(out.some((a) => a.id === 'gust-spread')).toBe(false);
   });
 
-  it('gust-limit and surface-wind advisories still fire on gust alone when sustained speed is null', () => {
-    // waiver:0-5 gust ceiling is exceeded by a 15 kt gust even with no sustained reading;
-    // the 15 kt gust also puts the effective wind over the ~13 kt sustained limit.
+  it('fires on a gust alone when the sustained speed is null: the BSR caution reads it, a waiver tier its gust ceiling', () => {
+    // A 15 kt gust with no sustained reading. The student caution (12 kt)
+    // reads the higher of wind and gust. A waiver tier holds the gust to its
+    // gust ceiling only (2026-12-09, the sign's two columns), so 0-5's
+    // sustained-wind caution has nothing to read and stays silent.
     const current = normalizeMetar({ ...METAR_FIXTURE[0], wspd: null, wgst: 15 });
+    expect(evaluateAdvisories(snapshot({ current }), DEFAULT_THRESHOLDS.student, now).find((a) => a.id === 'surface-wind')?.level).toBe('caution');
     const out = evaluateAdvisories(snapshot({ current }), resolveThresholds('waiver:0-5'), now);
-    expect(out.find((a) => a.id === 'surface-wind')?.level).toBe('caution');
+    expect(out.find((a) => a.id === 'surface-wind')).toBeUndefined();
     expect(out.find((a) => a.id === 'gust-limit')?.level).toBe('caution');
+  });
+
+  /* Regression, 2026-12-09 (the review of 2026-12-08, item 7): on 21+ a
+   * 17 kt gust (19.6 mph) raised a caution at the 18 mph sustained figure
+   * though it was under the 20 mph gust ceiling. */
+  it('holds a waiver tier’s gust to its gust ceiling, not to the sustained-wind figure', () => {
+    const current = normalizeMetar({ ...METAR_FIXTURE[0], wspd: 10, wgst: 17 });
+    const out = evaluateAdvisories(snapshot({ current }), resolveThresholds('waiver:21+'), now);
+    expect(out.some((a) => a.id === 'surface-wind' || a.id === 'gust-limit')).toBe(false);
   });
 
   it('flags gusts over the student limit even when the sustained speed is well under it', () => {
@@ -953,6 +982,25 @@ describe('a live observation whose API decode is empty', () => {
     expect(html).not.toMatch(/>Clear</);
   });
 
+  /* Regression, 2026-12-09 (the review of 2026-12-08, item 10): an
+   * automated CLR printed "Clear" and "No ceiling", though its sensor sees
+   * no higher than 12,000 ft (ASOS User's Guide, p. 25). */
+  it('says an automated sky is clear of cloud only below 12,000 ft', () => {
+    const clr = live('KPMV 230355Z AUTO 08003KT 10SM CLR 15/13 A3028 RMK AO2');
+    const sky = markup(createElement(CeilingSkyPanel, { current: clr, hourly: [] }));
+    expect(sky).toContain('None below 12,000 ft');
+    expect(sky).not.toContain('No ceiling');
+    const metar = markup(createElement(MetarPanel, { current: clr, unit: 'kt', onUnitChange: () => {} }));
+    expect(metar).toContain('No cloud detected below 12,000 ft');
+    expect(metar).not.toMatch(/>Clear</);
+    // An automated report with clouds but no ceiling says the same of the ceiling.
+    const few = live('KPMV 230355Z AUTO 08003KT 10SM FEW050 15/13 A3028 RMK AO2');
+    expect(markup(createElement(CeilingSkyPanel, { current: few, hourly: [] }))).toContain('None below 12,000 ft');
+    // An observer's SKC is a clear sky, and says so.
+    const skc = live('KPMV 230355Z 08003KT 10SM SKC 15/13 A3028');
+    expect(markup(createElement(CeilingSkyPanel, { current: skc, hourly: [] }))).toContain('No ceiling');
+  });
+
   it('says "Height not reported" for a BKN///, not "No ceiling", and shows no VFR pill', () => {
     const heightless = live('KPMV 230355Z AUTO 08003KT 10SM BKN/// 15/13 A3028 RMK AO2');
     const sky = markup(createElement(CeilingSkyPanel, { current: heightless, hourly: [] }));
@@ -1080,7 +1128,13 @@ describe('a limit edited in Settings is not presented as the published one', () 
     expect(value(withOverrides(DEFAULT_THRESHOLDS.student, { windCautionKt: 10 }))).toContain(
       'gust at or above the edited 10 kt caution',
     );
-    expect(value(withOverrides(resolveThresholds('waiver:0-5'), { windCautionKt: 10 }))).not.toContain('limit');
+    // On a waiver tier the caution reads the steady wind alone, so 11 kt.
+    const steady = normalizeMetar({ ...METAR_FIXTURE[0], wspd: 11, wgst: 13 });
+    const waiverValue = evaluateAdvisories(snapshot({ current: steady }), withOverrides(resolveThresholds('waiver:0-5'), { windCautionKt: 10 }), now, 'kt').find(
+      (a) => a.id === 'surface-wind',
+    )?.value;
+    expect(waiverValue).toContain('wind at or above the edited 10 kt caution');
+    expect(waiverValue).not.toContain('limit');
   });
 
   it('says on the advisory list which limits are edited, empty or not', () => {

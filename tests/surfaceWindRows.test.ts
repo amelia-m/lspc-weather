@@ -78,15 +78,28 @@ describe('Surface wind card', () => {
   });
 
   it('lists each limit with what it is held to, and how far the reading is from it', () => {
-    // 12 kt gusting 16: the caution is held to the gust, the higher.
+    // 12 kt gusting 16 on 21+: the caution is held to the steady wind and
+    // the ceiling to the gust, the sign's two columns (2026-12-09).
     expect(checks(card(12, 16))).toEqual([
-      'Caution ≥ 15.6 kt · wind or gust | 0.4 kt over [over]',
+      'Caution ≥ 15.6 kt · wind | 3.6 kt under',
       'Gust ceiling 17.4 kt · gust | 1.4 kt under',
     ]);
+    // On the BSR the caution is held to the higher of the two.
+    expect(checks(card(10, 13, 'student'))[0]).toBe('Caution ≥ 12 kt · wind or gust | 1 kt over [over]');
     expect(checks(card(10, null))).toEqual([
-      'Caution ≥ 15.6 kt · wind or gust | 5.6 kt under',
+      'Caution ≥ 15.6 kt · wind | 5.6 kt under',
       'Gust ceiling 17.4 kt · gust | no gust reported',
     ]);
+  });
+
+  /* The maintainer, 2026-12-09 ("y"): "no gust reported" beside the
+   * waiver's 30-minute gust ceiling read as no gust. The report's own gust
+   * rule is in view beside it, in the reader's unit, on a waiver tier only. */
+  it('says beside a waiver gust ceiling what a report’s gust is, in view', () => {
+    const plain = (html: string) => html.replace(/<!-- -->/g, '');
+    expect(plain(card(10, null))).toContain('beats that period’s lull by 10 kt or more, so it can miss gusts a 30-minute ceiling counts.');
+    expect(plain(card(10, null, 'waiver:21+', 'mph'))).toContain('lull by 11.5 mph or more');
+    expect(card(10, null, 'student')).not.toContain('lull by');
   });
 
   it('says "at or above" on the limit, which the flag counts as reached', () => {
@@ -96,7 +109,7 @@ describe('Surface wind card', () => {
     expect(checks(card(11, null, 'student'))[0]).toBe('Caution ≥ 12 kt · wind or gust | 1 kt under');
     // In mph, 16 kt (18.4) is past the 21+ caution (15.6 kt, 18.0) but both
     // print as 18: the line says what the flag says, not "at the limit".
-    expect(checks(card(16, null, 'waiver:21+', 'mph'))[0]).toBe('Caution ≥ 18 mph · wind or gust | at or above [over]');
+    expect(checks(card(16, null, 'waiver:21+', 'mph'))[0]).toBe('Caution ≥ 18 mph · wind | at or above [over]');
   });
 
   it('prints distances that add up with the reading and the limit as shown, in either unit', () => {

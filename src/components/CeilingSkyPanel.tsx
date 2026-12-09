@@ -22,6 +22,15 @@ const visibilityEdited = (t: VisibilityThresholds): boolean => {
   return firesSm !== publishedSm;
 };
 
+/** Whether the report's sky is an automated station's, whose sensor sees no
+ *  higher than 12,000 ft (ASOS User's Guide, p. 25, read 2026-12-09): a CLR,
+ *  or AUTO in the report. "No ceiling" there said more than the report does;
+ *  until 2026-12-09 it was printed under an exit at 13,000 ft at some drop
+ *  zones. */
+function automatedSky(c: CurrentConditions): boolean {
+  return c.skyLayers.some((l) => l.cover === 'CLR') || /\bAUTO\b/.test(c.raw);
+}
+
 /** What the Ceiling line says when no ceiling height could be computed. */
 const CEILING_LABEL: Record<CeilingState, string> = {
   known: 'No ceiling',
@@ -113,7 +122,9 @@ export function CeilingSkyPanel({
             ? '—'
             : ceilingState(current) === 'known' && current.ceilingFtAgl != null
               ? `${current.ceilingFtAgl.toLocaleString()} ft AGL`
-              : CEILING_LABEL[ceilingState(current)]}
+              : ceilingState(current) === 'known' && automatedSky(current)
+                ? 'None below 12,000 ft'
+                : CEILING_LABEL[ceilingState(current)]}
         </span>
       </div>
       {/* Where the ceiling is unknown because its layer was not measured,

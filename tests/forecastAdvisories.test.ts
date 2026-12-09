@@ -71,12 +71,13 @@ describe('forecast wind flags', () => {
     expect(gust?.citations[0]).toBe(CITATIONS.lspcWaiver);
   });
 
-  it('flags the surface-wind caution on the same test as the reading: gusts included', () => {
-    // At or above 15.6 kt counting gusts: 14Z's 15 is under it; 15Z through
-    // the 25Z hour are over it (24Z's gust 17 and 25Z's 16 too, which the
-    // gust ceiling's 17.4 kt does not reach), so the run ends at 9pm.
+  it('flags the surface-wind caution on the same test as the reading: on a waiver tier, the steady wind alone', () => {
+    // A waiver tier holds the steady wind to the sustained figure and the
+    // gust to the gust ceiling (2026-12-09). Until then the gusts counted
+    // here too and the run read 10am to 9pm, to 28 kt.
     expect(wind?.level).toBe('forecast');
-    expect(wind?.value).toBe('10am–9pm, to 28 kt');
+    expect(wind?.value).toBe('1pm–4pm, to 16 kt');
+    expect(wind?.guidance).toContain('steady wind, is at or above 15.6 kt');
   });
 
   it('reads only the coming 12 hours, the hour in progress included', () => {

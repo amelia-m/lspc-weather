@@ -280,6 +280,14 @@ export const READING_LOG: SourceReading[] = [
   },
   {
     kind: 'cited',
+    section: 'ASOS User’s Guide, 3.2.2.2a (Gusts), the sky condition section, and the lightning section',
+    citations: ['asosGuide'],
+    lastRead: '2026-12-09',
+    edition: 'March 1998',
+    how: 'the PDF on weather.gov, read as text, pages 16, 25, and 32',
+  },
+  {
+    kind: 'cited',
     section: 'FAA AIM 7-1-7, Categorical Outlooks',
     citations: ['aimFlightCategory'],
     lastRead: '2026-09-23',

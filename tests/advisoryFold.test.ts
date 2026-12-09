@@ -112,7 +112,11 @@ describe('a flag’s guidance in two parts', () => {
 
   it('keeps in view whose limit the wind flag rests on, and on an edited or own limit the figure it fired at', () => {
     expect(guidanceParts(flag(STUDENT, 'surface-wind')).lead).toBe('USPA BSR maximum ground winds for solo students: 12.2 kt on ram-air canopies.');
-    expect(guidanceParts(flag(WAIVER, 'surface-wind')).lead).toBe('LSPC waivered limit (students, 21+ jumps): max wind 15.6 kt, gusts under 17.4 kt.');
+    // A waiver tier's caution reads the steady wind alone (2026-12-09), and
+    // this report's 14 kt is under 21+'s 15.6, so the steady wind is raised.
+    const steadier = { ...snapshot, current: { ...current, wind: { ...current.wind, speedKt: 16 } } } as WeatherSnapshot;
+    const waiverWind = evaluateAdvisories(steadier, WAIVER, now, 'kt').find((x) => x.id === 'surface-wind')!;
+    expect(guidanceParts(waiverWind).lead).toBe('LSPC waivered limit (students, 21+ jumps): max wind 15.6 kt, gusts under 17.4 kt.');
     // No source set these figures, so the sentence saying which figure the
     // flag used comes first: the source's own would read as its cause.
     expect(guidanceParts(flag(EDITED, 'surface-wind')).lead).toBe('The band and flag use 14 kt, as edited in Settings, not a published figure.');
@@ -204,7 +208,11 @@ describe('a flag’s guidance in two parts', () => {
     const a = evaluateAdvisories({ ...snapshot, current: alone, hourly: [] } as WeatherSnapshot, STUDENT, now, 'kt').find((x) => x.id === 'overcast')!;
     expect(guidanceParts(a).lead).toBe('14 CFR 105.17 bars parachute operations into or through a cloud.');
     expect(guidanceParts(flag(STUDENT, 'thunderstorm')).rest).toBe('');
-    expect(guidanceParts(flag(WAIVER, 'gust-limit')).rest).toBe('');
+    // The waiver's gust flag folds one sentence: what a report's gust is
+    // (2026-12-09), detail beside a figure the flag already shows.
+    expect(guidanceParts(flag(WAIVER, 'gust-limit')).rest).toBe(
+      'A report gives a gust only when the highest 5-second wind of the last 10 minutes beats that period’s lull by 10 kt or more, so it can miss gusts a 30-minute ceiling counts.',
+    );
   });
 
   it('takes a stated lead only where the guidance starts with it, and the first sentence otherwise', () => {
