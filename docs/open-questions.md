@@ -9,6 +9,10 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
+## Open, 2026-12-10: should the app try Open-Meteo again after its own timeout?
+
+She asked whether to change the retry rate, after a live-site run sent 34 requests for 24. The app waits 20 s for Open-Meteo and then asks again, up to twice. By the server's source a request it took in is charged when it finishes, whoever is still waiting, and an address is served one request at a time, so a second try after a timeout queues behind the first and can be charged again (docs/open-meteo-terms.md, "An attempt nobody waited for"; the charge for an abandoned request is read from the code, not measured). Recommended: no second try after the app's own timeout, one after a network failure or a 5xx; the card then says the winds are stale or missing until the ten-minute refresh or a tap on Refresh. The cost: a reader on a slow moment waits for that instead of a silent second try. Hers to say; nothing built.
+
 ## Decided for her to confirm, 2026-12-09
 
 **Landed 2026-12-09 as #383 (35a81c0):** the deploy and both legs of the live-site check passed on a runner (run 48212203959), the new no-weather rule included; the live leg sent Open-Meteo 34 requests, about 180 calls, where a run was 24 and about 127: the app's second tries on a slow Open-Meteo, ten failed attempts that run (docs/live-checks-tally.md, "Why a live-site run sometimes sends Open-Meteo more"). The deployed script (`index-COrN5Bin.js`), fetched that day, holds the Canopy pointer's sentence, the new GPS caption, and "on a true bearing of"; the page was not looked at in a browser after the deploy. The timeout note has not yet met a timed-out run.
