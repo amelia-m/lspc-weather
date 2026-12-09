@@ -1,6 +1,6 @@
 import type { CurrentConditions, HourlyPoint, NbmForecast, OpenMeteoCloudHour } from '../domain/types';
 import { observedFlightCategory } from '../domain/flightCategory';
-import { ceilingState, type CeilingState } from '../domain/normalize';
+import { ceilingState, reportedLayersText, type CeilingState } from '../domain/normalize';
 import { DATA_SOURCES } from '../config/sources';
 import { CITATIONS, FAR_91155_ROWS, visibilityFigure, visibilityFigures, type Thresholds, type VisibilityThresholds } from '../config/thresholds';
 import { METAR_STATION_OFFSET, SITE, repoDoc } from '../config/site';
@@ -21,6 +21,20 @@ const visibilityEdited = (t: VisibilityThresholds): boolean => {
   const { firesSm, publishedSm } = visibilityFigures(t);
   return firesSm !== publishedSm;
 };
+
+/** Whether the report's sky may be an automated station's, whose sensor
+ *  detects no layer above 12,000 ft: an automated CLR is "no layers ...
+ *  detected at or below 12,000 feet" (FMH-1 12.6.9 c; FAA-H-8083-28B
+ *  p. 24-16; read 2026-12-09). Only an observer's report says more: an SKC, or report text
+ *  without AUTO. A record with no text (api.weather.gov serves some, 4 of 40
+ *  at KPMV) is taken as automated, the narrower claim. "No ceiling" said
+ *  more than the report does; until 2026-12-09 it was printed under an exit
+ *  at 13,000 ft at some drop zones. */
+function automatedSky(c: CurrentConditions): boolean {
+  if (c.skyLayers.some((l) => l.cover === 'SKC')) return false;
+  if (c.skyLayers.some((l) => l.cover === 'CLR')) return true;
+  return c.raw.trim() === '' || /\bAUTO\b/.test(c.raw);
+}
 
 /** What the Ceiling line says when no ceiling height could be computed. */
 const CEILING_LABEL: Record<CeilingState, string> = {
@@ -109,13 +123,24 @@ export function CeilingSkyPanel({
               ceiling layer whose height the sensor could not measure) and an
               observation with no sky group at all are different things and
               must not read as the better one. */}
-          {current?.ceilingFtAgl != null
-            ? `${current.ceilingFtAgl.toLocaleString()} ft AGL`
-            : current
-              ? CEILING_LABEL[ceilingState(current)]
-              : '—'}
+          {current == null
+            ? '—'
+            : ceilingState(current) === 'known' && current.ceilingFtAgl != null
+              ? `${current.ceilingFtAgl.toLocaleString()} ft AGL`
+              : ceilingState(current) === 'known' && automatedSky(current)
+                ? 'None at or below 12,000 ft'
+                : CEILING_LABEL[ceilingState(current)]}
         </span>
       </div>
+      {/* Where the ceiling is unknown because its layer was not measured,
+          the layers the report did measure, in its order and codes: until
+          2026-12-08 `BKN/// OVC040` printed "4,000 ft AGL" here, the
+          overcast taken for the ceiling under a broken layer of unknown
+          height. A list of every layer, not one figure, so none reads as
+          the ceiling. */}
+      {current != null && ceilingState(current) === 'height-unknown' && reportedLayersText(current.skyLayers) != null && (
+        <p className="muted small ceil-layers">Reported layers: {reportedLayersText(current.skyLayers)}</p>
+      )}
       {category != null && category !== 'VFR' && (
         // Naming the regulation and rendering no link left the reader with a
         // section number and nowhere to check it, the citation layer exists

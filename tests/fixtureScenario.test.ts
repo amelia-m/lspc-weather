@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { IEM_CURRENT_FIXTURE, IEM_CURRENT_IFR_FIXTURE } from '../src/api/fixtures/iemCurrent';
+import { IEM_CURRENT_FIXTURE, IEM_CURRENT_HEIGHTLESS_FIXTURE, IEM_CURRENT_IFR_FIXTURE } from '../src/api/fixtures/iemCurrent';
 import { normalizeIemCurrent } from '../src/domain/iem';
 import { evaluateAdvisories, guidanceParts } from '../src/domain/advisories';
 import { observedFlightCategory } from '../src/domain/flightCategory';
@@ -41,5 +41,23 @@ describe('the low-weather fixture', () => {
   it('is not what a build shows unless asked for: the fair report by default', () => {
     expect(IEM_CURRENT_FIXTURE).not.toBe(IEM_CURRENT_IFR_FIXTURE);
     expect(IEM_CURRENT_FIXTURE.data![0]!.raw).toContain('10SM FEW035 BKN045');
+  });
+});
+
+/* The heightless-layer fixture (2026-12-08): only worth having while it
+ * still reads as a ceiling the report does not establish. */
+describe('the heightless-layer fixture', () => {
+  it('leaves the ceiling unknown under a measured overcast, and the overcast flag naming the layer below', () => {
+    const record = IEM_CURRENT_HEIGHTLESS_FIXTURE.data![0]!;
+    const current = normalizeIemCurrent(record, 'KPMV')!;
+    expect(current.ceilingFtAgl).toBeNull();
+    expect(observedFlightCategory(current)).toBeNull();
+    const flags = evaluateAdvisories(
+      { current, hourly: [], daily: [], windsAloft: [], sun: null, densityAltitude: null, taf: null } as unknown as WeatherSnapshot,
+      resolveThresholds('student'),
+      Date.parse(record.utc_valid!) + 5 * 60_000,
+      'kt',
+    );
+    expect(flags.find((a) => a.id === 'overcast')?.value).toBe('Overcast at 4,000 ft AGL, broken layer below it of unknown height');
   });
 });

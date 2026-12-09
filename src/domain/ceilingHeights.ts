@@ -24,7 +24,7 @@
  */
 import { extent } from './extent';
 import type { SkyLayer } from './types';
-import { CEILING_COVERS, parseSkyGroups, parseValidTime } from './normalize';
+import { ceilingFromLayers, parseSkyGroups, parseValidTime } from './normalize';
 import { ceilingCategory, type FlightCategory } from './flightCategory';
 import {
   CEILING_EIGHTHS,
@@ -157,19 +157,17 @@ export function forecastCeiling(m: number, topFt = AUTOMATED_TOP_FT): Ceiling | 
   return ft > topFt ? 'none' : ft;
 }
 
-/** The report's ceiling: its lowest BKN, OVC, or VV base, if at or below
- *  `topFt`, else 'none'. A METAR lists layers from the lowest up, so that is
- *  the first ceiling layer. Null when the report has no sky group (not
- *  reported, which is not clear), or when that first ceiling layer has no
- *  height (`BKN///`): then the ceiling is unknown (normalize.ts's
- *  ceilingState). A heightless layer above a measured one leaves the
- *  ceiling known. */
+/** The report's ceiling, by the rule every feed reads (normalize.ts's
+ *  `ceilingFromLayers`, the METAR text's order): its first BKN, OVC, or VV
+ *  layer, if at or below `topFt`, else 'none'. Null when the report has no
+ *  sky group (not reported, which is not clear), or when that first ceiling
+ *  layer has no height (`BKN///`): then the ceiling is unknown. A heightless
+ *  layer above a measured one leaves the ceiling known. */
 export function reportedCeiling(layers: readonly SkyLayer[], topFt = AUTOMATED_TOP_FT): Ceiling | null {
-  if (layers.length === 0) return null;
-  const first = layers.find((l) => CEILING_COVERS.includes(l.cover));
-  if (first == null) return 'none';
-  if (first.baseFtAgl == null) return null;
-  return first.baseFtAgl <= topFt ? first.baseFtAgl : 'none';
+  const c = ceilingFromLayers(layers, true);
+  if (c.state !== 'known') return null;
+  if (c.ftAgl == null) return 'none';
+  return c.ftAgl <= topFt ? c.ftAgl : 'none';
 }
 
 export type CeilingBand = FlightCategory | 'none';

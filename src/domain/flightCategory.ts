@@ -19,16 +19,25 @@ const RANK: Record<FlightCategory, number> = { VFR: 0, MVFR: 1, IFR: 2, LIFR: 3 
  *   LIFR  ceiling < 500   OR vis < 1
  * The overall category is the more restrictive of the ceiling and visibility
  * categories. A null ceiling means "no ceiling" (unlimited); a null visibility
- * is unknown and doesn't contribute. Returns null when neither is usable.
+ * is unknown. VFR needs both halves, so with the visibility unknown the
+ * result is MVFR, IFR, or LIFR from the ceiling, or null.
+ *
+ * With the visibility unknown, the ceiling alone can establish MVFR, IFR, or
+ * LIFR but not VFR, which needs visibility over 5 miles as well. Until
+ * 2026-12-09 `OVC050` with no visibility group read VFR, against the comment
+ * of `observedFlightCategory` and the forecast path's own rule. In 17,553
+ * KPMV reports from 2026-04-01 to 2026-12-06, 10 had no visibility group and
+ * none of them a ceiling layer; one, `CLR`, would have read VFR.
  */
 export function flightCategory(
   ceilingFtAgl: number | null,
   visibilitySm: number | null,
 ): FlightCategory | null {
-  if (ceilingFtAgl == null && visibilitySm == null) return null;
-  const cats: FlightCategory[] = [ceilingCategory(ceilingFtAgl)];
-  if (visibilitySm != null) cats.push(visibilityCategory(visibilitySm));
-  return cats.reduce((worst, c) => (RANK[c] > RANK[worst] ? c : worst));
+  if (visibilitySm == null) {
+    const byCeiling = ceilingCategory(ceilingFtAgl);
+    return byCeiling === 'VFR' ? null : byCeiling;
+  }
+  return [ceilingCategory(ceilingFtAgl), visibilityCategory(visibilitySm)].reduce((worst, c) => (RANK[c] > RANK[worst] ? c : worst));
 }
 
 export function ceilingCategory(ft: number | null): FlightCategory {

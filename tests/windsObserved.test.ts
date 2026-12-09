@@ -197,10 +197,11 @@ describe('the observation at the foot of the Winds aloft table', () => {
       );
     // Student on the BSR: 12 kt of the bar's 50, and no gust ceiling.
     expect(ticks(card(report, { limits: resolveThresholds('student') }))).toEqual([['wind band-caution at 24.0'], ['wind band-caution at 24.0']]);
-    // A waiver tier: 15.6 kt and a 17.4 kt gust ceiling.
+    // A waiver tier: 15.6 kt on the speed's bar and a 17.4 kt gust ceiling
+    // on the gust's; its caution reads the steady wind alone (2026-12-09).
     expect(ticks(card(report, { limits: resolveThresholds('waiver:21+') }))).toEqual([
       ['wind band-caution at 31.3'],
-      ['wind band-caution at 31.3', 'gust band-gust at 34.8'],
+      ['gust band-gust at 34.8'],
     ]);
     // The ticks are the limit's place, whatever the unit shown.
     expect(ticks(card(report, { limits: resolveThresholds('student'), unit: 'mph' }))).toEqual([['wind band-caution at 24.0'], ['wind band-caution at 24.0']]);

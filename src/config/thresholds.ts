@@ -365,6 +365,25 @@ export const CITATIONS = {
    * relabelled, and pinning this citation to a real section does not license
    * bringing any of them back.
    */
+  /** What a METAR says of a gust, a thunderstorm in the vicinity, and a
+   *  clear sky, in the federal standard and the FAA's current handbook: read
+   *  for the thunderstorm flag's "in the vicinity", the waiver's gust note,
+   *  and "none at or below 12,000 ft" for an automated sky (2026-12-09). The
+   *  two say the same on each point; the handbook is the current FAA text,
+   *  FMH-1 the standard a station observes by. They replaced the ASOS
+   *  User's Guide of 1998, cited for a day. */
+  faaMetarObs: {
+    source: 'FAA-H-8083-28B, Aviation Weather Handbook',
+    ref: '24.4.3.5.1, Wind Gust: the last 10 minutes, a variation of 10 kt or more between peaks and lulls; CLR, no layers detected at or below 12,000 ft at an automated station; VCTS, thunderstorms within 5–10 SM',
+    url: 'https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf',
+    note: 'Read on 2026-12-09 in the linked PDF (signed April 2, 2026), pages 3-14, 24-10, and 24-16. The handbook says its guidance is not legally binding in its own right.',
+  },
+  fmh1Obs: {
+    source: 'Federal Meteorological Handbook No. 1, Surface Weather Observations and Reports (FCM-H1-2019)',
+    ref: '5.4.4, Wind Gust and Squall; 8.5 (p. 8-4), “in the vicinity of the station” when between 5 and 10 statute miles; 12.6.9 c, SKC (manual) and CLR (automated, none at or below 12,000 feet)',
+    url: 'https://www.icams-portal.gov/resources/ofcm/fmh/FMH1/fmh1_2019.pdf',
+    note: 'Read on 2026-12-09 in the linked PDF (July 2019), pages 5-1, 8-4, and 12-6.',
+  },
   uspaWeather: {
     source: 'USPA SIM, Section 4-5 (Weather)',
     ref: 'SIM 4-5 B, Hazardous Weather: gust fronts, turbulence, thunderstorms, dust devils',
@@ -546,6 +565,17 @@ export interface Thresholds {
   windCautionKt: number;
   /** Absolute gust ceiling, knots (LSPC waiver). undefined = no absolute rule. */
   gustCautionKt?: number;
+  /**
+   * Whether the wind caution is held to the steady wind alone. A waiver tier
+   * posts two columns, "max sustained wind" and "gusts less than", so its
+   * gust is held to the gust ceiling and its steady wind to the sustained
+   * figure (the maintainer, 2026-12-09: "y", to holding each to its own
+   * column). Until that day a 17 kt gust on 21+ raised a caution at the
+   * 18 mph sustained figure though it was under the 20 mph ceiling.
+   * Everywhere else (the BSR's maximum ground winds, a reader's own limit)
+   * the caution reads the higher of wind and gust.
+   */
+  windCautionSteadyOnly?: boolean;
   /**
    * Guidance sentence and its citation for the profile's surface wind.
    *
@@ -1056,8 +1086,11 @@ export const JUMP_RUN_AIRSPEED_FACT = dzFact({
  *  rest on, with its source and date, so the card, the flag, and the
  *  `#citations` asks all say the same thing and move together when an
  *  instructor confirms it (A1). Not an instructor's sign-off. */
+// Whose word it is: LSPC's rigger coordinator's, which the maintainer
+// confirmed with them on 2026-10-26; she does not speak for LSPC (her word,
+// 2026-12-08, naming the role on the page: "sure").
 export const STUDENT_ROUND_RESERVE_FACT = dzFact({
-  source: 'the maintainer',
+  source: 'LSPC’s rigger coordinator, as confirmed by the maintainer',
   date: '2026-10-26',
   claim: 'no student rig at LSPC carries a round reserve',
   consequence: 'so it binds no student here',
@@ -1082,7 +1115,7 @@ const STUDENT: Thresholds = {
   // `windBandCaveat`, because it is about the
   // app's band, which Settings can move, and this one is about the BSR, which
   // it cannot. Whether to model canopy type waited on whether any student
-  // rig here has a round reserve; the maintainer's word on 2026-10-26 is
+  // rig here has a round reserve; the rigger coordinator's word on 2026-10-26 is
   // that none does (STUDENT_ROUND_RESERVE_FACT; docs/open-questions.md,
   // "Settled: the Student profile models no canopy type, and needs none"),
   // so the figure is named with that fact beside it and no canopy model is
@@ -1171,9 +1204,34 @@ export const WAIVER_TIERS: WaiverTier[] = [
   { id: 'waiver:21+', label: '21+ jumps', windMph: 18, gustMph: 20 },
 ];
 
+/** What a METAR's gust is, beside a ceiling set on gusts over a longer
+ *  window (the maintainer, 2026-12-09, "y", to a line in view beside the
+ *  gust ceiling; the review of 2026-12-08, item 8). From FMH-1 5.4.4 and
+ *  FAA-H-8083-28B 24.4.3.5.1 (`CITATIONS.fmh1Obs`, `faaMetarObs`), read that
+ *  day: the last 10 minutes are examined, and a gust is reported only for a
+ *  variation of 10 kt or more between peaks and lulls. A figure about the
+ *  report, not a limit: it moves no flag. In the reader's unit, as every
+ *  wind flag is. */
+// The source's 10 kt printed to a tenth in mph (11.5): whole miles per hour
+// would say 12, more than the rule asks.
+const KT_TO_MPH = 1.150779;
+export function metarGustNote(unit: SpeedUnit): string {
+  return `A report gives a gust only when the wind over the last 10 minutes varies by ${unit === 'kt' ? '10 kt' : `${(10 * KT_TO_MPH).toFixed(1)} mph`} or more between peaks and lulls, so it can miss gusts a 30-minute ceiling counts.`;
+}
+
+/** The reading a profile's wind caution is held to: the higher of wind and
+ *  gust, or the steady wind alone on a waiver tier (`windCautionSteadyOnly`).
+ *  Null when the reading it needs is missing. */
+export function windCautionReadingKt(t: Thresholds, speedKt: number | null, gustKt: number | null): number | null {
+  if (t.windCautionSteadyOnly) return speedKt;
+  if (speedKt == null && gustKt == null) return null;
+  return Math.max(speedKt ?? -Infinity, gustKt ?? -Infinity);
+}
+
 function waiverThresholds(tier: WaiverTier): Thresholds {
   return {
     ...STUDENT,
+    windCautionSteadyOnly: true,
     // The posted policy states one wind figure and one gust ceiling per tier;
     // both are transcribed as-is. The earlier "watch" band this used to derive
     // (posted limit − 3 mph) appears nowhere on the sign, so it is gone.

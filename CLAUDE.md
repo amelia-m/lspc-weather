@@ -38,7 +38,7 @@ reserves; this app models no canopy type, so it acts on the first only.
 Naming the second without saying that advertised a limit nothing checks, the
 all-clear failure. Keep the sourced figure, say which one the band and flag
 use. Since 2026-10-26 the card, the chart's legend and the flag also say, on
-the maintainer's word of that day, that no student rig at LSPC carries a
+the word of LSPC's rigger coordinator, as the maintainer confirmed it that day (the role named on the page since 2026-12-08, her "sure"; she does not speak for LSPC), that no student rig at LSPC carries a
 round reserve (`STUDENT_ROUND_RESERVE_FACT`, one constant for the card and
 the `#citations` asks): a fact about the DZ, dated and attributed, beside the
 source's figure, not in place of it; the precedent for attributed text that
@@ -90,7 +90,7 @@ they were colour and text rather than flags.
 - **Every report says how old it is, and the page says when reports are overdue** (the maintainer, 2026-11-24, after AXIS's page said "No live data" in red; `src/domain/reportAge.ts`). The age prints beside the time on the Wind card's observed half, the report under the Pilots tab's Winds aloft table and the Current conditions card, each flag read from the report names it ("From the Tue 1:15 PM report, 12 min ago"; `Advisory.basis`, required, so a new flag has to say what it reads), and Data health's METAR row prints the report's age beside the fetch's. No flag stops firing at an age: that figure would be the app's. "Overdue" rests on the station's own cadence, an observed fact (`reportIntervalMin`, 20 minutes at KPMV in 3,110 of 3,134 archived gaps, `scripts/reportCadence.ts`): past two intervals the cards and the list state the cadence and the age in the card's own type, no colour, and Data health's row turns stale. The observed half's second line says what a report cannot show, and the station's distance is in the disclaimer's first paragraphs, not its fold. Do not shrink these back into small grey notes.
 - **The Wind card is first on the Jumpers tab: the observed surface wind in a band, then the forecast winds aloft** (the maintainer, 2026-12-04, reversing her 2026-10-10 card of its own and her 2026-10-30 "not beside the observation"; her condition: "just make the observed visually distinct from the forcast"). `SurfaceWindObserved` (src/components/SurfaceWindPanel.tsx) is the top half; `WindsAloftPanel` places it (`surface`), names the card "Wind", and carries the unit switches, both halves' sources, and the one fold (the forecast gust's note). tests/windCard.test.ts holds this card and the Pilots one.
   - **What sets the halves apart:** the observed half stands in a pale slate band with an edge bar (no flag's colour: a colour on a measured wind reads as a judgement), and each heading carries a chip, "observed nearby" filled and "forecast" a dashed outline (`WindHalfTitle`; at 320 px the chip drops under the heading).
-  - **The observed half, in order:** the reading as a large figure (`.wind-figure`: "S 190° **12** kt gusting 22 kt", the text's colour, one spoken phrase; 2026-12-06); "Observed at KPMV (11 mi ENE of the DZ), <time>, <age>. The latest report, not a forecast." (`.wind-observed`); what a report cannot show, one line: "KPMV's wind when the report was taken: not the wind now, and not the wind at the DZ."; then, only where the profile has a limit, the bar. Each mark on the bar carries its figure (limits above, wind and gust below, `spreadLabels`), and each limit's line names it, what it is held to (the caution the higher of wind and gust, the gust ceiling the gust), and how far over or under the reading is, worked from the figures as printed. One fill colour: a green end read as "fine". Do not bring back a legend in place of the labels, or a bar per limit.
+  - **The observed half, in order:** the reading as a large figure (`.wind-figure`: "S 190° **12** kt gusting 22 kt", the text's colour, one spoken phrase; 2026-12-06); "Observed at KPMV (11 mi ENE of the DZ), <time>, <age>. The latest report, not a forecast." (`.wind-observed`); what a report cannot show, one line: "KPMV's wind when the report was taken: not the wind now, and not the wind at the DZ."; then, only where the profile has a limit, the bar. Each mark on the bar carries its figure (limits above, wind and gust below, `spreadLabels`), and each limit's line names it, what it is held to (the caution the higher of wind and gust, the gust ceiling the gust), and how far over or under the reading is, worked from the figures as printed. On a waiver tier the caution is held to the steady wind alone and the gust only to the gust ceiling, the sign's two columns (`windCautionSteadyOnly`, `windCautionReadingKt`; the maintainer, 2026-12-09, "y"; until then a 17 kt gust on 21+ raised a caution at the 18 mph sustained figure under the 20 mph ceiling); the report flag, the forecast flag, the bar, and the table's ticks all read it. One fill colour: a green end read as "fine". Do not bring back a legend in place of the labels, or a bar per limit.
   - **Kept in view on her standing rules:** what a report cannot show, and one line of Licensed's note (below). The round-reserve note is in a fold under the limit's source (above). Not cut further without her word.
   - **The report is also a row under the forecast table** (2026-12-06: "Observed row at bottom for easy comparison"), under the forecast's Surface row, with the limits ticked on its bars; the note under the table says the observed wind is that row and the card's top.
   - **The Pilots tab's card is unchanged:** "Winds aloft", the table, and the report under it as a body of its own (`observed`, `.aloft-observed`, tests/windsObserved.test.ts) headed "Observed at KPMV" in capitals, a gust on a row of its own with both figures set to the longer one's width (`.aloft-figure`), and "no gust reported" where a wind has none (never "no gusts": a report gives a gust only past a 10 kt swing). The heading's cell asks the table for no width (`.aloft-observed-span`), or the forecast rows' directions wrap on a phone.
@@ -181,7 +181,26 @@ they were colour and text rather than flags.
   (`skyDecode`, amber when missing or disagreeing), and
   `.github/workflows/sky-parity.yml` compares the parse against
   aviationweather.gov's decoder daily. `normalizeIemCurrent` reads IEM's
-  record in the same order.
+  record in the same order. Since 2026-12-08 the ceiling is the first
+  broken, overcast, or VV layer in the text (`ceilingFromLayers`, one rule for
+  the three feeds and the TAF), and when that layer's height is not reported
+  (`BKN///`) there is no ceiling figure and no flight category: the card says
+  "Height not reported" and lists the layers, and the overcast flag names the
+  broken layer below it. A lower layer with a height still sets the ceiling
+  (`OVC005 BKN///` is 500 ft). From a decode alone, whose order is not known,
+  any heightless ceiling layer withholds it. None of 4,166 archived KPMV
+  reports to 2026-11-29 had one; `VITE_FIXTURE_SCENARIO=heightless` shows it
+  (docs/plans/2026-12-08-heightless-ceiling.md). Since 2026-12-09 a report
+  with a sky and no visibility gets no VFR either (`flightCategory`: the
+  ceiling alone can give MVFR, IFR, or LIFR; the maintainer's "y"); 10 of
+  17,553 KPMV reports from 2026-04-01 to 12-06 had no visibility group, none
+  with a ceiling, one a `CLR`. An automated sky says "None at or below 12,000 ft"
+  on the Ceiling line and "No cloud detected at or below 12,000 ft" for a `CLR`
+  (FMH-1 12.6.9 c and FAA-H-8083-28B p. 24-16, `CITATIONS.fmh1Obs` and
+  `faaMetarObs`, read 2026-12-09; the gust note and `VCTS` rest on the same
+  two, which replaced the 1998 ASOS User's Guide after a day); an
+  observer's `SKC` is still "Clear". A `VCTS` is worded as in the vicinity,
+  5 to 10 statute miles off (FMH-1 p. 8-4), not "at the station".
 - **The observation is read from IEM first, NWS second, and the newer report
   wins** (`src/domain/iem.ts`, `src/api/iem.ts`), polled every 2 minutes.
   Timed 2026-09-27: IEM had each KPMV report 4 to 6 minutes after it was
