@@ -253,7 +253,7 @@ export function JumpRunMap({
         ref={frame}
         className="jumprun-frame"
         role="img"
-        aria-label={`Aerial image of ${dz.name}, north up, with a line through ${tenths > 0 ? offsetPoint : 'the drop zone’s GPS point'} on a bearing of ${bearing}`}
+        aria-label={`Aerial image of ${dz.name}, north up, with a line through ${tenths > 0 ? offsetPoint : 'the drop zone’s GPS point'} on a true bearing of ${bearing}`}
       >
         {/* Tiles and overlay in one layer, scaled together about the centre. */}
         <div className="jumprun-layer" style={{ transform: `scale(${IMAGE_SCALE})` }}>
@@ -348,7 +348,7 @@ export function JumpRunMap({
           "super wordy"). North and the bar's length are on the image. */}
       <figcaption className="muted small">
         Drag the ringed {tenths > 0 ? 'diamond' : 'cross'} to offset the run
-        {onTrackChange ? '; two fingers on the image, or the dial, turn it' : ''}. Blue cross: the drop zone&rsquo;s GPS point, as the maintainer believes it (2026-11-24; not confirmed against a
+        {onTrackChange ? '; two fingers on the image, or the dial, turn it' : ''}. Blue cross: the drop zone&rsquo;s GPS point, as the maintainer and an instructor believe it (2026-11-27; not confirmed against a
         pilot&rsquo;s GPS). Orange ring: the landing area.{tenths > 0 ? ` Diamond: ${offsetPoint}.` : ''} Ticks:{' '}
         {tenthTicks ? 'every 0.1 nautical mile' : 'every 0.5 nautical mile at this zoom'} from the{' '}
         {tenths > 0 ? 'diamond' : 'cross'}. The bearing{tenths > 0 ? ' and offset' : ''} only: where the run lies

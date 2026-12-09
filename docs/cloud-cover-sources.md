@@ -198,7 +198,7 @@ and OVC's ranges.
 - **The card's actual lead.** The NWS rows bracket it from above (the
   API is fresher than four files a day). The Open-Meteo rows bracket it
   from both sides, and the card's next twelve hours sit between them.
-- **Where KPMV is not the drop zone.** KPMV is about 11.5 miles ENE of the
+- **Where KPMV is not the drop zone.** KPMV is about 11 miles ENE of the
   drop zone, while both forecasts are for the drop zone's grid point.
   Some of every gap is that distance. Read at KPMV's own coordinates
   (cloud-cover-stations.md), Open-Meteo's start of run reached 5/8 on 83%

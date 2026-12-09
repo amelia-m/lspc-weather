@@ -402,7 +402,7 @@ whole knots as both pages show it (KPMV reports whole knots too):
 
 Both forecasts ran above the measured wind, the 10 m row by about 1.5 kt and
 Schulze's by more, most at night, which fits his row reading like the wind a
-couple of hundred feet up. What this does not settle: KPMV is 11.5 mi from
+couple of hundred feet up. What this does not settle: KPMV is about 11 mi from
 the DZ on different ground, a METAR's wind is a two-minute mean, and the hours
 are those the comparison happened to log (most of them from the dense sampler,
 2026-09-30 to 10-05), so it is a sample of two weeks of early autumn, not a
@@ -464,7 +464,7 @@ about 1.3 kt and Schulze's by about 3.6, the gap widest at night. The
 landing-area hours are those the comparison workflows logged, about nine a
 day, so 79 hours over ten days of October. Over all 235 hours the 10 m row
 was nearer in 155, his in 34, tied in 46. The same caveats hold: KPMV is
-11.5 mi off on different ground, and this is one autumn.
+about 11 mi off on different ground, and this is one autumn.
 
 ### Again, to 2026-10-27 (run 2026-10-28)
 
@@ -488,7 +488,7 @@ At the landing area alone, 150 hours from 10-08: nearer in 98, 18, and 34,
 the 10 m row +1.1 kt and his +3.6 (night +0.9 against +4.9). The old
 point's 156 hours are unchanged. So the finding of 10-18 holds over twice
 the landing-area hours: both rows above the measured wind, his by more,
-most at night. Still one autumn, and KPMV is 11.5 mi off.
+most at night. Still one autumn, and KPMV is about 11 mi off.
 
 To take it again, download the unexpired `parity-*` artifacts (as
 `.github/workflows/parity-summary.yml` does), archive their Schulze lines

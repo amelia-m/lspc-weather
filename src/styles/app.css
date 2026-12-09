@@ -3305,3 +3305,11 @@ a.sim-term {
 .csd-hourly-table .night {
   background: var(--hc-night);
 }
+
+/* The line at the foot of the Jumpers tab's cards that says where the wing
+   loading went (CanopyPointer.tsx). A note's type and nothing else: a
+   border or a tint would make it a card, or a flag with a level. */
+.canopy-pointer {
+  margin: 12px 0;
+  text-align: center;
+}

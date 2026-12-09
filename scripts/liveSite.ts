@@ -2,7 +2,8 @@
  * Load the deployed site in a browser and say whether a reader would meet a
  * fault: every page (Jumpers, Pilots, Canopy, two pages of the trial layout at beta/, #citations, #parity, #wind-errors, #winds-method, #about, #share, the
  * ceiling-error page and, since 2026-11-11, the talk) at 1280, 390, and 320 px,
- * live data. What counts as a fault is src/domain/liveSite.ts; this file
+ * live data. Since 2026-12-09 it also counts each page's requests to the
+ * weather hosts, and a page of the app that shows no weather fails on one. What counts as a fault is src/domain/liveSite.ts; this file
  * drives the browser and prints.
  * Run daily and after each deploy by .github/workflows/live-site.yml, which
  * opens an issue labelled `live-site` when a page fails.
@@ -45,6 +46,7 @@ import {
   disclaimerWalkFaults,
   judgeLoad,
   pagePasses,
+  weatherHostOf,
   type DisclaimerWalk,
   type LoadObservation,
   type LoadVerdict,
@@ -129,6 +131,8 @@ const browser = await pw.chromium.launch({
   ],
 });
 const siteOrigin = new URL(BASE).origin;
+// The `#` part of a page's path, which names its route (src/config/views.ts).
+const hashOf = (pagePath: string): string => (pagePath.includes('#') ? pagePath.slice(pagePath.indexOf('#')) : '');
 
 async function load(page: { name: string; path: string }, width: number): Promise<LoadObservation> {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, ...(CLOCK ? { timezoneId: SITE.timeZone } : {}) });
@@ -150,10 +154,21 @@ async function load(page: { name: string; path: string }, width: number): Promis
     crashed: false,
     sources: null,
     checks: [],
+    // The static pages are not the app and have no route to ask.
+    showsWeather: page.path.endsWith('.html') ? undefined : routeShowsWeather(routeOf(hashOf(page.path))),
+    weatherRequests: [],
   };
   const own = (url: string) => url.startsWith(siteOrigin);
   const short = (url: string) => url.replace(/\?.*$/, '?…').slice(0, 120);
   p.on('pageerror', (e: Error) => o.pageErrors.push(e.message.slice(0, 200)));
+  // Every request to a weather host, for the whole life of the page: the
+  // pop-up's walk on Canopy loads it again, and a fetch started by that
+  // second load is the page's too. A request the stub answers is counted
+  // all the same, since the page asked.
+  p.on('request', (r: { url(): string }) => {
+    const host = weatherHostOf(r.url());
+    if (host) o.weatherRequests?.push(host);
+  });
   if (!stub)
     p.on('request', (r: { url(): string }) => {
       if (!r.url().startsWith(OPEN_METEO_API)) return;
@@ -484,7 +499,6 @@ console.log(`Checking ${BASE}${CLOCK ? ` with the clock at ${CLOCK.toISOString()
 // Pilots, and the trial layout's pages; until 2026-12-06 every page of the
 // app asked, 66 requests and about 350 calls a run), and a page failing
 // its first load is loaded again. The static pages are not the app.
-const hashOf = (pagePath: string): string => (pagePath.includes('#') ? pagePath.slice(pagePath.indexOf('#')) : '');
 const WEATHER_PAGES = PAGES.filter((p) => !p.path.endsWith('.html') && routeShowsWeather(routeOf(hashOf(p.path)))).length;
 const live = STUB_OPEN_METEO
   ? 'Open-Meteo is answered from the repo\u2019s test data: its own answer is not checked by this run.'

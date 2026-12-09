@@ -167,7 +167,7 @@ sources and its own past. Nothing on the cards comes from these.
 | The [US Naval Observatory](https://aa.usno.navy.mil/) | sunrise and sunset, to check the local calculation (56 of 56 events in 2026 matched to the minute) |
 | [uspa.org](https://www.uspa.org/) | the SIM's text, fingerprinted daily so a change to a cited part is noticed (`scripts/simText.live.ts`) |
 
-KPMV (~12 mi from the DZ) is the nearest reporting station and issues METARs;
+KPMV (about 11 mi from the DZ) is the nearest reporting station and issues METARs;
 it does not issue a TAF. TAFs are fetched through a fallback chain,
 **KOFF → KOMA → KLNK**. Offutt's TAF is USAF-issued; api.weather.gov does
 not carry it and aviationweather.gov sends no CORS header, so since
@@ -224,7 +224,7 @@ pilots meet elsewhere. In the order they tend to come up:
 | **METAR**, **SPECI** | an airport's routine hourly weather report, and an unscheduled one when conditions change; KPMV's is what "Current conditions" decodes |
 | **TAF** | Terminal Aerodrome Forecast: an airport's forecast in periods (FM, TEMPO, BECMG, PROB), issued by the NWS, or by the USAF at Offutt |
 | **AWOS**, **ASOS** | Automated Weather (or Surface) Observing System: the station hardware that writes a METAR. KPMV's is an AWOS |
-| **KPMV**, **KOFF**, **KOMA**, **KLNK**, **KOAX**, **NE69** | ICAO-style identifiers: Plattsmouth (the nearest reporting station, 11.5 mi from the DZ), Offutt AFB, Omaha Eppley, Lincoln, the Omaha NWS radar, and Brown's Airport, the drop zone |
+| **KPMV**, **KOFF**, **KOMA**, **KLNK**, **KOAX**, **NE69** | ICAO-style identifiers: Plattsmouth (the nearest reporting station, about 11 mi from the DZ), Offutt AFB, Omaha Eppley, Lincoln, the Omaha NWS radar, and Brown's Airport, the drop zone |
 | **DZ** | drop zone |
 | **AGL**, **MSL** | heights above ground level and above mean sea level; the cards use AGL for everything but the sectional |
 | **VFR**, **MVFR**, **IFR**, **LIFR** | the FAA's flight categories from ceiling and visibility, best to worst |
