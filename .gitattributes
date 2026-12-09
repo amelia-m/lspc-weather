@@ -1,0 +1,10 @@
+# Line endings are LF in every clone, whatever the machine's git config says
+# (the maintainer's machines set core.autocrlf=true; without this file a
+# checkout there mixes CRLF and LF, and snapshot tests and hashes differ).
+* text=auto eol=lf
+
+# Artefacts git might guess wrong.
+*.gz binary
+*.png binary
+*.jpg binary
+*.pdf binary
