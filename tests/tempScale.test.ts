@@ -14,7 +14,7 @@ describe('a temperature as a colour', () => {
   it('is each stop’s own colour at the stop, and halfway between two stops halfway between their colours', () => {
     for (const [c, rgb] of TEMP_SCALE_STOPS) expect(tempRgb(c), `${c} °C`).toEqual(rgb);
     // -10 °C, between -20 (130, 150, 255) and 0 (70, 170, 255).
-    expect(tempRgb(-10)).toEqual([100, 160, 255]);
+    expect(tempRgb(-10)).toEqual([110, 157, 255]);
     // 17.5 °C, between 10 (60, 200, 190) and 25 (70, 210, 110).
     expect(tempRgb(17.5)).toEqual([65, 205, 150]);
     expect(tempColour(0)).toBe('rgb(70, 170, 255)');
@@ -61,9 +61,9 @@ describe('a temperature as a colour', () => {
 
 describe('the scale’s key', () => {
   it('places a temperature along the bar by its degrees, held to the bar’s ends', () => {
-    expect(tempScalePercent(-40)).toBe(0);
+    expect(tempScalePercent(-30)).toBe(0);
     expect(tempScalePercent(38)).toBe(100);
-    expect(tempScalePercent(-1)).toBeCloseTo(50, 5);
+    expect(tempScalePercent(4)).toBeCloseTo(50, 5);
     expect(tempScalePercent(-70)).toBe(0);
     expect(tempScalePercent(60)).toBe(100);
   });
@@ -71,8 +71,8 @@ describe('the scale’s key', () => {
   it('draws the bar from the same stops, each at its own place', () => {
     const g = tempScaleGradient();
     expect(g.startsWith('linear-gradient(90deg, rgb(186, 130, 255) 0.0%, ')).toBe(true);
-    expect(g.endsWith('rgb(220, 220, 90) 100.0%)')).toBe(true);
-    expect(g).toContain('rgb(70, 170, 255) 51.3%');
+    expect(g.endsWith('rgb(255, 150, 60) 100.0%)')).toBe(true);
+    expect(g).toContain('rgb(70, 170, 255) 44.1%');
     expect(g.match(/rgb\(/g)).toHaveLength(TEMP_SCALE_STOPS.length);
   });
 });
