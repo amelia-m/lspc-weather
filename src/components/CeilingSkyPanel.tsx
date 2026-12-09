@@ -23,8 +23,9 @@ const visibilityEdited = (t: VisibilityThresholds): boolean => {
 };
 
 /** Whether the report's sky may be an automated station's, whose sensor
- *  sees no higher than 12,000 ft (ASOS User's Guide, p. 25, read
- *  2026-12-09). Only an observer's report says more: an SKC, or report text
+ *  detects no layer above 12,000 ft: an automated CLR is "no layers ...
+ *  detected at or below 12,000 feet" (FMH-1 12.6.9 c; FAA-H-8083-28B
+ *  p. 24-16; read 2026-12-09). Only an observer's report says more: an SKC, or report text
  *  without AUTO. A record with no text (api.weather.gov serves some, 4 of 40
  *  at KPMV) is taken as automated, the narrower claim. "No ceiling" said
  *  more than the report does; until 2026-12-09 it was printed under an exit
@@ -127,7 +128,7 @@ export function CeilingSkyPanel({
             : ceilingState(current) === 'known' && current.ceilingFtAgl != null
               ? `${current.ceilingFtAgl.toLocaleString()} ft AGL`
               : ceilingState(current) === 'known' && automatedSky(current)
-                ? 'None below 12,000 ft'
+                ? 'None at or below 12,000 ft'
                 : CEILING_LABEL[ceilingState(current)]}
         </span>
       </div>

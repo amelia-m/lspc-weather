@@ -365,15 +365,24 @@ export const CITATIONS = {
    * relabelled, and pinning this citation to a real section does not license
    * bringing any of them back.
    */
-  /** How an automated station decides what a METAR says of a gust, a
-   *  thunderstorm, and a clear sky: read for the thunderstorm flag's "in the
-   *  vicinity", the waiver's gust-ceiling note, and "none below 12,000 ft"
-   *  for an automated CLR (2026-12-09). */
-  asosGuide: {
-    source: 'ASOS User’s Guide (NOAA, FAA, and the Department of Defense, March 1998)',
-    ref: '3.2.2.2a, Gusts; sky condition: Clear (CLR) below 12,000 feet; lightning: TS within 5 miles, VCTS from 5 to 10 miles',
-    url: 'https://www.weather.gov/media/asos/aum-toc.pdf',
-    note: 'Read on weather.gov on 2026-12-09, pages 16, 25, and 32; a guide of 1998, not a current standard, and KPMV’s own processing was not checked against it.',
+  /** What a METAR says of a gust, a thunderstorm in the vicinity, and a
+   *  clear sky, in the federal standard and the FAA's current handbook: read
+   *  for the thunderstorm flag's "in the vicinity", the waiver's gust note,
+   *  and "none at or below 12,000 ft" for an automated sky (2026-12-09). The
+   *  two say the same on each point; the handbook is the current FAA text,
+   *  FMH-1 the standard a station observes by. They replaced the ASOS
+   *  User's Guide of 1998, cited for a day. */
+  faaMetarObs: {
+    source: 'FAA-H-8083-28B, Aviation Weather Handbook',
+    ref: '24.4.3.5.1, Wind Gust: the last 10 minutes, a variation of 10 kt or more between peaks and lulls; CLR, no layers detected at or below 12,000 ft at an automated station; VCTS, thunderstorms within 5–10 SM',
+    url: 'https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf',
+    note: 'Read on 2026-12-09 in the linked PDF (signed April 2, 2026), pages 3-14, 24-10, and 24-16. The handbook says its guidance is not legally binding in its own right.',
+  },
+  fmh1Obs: {
+    source: 'Federal Meteorological Handbook No. 1, Surface Weather Observations and Reports (FCM-H1-2019)',
+    ref: '5.4.4, Wind Gust and Squall; 8.x, “in the vicinity of the station” between 5 and 10 statute miles; 12.6.9 c, SKC (manual) and CLR (automated, none at or below 12,000 feet)',
+    url: 'https://www.icams-portal.gov/resources/ofcm/fmh/FMH1/fmh1_2019.pdf',
+    note: 'Read on 2026-12-09 in the linked PDF (July 2019), pages 5-1, 8-4, and 12-6.',
   },
   uspaWeather: {
     source: 'USPA SIM, Section 4-5 (Weather)',
@@ -1197,17 +1206,17 @@ export const WAIVER_TIERS: WaiverTier[] = [
 
 /** What a METAR's gust is, beside a ceiling set on gusts over a longer
  *  window (the maintainer, 2026-12-09, "y", to a line in view beside the
- *  gust ceiling; the review of 2026-12-08, item 8). From the ASOS User's
- *  Guide, 3.2.2.2a (`CITATIONS.asosGuide`), read that day: the report's
- *  gust is the highest 5-second wind of the last 10 minutes, and is
- *  reported only when it beats the 10-minute lull by 10 kt or more and the
- *  2-minute average by 3 kt, 14 kt at least. A figure about the report, not
- *  a limit: it moves no flag. In the reader's unit, as every wind flag is. */
+ *  gust ceiling; the review of 2026-12-08, item 8). From FMH-1 5.4.4 and
+ *  FAA-H-8083-28B 24.4.3.5.1 (`CITATIONS.fmh1Obs`, `faaMetarObs`), read that
+ *  day: the last 10 minutes are examined, and a gust is reported only for a
+ *  variation of 10 kt or more between peaks and lulls. A figure about the
+ *  report, not a limit: it moves no flag. In the reader's unit, as every
+ *  wind flag is. */
 // The source's 10 kt printed to a tenth in mph (11.5): whole miles per hour
 // would say 12, more than the rule asks.
 const KT_TO_MPH = 1.150779;
 export function metarGustNote(unit: SpeedUnit): string {
-  return `A report gives a gust only when the highest 5-second wind of the last 10 minutes beats that period’s lull by ${unit === 'kt' ? '10 kt' : `${(10 * KT_TO_MPH).toFixed(1)} mph`} or more, so it can miss gusts a 30-minute ceiling counts.`;
+  return `A report gives a gust only when the wind over the last 10 minutes varies by ${unit === 'kt' ? '10 kt' : `${(10 * KT_TO_MPH).toFixed(1)} mph`} or more between peaks and lulls, so it can miss gusts a 30-minute ceiling counts.`;
 }
 
 /** The reading a profile's wind caution is held to: the higher of wind and

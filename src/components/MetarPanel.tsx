@@ -90,11 +90,11 @@ function describeSky(c: CurrentConditions): string {
   if (c.skyLayers.length === 0) return 'Not reported';
   return c.skyLayers
     .map((l) => {
-      // CLR is an automated station's word: no cloud its sensor finds below
-      // 12,000 ft (ASOS User's Guide, p. 25, read 2026-12-09). SKC is an
-      // observer's clear sky. Until 2026-12-09 both printed "Clear", under
+      // CLR is an automated station's word: no layers detected at or below
+      // 12,000 ft (FMH-1 12.6.9 c; FAA-H-8083-28B p. 24-16; read
+      // 2026-12-09). SKC is an observer's clear sky, no layers present. Until 2026-12-09 both printed "Clear", under
       // an exit at 13,000 ft at some drop zones.
-      if (l.cover === 'CLR') return 'No cloud detected below 12,000 ft';
+      if (l.cover === 'CLR') return 'No cloud detected at or below 12,000 ft';
       if (l.cover === 'SKC') return 'Clear';
       if (l.cover === 'NSC') return 'No significant cloud';
       if (l.cover === 'NCD') return 'No cloud detected';

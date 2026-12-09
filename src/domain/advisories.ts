@@ -95,7 +95,8 @@ export const OVERCAST_LEVEL: AdvisoryLevel = 'watch';
 
 /** Where a report's weather group puts a thunderstorm: at the station
  *  (`TS`, `+TSRA`), only in the vicinity (`VCTS`, 5 to 10 statute miles
- *  away; the ASOS User's Guide, p. 32, read 2026-12-09), or nowhere. Until
+ *  away; FMH-1 p. 8-4 and FAA-H-8083-28B p. 3-14, read 2026-12-09), or
+ *  nowhere. Until
  *  2026-12-09 the flag said "reported at the station" for a `VCTS` too
  *  (the review of 2026-12-08, item 9): the trigger is unchanged, the words
  *  are the report's. */
@@ -230,7 +231,7 @@ export function evaluateAdvisories(
         citations:
           isOwnLimit(thresholds, 'gustCautionKt') || isEdited(thresholds, 'gustCautionKt')
             ? [thresholds.windCitation]
-            : [thresholds.windCitation, CITATIONS.asosGuide],
+            : [thresholds.windCitation, CITATIONS.faaMetarObs, CITATIONS.fmh1Obs],
       });
     }
 
@@ -394,8 +395,8 @@ export function evaluateAdvisories(
         guidance:
           thunder === 'station'
             ? 'Thunderstorm reported at the station: convective hazard for aircraft and canopies.'
-            : 'Thunderstorm reported in the vicinity (VC): lightning 5 to 10 miles from the station, not at it. Convective hazard for aircraft and canopies.',
-        citations: thunder === 'station' ? [CITATIONS.uspaWeather] : [CITATIONS.uspaWeather, CITATIONS.asosGuide],
+            : 'Thunderstorm reported in the vicinity (VC): 5 to 10 statute miles from the station, not at it. Convective hazard for aircraft and canopies.',
+        citations: thunder === 'station' ? [CITATIONS.uspaWeather] : [CITATIONS.uspaWeather, CITATIONS.fmh1Obs, CITATIONS.faaMetarObs],
       });
     }
   }

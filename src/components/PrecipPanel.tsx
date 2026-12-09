@@ -67,7 +67,7 @@ export function PrecipPanel({
         <p className="muted small">
           Now at {current?.station}: <strong>{wx}</strong>
           {thunderstormWhere(wx) === 'station' && ': thunderstorm reported at the station'}
-          {thunderstormWhere(wx) === 'vicinity' && ': thunderstorm reported in the vicinity, 5 to 10 miles from the station'}
+          {thunderstormWhere(wx) === 'vicinity' && ': thunderstorm reported in the vicinity, 5 to 10 statute miles from the station'}
         </p>
       )}
       {upcoming.length === 0 ? (
