@@ -120,6 +120,14 @@ describe('the observation at the foot of the Winds aloft table', () => {
     expect(observedBody(card(normalizeMetar({ ...METAR_FIXTURE[0], wdir: 170, wspd: 9, wgst: null }))).split('aloft-observed-gust"').length - 1).toBe(1);
   });
 
+  it('keeps a gust reported with no steady speed, and says in the speed’s cell that the speed is not reported', () => {
+    // Until this fix the row showed the direction and an empty speed cell,
+    // the gust on its row with nothing above it to read it against.
+    const body = observedBody(card({ ...report!, wind: { directionDeg: 190, speedKt: null, gustKt: 23 } } as never));
+    expect(cells(body)).toContain('not reported');
+    expect(body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).toMatch(/gusting 23 kt/);
+  });
+
   it('sets the speed’s and the gust’s figures to the longer one’s width, so kt sits under kt, and leaves a lone speed as the forecast rows’ are', () => {
     // The maintainer, 2026-12-02: "5 kt" over "gusting 12 kt" put one kt
     // well right of the other.

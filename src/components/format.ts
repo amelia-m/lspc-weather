@@ -18,7 +18,7 @@ export const fmtShortHour = (ms: number): string => shortHour(ms, SITE.timeZone)
  *  asserts as much as a sentence and the report did not say variable. */
 export function describeWind(c: CurrentConditions, unit: SpeedUnit): string {
   const { directionDeg, speedKt, gustKt } = c.wind;
-  if (speedKt == null) return '— (not reported)';
+  if (speedKt == null && gustKt == null) return '— (not reported)';
   if (speedKt === 0) return 'Calm';
   const dir =
     directionDeg != null
@@ -27,6 +27,10 @@ export function describeWind(c: CurrentConditions, unit: SpeedUnit): string {
         ? 'variable'
         : 'direction not reported';
   const g = gustKt != null ? `, gusting ${fmtSpeed(gustKt, unit)}` : '';
+  // A gust with no steady speed: a decoded record whose speed failed the
+  // feed's check (the text always carries the speed with a gust). The gust
+  // is still a reading, and the flag reads it, so it is said here too.
+  if (speedKt == null) return `${dir}, wind not reported${g}`;
   return `${dir} ${fmtSpeed(speedKt, unit)}${g}`;
 }
 
@@ -60,7 +64,7 @@ export function windCells(
   unit: SpeedUnit,
 ): { wind: string; speed: SpeedParts | null; gust: SpeedParts | null; noGust: boolean; fromDeg: number | null } {
   const { directionDeg, speedKt, gustKt } = c.wind;
-  if (speedKt == null) return { wind: 'Not reported', speed: null, gust: null, noGust: false, fromDeg: null };
+  if (speedKt == null && gustKt == null) return { wind: 'Not reported', speed: null, gust: null, noGust: false, fromDeg: null };
   if (speedKt === 0) return { wind: 'Calm', speed: speedParts(0, unit), gust: null, noGust: false, fromDeg: null };
   const wind =
     directionDeg != null
@@ -70,7 +74,9 @@ export function windCells(
         : 'Direction not reported';
   return {
     wind,
-    speed: speedParts(speedKt, unit),
+    // Null with a gust and no steady speed (describeWind has why): the
+    // gust is kept, the speed's cell says it is not reported.
+    speed: speedKt == null ? null : speedParts(speedKt, unit),
     gust: gustKt != null ? speedParts(gustKt, unit) : null,
     // A wind with no gust group: said, so the row does not leave a reader
     // to wonder whether the gust was left off (the maintainer, 2026-12-02).
