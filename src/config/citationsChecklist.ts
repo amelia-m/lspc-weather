@@ -15,7 +15,7 @@ import {
   type VisibilityRow,
 } from './thresholds';
 import { SIM_EDITION, SIM_LAST_READ } from './readingLog';
-import { METAR_STATION_OFFSET } from './site';
+import { METAR_STATION_OFFSET, SITE } from './site';
 
 /** Where and when the SIM parts quoted below were read: every quote of the
  *  SIM on this page was checked against the online text on that date
@@ -214,7 +214,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     },
     asks: [
       'Should the density-altitude card cite SIM 4-5 C alongside FAA-P-8740-2 (A10)?',
-      'A thunderstorm 5 to 10 statute miles from KPMV can be over the drop zone, 11 miles off, or farther from it than from the station. Does the vicinity sentence say enough about that, or should it name the distance to the DZ?',
+      `A thunderstorm 5 to 10 statute miles from ${SITE.metarStation.id} can be over the drop zone, ${Math.round(METAR_STATION_OFFSET.distanceMi)} miles off, or farther from it than from the station. Does the vicinity sentence say enough about that, or should it name the distance to the DZ?`,
     ],
   },
   {
