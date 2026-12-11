@@ -963,9 +963,9 @@ function samplesAtIndex(data: RawOpenMeteo, idx: number): RawWindSample[] {
       directionDeg: surfaceDir,
       tempC: num('temperature_2m'),
       // This one is the ground wind. Now that sub-surface pressure levels are
-      // dropped above, it is normally the lowest sample, so it is what lets
-      // interpolateWindsAloft fill down to a field elevation that sits below
-      // the model's surface + 10 m. See RawWindSample.isSurface.
+      // dropped above, it is normally the lowest sample; lowest or not, it is
+      // what lets interpolateWindsAloft fill down to a field elevation that
+      // sits below the model's surface + 10 m. See RawWindSample.isSurface.
       isSurface: true,
     });
   }
