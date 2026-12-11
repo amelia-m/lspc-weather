@@ -52,6 +52,7 @@ Not decided, no strong case either way, still hers: the Pilots card's name, spee
 - **`_scratch/` and the session scratchpad are the container's, not the repository's.** A `_scratch/` path named in these docs (the em-dash and comma sweep scripts, `weather-fetch.mts`, the header's `measure.mjs`, the first-pass screenshots, the CLAUDE.md diff page) is gone with the container that made it; what each found is in the entry that names it.
 - **The copy of this dashboard** is built by another session on a branch of its own. This session has no way to message it: she relays. This session's branches there are all on that repository's remote (tips compared with `git ls-remote`, 2026-12-11).
 - **The working branch** `claude/fervent-feynman-zm42xw` is reused across pull requests; after a merge, `main` is merged back into it. Other sessions land on `main` too, so fetch before reading it.
+- **Two things let go, 2026-12-11.** The script that asked USGS for the elevations is not in either scratch folder (searched that day). Her word was to keep it if the copy of this dashboard could use it; the copy's setup lookup already asks USGS for each pin's elevation, so nothing is owed. A request to GitHub Support drafted 2026-12-01 was never sent and is dropped (her word that day: "it's not a security issue sufficient to escalate to gh support").
 - **A reminder that fired in this session** (the 2026-12-09 check-in) was a one-off; none is scheduled now.
 
 ## Open now (2026-12-07, updated 12-11)
