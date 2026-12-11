@@ -26,7 +26,7 @@ import {
   parseSkyGroups,
   parseTaf,
   tafFromAwcJson,
-  toSkyCover,
+  decodedSkyLayers,
   type RawMetar,
   type RawNwsObservation,
 } from '../src/domain/normalize';
@@ -94,10 +94,9 @@ describe(`sky decode parity for ${station}`, () => {
     // Straight from the response: normalizeMetar now reads the text first,
     // so its layers would be this same parse and the comparison would pass
     // against itself.
-    const theirs: SkyLayer[] = (awc.clouds ?? []).map((c) => ({
-      cover: toSkyCover(c.cover),
-      baseFtAgl: c.base ?? null,
-    }));
+    // A cover the app does not know empties the list, so the comparison
+    // fails on it rather than reading it as clear.
+    const theirs: SkyLayer[] = decodedSkyLayers((awc.clouds ?? []).map((c) => ({ cover: c.cover, baseFtAgl: c.base ?? null })));
     say(`[awc]  ${awc.rawOb}`);
     say(`[awc]  app parse: ${showSky(ours)} · aviationweather decode: ${showSky(theirs)}`);
     // aviationweather represents a clear sky as no `clouds` entries at all

@@ -164,6 +164,15 @@ describe('evaluateAdvisories', () => {
     expect(flagOn('VCTS')?.guidance).toContain('in the vicinity (VC): 5 to 10 statute miles from the station, not at it');
     expect(flagOn('VCTS')?.citations).toContain(CITATIONS.fmh1Obs);
     expect(flagOn('TSRA')?.guidance).toContain('reported at the station');
+    // #citations A6 puts both sentences, as the flag shows them, and every
+    // source the flag cites to the instructor (the review of 2026-12-09
+    // found A6 quoting a sentence the flag no longer showed).
+    const a6 = CHECKLIST.find((e) => e.id === 'A6')!;
+    for (const wx of ['TSRA', 'VCTS']) {
+      const flag = flagOn(wx)!;
+      expect(a6.claim).toContain(flag.guidance);
+      for (const c of flag.citations) expect(a6.sources).toContain(c);
+    }
   });
 
   it('flags a thunderstorm from present weather', () => {
