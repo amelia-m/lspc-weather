@@ -166,7 +166,7 @@ Check 390 px and 320 px, not just desktop: several faults were phone-only. A sid
 
 `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`, on their real exit codes. CI runs on pull requests and on dispatch, never on a push (`.github/workflows/ci.yml`), so commits on a branch with no open PR are unchecked. `main` deploys to GitHub Pages on push.
 
-Local review first; a hosted review bot (Copilot, Codex) only when the maintainer asks for one by name (her global rule, confirmed for this repository 2026-11-23). Before a pull request: the four gates, then a local review chosen from the global rules' table, with its findings and what was done about each in the PR body. Copilot's review draws on a monthly quota that ran out mid-PR on 2026-09-23.
+Local review first; a hosted review bot (Copilot, Codex) only when the maintainer asks for one by name (her global rule, confirmed for this repository 2026-11-23). Before a pull request: the four gates, then a local review chosen from the global rules' table, with its findings and what was done about each in the PR body. Copilot's review draws on a monthly quota that ran out mid-PR on 2026-09-23. `scripts/landPr.sh` lands a pull request: it waits for CI, squash-merges at the head's sha, and waits for the deploy and the live-site check (who may merge is the profile's to say).
 
 The workflows below are not gates.
 
