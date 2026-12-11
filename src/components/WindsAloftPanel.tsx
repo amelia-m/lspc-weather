@@ -416,7 +416,11 @@ export function WindsAloftPanel({
                 ) : (
                   <td colSpan={2}>{observedCells.wind}</td>
                 )}
-                <td className="aloft-speed">{observedCells.speed && figure(observedCells.speed)}</td>
+                {/* A gust with no steady speed (describeWind has why): the
+                    speed's cell says so, and the gust keeps its row. */}
+                <td className="aloft-speed">
+                  {observedCells.speed ? figure(observedCells.speed) : observedCells.gust && 'not reported'}
+                </td>
                 {speedBar(observedCells.speed ? observed.wind.speedKt : null, windMarks)}
                 <td className="aloft-temp" style={observed.tempC != null ? { color: tempColour(observed.tempC) } : undefined}>
                   {observed.tempC != null ? fmtTemp(observed.tempC, tempUnit) : 'Not reported'}
