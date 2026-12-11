@@ -50,7 +50,7 @@ export function HourlySkyChart({ points, exitLine = null }: { points: HourlyPoin
   // The ceiling as steps: each hour's figure held across its own width, the
   // steps joined where two hours in a row have one. A ceiling above the top
   // is drawn on the top edge; an hour the forecast covers with no ceiling
-  // ("none") gets a hollow tick there; past the forecast's reach, nothing.
+  // ("none") gets a pale strip there; past the forecast's reach, nothing.
   const half = step / 2;
   const left = (i: number): number => Math.max(padL, xOf(i) - half);
   const right = (i: number): number => Math.min(W - padR, xOf(i) + half);
