@@ -44,7 +44,8 @@ import {
 } from './config/views';
 import { HourlyForecastPanel } from './components/HourlyForecastPanel';
 import { DailyForecastPanel } from './components/DailyForecastPanel';
-import { DriftPanel } from './components/DriftPanel';
+import { DEFAULT_EXIT_FT_AGL, DriftPanel } from './components/DriftPanel';
+import { clearanceBelowCloudFt, exitCloudLineFtAgl } from './domain/hourlySky';
 import { TafPanel } from './components/TafPanel';
 import { toSpeedUnit, type SpeedUnit, type TempUnit } from './domain/units';
 import type { WindsMethod } from './domain/types';
@@ -208,6 +209,19 @@ export default function App(): JSX.Element {
 
   // Validated like every other stored key: storage is user-writable.
   const [unit, setUnit] = useState<SpeedUnit>(() => toSpeedUnit(safeLocalGet(UNIT_KEY)));
+  // The exit altitude, one figure for the Drift card and the hourly chart's
+  // sky panel, whose dotted line is that exit plus 105.17's distance below
+  // cloud (src/domain/hourlySky.ts). Not kept in storage, as the card's
+  // own was not.
+  const [exitFt, setExitFt] = useState(DEFAULT_EXIT_FT_AGL);
+  const exitLine = useMemo(
+    () => ({
+      exitFtAgl: exitFt,
+      clearanceFt: clearanceBelowCloudFt(exitFt, SITE.dz.elevationFt),
+      lineFtAgl: exitCloudLineFtAgl(exitFt, SITE.dz.elevationFt),
+    }),
+    [exitFt],
+  );
   useEffect(() => {
     safeLocalSet(UNIT_KEY, unit);
   }, [unit]);
@@ -343,6 +357,8 @@ export default function App(): JSX.Element {
         validMs={winds.validity?.validMs ?? null}
         hourNav={winds.nav}
         license={profile === 'licensed' ? license : null}
+        exitFt={exitFt}
+        onExitChange={setExitFt}
       />
     ),
     hourly: (
@@ -352,6 +368,7 @@ export default function App(): JSX.Element {
         onUnitChange={setUnit}
         limits={thresholds}
         profile={profileLabel(profile)}
+        exitLine={VIEW_CARDS[view].includes('drift') ? exitLine : null}
       />
     ),
     daily: (

@@ -10,6 +10,7 @@ import type {
 } from './types';
 import { hpaToInHg, mToFt, mToSm, round } from './units';
 import type { RawWindSample } from './windsAloft';
+import { weatherLabel, type RawWeatherValue } from './hourlySky';
 
 /* ------------------------------------------------------------------ *
  *  METAR (AviationWeather.gov /api/data/metar?format=json)            *
@@ -520,6 +521,8 @@ export interface RawGridpoint {
     probabilityOfThunder?: GridProp;
     quantitativePrecipitation?: GridProp;
     temperature?: GridProp;
+    /** NWS's weather words per period (hourlySky.weatherLabel). */
+    weather?: { values: { validTime: string; value: RawWeatherValue[] | null }[] };
     [k: string]: unknown;
   };
 }
@@ -538,6 +541,7 @@ export const GRIDPOINT_FIELDS = [
   'probabilityOfThunder',
   'quantitativePrecipitation',
   'temperature',
+  'weather',
 ] as const;
 
 /** Expand NWS gridpoint properties into a contiguous hourly series. Generation
@@ -567,6 +571,15 @@ export function normalizeGridpoint(gp: RawGridpoint, maxHours = 192): HourlyPoin
     uom && /inch|\bin\b/i.test(uom) ? v : v / 25.4,
   );
   const temp = expand(p.temperature); // °C
+  // NWS's weather words by hour; not among the maps that set the series'
+  // reach, since a week of "no weather" is a value on every hour.
+  const wx = new Map<number, string | null>();
+  for (const { validTime, value } of p.weather?.values ?? []) {
+    const parsed = parseValidTime(validTime);
+    if (!parsed) continue;
+    const label = weatherLabel(value);
+    for (let h = 0; h < parsed.hours; h++) wx.set(hourFloor(parsed.start + h * 3600_000), label);
+  }
 
   const all = [sky, ceil, vis, spd, gst, dir, pop, tstm, qpf, temp];
   const start = earliestHour(all);
@@ -592,6 +605,7 @@ export function normalizeGridpoint(gp: RawGridpoint, maxHours = 192): HourlyPoin
       thunderProbPct: tstm.get(t) ?? null,
       precipAmountIn: qpf.get(t) ?? null,
       tempC: temp.get(t) ?? null,
+      weather: p.weather ? (wx.get(t) ?? null) : undefined,
     });
   }
   return out;

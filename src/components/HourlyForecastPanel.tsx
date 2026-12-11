@@ -5,6 +5,7 @@ import type { Thresholds } from '../config/thresholds';
 import { DATA_SOURCES } from '../config/sources';
 import { Panel } from './common/Panel';
 import { HourlyChart, HourlyLegend } from './common/HourlyChart';
+import { HourlySkyChart, HourlySkyKey, type ExitCloudLine } from './common/HourlySkyChart';
 import { horizonOptions } from './forecastReach';
 
 /** Selectable forecast horizons. 18 h is the default working window; each
@@ -28,8 +29,12 @@ export function HourlyForecastPanel({
   onUnitChange,
   limits,
   profile,
+  exitLine = null,
 }: {
   hourly: HourlyPoint[];
+  /** The reader's exit altitude and 105.17's line from it, for the sky
+   *  panel; null where the page has no exit altitude (no Drift card). */
+  exitLine?: ExitCloudLine | null;
   unit: SpeedUnit;
   /** The jumper profile's limits and its name, for the chart's reference
    *  lines (HourlyChart). */
@@ -59,7 +64,7 @@ export function HourlyForecastPanel({
 
   return (
     <Panel
-      title="Hourly wind"
+      title="Hourly wind and sky"
       subtitle={`next ~${points.length || effectiveHours} h`}
       sources={[DATA_SOURCES.nwsForecast]}
       unit={unit}
@@ -84,8 +89,12 @@ export function HourlyForecastPanel({
               ))}
             </div>
           )}
-          <HourlyChart points={points} unit={unit} limits={limits} />
-          <HourlyLegend unit={unit} limits={limits} profile={profile} />
+          <HourlyChart points={points} unit={unit} limits={limits} precip={false} />
+          <HourlyLegend unit={unit} limits={limits} profile={profile} precip={false} />
+          {/* The sky under the wind, at the same hours (the maintainer,
+              2026-12-11, option A): ceiling, NWS weather words, precip. */}
+          <HourlySkyChart points={points} exitLine={exitLine} />
+          <HourlySkyKey points={points} exitLine={exitLine} />
         </>
       )}
     </Panel>

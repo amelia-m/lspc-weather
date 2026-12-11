@@ -70,6 +70,22 @@ export const GRIDPOINT_FIXTURE: RawGridpoint = {
         { validTime: interval(6, 6), value: 6.35 }, // 0.25 in
       ],
     },
+    // Made up, as the live week read on 2026-12-11 was dry (every value
+    // null): a dry spell, then two runs of words for the sky panel to draw.
+    weather: {
+      values: [
+        { validTime: interval(0, 6), value: [{ coverage: null, weather: null, intensity: null }] },
+        { validTime: interval(6, 6), value: [{ coverage: 'chance', weather: 'rain_showers', intensity: 'light' }] },
+        {
+          validTime: interval(12, 6),
+          value: [
+            { coverage: 'likely', weather: 'rain_showers', intensity: null },
+            { coverage: 'chance', weather: 'thunderstorms', intensity: null },
+          ],
+        },
+        { validTime: interval(18, 30), value: [{ coverage: null, weather: null, intensity: null }] },
+      ],
+    },
     temperature: {
       uom: 'wmoUnit:degC',
       values: [
