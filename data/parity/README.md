@@ -49,3 +49,7 @@ Zenodo. https://doi.org/10.5281/ZENODO.7970649
 ## IEM's ASOS archive
 
 `iem-asos-<station>-<from>-to-<to>.csv.gz`: IEM's ASOS download (`asos.py`) of KPMV's and KP08's reports with IEM's decoded wind, gust, and visibility beside each METAR, fetched 2026-12-09, for `scripts/metarTextVsDecode.ts` (docs/metar-text-wind.md).
+
+## USGS elevations around the drop zone
+
+`usgs-dz-elevations-2026-12-06.json`: USGS's Elevation Point Query Service (1 m data), read 2026-12-06, at the landing-area pin, Mark Schulze's point, the FAA's airport point, the four runway ends, and 25 points 150 m apart around the pin; feet. The script that asked for them was not kept (docs/open-questions.md has the reading).
