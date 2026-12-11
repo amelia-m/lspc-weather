@@ -1,6 +1,6 @@
 import { fetchJson, USE_FIXTURES } from './http';
 import { fetchLatestObservation } from './nws';
-import { chooseObservation, normalizeIemCurrent, type RawIemCurrents } from '../domain/iem';
+import { chooseObservation, iemRecordFor, normalizeIemCurrent, type RawIemCurrents } from '../domain/iem';
 import type { CurrentConditions } from '../domain/types';
 import { IEM_CURRENT_FIXTURE } from './fixtures/iemCurrent';
 
@@ -18,7 +18,7 @@ export async function fetchIemCurrent(
     : await fetchJson<RawIemCurrents>(
         `${IEM_BASE}/api/1/currents.json?station=${encodeURIComponent(iemId)}&network=${encodeURIComponent(network)}`,
       );
-  const rec = data?.data?.find((r) => r.station === iemId) ?? data?.data?.[0];
+  const rec = iemRecordFor(data, iemId);
   return rec ? normalizeIemCurrent(rec, stationId) : null;
 }
 

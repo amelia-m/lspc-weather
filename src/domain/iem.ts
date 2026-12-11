@@ -55,6 +55,15 @@ export interface RawIemCurrents {
 
 const fToC = (f: number): number => round(((f - 32) * 5) / 9, 1);
 
+/** The record for the station asked for, or none. IEM's answer is filtered
+ *  by station, but the record is read by its own `station` field: taking the
+ *  first record when none matched would print another station's report under
+ *  this one's name, and as the newer report it would be the one shown
+ *  (review of 2026-12-09, lane 2 finding 3). With none, the NWS feed serves. */
+export function iemRecordFor(data: RawIemCurrents | null | undefined, iemId: string): RawIemCurrent | null {
+  return data?.data?.find((r) => r.station === iemId) ?? null;
+}
+
 /** An IEM current record as the conditions every card reads. null when the
  *  record has no valid time, which is the one field nothing can stand in for. */
 export function normalizeIemCurrent(rec: RawIemCurrent, stationId: string): CurrentConditions | null {
