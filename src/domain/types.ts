@@ -104,6 +104,10 @@ export interface HourlyPoint {
   /** Forecast precipitation amount for the period, inches (NWS QPF). */
   precipAmountIn: number | null;
   tempC: number | null;
+  /** NWS's own weather words for the hour ("chance rain showers"), null for
+   *  none forecast; undefined where the source has no such field (the
+   *  hourly chart's sky panel, src/domain/hourlySky.ts). */
+  weather?: string | null;
 }
 
 /** One day of the extended outlook, from Open-Meteo's daily forecast. */

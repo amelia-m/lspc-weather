@@ -22,6 +22,7 @@ export function HourlyChart({
   unit,
   limits,
   dayNames = true,
+  precip: showPrecip = true,
 }: {
   points: HourlyPoint[];
   unit: SpeedUnit;
@@ -35,13 +36,16 @@ export function HourlyChart({
    *  none published, unless the reader set their own in Settings, which
    *  `limitLines` marks as theirs and the legend calls "your". */
   limits?: Thresholds;
+  /** Draw the precip chance as bars behind the wind. Off where the sky
+   *  panel under the chart draws it (HourlyForecastPanel). */
+  precip?: boolean;
 }): JSX.Element {
   // Without the colons React puts in an id, so the url(#…) reference needs
   // no escaping.
   const maskId = useId().replace(/:/g, '');
-  const W = 340;
-  const padL = 26;
-  const padR = 8;
+  const W = HC_W;
+  const padL = HC_PAD_L;
+  const padR = HC_PAD_R;
   const plotW = W - padL - padR;
   const n = points.length;
   const xOf = (i: number): number => padL + (n <= 1 ? 0 : (i / (n - 1)) * plotW);
@@ -86,7 +90,7 @@ export function HourlyChart({
   const conv = (v: number | null): number | null => (v == null ? null : toSpeed(v, unit));
   const speeds = points.map((p) => conv(p.windSpeedKt));
   const gusts = points.map((p) => conv(p.windGustKt));
-  const precip = points.map((p) => p.precipProbPct);
+  const precip = showPrecip ? points.map((p) => p.precipProbPct) : [];
 
   const lines = limitLines(limits);
   const peak = Math.max(
@@ -263,6 +267,13 @@ export function HourlyChart({
   );
 }
 
+/** The chart's width and side margins, in chart units: the sky panel under
+ *  it (HourlySkyChart) draws its hours at the same x, so the two read as one
+ *  time axis. */
+export const HC_W = 340;
+export const HC_PAD_L = 26;
+export const HC_PAD_R = 8;
+
 /** The least gap, in chart units, between a limit line and the top
  *  gridline: enough to see the dotted line apart from the solid one. */
 const MIN_LIMIT_GAP = 4;
@@ -299,11 +310,14 @@ export function HourlyLegend({
   unit,
   limits,
   profile,
+  precip = true,
 }: {
   unit: SpeedUnit;
   limits?: Thresholds;
   /** The profile's name as the header selector shows it. */
   profile?: string;
+  /** Whether the chart drew the precip bars (HourlyChart's `precip`). */
+  precip?: boolean;
 }): JSX.Element {
   const lines = limitLines(limits);
   const edited = lines.filter((l) => l.edited);
@@ -312,7 +326,7 @@ export function HourlyLegend({
       <p className="hc-legend">
         {/* Each swatch and its words wrap as one, so a narrow card never
             leaves a swatch at the end of one line and its name on the next. */}
-        {LEGEND.map(([key, label]) => (
+        {LEGEND.filter(([key]) => precip || key !== 'precip').map(([key, label]) => (
           <span key={key} className="hc-legend-item">
             <span className={`hc-key hc-key-${key}`} /> {key === 'gust' ? `${label} (${unit})` : label}
           </span>

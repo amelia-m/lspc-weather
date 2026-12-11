@@ -1945,6 +1945,69 @@ a.sim-term {
   height: 9px;
 }
 
+/* The sky panel under the hourly wind chart (HourlySkyChart). Neutral
+   throughout: the ceiling in the text's colour, the weather words on the
+   border's shade, the exit line dotted in the muted colour, so nothing here
+   reads as a level or a flag's colour. */
+.hsky {
+  margin-top: 8px;
+}
+.hsky-ceil {
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+.hsky-none {
+  fill: var(--muted);
+  opacity: 0.5;
+}
+.hsky-wx-list {
+  margin: 4px 0 0;
+  padding-left: 1.6em;
+  color: var(--muted);
+}
+.hsky-exit {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 1 2;
+}
+.hsky-reach,
+.hsky-tick {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.hsky-wx rect {
+  fill: var(--border);
+}
+.hsky-wx text {
+  fill: var(--text);
+  font-size: 7.5px;
+}
+.hsky-key-ceil {
+  background: var(--text);
+  height: 2px;
+}
+.hsky-key-none {
+  background: var(--muted);
+  opacity: 0.5;
+  height: 3px;
+}
+.hsky-key-wx {
+  background: var(--border);
+  height: 9px;
+  border-radius: 2px;
+}
+.hc-legend-item.hsky-exit-item {
+  white-space: normal;
+}
+.hsky-exit-head {
+  white-space: nowrap;
+}
+.hsky-key-exit {
+  background: repeating-linear-gradient(90deg, var(--muted) 0 1px, transparent 1px 3px);
+  height: 1px;
+}
+
 /* Settings */
 .settings summary {
   cursor: pointer;
