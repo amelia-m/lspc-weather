@@ -395,10 +395,7 @@ export function evaluateAdvisories(
         // thunderstorms generating spontaneously and the turbulence that comes
         // with convection. The flag invents no number; it fires on TS in the
         // METAR: so the citation carries the practice, not a trigger.
-        guidance:
-          thunder === 'station'
-            ? 'Thunderstorm reported at the station: convective hazard for aircraft and canopies.'
-            : 'Thunderstorm reported in the vicinity (VC): 5 to 10 statute miles from the station, not at it. Convective hazard for aircraft and canopies.',
+        guidance: THUNDERSTORM_GUIDANCE[thunder],
         citations: thunder === 'station' ? [CITATIONS.uspaWeather] : [CITATIONS.uspaWeather, CITATIONS.fmh1Obs, CITATIONS.faaMetarObs],
       });
     }
@@ -457,6 +454,16 @@ export function evaluateAdvisories(
 
   return out.sort((a, b) => severityRank(b.level) - severityRank(a.level));
 }
+
+/** The thunderstorm flag's two sentences, one copy for the flag and for
+ *  #citations A6, which puts the words the flag shows to an instructor (the
+ *  review of 2026-12-09 found A6 quoting a sentence the flag had stopped
+ *  showing). */
+export const THUNDERSTORM_GUIDANCE = {
+  station: 'Thunderstorm reported at the station: convective hazard for aircraft and canopies.',
+  vicinity:
+    'Thunderstorm reported in the vicinity (VC): 5 to 10 statute miles from the station, not at it. Convective hazard for aircraft and canopies.',
+} as const;
 
 /** Surface-wind headline, in the selected unit: "13 mph, gusting 20 mph". */
 function formatWind(speedKt: number | null, gustKt: number | null, unit: SpeedUnit): string {

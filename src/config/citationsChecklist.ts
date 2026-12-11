@@ -1,5 +1,5 @@
 import type { AdvisoryLevel, Citation } from '../domain/types';
-import { FLIGHT_CATEGORY_LEVEL, LEVEL_LABEL, OVERCAST_LEVEL } from '../domain/advisories';
+import { FLIGHT_CATEGORY_LEVEL, LEVEL_LABEL, OVERCAST_LEVEL, THUNDERSTORM_GUIDANCE } from '../domain/advisories';
 import {
   CITATIONS,
   DEFAULT_THRESHOLDS,
@@ -195,18 +195,26 @@ export const CHECKLIST: ChecklistEntry[] = [
   {
     id: 'A6',
     title: 'General weather guidance',
-    claim: 'Thunderstorms reported at the station: convective hazard for aircraft and canopies.',
-    where: 'Thunderstorm flag (observed) in Flags',
-    sources: [CITATIONS.uspaWeather],
+    claim: `${THUNDERSTORM_GUIDANCE.station} For a report of a thunderstorm in the vicinity (VCTS): ${THUNDERSTORM_GUIDANCE.vicinity}`,
+    where: 'Thunderstorm flag (observed) in Flags: the first sentence for a TS at the station, the second for a VCTS',
+    // A new key since the claim took the vicinity sentence and two sources
+    // (2026-12-11): a verdict on the at-station sentence alone is kept
+    // under its wording, not shown against this one.
+    answerKey: 'A6@2026-12-11',
+    otherWordings: [{ answerKey: 'A6', value: 'Thunderstorms reported at the station: convective hazard for aircraft and canopies. (SIM 4-5 only)' }],
+    sources: [CITATIONS.uspaWeather, CITATIONS.fmh1Obs, CITATIONS.faaMetarObs],
+    citesNote: 'SIM 4-5 for the hazard; FMH-1 and FAA-H-8083-28B for what VC means in a report',
     found: {
-      read: SIM_READ,
+      read: `${SIM_READ}; FMH-1 (FCM-H1-2019) and FAA-H-8083-28B in their linked PDFs, 2026-12-09`,
       says: [
+        'FMH-1 8.5 (p. 8-4) reports a phenomenon in the vicinity of the station between 5 and 10 statute miles from the station; FAA-H-8083-28B 24.4.3.5.1 gives VCTS as thunderstorms within 5 to 10 SM.',
         'SIM 4-5 is “Weather”. Part B, “Hazardous Weather”, covers gust fronts, turbulence from gusty winds and thermals, thunderstorms generating spontaneously on calm hot humid days, and dust devils.',
         'Part A, “Determining Winds”, notes that winds-aloft reports are forecasts and can change at any time. Part C covers density altitude, including its effect on the aircraft, “slower and flatter rate of climb”, longer takeoff distances.',
       ],
     },
     asks: [
       'Should the density-altitude card cite SIM 4-5 C alongside FAA-P-8740-2 (A10)?',
+      'A thunderstorm 5 to 10 statute miles from KPMV can be over the drop zone, 11 miles off, or farther from it than from the station. Does the vicinity sentence say enough about that, or should it name the distance to the DZ?',
     ],
   },
   {
