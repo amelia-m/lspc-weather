@@ -102,6 +102,18 @@ describe('Surface wind card', () => {
     expect(card(10, null, 'student')).not.toContain('peaks and lulls');
   });
 
+  // The maintainer, 2026-12-11 ("y"): a reader's own gust ceiling showed
+  // "no gust reported" with nothing to say what a report's gust is.
+  it('says the same beside a reader’s own gust ceiling, naming no window, and nothing beside an own wind limit alone', () => {
+    const plain = (html: string) => html.replace(/<!-- -->/g, '');
+    const own = (o: Partial<Thresholds>) => withOverrides(resolveThresholds('licensed'), o);
+    const withCeiling = plain(card(10, null, own({ gustCautionKt: 20 })));
+    expect(withCeiling).toContain('varies by 10 kt or more between peaks and lulls, so it can miss gusts.');
+    expect(withCeiling).not.toContain('30-minute');
+    expect(card(10, null, own({ windCautionKt: 15 }))).not.toContain('peaks and lulls');
+    expect(card(10, null, 'licensed')).not.toContain('peaks and lulls');
+  });
+
   it('says "at or above" on the limit, which the flag counts as reached', () => {
     // The student caution is a whole 12 kt (the BSR's 14 mph, rounded in
     // thresholds.ts), so a whole-knot reading can sit exactly on it.
