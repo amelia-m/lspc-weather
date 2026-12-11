@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { observedFlightCategory } from '../src/domain/flightCategory';
 import { OPEN_METEO_FIXTURE } from '../src/api/fixtures/openMeteo';
 import { hourStartMs } from '../src/api/fixtures/_time';
 import { mToFt } from '../src/domain/units';
@@ -23,7 +24,7 @@ import {
   ddhhmmToEpoch,
   parseTaf,
   parseValidTime,
-  toSkyCover,
+  skyCoverOf,
   type RawNwsObservation,
 } from '../src/domain/normalize';
 import { METAR_FIXTURE } from '../src/api/fixtures/metar';
@@ -82,28 +83,28 @@ describe('normalizeMetar', () => {
     expect(ceilingState(c)).toBe('known');
   });
 
-  it('maps an unrecognized vendor sky-cover string to SKC instead of casting it through', () => {
+  // Review of 2026-12-09, lane 4 finding 1: an unknown cover became SKC,
+  // so a vertical visibility sent as "VV " read as a clear sky and VFR.
+  it('reads a decode with a cover it does not know as no sky reported, never as clear', () => {
     // The text has no sky group here, so the decode is what gets read.
-    const c = normalizeMetar({
-      ...METAR_FIXTURE[0],
-      rawOb: 'KPMV 241152Z AUTO 13006KT 10SM 14/12 A3012',
-      clouds: [
-        { cover: 'BOGUS', base: 1200 },
-        { cover: 'BKN', base: 4500 },
-      ],
-    });
-    expect(c.skyLayers[0].cover).toBe('SKC'); // unknown → SKC, never a ceiling
-    expect(c.skyLayers[1].cover).toBe('BKN');
-    expect(c.ceilingFtAgl).toBe(4500);
+    const decoded = (clouds: { cover: string; base: number }[]) =>
+      normalizeMetar({ ...METAR_FIXTURE[0], rawOb: 'KPMV 241152Z AUTO 13006KT 10SM 14/12 A3012', clouds });
+    const unknown = decoded([
+      { cover: 'BOGUS', base: 1200 },
+      { cover: 'BKN', base: 4500 },
+    ]);
+    expect(unknown.skyLayers).toEqual([]);
+    expect(ceilingState(unknown)).not.toBe('known');
+    expect(observedFlightCategory(unknown)).not.toBe('VFR');
+    const vv = decoded([{ cover: 'VV ', base: 200 }]);
+    expect(vv.skyLayers).toEqual([{ cover: 'VV', baseFtAgl: 200 }]);
+    expect(vv.ceilingFtAgl).toBe(200);
   });
 });
 
-describe('toSkyCover', () => {
-  it('accepts SkyCover union members and falls back to SKC otherwise', () => {
-    expect(toSkyCover('OVC')).toBe('OVC');
-    expect(toSkyCover('FEW')).toBe('FEW');
-    expect(toSkyCover('CAVOK')).toBe('SKC'); // unknown vendor string
-    expect(toSkyCover(undefined)).toBe('SKC'); // missing
+describe('skyCoverOf', () => {
+  it('reads the covers it knows, trimmed and in any case, and nothing else', () => {
+    expect(['OVC', 'few', 'VV ', 'CAVOK', 'M', '', undefined].map(skyCoverOf)).toEqual(['OVC', 'FEW', 'VV', null, null, null, null]);
   });
 });
 

@@ -17,8 +17,8 @@
  *
  * Pure: records in, conditions out.
  */
-import type { CurrentConditions, ObservationSource, SkyLayer } from './types';
-import { altimeterFromRaw, ceilingFromLayers, compareSkyDecodes, parseSkyGroups, tempsFromRaw, toSkyCover } from './normalize';
+import type { CurrentConditions, ObservationSource } from './types';
+import { altimeterFromRaw, ceilingFromLayers, compareSkyDecodes, decodedSkyLayers, parseSkyGroups, tempsFromRaw } from './normalize';
 import { round } from './units';
 
 /** The fields of IEM's `api/1/currents.json` record this app reads, as the
@@ -74,13 +74,14 @@ export function normalizeIemCurrent(rec: RawIemCurrent, stationId: string): Curr
   // Same order as normalizeNwsObservation: the text, then the decode only
   // when the text has no sky group, and the two graded against each other.
   const rawSky = parseSkyGroups(raw);
-  const decodedSky: SkyLayer[] = [1, 2, 3, 4]
-    .map((i) => ({
-      cover: rec[`skyc${i}` as 'skyc1'],
-      base: rec[`skyl${i}` as 'skyl1'],
-    }))
-    .filter((l) => l.cover != null && l.cover !== '')
-    .map((l) => ({ cover: toSkyCover(l.cover), baseFtAgl: l.base ?? null }));
+  const decodedSky = decodedSkyLayers(
+    [1, 2, 3, 4]
+      .map((i) => ({
+        cover: rec[`skyc${i}` as 'skyc1'],
+        baseFtAgl: rec[`skyl${i}` as 'skyl1'] ?? null,
+      }))
+      .filter((l) => l.cover != null && l.cover.trim() !== ''),
+  );
   const skyLayers = rawSky.length > 0 ? rawSky : decodedSky;
   const ceiling = ceilingFromLayers(skyLayers, rawSky.length > 0).ftAgl;
 
