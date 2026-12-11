@@ -971,7 +971,7 @@ day, thirty about 500) at the price of catching a new HRRR run late. The
 second forecast day (`forecast_days=2`) costs nothing (the weight scales
 with days only above fourteen). The maintainer's call.
 
-## Sent: this app on Open-Meteo's list of users (open-meteo/open-meteo#2300)
+## Listed: this app on Open-Meteo's list of users (open-meteo/open-meteo#2300, merged 2026-11-10)
 
 Open-Meteo's README asks users to add their app to its list, and this
 app qualifies (winds aloft, cloud cover, the outlook). Its terms and
@@ -991,9 +991,12 @@ things used as code). The entry, in the maintainer's wording:
 
 Sent by the maintainer on 2026-11-04 as
 <https://github.com/open-meteo/open-meteo/pull/2300>, one commit, no
-conflicts; open with no review as of 2026-11-10 (from the sandbox only
-the page renders; the API answers 403 for a repository outside the
-session's scope).
+conflicts. Merged on 2026-11-10 by patrick-zippenfenig as 28d8b4c (the
+maintainer's screenshot of the pull request, 2026-12-11; the sandbox's
+GitHub proxy refuses open-meteo/open-meteo, a repository outside the
+session's scope). An entry for the Eloy page waits on its meta
+description (another drop zone's text until fixed) and on a licence for
+"open source" (asked 2026-12-11).
 
 ## Settled: the DZ's coordinates now sit on the landing area
 

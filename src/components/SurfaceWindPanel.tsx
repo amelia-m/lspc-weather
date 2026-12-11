@@ -246,11 +246,13 @@ export function SurfaceWindObserved({
           {/* In view beside a posted gust ceiling, since "no gust reported"
               beside it reads as no gust: a report's gust window is 10
               minutes and needs a 10 kt swing (metarGustNote; the FAA's
-              handbook linked, FMH-1 beside it on #citations). Not on a
-              reader's own ceiling, which names no window. */}
-          {t.gustCautionKt != null && !gustOwn && t.windLimitCitation === CITATIONS.lspcWaiver && (
+              handbook linked, FMH-1 beside it on #citations). Beside a
+              reader's own ceiling too since 2026-12-11 (her "y"): the note
+              is about the report, not whose ceiling it is; there it names
+              no window, since an own ceiling names none. */}
+          {t.gustCautionKt != null && (gustOwn || t.windLimitCitation === CITATIONS.lspcWaiver) && (
             <p className="muted small metar-gust-note">
-              {metarGustNote(unit)} <SourceLink citation={CITATIONS.faaMetarObs} />
+              {metarGustNote(unit, gustOwn ? null : 30)} <SourceLink citation={CITATIONS.faaMetarObs} />
             </p>
           )}
           {t.windLimitCitation && (
