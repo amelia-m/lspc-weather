@@ -110,8 +110,10 @@ export function SurfaceWindObserved({
           // The caution is held to the higher of the two, as its flag is, or
           // on a waiver tier to the steady wind alone (windCautionSteadyOnly).
           heldTo: t.windCautionSteadyOnly ? 'wind' : 'wind or gust',
-          readingKt: speed == null ? null : windCautionReadingKt(t, speed, gust),
-          readingName: 'no wind reported',
+          // The flag's own reading (advisories.ts): with no steady speed, the
+          // gust where the caution counts gusts, and nothing where it does not.
+          readingKt: windCautionReadingKt(t, speed, gust),
+          readingName: t.windCautionSteadyOnly ? 'steady wind not reported' : 'no wind reported',
         }
       : { ...m, heldTo: 'gust', readingKt: gust, readingName: 'no gust reported' },
   );
@@ -120,7 +122,7 @@ export function SurfaceWindObserved({
   // bar and the limit lines that print them are not shown.
   const ownNamed = ownLimits(t).map((k, i) => {
     const label = EDITABLE_LIMITS[k].ownLabel;
-    const figure = speed == null ? ` (${fmtLimitSpeed(t[k] as number, unit)})` : '';
+    const figure = speed == null && gust == null ? ` (${fmtLimitSpeed(t[k] as number, unit)})` : '';
     return `${i === 0 ? label : label.charAt(0).toLowerCase() + label.slice(1)}${figure}`;
   });
   const ownBoth = ownNamed.length > 1;
@@ -166,7 +168,7 @@ export function SurfaceWindObserved({
           colour on a measured wind reads as a judgement on it. A screen
           reader gets the reading as the one phrase the sentence used to
           carry; the pieces are for the eye. */}
-      {current && speed != null && cells && (
+      {current && (speed != null || gust != null) && cells && (
         <p className="wind-figure">
           <span className="sr-only">Observed wind: {describeWind(current, unit)}.</span>
           {speed === 0 ? (
@@ -178,9 +180,13 @@ export function SurfaceWindObserved({
               <span className="wind-figure-dir" aria-hidden="true">
                 {cells.fromDeg != null ? `${cells.wind} ${cells.fromDeg}°` : cells.wind}
               </span>
-              {cells.speed && (
+              {cells.speed ? (
                 <span className="wind-figure-speed" aria-hidden="true">
                   {cells.speed.value} <small>{cells.speed.unit}</small>
+                </span>
+              ) : (
+                <span className="wind-figure-gust" aria-hidden="true">
+                  wind not reported
                 </span>
               )}
               {cells.gust && (
@@ -210,7 +216,7 @@ export function SurfaceWindObserved({
           left there (reportAge.ts): no colour, and the reading below is
           still the newest the page has. */}
       {overdue && <p className="wind-overdue">{overdue}</p>}
-      {speed == null ? (
+      {speed == null && gust == null ? (
         <p className="muted">No wind data.</p>
       ) : (
         <>
@@ -240,11 +246,13 @@ export function SurfaceWindObserved({
           {/* In view beside a posted gust ceiling, since "no gust reported"
               beside it reads as no gust: a report's gust window is 10
               minutes and needs a 10 kt swing (metarGustNote; the FAA's
-              handbook linked, FMH-1 beside it on #citations). Not on a
-              reader's own ceiling, which names no window. */}
-          {t.gustCautionKt != null && !gustOwn && t.windLimitCitation === CITATIONS.lspcWaiver && (
+              handbook linked, FMH-1 beside it on #citations). Beside a
+              reader's own ceiling too since 2026-12-11 (her "y"): the note
+              is about the report, not whose ceiling it is; there it names
+              no window, since an own ceiling names none. */}
+          {t.gustCautionKt != null && (gustOwn || t.windLimitCitation === CITATIONS.lspcWaiver) && (
             <p className="muted small metar-gust-note">
-              {metarGustNote(unit)} <SourceLink citation={CITATIONS.faaMetarObs} />
+              {metarGustNote(unit, gustOwn ? null : 30)} <SourceLink citation={CITATIONS.faaMetarObs} />
             </p>
           )}
           {t.windLimitCitation && (
@@ -428,20 +436,21 @@ function WindScale({
   unit,
 }: {
   limits: readonly CardLimit[];
-  speedKt: number;
+  /** Null where the report gives a gust and no steady speed: no fill. */
+  speedKt: number | null;
   gustKt: number | null;
   pct: (v: number) => number;
   unit: SpeedUnit;
 }): JSX.Element {
   const top = spreadLabels(limits.map((l) => pct(l.limitKt)), LABEL_GAP, LABEL_EDGE, 100 - LABEL_EDGE);
-  const readings = [speedKt, ...(gustKt != null ? [gustKt] : [])];
+  const readings = [...(speedKt != null ? [speedKt] : []), ...(gustKt != null ? [gustKt] : [])];
   const bottom = spreadLabels(readings.map(pct), LABEL_GAP, LABEL_EDGE, 100 - LABEL_EDGE);
   // The figures alone: the unit is the readout's and the toggle's, and a
   // limit's name is on its line below, beside the same coloured mark.
   const figure = (kt: number, limit: boolean): string =>
     (limit ? fmtLimitSpeed(kt, unit) : fmtSpeed(kt, unit)).replace(` ${unit}`, '');
   const described = [
-    `Wind ${fmtSpeed(speedKt, unit)}`,
+    speedKt != null ? `Wind ${fmtSpeed(speedKt, unit)}` : 'Wind not reported',
     ...(gustKt != null ? [`gust ${fmtSpeed(gustKt, unit)}`] : []),
     ...limits.map((l) => l.label),
   ].join('; ');
@@ -460,15 +469,17 @@ function WindScale({
         {limits.map((l) => (
           <div key={l.markClass} className={`wind-band ${l.markClass}`} style={{ left: `${pct(l.limitKt)}%` }} />
         ))}
-        <div className="wind-fill" style={{ width: `${pct(speedKt)}%` }} />
+        {speedKt != null && <div className="wind-fill" style={{ width: `${pct(speedKt)}%` }} />}
         {gustKt != null && <div className="wind-gust-tick" style={{ left: `${pct(gustKt)}%` }} />}
       </div>
       <div className="wind-scale-labels" aria-hidden="true">
-        <span className="wind-scale-label wind-label" style={{ left: `${bottom[0]}%` }}>
-          {figure(speedKt, false)}
-        </span>
+        {speedKt != null && (
+          <span className="wind-scale-label wind-label" style={{ left: `${bottom[0]}%` }}>
+            {figure(speedKt, false)}
+          </span>
+        )}
         {gustKt != null && (
-          <span className="wind-scale-label gust-label" style={{ left: `${bottom[1]}%` }}>
+          <span className="wind-scale-label gust-label" style={{ left: `${bottom[speedKt != null ? 1 : 0]}%` }}>
             {figure(gustKt, false)}
           </span>
         )}

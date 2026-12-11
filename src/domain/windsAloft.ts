@@ -17,8 +17,10 @@ export interface RawWindSample {
    * itself: see `sampleAt`.
    *
    * `sampleAt` consults it only on the LOWEST sample. Since `normalizeOpenMeteo`
-   * drops pressure levels below the model's terrain, the 10 m sample normally
-   * is that lowest sample, but the flag only does anything when the requested
+   * drops pressure levels below the model's terrain, the 10 m sample is
+   * normally the lowest sample (a level a few feet over the ground can sit
+   * under it, and the fill-down reads the flag wherever the sample is in
+   * the profile), but the flag only does anything when the requested
    * altitude falls beneath it, i.e. when the DZ's published field elevation is
    * below the model's surface height plus 10 m. Whether it is depends on a DEM
    * lookup. At the point used until 2026-10-08 the model surface was 1,145 ft
@@ -155,10 +157,17 @@ function sampleAt(sorted: RawWindSample[], msl: number): Sampled | null {
   // top kept it: a wind the bulletin prints, discarded for being on the edge.
   // Equality at the bottom falls through to the interpolation loop (t = 0);
   // with a single sample first === last and the top test returns it.
-  if (msl < first.heightFtMsl)
-    return first.isSurface
-      ? { speedKt: first.speedKt, directionDeg: first.directionDeg, tempC: first.tempC ?? null }
-      : null;
+  if (msl < first.heightFtMsl) {
+    // The surface sample fills down, whether or not it is the lowest: a
+    // pressure level can sit a few feet above the model's ground and under
+    // its 10 m wind (975 hPa a few feet over the ground here), and taking
+    // only the lowest sample's flag dropped the Surface row on those hours
+    // (review of 2026-12-09, lane 2 finding 1). The target is then within
+    // 33 ft of the ground under both samples, so the 10 m wind is the one
+    // that stands for it.
+    const surface = sorted.find((s) => s.isSurface);
+    return surface ? { speedKt: surface.speedKt, directionDeg: surface.directionDeg, tempC: surface.tempC ?? null } : null;
+  }
   if (msl >= last.heightFtMsl)
     return msl === last.heightFtMsl
       ? { speedKt: last.speedKt, directionDeg: last.directionDeg, tempC: last.tempC ?? null }

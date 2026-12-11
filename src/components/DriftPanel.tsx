@@ -23,6 +23,8 @@ const range = (lo: number, hi: number, step: number): number[] =>
 // says so rather than shrinking the selector, the exit altitude is the
 // jumper's, and the estimate still needs a wind for every foot of it.
 const EXIT_OPTIONS = range(3000, 13000, 500);
+/** The exit the card opens on, the DZ's usual (the comment above). */
+export const DEFAULT_EXIT_FT_AGL = 10000;
 // From the lowest altitude BSR 2-1 I lets anyone open at (the C/D waiver
 // floor): the box offers nothing the BSR does not.
 const DEPLOY_OPTIONS = range(LOWEST_OPENING_ALTITUDE_FT_AGL, 6000, 500);
@@ -46,7 +48,14 @@ export function DriftPanel({
   validMs,
   hourNav,
   license = null,
+  exitFt: sharedExit,
+  onExitChange,
 }: {
+  /** The exit altitude, held by the page so the hourly chart's sky panel
+   *  draws its line from the same figure; the card keeps its own when not
+   *  given. */
+  exitFt?: number;
+  onExitChange?: (ft: number) => void;
   levels: WindsAloftLevel[];
   /** The license chosen under Licensed, or null on a student profile. Only
    *  the Deploy box's default reads it (`openingMinimum`). */
@@ -65,7 +74,9 @@ export function DriftPanel({
   source?: WindsAloftSource | null;
 }): JSX.Element {
   const now = useNow(60_000);
-  const [exitFt, setExit] = useState(10000);
+  const [ownExit, setOwnExit] = useState(DEFAULT_EXIT_FT_AGL);
+  const exitFt = sharedExit ?? ownExit;
+  const setExit = (ft: number): void => (onExitChange ? onExitChange(ft) : setOwnExit(ft));
   // The deploy altitude the jumper changed it to, or null to open on the BSR
   // minimum for the profile and license. Null until a change, so a license
   // switch moves a default nobody has touched and never one the jumper

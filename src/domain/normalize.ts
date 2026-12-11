@@ -10,6 +10,7 @@ import type {
 } from './types';
 import { hpaToInHg, mToFt, mToSm, round } from './units';
 import type { RawWindSample } from './windsAloft';
+import { weatherLabel, type RawWeatherValue } from './hourlySky';
 
 /* ------------------------------------------------------------------ *
  *  METAR (AviationWeather.gov /api/data/metar?format=json)            *
@@ -104,12 +105,29 @@ export function ceilingState(c: Pick<CurrentConditions, 'skyLayers' | 'skyFromTe
 
 const SKY_COVERS: readonly SkyCover[] = ['SKC', 'CLR', 'NSC', 'NCD', 'FEW', 'SCT', 'BKN', 'OVC', 'VV'];
 
-/** Validate a vendor sky-cover string against the SkyCover union instead of
- *  blind-casting. Missing or unrecognized covers map to 'SKC': an unknown
- *  string would never match CEILING_COVERS anyway, so making it explicitly
- *  "no cover" is the same conservative outcome without a lying type. */
-export function toSkyCover(s: string | undefined | null): SkyCover {
-  return SKY_COVERS.includes(s as SkyCover) ? (s as SkyCover) : 'SKC';
+/** A vendor's sky-cover string as a SkyCover, or null when it is none of
+ *  them. Trimmed and upper-cased first: IEM is said to store the obscured
+ *  cover as "VV " with a trailing space (from memory in the review of
+ *  2026-12-09, not seen in a saved record). */
+export function skyCoverOf(s: string | undefined | null): SkyCover | null {
+  const c = (s ?? '').trim().toUpperCase();
+  return SKY_COVERS.includes(c as SkyCover) ? (c as SkyCover) : null;
+}
+
+/** A decode's layers, or none when any layer's cover is not one the app
+ *  knows. Each unknown string used to become "SKC", the strongest clear-sky
+ *  claim there is, so a 200 ft vertical visibility read as a clear sky and
+ *  VFR where a record had no text (review of 2026-12-09, lane 4 finding 1).
+ *  Dropping only the unknown layer could drop the ceiling; an empty list is
+ *  "not reported", which withholds the ceiling and VFR. */
+export function decodedSkyLayers(layers: readonly { cover: string | undefined | null; baseFtAgl: number | null }[]): SkyLayer[] {
+  const out: SkyLayer[] = [];
+  for (const l of layers) {
+    const cover = skyCoverOf(l.cover);
+    if (cover == null) return [];
+    out.push({ cover, baseFtAgl: l.baseFtAgl });
+  }
+  return out;
 }
 
 export function normalizeMetar(m: RawMetar): CurrentConditions {
@@ -119,10 +137,7 @@ export function normalizeMetar(m: RawMetar): CurrentConditions {
   // so on that path a CLR report withheld its flight category while the
   // decoder it was being checked against said VFR (sky-parity run of
   // 2026-09-24), and the comparison skipped the very reports it had.
-  const decodedSky: SkyLayer[] = (m.clouds ?? []).map((c) => ({
-    cover: toSkyCover(c.cover),
-    baseFtAgl: c.base ?? null,
-  }));
+  const decodedSky = decodedSkyLayers((m.clouds ?? []).map((c) => ({ cover: c.cover, baseFtAgl: c.base ?? null })));
   const rawSky = m.rawOb ? parseSkyGroups(m.rawOb) : [];
   const skyLayers = rawSky.length > 0 ? rawSky : decodedSky;
   const ceiling = ceilingFromLayers(skyLayers, rawSky.length > 0).ftAgl;
@@ -251,10 +266,12 @@ export function normalizeNwsObservation(
   // (four of the same forty observations had no rawMessage either), see the
   // `skyLayers` doc in types.ts for what the cards make of that.
   const rawSky = parseSkyGroups(raw);
-  const decodedSky: SkyLayer[] = (p.cloudLayers ?? []).map((l) => ({
-    cover: toSkyCover(l.amount),
-    baseFtAgl: l.base?.value != null ? Math.round(mToFt(l.base.value)) : null,
-  }));
+  const decodedSky = decodedSkyLayers(
+    (p.cloudLayers ?? []).map((l) => ({
+      cover: l.amount,
+      baseFtAgl: l.base?.value != null ? Math.round(mToFt(l.base.value)) : null,
+    })),
+  );
   const skyLayers: SkyLayer[] = rawSky.length > 0 ? rawSky : decodedSky;
   const skyDecode = compareSkyDecodes(rawSky, decodedSky);
   const ceiling = ceilingFromLayers(skyLayers, rawSky.length > 0).ftAgl;
@@ -504,6 +521,8 @@ export interface RawGridpoint {
     probabilityOfThunder?: GridProp;
     quantitativePrecipitation?: GridProp;
     temperature?: GridProp;
+    /** NWS's weather words per period (hourlySky.weatherLabel). */
+    weather?: { values: { validTime: string; value: RawWeatherValue[] | null }[] };
     [k: string]: unknown;
   };
 }
@@ -522,6 +541,7 @@ export const GRIDPOINT_FIELDS = [
   'probabilityOfThunder',
   'quantitativePrecipitation',
   'temperature',
+  'weather',
 ] as const;
 
 /** Expand NWS gridpoint properties into a contiguous hourly series. Generation
@@ -551,6 +571,15 @@ export function normalizeGridpoint(gp: RawGridpoint, maxHours = 192): HourlyPoin
     uom && /inch|\bin\b/i.test(uom) ? v : v / 25.4,
   );
   const temp = expand(p.temperature); // °C
+  // NWS's weather words by hour; not among the maps that set the series'
+  // reach, since a week of "no weather" is a value on every hour.
+  const wx = new Map<number, string | null>();
+  for (const { validTime, value } of p.weather?.values ?? []) {
+    const parsed = parseValidTime(validTime);
+    if (!parsed) continue;
+    const label = weatherLabel(value);
+    for (let h = 0; h < parsed.hours; h++) wx.set(hourFloor(parsed.start + h * 3600_000), label);
+  }
 
   const all = [sky, ceil, vis, spd, gst, dir, pop, tstm, qpf, temp];
   const start = earliestHour(all);
@@ -576,6 +605,7 @@ export function normalizeGridpoint(gp: RawGridpoint, maxHours = 192): HourlyPoin
       thunderProbPct: tstm.get(t) ?? null,
       precipAmountIn: qpf.get(t) ?? null,
       tempC: temp.get(t) ?? null,
+      weather: p.weather ? (wx.get(t) ?? null) : undefined,
     });
   }
   return out;
@@ -963,9 +993,9 @@ function samplesAtIndex(data: RawOpenMeteo, idx: number): RawWindSample[] {
       directionDeg: surfaceDir,
       tempC: num('temperature_2m'),
       // This one is the ground wind. Now that sub-surface pressure levels are
-      // dropped above, it is normally the lowest sample, so it is what lets
-      // interpolateWindsAloft fill down to a field elevation that sits below
-      // the model's surface + 10 m. See RawWindSample.isSurface.
+      // dropped above, it is normally the lowest sample; lowest or not, it is
+      // what lets interpolateWindsAloft fill down to a field elevation that
+      // sits below the model's surface + 10 m. See RawWindSample.isSurface.
       isSurface: true,
     });
   }

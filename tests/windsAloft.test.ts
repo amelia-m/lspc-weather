@@ -94,7 +94,18 @@ describe('interpolateWindsAloft', () => {
     expect(out[0].directionDeg).toBe(36);
   });
 
-  it('drops the same row when the lowest sample is not the surface wind', () => {
+  // Review of 2026-12-09, lane 2 finding 1: a pressure level a few feet
+  // over the model's ground, under its 10 m wind, made the lowest sample
+  // one that is not the surface wind, and the Surface row was dropped.
+  it('fills down from the surface sample when a pressure level sits just under it', () => {
+    const levelUnder: RawWindSample[] = [{ heightFtMsl: 1190, speedKt: 9, directionDeg: 50 }, ...SURFACE_ABOVE_FIELD];
+    const out = interpolateWindsAloft(levelUnder, 1182, [0]);
+    expect(out).toHaveLength(1);
+    expect(out[0].speedKt).toBe(6);
+    expect(out[0].directionDeg).toBe(36);
+  });
+
+  it('drops the same row when no sample is the surface wind', () => {
     const notSurface: RawWindSample[] = SURFACE_ABOVE_FIELD.map((s) => ({
       heightFtMsl: s.heightFtMsl,
       speedKt: s.speedKt,

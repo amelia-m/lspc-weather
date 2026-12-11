@@ -416,7 +416,11 @@ export function WindsAloftPanel({
                 ) : (
                   <td colSpan={2}>{observedCells.wind}</td>
                 )}
-                <td className="aloft-speed">{observedCells.speed && figure(observedCells.speed)}</td>
+                {/* A gust with no steady speed (describeWind has why): the
+                    speed's cell says so, and the gust keeps its row. */}
+                <td className="aloft-speed">
+                  {observedCells.speed ? figure(observedCells.speed) : observedCells.gust && 'not reported'}
+                </td>
                 {speedBar(observedCells.speed ? observed.wind.speedKt : null, windMarks)}
                 <td className="aloft-temp" style={observed.tempC != null ? { color: tempColour(observed.tempC) } : undefined}>
                   {observed.tempC != null ? fmtTemp(observed.tempC, tempUnit) : 'Not reported'}
@@ -590,7 +594,7 @@ export function WindsAloftPanel({
 
 /** The temperatures the key's bar is labelled at, °C: the scale's ends,
  *  freezing, and two between, spaced so five labels fit a 320 px card. */
-const KEY_MARKS_C: readonly number[] = [TEMP_SCALE_STOPS[0]![0], -20, 0, 20, TEMP_SCALE_STOPS[TEMP_SCALE_STOPS.length - 1]![0]];
+const KEY_MARKS_C: readonly number[] = [TEMP_SCALE_STOPS[0]![0], -15, 0, 20, TEMP_SCALE_STOPS[TEMP_SCALE_STOPS.length - 1]![0]];
 
 /** A face at each end of the key and an ice cube at freezing (the
  *  maintainer, 2026-12-09: "put an emoji at each end and an ice cube at

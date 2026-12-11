@@ -1234,8 +1234,13 @@ export const WAIVER_TIERS: WaiverTier[] = [
 // The source's 10 kt printed to a tenth in mph (11.5): whole miles per hour
 // would say 12, more than the rule asks.
 const KT_TO_MPH = 1.150779;
-export function metarGustNote(unit: SpeedUnit): string {
-  return `A report gives a gust only when the wind over the last 10 minutes varies by ${unit === 'kt' ? '10 kt' : `${(10 * KT_TO_MPH).toFixed(1)} mph`} or more between peaks and lulls, so it can miss gusts a 30-minute ceiling counts.`;
+export function metarGustNote(unit: SpeedUnit, ceilingWindowMin: number | null = 30): string {
+  // The posted waiver counts gusts over 30 minutes; a reader's own ceiling
+  // names no window, so beside it the note says only that a report can
+  // miss gusts (the maintainer, 2026-12-11, "y": the note is about the
+  // report, so it belongs beside any gust ceiling read against one).
+  const tail = ceilingWindowMin != null ? `so it can miss gusts a ${ceilingWindowMin}-minute ceiling counts.` : 'so it can miss gusts.';
+  return `A report gives a gust only when the wind over the last 10 minutes varies by ${unit === 'kt' ? '10 kt' : `${(10 * KT_TO_MPH).toFixed(1)} mph`} or more between peaks and lulls, ${tail}`;
 }
 
 /** The reading a profile's wind caution is held to: the higher of wind and

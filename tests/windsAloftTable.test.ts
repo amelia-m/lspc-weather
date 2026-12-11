@@ -184,7 +184,7 @@ describe('the temperature scale’s key', () => {
     for (const unit of ['F', 'C'] as const) {
       const html = card({ tempUnit: unit });
       const row = /<div class="temp-scale-marks temp-scale-emoji"[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? '';
-      expect([...row.matchAll(/style="left:([\d.]+)%">([^<]+)</g)].map((m) => `${m[2]} at ${m[1]}`)).toEqual(['🥶 at 0.0', '🧊 at 51.3', '🥵 at 100.0']);
+      expect([...row.matchAll(/style="left:([\d.]+)%">([^<]+)</g)].map((m) => `${m[2]} at ${m[1]}`)).toEqual(['🥶 at 0.0', '🧊 at 44.1', '🥵 at 100.0']);
       expect(html.indexOf('temp-scale-emoji')).toBeLessThan(html.indexOf('temp-scale-bar'));
       const table = html.slice(html.indexOf('<table'), html.indexOf('</table>'));
       expect(table).not.toMatch(/🥶|🧊|🥵/u);
@@ -206,8 +206,8 @@ describe('the temperature scale’s key', () => {
 
   it('labels the bar in the card’s unit, the ends inside the card', () => {
     const marks = (html: string): string[] => [...key(html).slice(key(html).indexOf('temp-scale-bar')).matchAll(/<span(?: class="(temp-scale-first|temp-scale-last)")? style="left:([\d.]+)%">([^<]+)<\/span>/g)].map((m) => `${m[3]} at ${m[2]}${m[1] ? ` (${m[1]})` : ''}`);
-    expect(marks(card())).toEqual(['-40°F at 0.0 (temp-scale-first)', '-4°F at 25.6', '32°F at 51.3', '68°F at 76.9', '100°F at 100.0 (temp-scale-last)']);
-    expect(marks(card({ tempUnit: 'C' }))).toEqual(['-40°C at 0.0 (temp-scale-first)', '-20°C at 25.6', '0°C at 51.3', '20°C at 76.9', '38°C at 100.0 (temp-scale-last)']);
+    expect(marks(card())).toEqual(['-22°F at 0.0 (temp-scale-first)', '5°F at 22.1', '32°F at 44.1', '68°F at 73.5', '100°F at 100.0 (temp-scale-last)']);
+    expect(marks(card({ tempUnit: 'C' }))).toEqual(['-30°C at 0.0 (temp-scale-first)', '-15°C at 22.1', '0°C at 44.1', '20°C at 73.5', '38°C at 100.0 (temp-scale-last)']);
   });
 
   it('is not drawn where the table has no temperature to colour', () => {

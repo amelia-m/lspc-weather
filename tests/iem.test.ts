@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chooseObservation, normalizeIemCurrent, supersedes, type RawIemCurrent } from '../src/domain/iem';
+import { chooseObservation, iemRecordFor, normalizeIemCurrent, supersedes, type RawIemCurrent } from '../src/domain/iem';
 import type { CurrentConditions } from '../src/domain/types';
 
 /** IEM's current record for KPMV as a GitHub runner fetched it at 20:45Z on
@@ -122,5 +122,17 @@ describe('supersedes', () => {
     expect(supersedes(at('2026-09-27T20:35:00Z'), at('2026-09-27T20:15:00Z'))).toBe(true);
     expect(supersedes(at('2026-09-27T20:35:00Z'), at('2026-09-27T20:35:00Z'))).toBe(true);
     expect(supersedes(at('2026-09-27T20:15:00Z'), at('2026-09-27T20:35:00Z'))).toBe(false);
+  });
+});
+
+// Review of 2026-12-09, lane 2 finding 3: with no record for the station
+// asked for, the first record was read as that station's report.
+describe('iemRecordFor', () => {
+  const rec = REC;
+  it('takes the record whose station is the one asked for, and nothing from another station', () => {
+    expect(iemRecordFor({ data: [{ ...rec, station: 'OFF' }, rec] }, 'PMV')).toBe(rec);
+    expect(iemRecordFor({ data: [{ ...rec, station: 'OFF' }] }, 'PMV')).toBeNull();
+    expect(iemRecordFor({ data: [] }, 'PMV')).toBeNull();
+    expect(iemRecordFor(null, 'PMV')).toBeNull();
   });
 });

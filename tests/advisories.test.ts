@@ -164,6 +164,15 @@ describe('evaluateAdvisories', () => {
     expect(flagOn('VCTS')?.guidance).toContain('in the vicinity (VC): 5 to 10 statute miles from the station, not at it');
     expect(flagOn('VCTS')?.citations).toContain(CITATIONS.fmh1Obs);
     expect(flagOn('TSRA')?.guidance).toContain('reported at the station');
+    // #citations A6 puts both sentences, as the flag shows them, and every
+    // source the flag cites to the instructor (the review of 2026-12-09
+    // found A6 quoting a sentence the flag no longer showed).
+    const a6 = CHECKLIST.find((e) => e.id === 'A6')!;
+    for (const wx of ['TSRA', 'VCTS']) {
+      const flag = flagOn(wx)!;
+      expect(a6.claim).toContain(flag.guidance);
+      for (const c of flag.citations) expect(a6.sources).toContain(c);
+    }
   });
 
   it('flags a thunderstorm from present weather', () => {
@@ -666,6 +675,25 @@ const windPanel = (t: Thresholds, label: string, unit: SpeedUnit, current: unkno
       unit,
     }),
   );
+
+// A report with a gust group and no steady speed: the flag read the gust and
+// fired, while the card said "Wind not reported" and its limit lines read
+// "no wind reported", so the card and the list disagreed on one report.
+describe('a gust with no steady wind: the card and the flag read the same report', () => {
+  const base = normalizeMetar({ ...METAR_FIXTURE[0], wdir: 190, wspd: 12, wgst: 22 });
+  const current = { ...base, wind: { ...base.wind, speedKt: null, gustKt: 23 } };
+  for (const id of ['student', 'waiver:0-5', 'waiver:21+'] as const) {
+    it(`on ${id}, a limit line is over exactly when a wind flag fires`, () => {
+      const t = resolveThresholds(id);
+      const flagged = evaluateAdvisories(snapshot({ current }), t, now).some((a) => a.id === 'surface-wind' || a.id === 'gust-limit');
+      const html = windPanel(t, id, 'kt', current);
+      expect(html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ')).toMatch(/gusting\s+23 kt/);
+      expect(html.includes('wind-check-status over')).toBe(flagged);
+      // The premise: 23 kt is past every one of these profiles' gust figures.
+      expect(flagged).toBe(true);
+    });
+  }
+});
 
 describe('an empty advisory list is not an all-clear', () => {
   // 45 kt gusting 60, VFR, sun well up: nothing here is flaggable for a

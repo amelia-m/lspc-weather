@@ -17,8 +17,8 @@
  *
  * Pure: records in, conditions out.
  */
-import type { CurrentConditions, ObservationSource, SkyLayer } from './types';
-import { altimeterFromRaw, ceilingFromLayers, compareSkyDecodes, parseSkyGroups, tempsFromRaw, toSkyCover } from './normalize';
+import type { CurrentConditions, ObservationSource } from './types';
+import { altimeterFromRaw, ceilingFromLayers, compareSkyDecodes, decodedSkyLayers, parseSkyGroups, tempsFromRaw } from './normalize';
 import { round } from './units';
 
 /** The fields of IEM's `api/1/currents.json` record this app reads, as the
@@ -55,6 +55,15 @@ export interface RawIemCurrents {
 
 const fToC = (f: number): number => round(((f - 32) * 5) / 9, 1);
 
+/** The record for the station asked for, or none. IEM's answer is filtered
+ *  by station, but the record is read by its own `station` field: taking the
+ *  first record when none matched would print another station's report under
+ *  this one's name, and as the newer report it would be the one shown
+ *  (review of 2026-12-09, lane 2 finding 3). With none, the NWS feed serves. */
+export function iemRecordFor(data: RawIemCurrents | null | undefined, iemId: string): RawIemCurrent | null {
+  return data?.data?.find((r) => r.station === iemId) ?? null;
+}
+
 /** An IEM current record as the conditions every card reads. null when the
  *  record has no valid time, which is the one field nothing can stand in for. */
 export function normalizeIemCurrent(rec: RawIemCurrent, stationId: string): CurrentConditions | null {
@@ -65,13 +74,14 @@ export function normalizeIemCurrent(rec: RawIemCurrent, stationId: string): Curr
   // Same order as normalizeNwsObservation: the text, then the decode only
   // when the text has no sky group, and the two graded against each other.
   const rawSky = parseSkyGroups(raw);
-  const decodedSky: SkyLayer[] = [1, 2, 3, 4]
-    .map((i) => ({
-      cover: rec[`skyc${i}` as 'skyc1'],
-      base: rec[`skyl${i}` as 'skyl1'],
-    }))
-    .filter((l) => l.cover != null && l.cover !== '')
-    .map((l) => ({ cover: toSkyCover(l.cover), baseFtAgl: l.base ?? null }));
+  const decodedSky = decodedSkyLayers(
+    [1, 2, 3, 4]
+      .map((i) => ({
+        cover: rec[`skyc${i}` as 'skyc1'],
+        baseFtAgl: rec[`skyl${i}` as 'skyl1'] ?? null,
+      }))
+      .filter((l) => l.cover != null && l.cover.trim() !== ''),
+  );
   const skyLayers = rawSky.length > 0 ? rawSky : decodedSky;
   const ceiling = ceilingFromLayers(skyLayers, rawSky.length > 0).ftAgl;
 
