@@ -178,7 +178,9 @@ const CARDS: [string, () => string, GlossaryKey[]][] = [
   ],
   // The guidance note cites SIM 2-1, so its "BSR" stays plain.
   ['Surface wind, Licensed', () => surface('licensed'), ['soloStudent', 'sta']],
-  ['Surface wind, Student', () => surface('student'), ['soloStudent']],
+  // None since 2026-12-12: the round-reserve note, which named solo
+  // students, is on the About page alone.
+  ['Surface wind, Student', () => surface('student'), []],
   [
     'the hourly chart key, Student',
     () => r(createElement(HourlyLegend, { unit: 'kt', limits: resolveThresholds('student'), profile: 'P' })),

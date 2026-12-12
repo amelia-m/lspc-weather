@@ -109,7 +109,7 @@ export const CHECKLIST: ChecklistEntry[] = [
     },
     asks: [
       'The flag fires at 12 kt, which is 14 mph rounded down to whole knots. Is rounding down the right direction for a limit a jumper reads off this card?',
-      `The app has one Student profile and its band and flag use the 14 mph figure only; the card names the 10 mph round-reserve figure and says, on ${STUDENT_ROUND_RESERVE_FACT.source}’s word of ${STUDENT_ROUND_RESERVE_FACT.date}, that ${STUDENT_ROUND_RESERVE_FACT.claim}. Is that so for every student rig?`,
+      `The app has one Student profile and its band and flag use the 14 mph figure only; the About page names the 10 mph round-reserve figure, which no card or flag checks, and says, on ${STUDENT_ROUND_RESERVE_FACT.source}’s word of ${STUDENT_ROUND_RESERVE_FACT.date}, that ${STUDENT_ROUND_RESERVE_FACT.claim}. Is that so for every student rig?`,
     ],
   },
   {

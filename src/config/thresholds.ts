@@ -1129,19 +1129,23 @@ const STUDENT: Thresholds = {
   // "silence reads as an all-clear" failure the Licensed profile has a whole
   // standing note about. The app models no canopy type, so the honest move is
   // to keep both sourced figures and say which one the band and flag use.
-  // That sentence is not written here: the flag (windBandSentence), the
-  // card and the About page each build theirs from
-  // `windBandCaveat`, because it is about the
-  // app's band, which Settings can move, and this one is about the BSR, which
-  // it cannot. Whether to model canopy type waited on whether any student
+  // That sentence is not written here: the About page builds it from
+  // `windBandCaveat` (the card and the flag did until 2026-12-12, when the
+  // maintainer moved the second figure to About alone), because it is about
+  // the app's band, which Settings can move, and this one is about the BSR,
+  // which it cannot. Whether to model canopy type waited on whether any student
   // rig here has a round reserve; the rigger coordinator's word on 2026-10-26 is
   // that none does (STUDENT_ROUND_RESERVE_FACT; docs/open-questions.md,
   // "Settled: the Student profile models no canopy type, and needs none"),
   // so the figure is named with that fact beside it and no canopy model is
   // built. An instructor's confirmation is still asked for on #citations
   // (A1).
+  // The BSR's second figure, 10 mph on round reserves, was this text's
+  // second sentence until 2026-12-12: at the maintainer's word ("y" to the
+  // About page alone) no card or flag names it, and `windBandCaveat` below
+  // keeps it for #about.
   windGuidance:
-    'USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies. On round reserves the maximum is 10 mph. An S&TA or Examiner may waive the requirement, by a written waiver.',
+    'USPA BSR maximum ground winds for solo students: 14 mph (~12 kt) on ram-air canopies. An S&TA or Examiner may waive the requirement, by a written waiver.',
   windCitation: CITATIONS.uspaStudentWinds,
   // The guidance's last clause: that an S&TA or Examiner may waive it, is
   // 2-2's rule, not 2-1's. 2-1 carries the [S] marker; 2-2 B is what says the

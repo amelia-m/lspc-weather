@@ -14,9 +14,10 @@ import type { ReactNode } from 'react';
  * student rig at LSPC carries one. The card's rule is that a caveat stays
  * in view; this one is folded on her word, because by that fact it binds
  * no student here. It is not a licence to fold another caveat: ask her.
- * (Since then, each at her word: most of the Licensed note on the Wind
- * card, 2026-12-06, and USPA's advice on jumping in the cold under the
- * temperature key, 2026-12-12.)
+ * That note left the cards for the About page on 2026-12-12, at her word.
+ * What this holds now, each at her word: most of the Licensed note on the
+ * Wind card (2026-12-06) and USPA's advice on jumping in the cold under the
+ * temperature key (2026-12-12).
  *
  * Native `<details>`, closed by default: the text stays in the page, for
  * find-in-page and the tests.

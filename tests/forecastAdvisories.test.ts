@@ -117,7 +117,8 @@ describe('forecast wind flags', () => {
     // The figures and their source, in the profile's words.
     expect(flag?.guidance).toContain('12.2 kt on ram-air canopies.');
     // The pointer names the band, so the flag stands alone on a calm morning.
-    expect(flag?.guidance).toContain('The same 12 kt band as the Wind card, which says what it leaves unchecked.');
+    expect(flag?.guidance).toContain('The same 12 kt band as the Wind card.');
+    expect(flag?.guidance).not.toContain('unchecked');
     // What the observed flag and the card already say is not said again here.
     expect(flag?.guidance).not.toContain('An S&TA or Examiner may waive it');
     expect(flag?.guidance).not.toContain('nothing on this page flags the lower limit');
@@ -214,8 +215,10 @@ describe('the wind flags name one unit, the reader’s', () => {
   it('gives the BSR’s and the club’s figures as each unit prints a limit', () => {
     const lead = (t: typeof licensed, unit: 'kt' | 'mph') =>
       evaluateAdvisories(snap({ current: windy }), t, now, unit).find((a) => a.id === 'surface-wind')?.guidance ?? '';
-    expect(lead(profiles.student, 'mph')).toContain('14 mph on ram-air canopies. On round reserves the maximum is 10 mph.');
-    expect(lead(profiles.student, 'kt')).toContain('12.2 kt on ram-air canopies. On round reserves the maximum is 8.7 kt.');
+    expect(lead(profiles.student, 'mph')).toContain('14 mph on ram-air canopies.');
+    expect(lead(profiles.student, 'kt')).toContain('12.2 kt on ram-air canopies.');
+    // The round-reserve figure is on the About page alone since 2026-12-12.
+    for (const unit of ['kt', 'mph'] as const) expect(lead(profiles.student, unit)).not.toMatch(/round reserve/i);
     // The tiers' 19 and 20 mph stay apart in knots.
     expect(lead(waiver21, 'kt')).toContain('max wind 15.6 kt, gusts under 17.4 kt.');
     expect(lead(resolveThresholds('waiver:10-20'), 'kt')).toContain('gusts under 16.5 kt.');

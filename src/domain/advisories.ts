@@ -555,8 +555,7 @@ export function forecastWindAdvisories(
         guidance:
           `The NWS hourly forecast${t.windCautionSteadyOnly ? '’s steady wind for the drop zone' : ' for the drop zone, gusts included,'} is at or above ${fmtLimitSpeed(t.windCautionKt, unit)}, ` +
           `${which}, in these hours of the next ${FORECAST_FLAG_HOURS}. ${asForecast('Surface wind')} ${firstSentence(speedsInUnit(t.windGuidance, unit))} ` +
-          `The same ${fmtLimitSpeed(t.windCautionKt, unit)} band as the Wind card` +
-          (lowerLimitUnchecked(t) && t.windBandCaveat ? ', which says what it leaves unchecked.' : '.'),
+          `The same ${fmtLimitSpeed(t.windCautionKt, unit)} band as the Wind card.`,
         citations: cited(t.windCitation),
       });
     }
@@ -615,17 +614,10 @@ export function windBandUse(t: Thresholds, unit: SpeedUnit): string {
   return t.windBandCaveat ? `The band and flag use ${figure}, ${t.windBandCaveat.bandIs[unit]}` : '';
 }
 
-/** Whether the profile's lower published limit (`windBandCaveat`) goes
- *  unchecked below the band. Readings are whole knots (a METAR's, or NWS's
- *  rounded), so once the caution is at or below the first whole knot over
- *  the lower limit, every reading over that limit flags and it is checked. */
-export function lowerLimitUnchecked(t: Thresholds): boolean {
-  return t.windBandCaveat != null && t.windCautionKt > Math.ceil(t.windBandCaveat.limitKt);
-}
-
 /** The lower published figure itself, in a sentence: the Wind card
- *  and the About page each say it, and each then says what does not check
- *  it (the hourly chart's legend did too, until 2026-12-12). Empty where the profile has none. */
+ *  says it for the About page, which then says what does not check it. The
+ *  Wind card, the flag, and the hourly chart's legend said it until
+ *  2026-12-12, when the maintainer moved it to About alone. Empty where the profile has none. */
 export function lowerLimitPublished(t: Thresholds, unit: SpeedUnit): string {
   const c = t.windBandCaveat;
   return c ? `A lower limit, ${fmtLimitSpeed(c.limitKt, unit)}, is published for ${c.appliesTo}.` : '';
@@ -633,8 +625,8 @@ export function lowerLimitPublished(t: Thresholds, unit: SpeedUnit): string {
 
 /** A sentence about the lower limit, followed by the drop zone's fact that
  *  it binds nobody here (`windBandCaveat.notHere`) where the profile has
- *  one. The card, the flag, and the About page each end their sentence
- *  with it, so the three cannot say the fact differently. */
+ *  one. The About page ends its sentence with it (the card and the flag
+ *  did until 2026-12-12). */
 export function withNotHere(sentence: string, t: Thresholds): string {
   const fact = t.windBandCaveat?.notHere;
   return fact ? `${sentence} ${fact}` : sentence;
@@ -690,11 +682,12 @@ export function guidanceParts(a: Pick<Advisory, 'guidance' | 'lead'>): { lead: s
   return { lead, rest: a.guidance.slice(lead.length).trim() };
 }
 
-/** The flag's sentence: which figure it uses and, below it, what it leaves
- *  unchecked. */
+/** The flag's sentence: which figure it uses. Until 2026-12-12 it went on
+ *  to say what that leaves unchecked (the BSR's lower figure for round
+ *  reserves) and the drop zone's fact that it binds nobody here; at the
+ *  maintainer's word that day ("y") the About page alone says so. */
 export function windBandSentence(t: Thresholds, unit: SpeedUnit): string {
   const use = windBandUse(t, unit);
   if (!use) return '';
-  if (!lowerLimitUnchecked(t) || !t.windBandCaveat) return `${use}.`;
-  return withNotHere(`${use}; nothing on this page flags the lower limit for ${t.windBandCaveat.appliesTo}.`, t);
+  return `${use}.`;
 }

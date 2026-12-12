@@ -102,12 +102,16 @@ describe('a flag’s guidance in two parts', () => {
   // reserves line goes under Details, as it went into a fold on the Wind
   // card and the hourly chart the day before. By her dated fact it binds
   // no student here; the figure and that nothing checks it are still said.
-  it('keeps the round-reserve figure out of view on the student wind flag, and says it and that nothing checks it under Details', () => {
+  it('names no round-reserve figure on the student wind flag, in view or under Details', () => {
+    // The maintainer, 2026-12-12: the About page alone says it (it was
+    // under Details from 2026-12-06).
     const parts = guidanceParts(flag(STUDENT, 'surface-wind'));
     expect(parts.lead).not.toMatch(/round reserve/i);
-    expect(parts.rest).toContain('On round reserves the maximum is 8.7 kt.');
-    expect(parts.rest).toContain('nothing on this page flags the lower limit for solo students on round reserves');
-    expect(parts.rest).toContain('No student rig at LSPC carries a round reserve');
+    expect(parts.rest).not.toMatch(/round reserve/i);
+    expect(parts.rest).not.toContain('nothing on this page flags');
+    // What the fold still holds: which figure the band is, and the waiver rule.
+    expect(parts.rest).toContain('The band and flag use');
+    expect(parts.rest).toContain('An S&TA or Examiner may waive');
   });
 
   it('keeps in view whose limit the wind flag rests on, and on an edited or own limit the figure it fired at', () => {
