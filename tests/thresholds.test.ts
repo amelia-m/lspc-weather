@@ -402,11 +402,10 @@ describe('guidance says only what its own citation carries', () => {
    * reserves. The Student profile has one band and no canopy-type model, so it
    * acts on the first only. Naming the second without saying that left the
    * card advertising a limit nothing checks. */
-  it('names the round-reserve limit and says the flag does not use it', () => {
+  it('keeps the round-reserve limit for the About page and out of the guidance the cards print', () => {
     const t = resolveThresholds('student');
-    expect(t.windGuidance).toMatch(/On round reserves the maximum is 10 mph\./);
-    // Which figure the band uses is built from these, by the card and the
-    // flag (windBandSentence), so an edited caution can be named as such.
+    // The maintainer, 2026-12-12: no card or flag names it.
+    expect(t.windGuidance).not.toMatch(/round reserve/i);
     expect(t.windBandCaveat?.appliesTo).toBe('solo students on round reserves');
     expect(t.windBandCaveat?.bandIs).toEqual({ kt: 'the ram-air figure rounded down to whole knots', mph: 'the ram-air figure' });
     // And the band really is the ram-air figure, not the lower one.

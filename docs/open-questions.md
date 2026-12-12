@@ -48,7 +48,7 @@ Not decided, no strong case either way, still hers: the Pilots card's name, spee
 
 ## Done 2026-12-12: the round-reserve note leaves the hourly chart
 
-Her word of the chart's "More on the limit line" fold: "this does not need to be in the wind forecast card and can movve to about page/docs". Removed from the chart's legend; `#about` has a card, "The student wind limit the dashboard does not check", in the Wind card's own sentence with the BSR's link. The Wind card's fold ("More on this limit") and the flag's details still say it: she named the chart only, so those two are hers to move or keep. Each test seen to fail with its change undone.
+Her word of the chart's "More on the limit line" fold: "this does not need to be in the wind forecast card and can movve to about page/docs". Removed from the chart's legend; `#about` has a card, "The student wind limit the dashboard does not check", in the Wind card's own sentence with the BSR's link. Later the same day, her "y" to About only: the Wind card's "More on this limit" fold is gone, the flag's details no longer name the figure or the fact, and the Student guidance lost its round-reserve sentence (`windBandCaveat` keeps the figure for `#about`; `#citations` still quotes the BSR and asks A1). Ten tests now assert its absence where it was shown; each seen to fail with the old code put back.
 
 **The cold note under the temperature key is folded, the same day** (her word, of a screenshot of the key and the note: "this can probably get folded"): under "USPA on jumping in the cold", closed, both article links inside. Read as the note only: the ticks' key, the colour bar, and "It marks no limit" stay in view, and whether she meant those too is asked of her.
 

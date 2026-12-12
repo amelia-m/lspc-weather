@@ -269,25 +269,17 @@ describe('the forecast-gust note', () => {
     expect(seen).toContain('Caution: USPA SIM, Section 2-1 (BSR)');
   });
 
-  it('folds the round-reserve note under the limit, closed, on the maintainer’s word, and nothing else with it', () => {
-    // The maintainer, 2026-12-05, of that note: "This does not need to be
-    // visible on main page, can it can go in a more info section?" By her
-    // dated fact no student rig here carries a round reserve.
+  it('says nothing of the round-reserve limit on the student card, in view or in a fold', () => {
+    // The maintainer, 2026-12-12: "y" to the note living on the About page
+    // only (it was in a "More on this limit" fold here from 2026-12-05). By
+    // her dated fact no student rig here carries a round reserve.
     const html = windCard(10, null, 'student');
-    const more = moreFolded(html);
-    expect(more).toMatch(/^<details class="more-info"><summary class="small">More on this limit<\/summary>/);
-    const said = more.replace(/<[^>]+>/g, '');
-    expect(said).toContain('A lower limit, 8.7 kt, is published for solo students on round reserves.');
-    expect(said).toContain('No student rig at LSPC carries a round reserve (LSPC’s rigger coordinator, as confirmed by the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
-    // Its source is with it.
-    expect(more).toContain('USPA SIM, Section 2-1 (BSR)');
-    const seen = inView(html).replace(/<[^>]+>/g, '');
-    expect(seen).not.toContain('round reserves');
-    expect(seen).not.toContain('A lower limit');
-    // The fold holds that note alone: one paragraph.
-    expect(more.match(/<p /g)).toHaveLength(1);
-    // A profile with no such note has no such fold.
-    expect(windCard(10, null, 'waiver:21+')).not.toContain('more-info');
+    expect(html).not.toContain('round reserves');
+    expect(html).not.toContain('A lower limit');
+    expect(html).not.toContain('More on this limit');
+    expect(moreFolded(html)).toBe('');
+    // The limit's own source is still on the card.
+    expect(html).toContain('USPA SIM, Section 2-1 (BSR)');
   });
 
   // The maintainer, 2026-12-06, of the Licensed card: "way too long for a

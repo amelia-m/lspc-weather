@@ -50,7 +50,6 @@ import type { SpeedUnit } from '../src/domain/units';
 import type { HourlyPoint, WeatherSnapshot } from '../src/domain/types';
 import { normalizeMetar, normalizeNwsObservation } from '../src/domain/normalize';
 import { METAR_FIXTURE } from '../src/api/fixtures/metar';
-import { withoutGlossaryLinks } from './support/glossaryLinks';
 
 const now = Date.parse('2025-06-27T13:30:00Z');
 
@@ -764,36 +763,30 @@ describe('an empty advisory list is not an all-clear', () => {
     }
   });
 
-  it('names the round-reserve limit the student band does not check, in the fold below the band', () => {
+  it('leaves the round-reserve limit off the student card, at a wind over it and under the band', () => {
     // 10 kt is 11.5 mph: over the BSR's 10 mph round-reserve maximum, under
-    // the 12 kt band, so no flag fires. The card is then the only place a
-    // student on a round reserve can learn the band is not their limit. In
-    // a fold since 2026-12-05, her word: no student rig here carries one.
+    // the 12 kt band, so no flag fires: the reading at which the card's fold
+    // named the lower limit until 2026-12-12, when the maintainer moved it
+    // to the About page alone (tests/aboutPage.test.ts).
     const breezy = normalizeMetar({ ...METAR_FIXTURE[0], wspd: 10, wgst: null });
     const t = DEFAULT_THRESHOLDS.student;
     expect(evaluateAdvisories(snapshot({ current: breezy }), t, now, 'kt').some((a) => a.id === 'surface-wind')).toBe(false);
-    const note = (html: string) => /<p class="muted small">A lower limit[\s\S]*?<\/p>/.exec(html)?.[0] ?? '';
     for (const current of [breezy, null]) {
-      const kt = note(withoutGlossaryLinks(windPanel(t, 'Student', 'kt', current)));
-      expect(kt).toContain('A lower limit, 8.7 kt, is published for solo students on round reserves.');
-      // The figure is the BSR's; that it binds nobody here is the club's
-      // fact, dated, after what the band leaves unchecked.
-      expect(kt).toContain('The band and flag use 12 kt, the ram-air figure rounded down to whole knots, so neither checks it. No student rig at LSPC carries a round reserve (LSPC’s rigger coordinator, as confirmed by the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.');
-      expect(kt).toContain(CITATIONS.uspaStudentWinds.url);
-      expect(note(windPanel(t, 'Student', 'mph', current))).toContain('A lower limit, 10 mph,');
+      for (const unit of ['kt', 'mph'] as const) {
+        const html = windPanel(t, 'Student', unit, current);
+        expect(html).not.toContain('A lower limit');
+        expect(html).not.toContain('round reserve');
+      }
     }
-    // The student ground-wind ref, not the licensed one at the same URL.
+    // The figure is kept for the About page: the student ground-wind ref,
+    // not the licensed one at the same URL.
     expect(t.windBandCaveat?.citation).toBe(CITATIONS.uspaStudentWinds);
   });
 
-  it('names the caution as edited, and goes once the band checks the lower limit', () => {
+  it('leaves the round-reserve limit off the card at an edited caution too', () => {
     const t = DEFAULT_THRESHOLDS.student;
     const edited = (windCautionKt: number) => windPanel(withOverrides(t, { windCautionKt }), 'Student', 'kt', null);
-    expect(edited(10)).toContain('The band and flag use 10 kt, as edited in Settings, not a published figure, so neither');
-    // Readings are whole knots: 8 kt is 9.2 mph and 9 kt is 10.4 mph, so a
-    // 9 kt caution flags every reading over 10 mph and the note must go.
-    expect(edited(9)).not.toContain('A lower limit');
-    expect(edited(9.5)).toContain('A lower limit');
+    for (const kt of [9, 9.5, 10]) expect(edited(kt)).not.toContain('A lower limit');
   });
 
   it('leaves the round-reserve question to the club on the waiver tiers', () => {
@@ -1084,29 +1077,23 @@ describe('a limit edited in Settings is not presented as the published one', () 
   const wind = (t: Thresholds) =>
     evaluateAdvisories(snapshot({ current: windy }), t, now, 'kt').find((a) => a.id === 'surface-wind');
 
-  it('says which figure the student flag uses, and what it leaves unchecked below the band', () => {
+  it('says which figure the student flag uses, and nothing of the round-reserve limit', () => {
+    // The maintainer, 2026-12-12: the About page alone names that limit.
     const g = wind(withOverrides(DEFAULT_THRESHOLDS.student))?.guidance ?? '';
-    expect(g).toContain('On round reserves the maximum is 8.7 kt.');
-    expect(g).toContain(
-      'The band and flag use 12 kt, the ram-air figure rounded down to whole knots; nothing on this page flags the lower limit for solo students on round reserves. No student rig at LSPC carries a round reserve (LSPC’s rigger coordinator, as confirmed by the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.',
-    );
+    expect(g).toContain('The band and flag use 12 kt, the ram-air figure rounded down to whole knots.');
+    expect(g).not.toMatch(/round reserve/i);
+    expect(g).not.toContain('nothing on this page flags');
+    expect(g).not.toContain('binds no student');
   });
 
   it('says the student flag fires at an edited caution, not at a published figure', () => {
     const g = wind(withOverrides(DEFAULT_THRESHOLDS.student, { windCautionKt: 14 }))?.guidance ?? '';
-    expect(g).toContain(
-      'The band and flag use 14 kt, as edited in Settings, not a published figure; nothing on this page flags the lower limit for solo students on round reserves.',
-    );
+    expect(g).toContain('The band and flag use 14 kt, as edited in Settings, not a published figure.');
     expect(g).not.toContain('figure for ram-air canopies');
-    // Low enough to flag every whole-knot reading over 10 mph: nothing left
-    // unchecked to name.
+    expect(g).not.toMatch(/round reserve/i);
     const low = wind(withOverrides(DEFAULT_THRESHOLDS.student, { windCautionKt: 9 }))?.guidance ?? '';
     expect(low).toContain('The band and flag use 9 kt, as edited in Settings, not a published figure.');
-    expect(low).not.toContain('nothing on this page flags');
-    // Nothing unchecked, so no round-reserve fact to give either (the
-    // guidance still quotes the BSR's two figures).
-    expect(low).not.toContain('binds no student');
-    // The source's own figures stay: they are what the link vouches for.
+    // The source's own figure stays: it is what the link vouches for.
     expect(g).toContain('12.2 kt on ram-air canopies');
   });
 

@@ -11,7 +11,6 @@ import {
   windCautionReadingKt,
   type Thresholds,
 } from '../config/thresholds';
-import { lowerLimitPublished, lowerLimitUnchecked, windBandUse, withNotHere } from '../domain/advisories';
 import { METAR_STATION_OFFSET, SITE } from '../config/site';
 import { describeWind, fmtClock, windCells } from './format';
 import { windLimitMarks } from './windLimitMarks';
@@ -92,7 +91,6 @@ export function SurfaceWindObserved({
   // tick could not be seen (2026-10-10).
   const max = Math.max(t.windCautionKt + 6, t.gustCautionKt ?? 0, gust ?? 0, speed ?? 0) + 2;
   const pct = (v: number): number => Math.min(100, (v / max) * 100);
-  const caveat = t.windBandCaveat;
   const windEdited = isEdited(t, 'windCautionKt');
   const gustEdited = isEdited(t, 'gustCautionKt');
   // The reader's own limits, set in Settings on Licensed where no source
@@ -130,13 +128,6 @@ export function SurfaceWindObserved({
   // at most one of them shows (the caveat needs a published limit, the
   // guidance note its absence). A glossary term in either is linked unless
   // the note's own citation is the document the term names.
-  const showCaveat = caveat != null && lowerLimitUnchecked(t);
-  const caveatText = showCaveat
-    ? splitGlossaryTerms(
-        withNotHere(`${lowerLimitPublished(t, unit)} ${windBandUse(t, unit)}, so neither checks it.`, t),
-        linkableTerms([caveat.citation]),
-      )
-    : [];
   const guidanceText = splitGlossaryTerms(t.windGuidance, linkableTerms([t.windCitation]));
 
   // The profile alone where a source sets its limits; the source is named
@@ -287,25 +278,10 @@ export function SurfaceWindObserved({
           )}
         </>
       )}
-      {/* Standing note: a lower published limit the band does not check.
-          BSR 2-1 H gives solo students two ground-wind maxima and the band
-          acts on one; without this a student on a round reserve reads a card
-          with no flag at their own limit. Both figures print in the card's
-          unit from the live thresholds, and the band's half is the same
-          phrase and the same test the flag uses (windBandUse,
-          lowerLimitUnchecked), so the two cannot disagree. Outside the
-          reading: it is about the profile, with or without one. Folded
-          since 2026-12-05 (the maintainer: it "does not need to be visible
-          on main page"; MoreInfo has why this caveat and no other); the
-          flag folds the round-reserve figure too since 2026-12-06. */}
-      {showCaveat && (
-        <MoreInfo label="More on this limit">
-          <p className="muted small">
-            <SimTermSegments segments={caveatText} />{' '}
-            <SourceLink citation={caveat.citation} />
-          </p>
-        </MoreInfo>
-      )}
+      {/* The BSR's second, lower student figure (round reserves) is not
+          named on this card since 2026-12-12 (the maintainer: "y" to its
+          living on the About page only). By her dated fact it binds no
+          student here; #about says it and that nothing checks it. */}
       {/* Standing note, outside the reading above on purpose: it explains why
           this profile has no limit to draw and no flag to raise, which is true
           whether or not the station reported a wind this minute. */}
