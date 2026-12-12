@@ -11,9 +11,9 @@ import type { ReactNode } from 'react';
  * weather and not a jump rule" and a TAF's "Not decoded" stay in view
  * beside the tables they qualify.
  */
-export function ReadingKey({ children }: { children: ReactNode }): JSX.Element {
+export function ReadingKey({ children, className }: { children: ReactNode; className?: string }): JSX.Element {
   return (
-    <details className="reading-key">
+    <details className={className ? `reading-key ${className}` : 'reading-key'}>
       <summary className="small">How to read this</summary>
       {children}
     </details>
