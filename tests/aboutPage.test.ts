@@ -27,3 +27,21 @@ describe('who makes the site, on the About page', () => {
     }
   });
 });
+
+/* The maintainer, 2026-12-12: the BSR's round-reserve figure leaves the
+ * hourly chart's legend for this page. The Wind card's sentence, in the
+ * source's unit, with the drop zone's dated fact and the BSR's link. */
+describe('the student wind limit no card checks, on the About page', () => {
+  const about = renderToStaticMarkup(createElement(AboutPage));
+  const start = about.indexOf('The student wind limit the dashboard does not check');
+  const card = about.slice(start, about.indexOf('</section>', start));
+
+  it('names the figure, what the band, flag, and chart line use, and the dated fact', () => {
+    expect(start).toBeGreaterThan(-1);
+    expect(card).toContain('A lower limit, 10 mph, is published for solo students on round reserves.');
+    expect(card).toContain('The band and flag use 14 mph, the ram-air figure, and the hourly chart’s limit line is that figure too, so none of the three checks it.');
+    expect(card).toContain('No student rig at LSPC carries a round reserve');
+    expect(card).toContain('2026-10-26');
+    expect(card).toContain('uspa.org/sim/2-1#1H');
+  });
+});

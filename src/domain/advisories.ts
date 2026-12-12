@@ -624,8 +624,8 @@ export function lowerLimitUnchecked(t: Thresholds): boolean {
 }
 
 /** The lower published figure itself, in a sentence: the Wind card
- *  and the hourly chart's legend each say it, and each then says what of
- *  theirs does not check it. Empty where the profile has none. */
+ *  and the About page each say it, and each then says what does not check
+ *  it (the hourly chart's legend did too, until 2026-12-12). Empty where the profile has none. */
 export function lowerLimitPublished(t: Thresholds, unit: SpeedUnit): string {
   const c = t.windBandCaveat;
   return c ? `A lower limit, ${fmtLimitSpeed(c.limitKt, unit)}, is published for ${c.appliesTo}.` : '';
@@ -633,7 +633,7 @@ export function lowerLimitPublished(t: Thresholds, unit: SpeedUnit): string {
 
 /** A sentence about the lower limit, followed by the drop zone's fact that
  *  it binds nobody here (`windBandCaveat.notHere`) where the profile has
- *  one. The card, the chart's legend, and the flag each end their sentence
+ *  one. The card, the flag, and the About page each end their sentence
  *  with it, so the three cannot say the fact differently. */
 export function withNotHere(sentence: string, t: Thresholds): string {
   const fact = t.windBandCaveat?.notHere;

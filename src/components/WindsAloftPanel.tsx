@@ -15,6 +15,7 @@ import { useNow } from '../hooks/useNow';
 import { Panel } from './common/Panel';
 import { NerdStats } from './common/NerdStats';
 import { SourceLink } from './common/SourceLink';
+import { MoreInfo } from './common/MoreInfo';
 import { SimTerm } from './common/SimTerm';
 import { ForecastHourNav, type WindsHourNav } from './common/ForecastHourNav';
 import { fmtClock, windCells } from './format';
@@ -642,11 +643,18 @@ function TempScaleKey({ unit }: { unit: TempUnit }): JSX.Element {
         ))}
       </div>
       <p className="muted small">The temperatures&rsquo; colour is temperature only, on one fixed scale. It marks no limit.</p>
+      {/* Folded since 2026-12-12 (the maintainer, of a screenshot of the
+       *  key and this note: "this can probably get folded"): advice for a
+       *  cold day, not a caveat on a figure in the table, so the key's own
+       *  line stays in view and this opens from a name that says what it
+       *  holds. In view from 2026-12-09 until then. */}
+      <MoreInfo label="USPA on jumping in the cold">
       <p className="muted small winter-note">
         In the cold, USPA advises gloves thin enough to work handles, risers, and the visor, and practising emergency procedures fully
         geared; it warns that a visor that fogs in the plane can ice over in freefall. Sources: <SourceLink citation={CITATIONS.uspaWinterWarm} /> and{' '}
         <SourceLink citation={CITATIONS.uspaWinterSafetyCheck} />
       </p>
+      </MoreInfo>
     </div>
   );
 }

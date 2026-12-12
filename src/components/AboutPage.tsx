@@ -4,6 +4,9 @@ import { OpenMeteoCredit } from './OpenMeteoCredit';
 import { Panel } from './common/Panel';
 import { PageFoot } from './PageFoot';
 import { DzLinks } from './DzLinks';
+import { SourceLink } from './common/SourceLink';
+import { resolveThresholds } from '../config/thresholds';
+import { lowerLimitPublished, windBandUse, withNotHere } from '../domain/advisories';
 
 /**
  * About this site (`#about`, since 2026-11-25): what belongs to no one card
@@ -12,8 +15,33 @@ import { DzLinks } from './DzLinks';
  * footer and a small About page. So this page holds the full statement of
  * Open-Meteo's credit and what the dashboard changes in its data, the line
  * that says what each page behind the dashboard is, and who makes the site
- * and how. Nothing here is a limit or a reading of the weather.
+ * and how. Nothing here is a reading of the weather, and the one limit named
+ * is the one no card checks (below).
  */
+/** The BSR's second student ground-wind figure, which the Student band, the
+ *  flag, and the hourly chart's limit line do not check. It was in a fold
+ *  under the chart's legend until 2026-12-12, when the maintainer moved it
+ *  here ("does not need to be in the wind forecast card and can movve to
+ *  about page/docs"). Built from the Student thresholds with the Wind card's
+ *  own functions, in the source's unit, so the page cannot say the figure or
+ *  the drop zone's dated fact differently from the card. */
+function StudentSecondLimit(): JSX.Element | null {
+  const t = resolveThresholds('student');
+  const caveat = t.windBandCaveat;
+  if (!caveat) return null;
+  return (
+    <Panel title="The student wind limit the dashboard does not check">
+      <p className="muted small">
+        {withNotHere(
+          `${lowerLimitPublished(t, 'mph')} ${windBandUse(t, 'mph')}, and the hourly chart’s limit line is that figure too, so none of the three checks it.`,
+          t,
+        )}{' '}
+        <SourceLink citation={caveat.citation} />
+      </p>
+    </Panel>
+  );
+}
+
 /** Who the maintainer is to the sport, said on this page and nowhere else
  *  (her word, 2026-12-06, after "note that maintainer is a shiny new
  *  A-license?" and "just add my license # ... instead of date?" on a copy
@@ -57,6 +85,8 @@ export function AboutPage(): JSX.Element {
           ))}
         </ul>
       </Panel>
+
+      <StudentSecondLimit />
 
       <DzLinks />
 

@@ -182,7 +182,9 @@ const CARDS: [string, () => string, GlossaryKey[]][] = [
   [
     'the hourly chart key, Student',
     () => r(createElement(HourlyLegend, { unit: 'kt', limits: resolveThresholds('student'), profile: 'P' })),
-    ['soloStudent'],
+    // None since 2026-12-12: the round-reserve note, which named solo
+    // students, left the legend for the About page.
+    [],
   ],
   [
     'Freefall drift',

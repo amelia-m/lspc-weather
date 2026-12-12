@@ -2,11 +2,7 @@ import { useId } from 'react';
 import type { HourlyPoint } from '../../domain/types';
 import { fmtLimitSpeed, toSpeed, type SpeedUnit } from '../../domain/units';
 import { limitLines, type Thresholds } from '../../config/thresholds';
-import { lowerLimitPublished, lowerLimitUnchecked, withNotHere } from '../../domain/advisories';
 import { SourceLink } from './SourceLink';
-import { MoreInfo } from './MoreInfo';
-import { SimTermSegments } from './SimTerm';
-import { linkableTerms, splitGlossaryTerms } from '../../config/simGlossary';
 import { fmtShortHour, fmtWeekday, localDateKey } from '../format';
 import { SITE } from '../../config/site';
 import { nightIntervals, skySpans } from '../../domain/sun';
@@ -358,25 +354,11 @@ export function HourlyLegend({
             } edited in Settings, so the source does not set ${edited.length > 1 ? 'them' : 'it'}; the published figures are on the Wind card.`}
         </p>
       )}
-      {/* The BSR's second student figure, which no line here marks: the
-          Wind card's sentence and test (lowerLimitPublished,
-          lowerLimitUnchecked), so the two cannot disagree. Folded with the
-          Wind card's since 2026-12-05 (MoreInfo has why). */}
-      {lines.length > 0 && limits?.windLimitCitation && lowerLimitUnchecked(limits) && (
-        <MoreInfo label="More on the limit line">
-          <p className="muted small">
-            <SimTermSegments
-              segments={splitGlossaryTerms(
-                withNotHere(`${lowerLimitPublished(limits, unit)} The limit line is not it.`, limits),
-                // The legend cites the limit lines' source, and the
-                // sentence's figure is the caveat's: neither may sit
-                // beside a glossary link to the document it cites.
-                linkableTerms([limits.windLimitCitation, limits.windBandCaveat?.citation]),
-              )}
-            />
-          </p>
-        </MoreInfo>
-      )}
+      {/* The BSR's second student figure, which no line here marks, is not
+          said on this chart since 2026-12-12 (the maintainer, of the fold
+          that held it: it "does not need to be in the wind forecast card
+          and can movve to about page/docs"). The Wind card's fold, the
+          flag's details, and the About page say it. */}
     </>
   );
 }
