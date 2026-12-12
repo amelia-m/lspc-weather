@@ -46,12 +46,19 @@ Not decided, no strong case either way, still hers: the Pilots card's name, spee
 - **A page that shows no weather and asks a weather host fails** (`weatherRequestFault`, `WEATHER_HOSTS`), on Canopy, Citations, Parity, Wind errors, Winds method, About, and Share; Ceiling errors and the Talk are not asked (not the app's routes). Counted over the whole load, Canopy's reload included.
 - **Checked:** tests/liveSiteOpenMeteo.test.ts, each rule broken in turn and its test seen to fail. In a browser, Open-Meteo answered from the test data throughout: the fixture build passed all 13 pages at three widths; a live-data build passed the seven no-weather pages with no weather request counted; the same build with `routeShowsWeather` forced true failed Canopy and About at every width, naming four hosts (About: api.open-meteo.com 2 requests, api.weather.gov 5, the relay 6, IEM 1).
 
+## Done 2026-12-12: the round-reserve note leaves the hourly chart
+
+Her word of the chart's "More on the limit line" fold: "this does not need to be in the wind forecast card and can movve to about page/docs". Removed from the chart's legend; `#about` has a card, "The student wind limit the dashboard does not check", in the Wind card's own sentence with the BSR's link. The Wind card's fold ("More on this limit") and the flag's details still say it: she named the chart only, so those two are hers to move or keep. Each test seen to fail with its change undone.
+
+**The cold note under the temperature key is folded, the same day** (her word, of a screenshot of the key and the note: "this can probably get folded"): under "USPA on jumping in the cold", closed, both article links inside. Read as the note only: the ticks' key, the colour bar, and "It marks no limit" stay in view, and whether she meant those too is asked of her.
+
 ## For the next session (written 2026-12-11, when this one was asked to log what it knew)
 
 - **Landing a pull request:** `scripts/landPr.sh <number> <head sha> <title> <squash message file>`, run in the background: it waits for CI, squash-merges at that sha, then waits for the deploy and the live-site check. It was a scratchpad file until that day. `gh api` works here for REST; GraphQL (`gh pr`, `gh issue`) is refused.
 - **`_scratch/` and the session scratchpad are the container's, not the repository's.** A `_scratch/` path named in these docs (the em-dash and comma sweep scripts, `weather-fetch.mts`, the header's `measure.mjs`, the first-pass screenshots, the CLAUDE.md diff page) is gone with the container that made it; what each found is in the entry that names it.
 - **The copy of this dashboard** is built by another session on a branch of its own. This session has no way to message it: she relays. This session's branches there are all on that repository's remote (tips compared with `git ls-remote`, 2026-12-11).
 - **The working branch** `claude/fervent-feynman-zm42xw` is reused across pull requests; after a merge, `main` is merged back into it. Other sessions land on `main` too, so fetch before reading it.
+- **Two things let go, 2026-12-11.** The script that asked USGS for the elevations is not in either scratch folder (searched that day). Her word was to keep it if the copy of this dashboard could use it; the copy's setup lookup already asks USGS for each pin's elevation, so nothing is owed. A request to GitHub Support drafted 2026-12-01 was never sent and is dropped (her word that day: "it's not a security issue sufficient to escalate to gh support").
 - **A reminder that fired in this session** (the 2026-12-09 check-in) was a one-off; none is scheduled now.
 
 ## Open now (2026-12-07, updated 12-11)

@@ -6,7 +6,6 @@ import { sunTimes } from '../src/domain/sun';
 import { SITE } from '../src/config/site';
 import { resolveThresholds, withOverrides } from '../src/config/thresholds';
 import type { HourlyPoint } from '../src/domain/types';
-import { withoutGlossaryLinks } from './support/glossaryLinks';
 
 /* The night shade must sit exactly between the drop zone's sunset and
  * sunrise on the chart's own time axis, and nowhere on a daytime chart. */
@@ -261,24 +260,16 @@ describe('HourlyChart limit lines', () => {
     expect(key).toMatch(/wind limit 13 kt<\/span>/);
   });
 
-  it('names the BSR round-reserve figure the student line is not', () => {
-    // The Surface wind card's standing note, carried to the chart: the line
-    // is the ram-air figure, and a reader on a round reserve has a lower one.
-    expect(text(withoutGlossaryLinks(legend(resolveThresholds('student'))))).toContain(
-      'A lower limit, 10 mph, is published for solo students on round reserves. The limit line is not it. No student rig at LSPC carries a round reserve (LSPC’s rigger coordinator, as confirmed by the maintainer, 2026-10-26; confirmation asked on the citations page), so it binds no student here.',
-    );
-    // Folded with the Wind card's since 2026-12-05 (the maintainer: it
-    // "does not need to be visible on main page"): closed, under a name
-    // that says what it holds, with the lines' source still in view.
+  it('says nothing of the BSR round-reserve figure under the student lines', () => {
+    // The maintainer, 2026-12-12, of the fold that held it ("More on the
+    // limit line"): it does not need to be on this card and moves to the
+    // About page. On Student, where the fold was drawn, with the lines'
+    // source still in view.
     const html = legend(resolveThresholds('student'));
-    const fold = /<details class="more-info"><summary class="small">More on the limit line<\/summary>[\s\S]*?<\/details>/.exec(html)?.[0] ?? '';
-    expect(fold).toContain('round reserves');
-    const seen = html.replace(fold, '');
-    expect(seen).not.toContain('round reserves');
-    expect(seen).toContain('Limit lines: P. Source:');
-    // A waiver tier has no such caveat (the club's call, A5 on #citations).
-    expect(legend(resolveThresholds('waiver:0-5'))).not.toContain('round reserves');
-    expect(legend(resolveThresholds('waiver:0-5'))).not.toContain('more-info');
+    expect(html).not.toContain('round reserves');
+    expect(html).not.toContain('More on the limit line');
+    expect(html).not.toContain('more-info');
+    expect(html).toContain('Limit lines: P. Source:');
   });
 
   it('keeps the top limit line below the top gridline', () => {

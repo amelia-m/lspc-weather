@@ -628,8 +628,8 @@ export interface Thresholds {
   windLimitCitation: Citation | null;
   /** A lower published ground-wind maximum this profile's band does not
    *  check, for the Wind card to name at any speed (and the surface
-   *  wind flag when it fires, and the hourly chart's legend under its limit
-   *  line) so silence below the band is not read as covering it. Each builds
+   *  wind flag when it fires, and the About page since 2026-12-12, when
+   *  it left the hourly chart's legend) so silence below the band is not read as covering it. Each builds
    *  its sentence from these and the profile's live
    *  `windCautionKt`, which Settings can move: unedited they name the
    *  published figure the band is (`bandIs`), edited they say so, and
@@ -646,7 +646,7 @@ export interface Thresholds {
     citation: Citation;
     /** A fact about this drop zone that makes the lower limit bind nobody
      *  here, as a sentence with its source and date. The Surface wind
-     *  card, the hourly chart's legend, and the flag each add it after
+     *  card, the flag, and the About page each add it after
      *  saying what they leave unchecked (`withNotHere`), so it is absent
      *  when the band is low enough to check the lower limit and nothing is
      *  left unchecked; `windGuidance` quotes both of the source's figures
@@ -1130,7 +1130,7 @@ const STUDENT: Thresholds = {
   // standing note about. The app models no canopy type, so the honest move is
   // to keep both sourced figures and say which one the band and flag use.
   // That sentence is not written here: the flag (windBandSentence), the
-  // card and the hourly chart's legend each build theirs from
+  // card and the About page each build theirs from
   // `windBandCaveat`, because it is about the
   // app's band, which Settings can move, and this one is about the BSR, which
   // it cannot. Whether to model canopy type waited on whether any student

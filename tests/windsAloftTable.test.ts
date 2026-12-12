@@ -191,10 +191,15 @@ describe('the temperature scale’s key', () => {
     }
   });
 
-  it('carries USPA’s advice on jumping in the cold in view under the key, citing both articles and printing no temperature of its own', () => {
+  it('carries USPA’s advice on jumping in the cold in a closed fold under the key, citing both articles and printing no temperature of its own', () => {
     // The maintainer, 2026-12-09: "y". Neither article sets a temperature,
-    // so the note shows on every day and draws no line between warm and cold.
-    const html = inView(card());
+    // so the note is there on every day and draws no line between warm and
+    // cold. Folded 2026-12-12 (her word: "this can probably get folded"),
+    // under a name that says what it holds; the key's own line stays in view.
+    expect(inView(card())).not.toContain('In the cold');
+    expect(inView(card())).toContain('It marks no limit.');
+    const html = card();
+    expect(html).toMatch(/<details class="more-info"><summary class="small">USPA on jumping in the cold<\/summary>\s*<p class="muted small winter-note">/);
     const i = html.indexOf('winter-note');
     expect(i).toBeGreaterThan(html.indexOf('<div class="temp-scale">'));
     const note = html.slice(i, html.indexOf('</p>', i));
