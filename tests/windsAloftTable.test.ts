@@ -5,7 +5,7 @@ import { WindsAloftPanel } from '../src/components/WindsAloftPanel';
 import { normalizeMetar } from '../src/domain/normalize';
 import { METAR_FIXTURE } from '../src/api/fixtures/metar';
 import { tempColour } from '../src/domain/tempScale';
-import { inView } from './support/fold';
+import { inView, keyFolded } from './support/fold';
 
 /* The Winds aloft table's rows since 2026-12-03 (the maintainer, of
  * funjumpr's table): each temperature in the colour of a fixed scale, the
@@ -146,15 +146,22 @@ describe('the Winds aloft table’s altitudes and speed bars', () => {
     for (const row of forecastRows(html)) expect(row).toMatch(/<td class="aloft-speed">\d+ kt<\/td>/);
   });
 
-  it('says under the table, in view, what a bar is, where it ends in the card’s unit, and that it marks no limit', () => {
+  it('says under the table, in the closed “How to read this” fold, what a bar is, where it ends in the card’s unit, and that it marks no limit', () => {
     const line = (html: string): string => /<p class="muted small aloft-bar-key">(.*?)<\/p>/.exec(html)?.[1]?.replace(/<!-- -->/g, '') ?? '';
     const html = card();
     expect(line(html)).toBe('The bars are wind speed on one fixed scale: a full bar is 50 kt, and &gt; on its end is a wind over that. Their length marks no limit.');
     expect(line(card({ unit: 'mph' }))).toBe('The bars are wind speed on one fixed scale: a full bar is 58 mph, and &gt; on its end is a wind over that. Their length marks no limit.');
-    // After the table and not in a fold.
+    // After the table, in the keys' fold (the maintainer, 2026-12-12:
+    // "Both", the keys as well as the cold note), not in view.
     const at = html.indexOf('aloft-bar-key');
     expect(at).toBeGreaterThan(html.indexOf('</table>'));
-    expect(html.slice(0, at).lastIndexOf('<details')).toBeLessThan(html.slice(0, at).lastIndexOf('</details>') + 1);
+    expect(keyFolded(html)).toContain('aloft-bar-key');
+    expect(keyFolded(html)).toMatch(/^<details class="reading-key"><summary class="small">How to read this<\/summary>/);
+    expect(inView(html)).not.toContain('Their length marks no limit.');
+    // With no temperature the fold holds the bars' lines alone, and is
+    // marked to go with them on a card too narrow for bars.
+    expect(card({ levels: LEVELS.map((l) => ({ ...l, tempC: null })) })).toContain('<details class="reading-key aloft-keys-bars-only">');
+    expect(html).not.toContain('aloft-keys-bars-only');
     // With no temperature to colour there is still a key to the bars.
     expect(line(card({ levels: LEVELS.map((l) => ({ ...l, tempC: null })) }))).toContain('a full bar is 50 kt, and');
     // And none with no table.
@@ -168,11 +175,12 @@ describe('the temperature scale’s key', () => {
     return i < 0 ? '' : html.slice(i, html.indexOf('</p>', i));
   };
 
-  it('is under the table, in view, with the scale as a bar and a line saying the colour is temperature only', () => {
+  it('is under the table, in the “How to read this” fold, with the scale as a bar and a line saying the colour is temperature only', () => {
     const html = card();
     expect(html.indexOf('<div class="temp-scale">')).toBeGreaterThan(html.indexOf('</table>'));
-    // Not in a fold: a colour with no key in view reads as a verdict.
-    expect(html.slice(0, html.indexOf('<div class="temp-scale">')).lastIndexOf('<details')).toBeLessThan(html.slice(0, html.indexOf('<div class="temp-scale">')).lastIndexOf('</details>') + 1);
+    // In the keys' fold since 2026-12-12, her word; in view until then.
+    expect(keyFolded(html)).toContain('<div class="temp-scale">');
+    expect(inView(html)).not.toContain('temp-scale');
     const k = key(html);
     expect(k).toContain('class="temp-scale-bar" style="background:linear-gradient(90deg, rgb(186, 130, 255) 0.0%');
     expect(k.replace(/<[^>]+>/g, ' ')).toContain('The temperatures’ colour is temperature only, on one fixed scale. It marks no limit.');
@@ -195,9 +203,10 @@ describe('the temperature scale’s key', () => {
     // The maintainer, 2026-12-09: "y". Neither article sets a temperature,
     // so the note is there on every day and draws no line between warm and
     // cold. Folded 2026-12-12 (her word: "this can probably get folded"),
-    // under a name that says what it holds; the key's own line stays in view.
+    // under a name that says what it holds, in a fold of its own and not
+    // inside the keys' ("How to read this").
     expect(inView(card())).not.toContain('In the cold');
-    expect(inView(card())).toContain('It marks no limit.');
+    expect(keyFolded(card())).not.toContain('In the cold');
     const html = card();
     expect(html).toMatch(/<details class="more-info"><summary class="small">USPA on jumping in the cold<\/summary>\s*<p class="muted small winter-note">/);
     const i = html.indexOf('winter-note');

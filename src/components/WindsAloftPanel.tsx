@@ -16,6 +16,7 @@ import { Panel } from './common/Panel';
 import { NerdStats } from './common/NerdStats';
 import { SourceLink } from './common/SourceLink';
 import { MoreInfo } from './common/MoreInfo';
+import { ReadingKey } from './common/ReadingKey';
 import { SimTerm } from './common/SimTerm';
 import { ForecastHourNav, type WindsHourNav } from './common/ForecastHourNav';
 import { fmtClock, windCells } from './format';
@@ -461,9 +462,16 @@ export function WindsAloftPanel({
             </tbody>
           )}
         </table>
-          {/* The bars' key, in view like the colours': what a bar is, where
-              it ends, and that it marks nothing. Inside the table's wrapper,
-              so it goes when a card too narrow for the bars drops them. */}
+          {/* The table's keys, folded under "How to read this" since
+              2026-12-12 (the maintainer, of a screenshot of the ticks' key,
+              the temperature key, and the cold note: "this can probably get
+              folded", and "Both" to whether she meant the keys too). In view
+              until then, on the reasoning that a colour or a bar with no key
+              reads as a verdict; her call. Inside the table's wrapper, so the
+              bars' and ticks' lines go when a card too narrow for the bars
+              drops them, and the fold with them where it would hold nothing
+              else (no temperature to colour). */}
+          <ReadingKey className={anyTemp ? undefined : 'aloft-keys-bars-only'}>
           <p className="muted small aloft-bar-key">
             The bars are wind speed on one fixed scale: a full bar is {fmtSpeed(SPEED_BAR_FULL_KT, unit)}, and &gt; on its end is a wind over that. Their
             length marks no limit.
@@ -485,9 +493,11 @@ export function WindsAloftPanel({
               . Too coarse to read a knot from: {surface != null ? 'the limit lines at the top of this card have' : 'the Wind card on the Jumpers tab has'} the figures.
             </p>
           )}
+          {anyTemp && <TempScaleKey unit={tempUnit} />}
+          </ReadingKey>
         </div>
       )}
-      {levels.length > 0 && anyTemp && <TempScaleKey unit={tempUnit} />}
+      {levels.length > 0 && anyTemp && <ColdNote />}
       {/* An observed fact about this report, in words: the rows are absent
           because no sample covered them (see `windsAloftTop`), not folded away
           by the collapse. Both figures are derived, never typed in. */}
@@ -611,8 +621,8 @@ const KEY_MARK_EMOJI: Readonly<Record<number, string>> = {
 /**
  * The key to the temperatures' colour (src/domain/tempScale.ts): the whole
  * scale as a bar, labelled in the card's unit, and a line saying what the
- * colour is and is not. In view, not in a fold: a colour with no key reads
- * as a verdict, and this one marks no limit.
+ * colour is and is not. Inside the table's "How to read this" fold since
+ * 2026-12-12, at the maintainer's word; in view until then.
  */
 function TempScaleKey({ unit }: { unit: TempUnit }): JSX.Element {
   return (
@@ -643,6 +653,19 @@ function TempScaleKey({ unit }: { unit: TempUnit }): JSX.Element {
         ))}
       </div>
       <p className="muted small">The temperatures&rsquo; colour is temperature only, on one fixed scale. It marks no limit.</p>
+    </div>
+  );
+}
+
+/**
+ * USPA's advice on jumping in the cold, under the table's keys in a fold of
+ * its own: it is advice for a cold day, not a key to the table, so it is not
+ * inside "How to read this". Neither article sets a temperature, so this
+ * prints none and is there whatever the weather.
+ */
+function ColdNote(): JSX.Element {
+  return (
+    <>
       {/* Folded since 2026-12-12 (the maintainer, of a screenshot of the
        *  key and this note: "this can probably get folded"): advice for a
        *  cold day, not a caveat on a figure in the table, so the key's own
@@ -655,6 +678,6 @@ function TempScaleKey({ unit }: { unit: TempUnit }): JSX.Element {
         <SourceLink citation={CITATIONS.uspaWinterSafetyCheck} />
       </p>
       </MoreInfo>
-    </div>
+    </>
   );
 }

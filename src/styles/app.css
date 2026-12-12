@@ -1473,7 +1473,8 @@ a.sim-term {
 }
 @container (max-width: 284.9px) {
   .aloft-table .aloft-bar-cell,
-  .aloft-bar-key {
+  .aloft-bar-key,
+  .aloft-keys-bars-only {
     display: none;
   }
   .aloft-table .aloft-deg {
