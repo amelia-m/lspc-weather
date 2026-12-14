@@ -60,8 +60,9 @@ Her word of the chart's "More on the limit line" fold: "this does not need to be
 - **The working branch** `claude/fervent-feynman-zm42xw` is reused across pull requests; after a merge, `main` is merged back into it. Other sessions land on `main` too, so fetch before reading it.
 - **Two things let go, 2026-12-11.** The script that asked USGS for the elevations is not in either scratch folder (searched that day). Her word was to keep it if the copy of this dashboard could use it; the copy's setup lookup already asks USGS for each pin's elevation, so nothing is owed. A request to GitHub Support drafted 2026-12-01 was never sent and is dropped (her word that day: "it's not a security issue sufficient to escalate to gh support").
 - **A reminder that fired in this session** (the 2026-12-09 check-in) was a one-off; none is scheduled now.
+- **Logged again 2026-12-14** at her word, by the steps of her `log-session` skill: the session reread from its summary and its last three days, the scratch folder swept for notes holding open items (none found beyond what this list has), and items 20 to 22 added below. Everything of 2026-12-12 is on `main` (#393, #394, #395).
 
-## Open now (2026-12-07, updated 12-11)
+## Open now (2026-12-07, updated 12-14)
 
 Waiting on the maintainer unless it says otherwise. Each is the question as it was put.
 
@@ -88,8 +89,11 @@ Waiting on the maintainer unless it says otherwise. Each is the question as it w
     - Assumed, not checked: how api.weather.gov serves a `VV` group in `cloudLayers` (as `VV` or another amount). No KPMV report with one was looked at.
     - Not handled: a staffed station's ceiling above 12,000 ft is read as reported; KPMV is an ASOS and reports none.
     - None of 4,166 archived KPMV reports to 2026-11-29 had a heightless layer, so no live page has shown the change; `VITE_FIXTURE_SCENARIO=heightless` shows it.
+20. **The citations page still quotes the Student guidance with its round-reserve sentence** ("On round reserves the maximum is 10 mph.", the claim an instructor is asked to check there, src/config/citationsChecklist.ts) though no card or flag prints it since 2026-12-12. Left as it is and put to her that day: trim it to match the cards, or keep it for the reviewer? No answer yet.
+21. **The three changes of 2026-12-12 were not opened on the deployed site in a browser or on a phone** (the round-reserve figure on About alone, the cold note's fold, the keys' fold): each was seen on a fixture build at phone widths, the live-site check passed after each, and the deployed script was read for each. A look on her phone would settle it.
+22. **For agent-config, hers to carry there (noted 2026-12-14):** the `log-session` skill is not installed in this cloud session (the harness answered that no such command exists; she pasted its text and it was followed by hand), and neither is `end-session` or `agent-config-handoff`, which it names. Assumed, not checked: that the same holds for every cloud session on this environment; a look at the environment's setup script, which still fails (item 18), would say whether it is meant to install them.
 
-No standing check holds these, each measured once in a browser: the header's heights below 900 px and its sizing under 390 px (`_scratch/header-fluid-2026-12-06/measure.mjs`), that a page without weather fetches none (`_scratch/weather-fetch.mts`), and that the Pilots tab's table draws bars and no tick. The disclaimer pop-up's behaviour is held since 2026-12-07 (below).
+No standing check holds these, each measured once in a browser: the header's heights below 900 px and its sizing under 390 px (`_scratch/header-fluid-2026-12-06/measure.mjs`), that a page without weather fetches none (held by the live-site check since 2026-12-09), and that the Pilots tab's table draws bars and no tick. The disclaimer pop-up's behaviour is held since 2026-12-07 (below).
 
 ## Done 2026-12-09: three first passes for her to confirm (the bearing's "true", the GPS point's caption, a pointer to the Canopy tab)
 
