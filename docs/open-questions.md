@@ -9,6 +9,16 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
+## The talk's wording pass, 2026-12-17: hers to approve, and four more questions
+
+At her word that day ("review and update the slide deck. in particular, reduce ai slop speak and cliche vibe codey jargon or writing style") a session reworded six slide titles, a few slide sentences, and most of the speaker notes; each change, with the old wording, is in docs/talks/lincoln-ai-meetup/review-2026-12-17.md. No claim changed; C38 was added. Both renders were re-made by `scripts/renderTalk.sh` and measured in Chromium at 1280 and 390 px (26 slides, none over its frame). The pull request is not merged: the wording of her talk is hers to approve.
+
+1. **Merge the wording pass, or take changes back first?** Any row of the review file can be reverted on its own.
+2. **The title, "Trust, but verify".** Kept, because it is her choice of 2026-11-11. It is also the deck's most stock phrase. If she wants a plain one, a candidate is "How LSPC Weather was built", with the subtitle "A skydiving weather dashboard, developed with AI agents". Not changed without her word.
+3. **Where the disclosure of this pass goes.** It is one clause on the AI disclosure slide ("and revised the deck's wording on 17 December 2026", C38). She may want it elsewhere, worded differently, or naming the model; the commit trailers name the model.
+4. **Should the deck's facts be brought up to date?** They are as of 2026-11-11 and 2026-11-23 and were not touched (the contract ruled out changing claims). Seen while reading, not searched for in full: the slide notes quote the flag list's subtitle as "Flags only, not a go/no-go call. You decide." where the site now says "Not a go/no-go call. You decide."; "the Surface wind card" is now half of the Wind card; the counts (626 commits, 276 pull requests, 1,368 tests, the models' commit counts) are the 11 November figures and say so only in the appendix. Assumed, not checked: that every other claim still matches the site today; a fresh pass of claims.md against `main` would settle it.
+5. **A notes line with no claim behind it:** "The first version had its own thresholds, like any weather app." (The no-verdict rule). "Like any weather app" is a generalisation; left because cutting it changes what is said.
+
 ## Check in with her, 2026-12-09 (she asked: "I'm tired and I'm not sure, go with your recommendation and log a check in with me tomorrow")
 
 **Given to her 2026-12-09 at 10:00 Central; her only answers since were to the CLAUDE.md cut ("refresh", then "sure", 2026-12-11). Still owed, each as put below: confirm or undo the timeout note and its all-loads limit; confirm or undo no retry after the app's timeout; the 45 s quick refresh, leave it (recommended) or have it ask again only for the sources that failed; and the ten-minute refresh, which the answer to her "maybe 7" was to keep.**

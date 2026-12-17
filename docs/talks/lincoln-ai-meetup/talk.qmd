@@ -1,6 +1,6 @@
 ---
-title: "How LSPC Weather was built"
-subtitle: "A skydiving weather dashboard, developed with AI agents"
+title: "Trust, but verify"
+subtitle: "How a skydiving weather dashboard was developed with AI agents"
 author: "Amelia Miramonti · Lincoln AI meetup"
 date: "November 2026"
 format:
