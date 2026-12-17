@@ -25,7 +25,7 @@ format:
 ::: {.column width="60%"}
 **Partly cloudy, Saturday and Sunday.** Highs in the sixties, seventy on Sunday.
 
-For most plans that is forecast enough. It did not tell me whether we would be jumping, so I asked my instructor.
+For most plans that is enough. It did not tell me whether we would be jumping, so I asked my instructor.
 
 [The phone is a mock-up drawn for this talk, not any real app's forecast.]{.caption} [C31]{.ref}
 :::
@@ -288,7 +288,7 @@ Two of these survived an earlier sweep because they were colour and text rather 
 [C1, C2, C10]{.ref}
 
 ::: notes
-Every date here is the first commit touching the file, read from git log. Features came over the summer, the citations page and the no-verdict rule in September, and the samplers and comparisons in October. The commit count jumped in October because the comparisons brought many small changes, each one checked.
+Every date here is the first commit touching the file, read from git log. The summer was features. September brought the citations page, the no-verdict rule, and the first daily check. October brought the samplers and the comparisons that run eight times a day. The commit count jumped in October because the measuring work came as many small, checked changes.
 :::
 
 ## Who did what
@@ -360,7 +360,7 @@ A small, visible example of a change a reader asked for: the chart over several 
 
 Skydivers are both: they trust the sources they already use, and they are skeptical of a new one. A dashboard that said something different from Mark Schulze's page would be the one that was wrong. [C36]{.ref}
 
-So the first thing to show was that it says the same. The app's winds-aloft table is built from the same Open-Meteo levels his tool reads; on the same hour the two agree within 4° and 1 kt at every altitude, and eight comparisons a day log it, with the observation's decode set against usairnet's the same way. [C26, C36]{.ref}
+So the first thing to show was that it agrees with them. The app's winds-aloft table is built from the same Open-Meteo levels his tool reads; on the same hour the two agree within 4° and 1 kt at every altitude, and eight comparisons a day log it, with the observation's decode set against usairnet's the same way. [C26, C36]{.ref}
 
 Then, carefully, slightly better: three more levels below 1,000 ft for the canopy layer, which his table does not have; seven more pressure levels; the ground the heights are measured from; an "As Schulze" view kept exactly his method, so a reader can see what is the same and what differs. [C36]{.ref}
 
@@ -417,7 +417,7 @@ Every USPA, CFR, and FAA reference began as an AI recollection. [C17]{.ref}
 - A winds-aloft table that reproduces a widely used tool's (Mark Schulze's) within 4° and 1 kt, and a written account of every way it can differ. [C26]{.ref}
 
 ::: notes
-Keep this to a minute. What is unusual is how much checking runs around the app, and how large the notes are: about 79,000 words of notes against 24,652 lines of source.
+Keep this to a minute. What is unusual is how much checking runs around the app, and how large the notes are: about 79,000 words of docs, plus CLAUDE.md, against 24,652 lines of source.
 :::
 
 ## AI disclosure
@@ -440,7 +440,7 @@ Say plainly which parts of this talk an agent wrote: the deck and the claims tab
 5. **Hand the questions a document cannot settle to the people who can**, on a page that takes their answers.
 
 ::: notes
-Close on the first and the last: the rule, and the page of questions for an instructor. The three in between can be copied from the repository as they are.
+Close on the first and the last: the rule, and the page of questions for an instructor. The three in between can be copied from the repository.
 :::
 
 ## Appendix {.center}
@@ -479,7 +479,7 @@ Close on the first and the last: the rule, and the page of questions for an inst
 
 ## The overcast of 23 September, in full {.smaller}
 
-api.weather.gov served seven consecutive KPMV observations with an empty cloud-layer decode and an empty description while the METAR text read OVC027 to OVC035. Re-read twenty minutes later the same seven were still empty while the next report was decoded: a gap, not a lag. usairnet's decode of the same METAR read "Solid Overcast at 2700 ft". The dashboard showed "Clear", "No ceiling" and VFR under a 2,700 ft overcast, with no flag, found from a screenshot of the deployed site, which no sandbox check had covered.
+api.weather.gov served seven consecutive KPMV observations with an empty cloud-layer decode and an empty description while the METAR text read OVC027 to OVC035. Re-read twenty minutes later the same seven were still empty while the next report was decoded: a gap, not a lag. usairnet's decode of the same METAR read "Solid Overcast at 2700 ft". The dashboard showed "Clear", "No ceiling", and VFR under a 2,700 ft overcast, with no flag, found from a screenshot of the deployed site, which no sandbox check had covered.
 
 Since then: the sky is parsed from the METAR text and the API's decode is used only when the text has none; an empty sky means *not reported*, and the app never shows VFR from a report with no ceiling in it; the Data health card grades the two decodes against each other; and a workflow compares the app's parse with aviationweather.gov's every morning. [C11]{.ref}
 
