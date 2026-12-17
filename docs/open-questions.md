@@ -11,7 +11,7 @@ heading, then deleted; the repository history is the record.
 
 ## The talk's wording pass, 2026-12-17: hers to approve, and four more questions
 
-At her word that day ("review and update the slide deck. in particular, reduce ai slop speak and cliche vibe codey jargon or writing style") a session reworded six slide titles, a few slide sentences, and most of the speaker notes; each change, with the old wording, is in docs/talks/lincoln-ai-meetup/review-2026-12-17.md. No claim changed; C38 was added. Both renders were re-made by `scripts/renderTalk.sh` and measured in Chromium at 1280 and 390 px (26 slides, none over its frame). The pull request is not merged: the wording of her talk is hers to approve.
+At her word that day ("review and update the slide deck. in particular, reduce ai slop speak and cliche vibe codey jargon or writing style") a session reworded six slide titles, a few slide sentences, and most of the speaker notes; each change, with the old wording, is in docs/talks/lincoln-ai-meetup/review-2026-12-17.md. No claim changed; C38 was added. Both renders were re-made by `scripts/renderTalk.sh` and measured in Chromium at 1280 and 390 px (26 slides, none over its frame). Pull request #398 is not merged: the wording of her talk is hers to approve.
 
 1. **Merge the wording pass, or take changes back first?** Any row of the review file can be reverted on its own.
 2. **The title, "Trust, but verify".** Kept, because it is her choice of 2026-11-11. It is also the deck's most stock phrase. If she wants a plain one, a candidate is "How LSPC Weather was built", with the subtitle "A skydiving weather dashboard, developed with AI agents". Not changed without her word.
