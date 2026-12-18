@@ -23,7 +23,7 @@ describe('the talk page', () => {
   it('is the rendered deck, self-contained, with the claim references stripped', () => {
     expect(talkPage).toContain('class="reveal"');
     // Every spoken slide of the source is in the page.
-    for (const title of ['Why I built it', 'The sites behind it', 'The rule that shaped everything', 'AI disclosure', 'What you could reuse']) {
+    for (const title of ['Why I built it', 'The sites behind it', 'The no-verdict rule', 'AI disclosure', 'What you could reuse']) {
       expect(talkSource).toContain(`## ${title}`);
       expect(talkPage).toContain(title);
     }

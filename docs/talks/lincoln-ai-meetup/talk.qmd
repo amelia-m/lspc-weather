@@ -23,18 +23,16 @@ format:
 ![](img/weather-app-mock.png)
 :::
 ::: {.column width="60%"}
-**Partly cloudy, Saturday and Sunday.** Highs in the sixties, seventy on Sunday. Nothing to decide.
+**Partly cloudy, Saturday and Sunday.** Highs in the sixties, seventy on Sunday.
 
-That is the whole forecast, for most people.
-
-So I asked my instructor whether we would be jumping.
+For most plans that is enough. It did not tell me whether we would be jumping, so I asked my instructor.
 
 [The phone is a mock-up drawn for this talk, not any real app's forecast.]{.caption} [C31]{.ref}
 :::
 ::::
 
 ::: notes
-Set up the gap: a partly-cloudy icon is the whole forecast for most people. Say the mock is a mock. Then the thread.
+A partly-cloudy icon is all most people need from a forecast. Say the phone is a mock-up. The next slide is the thread.
 :::
 
 ## Why I built it
@@ -48,7 +46,7 @@ Set up the gap: a partly-cloudy icon is the whole forecast for most people. Say 
 [A text thread with my instructor, 2026: "Is there a better app?" The answer was three sites, read one by one. "I might play around with whether I can build a dashboard just for funsies."]{.caption} [C30]{.ref}
 
 ::: notes
-Read the thread aloud, or let the room read it. "Low and dense first thing, then windy all weekend" under a partly-cloudy icon. The three screens come one click at a time. The routine it describes, the NOAA hourly graph, usairnet's cloud forecast and the KPMV METAR, is the one the dashboard replaced; the slide after next has the links. "I don't even know what METAR is yet" is where this started.
+Read the thread aloud, or let the room read it. "Low and dense first thing, then windy all weekend" under a partly-cloudy icon. The three screens come one click at a time. The routine it describes, the NOAA hourly graph, usairnet's cloud forecast, and the KPMV METAR, is the one the dashboard replaced; the slide after next has the links. "I don't even know what METAR is yet" is where this started.
 :::
 
 ## What a jumper needs to know
@@ -70,7 +68,7 @@ These are the questions the dashboard was built around: cloud, winds aloft, gust
 
 <style>
 /* One look under Quarto and pandoc's reveal.js writer. The palette is the
-   dashboard's own: its navy, panel grey-blue and accent blue. */
+   dashboard's own: its navy, panel grey-blue, and accent blue. */
 :root {
   --bg: #0f1420; --panel: #182033; --panel-2: #1f2940; --line: #2c3850;
   --text: #e8edf7; --muted: #9aa6ba; --accent: #4ea3ff; --accent-2: #ffd166;
@@ -143,7 +141,7 @@ The club: [Lincoln Sport Parachute Club](https://skydivelspc.com/), Brown's Airp
 
 - [NWS forecast for the drop zone](https://forecast.weather.gov/MapClick.php?lat=40.8703&lon=-96.1085) (forecast.weather.gov)
 - [KPMV observations, NWS](https://forecast.weather.gov/data/obhistory/KPMV.html) and [at the Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/sites/site.php?station=PMV&network=NE_ASOS)
-- [Open-Meteo](https://open-meteo.com/), winds aloft, cloud cover and the 10-day outlook (CC BY 4.0)
+- [Open-Meteo](https://open-meteo.com/), winds aloft, cloud cover, and the 10-day outlook (CC BY 4.0)
 - [TAFs at aviationweather.gov](https://aviationweather.gov/data/taf/?ids=KOFF%2CKOMA%2CKLNK)
 - [NWS radar, KOAX](https://radar.weather.gov/station/KOAX/standard)
 :::
@@ -171,14 +169,14 @@ A quick orientation for anyone who flies or jumps: these are the sites. Mark Sch
 ![](img/usairnet-kpmv.png)
 :::
 ::: {.column width="38%"}
-**usairnet's KPMV page**, its head: the latest report decoded, field by field. Further down the same page is its aviation forecast, cloud cover, wind, gusts, ceiling and the lowest cloud base every three hours for three days: the club's cloud forecast before the dashboard. Still a second decode of the same METAR. [C32]{.ref}
+**usairnet's KPMV page**, its head: the latest report decoded, field by field. Further down the same page is its aviation forecast, cloud cover, wind, gusts, ceiling, and the lowest cloud base every three hours for three days: the club's cloud forecast before the dashboard. Still a second decode of the same METAR. [C32]{.ref}
 
 **Mark Schulze's Winds Aloft** (no screenshot yet): direction and speed every thousand feet from the surface up, for a pin on his map. The winds-aloft table the dashboard reproduces, and is checked against nine times a day: eight scheduled runs and the daily check. [C32]{.ref}
 :::
 ::::
 
 ::: notes
-Both pages, one shown here, are what a jumper opens on a phone at the DZ. The dashboard's job was to put the parts that matter side by side, and then to prove, every day, that its own decode and its own winds table say the same as these.
+Both pages, one shown here, are what a jumper opens on a phone at the DZ. The dashboard's job was to put the parts that matter side by side, and then to check, every day, that its own decode and its own winds table say the same as these.
 :::
 
 ## Where exactly is the drop zone?
@@ -190,7 +188,7 @@ On 8 October the point moved to the middle of the main landing area by the pea g
 The dashboard's link to his page carries the new point. His own list's pin for the club is still in the field, so a reader who picks the club from his list sees a table measured from 33 ft lower. The comparison logs record which point each hour was taken at, so the two are never pooled. [C33]{.ref}
 
 ::: notes
-A small thing that shows the method: a coordinate nobody questions, found wrong from a map, moved, and then every consequence checked and written down: same forecast cell, different ground, the link updated, the logs told apart. The pin on his map is still where it was; his tool is right about its pin, the pin is just not where people land.
+A small example of how the work goes. The coordinate was found wrong from a map and moved, and then what the move changed was checked and written down: same forecast cell, different ground, the link updated, the logs told apart. The pin on his map is still where it was. His tool is right for that point, which is not where people land.
 :::
 
 ## What it is {.smaller}
@@ -203,7 +201,7 @@ A small thing that shows the method: a coordinate nobody questions, found wrong 
 ::: {.column width="45%"}
 **LSPC Weather**: a weather dashboard for one drop zone, the Lincoln Sport Parachute Club at Brown's Airport (NE69), Weeping Water, Nebraska.
 
-- One page in place of a three-site routine: the NWS forecast, a cloud forecast and the KPMV METAR.
+- One page in place of a three-site routine: the NWS forecast, a cloud forecast, and the KPMV METAR.
 - Adds winds aloft for freefall drift and density altitude for the jump plane.
 - Public, open source, on GitHub Pages. No account; the page reads public data in the browser, plus one small relay.
 
@@ -219,10 +217,10 @@ A small thing that shows the method: a coordinate nobody questions, found wrong 
 ::::
 
 ::: notes
-Open with the screenshot: this is what jumpers see on a Saturday morning. Point at "Flags only, not a go/no-go call. You decide." That line is the whole talk. Say the three sites it replaced and that it is a static page reading public data in the browser.
+Open with the screenshot: this is what jumpers see on a Saturday morning. Point at "Flags only, not a go/no-go call. You decide." The slide after next is about that line. Say the three sites it replaced and that it is a static page reading public data in the browser.
 :::
 
-## Why so many stations? {.smaller}
+## Why more than one station {.smaller}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -230,22 +228,22 @@ Open with the screenshot: this is what jumpers see on a Saturday morning. Point 
 
 **One report from two feeds.** The observation is read from the Iowa Environmental Mesonet first and the NWS second, and the newer wins: timed on 27 September, IEM had each report 4 to 6 minutes after it was taken, the NWS 24 to 33. [C34]{.ref}
 
-**The text, not the decode.** On 23 September the NWS served seven observations with an empty cloud decode under a 2,700 ft overcast. The sky is parsed from the METAR text first, and a daily check compares the parse with another decoder. [C11]{.ref}
+**The METAR text comes first.** On 23 September the NWS served seven observations with an empty cloud decode under a 2,700 ft overcast. The sky is parsed from the text first, and a daily check compares the parse with another decoder. [C11]{.ref}
 :::
 ::: {.column width="50%"}
 **Six METARs on the Pilots tab**: KPMV, Offutt, Omaha Eppley, Millard, Lincoln, Nebraska City, so a reader can see whether the sky at Plattsmouth is the region's or Plattsmouth's. [C34]{.ref}
 
-**Three TAFs in a chain.** KPMV issues none. The nearest is Offutt's, written by the Air Force and carried on no feed a browser can read, so a relay fetches it; when it is missing, cancelled or ended, the card falls back to Omaha's, then Lincoln's, and says which it shows. [C34]{.ref}
+**Three TAFs in a chain.** KPMV issues none. The nearest is Offutt's, written by the Air Force and carried on no feed a browser can read, so a relay fetches it; when it is missing, cancelled, or ended, the card falls back to Omaha's, then Lincoln's, and says which it shows. [C34]{.ref}
 
 **Winds aloft from one source now**: Open-Meteo's model levels. NOAA's FD winds were the fallback until NOAA retired that bulletin with the NAM model on 3 November 2026; the dashboard dropped the fallback on the 23rd, when it was found it could only fail. [C34]{.ref}
 :::
 ::::
 
 ::: notes
-The honest answer to "why not just one API" is that no one source is at the drop zone, complete, or always up. Every card names the station and the feed it came from, and the fallbacks say they are fallbacks.
+Why not one API: no single source is at the drop zone, complete, and always up. Every card names the station and the feed it came from, and a fallback says it is one.
 :::
 
-## The rule that shaped everything
+## The no-verdict rule
 
 [From the working notes every agent reads first]{.kicker}
 
@@ -258,10 +256,10 @@ A threshold nobody published cannot be checked, so it gets no flag, no warning c
 Written down on 22 September, after four commits from 12 to 21 September that removed every number the app had invented. [C7, C10]{.ref}
 
 ::: notes
-The first version had its own thresholds, like any weather app. The problem is the domain: a skydiver reading "caution" from an app wants to know whose caution. The fix was a rule, not a feature: if no published source sets the number, the app does not get to assert it. Quote the two lines. The rule is the first thing in the working notes every agent reads.
+The first version had its own thresholds, like any weather app. A skydiver reading "caution" from an app wants to know whose caution it is. So the rule: if no published source sets the number, the app does not assert it. Read the two lines out. The rule is the first thing in the working notes every agent reads.
 :::
 
-## What the rule threw out
+## What the rule removed
 
 Ceiling bands · dew-point spread · precipitation chance · forecast storm chance · gust spread · winds-aloft speed bands · density-altitude bands · the last-load countdown · every "watch" band · two colour highlights · a storm colour · a "fog favorable" verdict · a derived sky verdict [C8]{.ref}
 
@@ -273,11 +271,11 @@ The one exception: a licensed jumper's own limits, which the app always calls th
 Two of these survived an earlier sweep because they were colour and text rather than flags. A number is not the only way to assert something. That sentence is also in the notes. The list exists because an agent, or a reviewer bot, will suggest "add a caution when gusts exceed 20 knots" as a helpful small change, and it has to be refused with a reason the next agent can find.
 :::
 
-## Six months, dated from the history {.smaller}
+## June to November, dated from the history {.smaller}
 
 | when | what |
 |---|---|
-| 26 Jun | first commit; features through the summer (17, 20 and 25 commits a month) |
+| 26 Jun | first commit; features through the summer (17, 20, and 25 commits a month) |
 | 12 Sep | the citations page: every USPA and FAA claim, with what the source says |
 | 19 to 21 Sep | the no-verdict rule; invented thresholds removed |
 | 22 Sep | the working notes (CLAUDE.md) and the open-questions file begin |
@@ -290,7 +288,7 @@ Two of these survived an earlier sweep because they were colour and text rather 
 [C1, C2, C10]{.ref}
 
 ::: notes
-Every date here is the first commit touching the file, read from git log. The shape: a summer of features, then September turned into a question of trust, and October into measuring. The commit count jumped in October because measuring generates a lot of small, checked changes.
+Every date here is the first commit touching the file, read from git log. The summer was features. September brought the citations page, the no-verdict rule, and the first daily check. October brought the samplers and the comparisons that run eight times a day. The commit count jumped in October because the measuring work came as many small, checked changes.
 :::
 
 ## Who did what
@@ -320,10 +318,10 @@ Every date here is the first commit touching the file, read from git log. The sh
 :::
 
 ::: notes
-The split is not "AI writes code, human reviews code". It is "human decides what may be asserted and what the project is for; agents build, measure and write up; the repository is the shared memory". The decisions are dated and attributed in the notes so a later agent can tell a rule from a habit. The hook was added after two investigations were reported only in chat and lost until asked for.
+The maintainer decides what the app may assert and what the project is for. Agents build, measure, and write it up. The repository is what one session leaves for the next. The decisions are dated and attributed in the notes so a later agent can tell a rule from a habit. The hook was added after two investigations were reported only in chat and lost until asked for.
 :::
 
-## What went wrong, and what each left behind {.smaller}
+## What went wrong, and what changed {.smaller}
 
 | the fault | what changed |
 |---|---|
@@ -334,7 +332,7 @@ The split is not "AI writes code, human reviews code". It is "human decides what
 | 7 Nov: a runner died with an hour's samples on it, unuploaded, and the next start was four hours off. [C15]{.ref} | One upload per sample; each run queues its successor. |
 
 ::: notes
-Pick two to tell in full: the overcast, because it is the one that mattered to a jumper, and the runner image, because the lesson is about people, not code. Each row is a paragraph in the notes, dated, and the fix is a rule or a check, never "be more careful".
+Pick two to tell in full: the overcast, because it is the one that mattered to a jumper, and the runner image, because the check was failing and nobody read the issue. Each row is a dated paragraph in the notes, and each fix is a rule or a check.
 :::
 
 ## Which hours are daytime? {.smaller .pair}
@@ -362,12 +360,12 @@ A small, visible example of a change a reader asked for: the chart over several 
 
 Skydivers are both: they trust the sources they already use, and they are skeptical of a new one. A dashboard that said something different from Mark Schulze's page would be the one that was wrong. [C36]{.ref}
 
-So the first thing to show was sameness. The app's winds-aloft table is built from the same Open-Meteo levels his tool reads; on the same hour the two agree within 4° and 1 kt at every altitude, and eight comparisons a day log it, with the observation's decode set against usairnet's the same way. [C26, C36]{.ref}
+So the first thing to show was that it agrees with them. The app's winds-aloft table is built from the same Open-Meteo levels his tool reads; on the same hour the two agree within 4° and 1 kt at every altitude, and eight comparisons a day log it, with the observation's decode set against usairnet's the same way. [C26, C36]{.ref}
 
-Then, carefully, slightly better: three more levels below 1,000 ft for the canopy layer, which his table does not have; seven more pressure levels; the ground the heights are measured from; an "As Schulze" view kept exactly his method, so a reader can see the sameness and the difference apart. [C36]{.ref}
+Then, carefully, slightly better: three more levels below 1,000 ft for the canopy layer, which his table does not have; seven more pressure levels; the ground the heights are measured from; an "As Schulze" view kept exactly his method, so a reader can see what is the same and what differs. [C36]{.ref}
 
 ::: notes
-This is the maintainer's framing of why the comparison machinery exists: not to grade his tool, but to earn the right to be read beside it. Every change to the default table is logged against the "As Schulze" view, so the agreement is checked every day, not claimed once.
+This is the maintainer's framing of why the comparisons exist. They do not grade his tool. They show a skeptical jumper that the dashboard's table matches the one they already trust. Every change to the default table is logged against the "As Schulze" view, so the agreement is checked every day.
 :::
 
 ## Checking the checkers
@@ -390,15 +388,15 @@ Tallied on 7 November, every failure against what it turned out to be: [C16]{.re
 | decoder comparison | 12 of 45 runs | 4 | 3 | 5 |
 | live site | 8 of 148 runs | 1 | 6 (one cause) | 1 unexplained |
 
-The five cries of wolf were each one bad answer from a server; one retry now covers four of the five kinds. uspa.org refused scripts for a day on 9 October and again on 9 November. [C27]{.ref}
+The five false alarms were each one bad answer from a server; one retry now covers four of the five kinds. uspa.org refused scripts for a day on 9 October and again on 9 November. [C27]{.ref}
 
 ::: notes
-The point: a check that fails is only useful if someone reads why. Seven of twelve decoder failures found something, twice the app's own decoder, never shown to a reader. The live-site check was wrong six times for one reason that was not the site's. The verdict was: nothing to loosen, and take the tally again in a month.
+A failed check is only useful if someone reads why it failed. Seven of twelve decoder failures found something, twice the app's own decoder, never shown to a reader. The live-site check was wrong six times for one reason that was not the site's. The conclusion was: nothing to loosen, and take the tally again in a month.
 :::
 
 ## The citations
 
-Every USPA, CFR and FAA reference began as an AI recollection. [C17]{.ref}
+Every USPA, CFR, and FAA reference began as an AI recollection. [C17]{.ref}
 
 - Each was then read at its source: the USPA manual on 22 September and every cited part again on 8 October; the federal regulations on 23 September and again on 3 November.
 - 19 citations; a page that shows, per claim, what the section says, when it was read, and what a reading could not settle. [C18]{.ref}
@@ -406,10 +404,10 @@ Every USPA, CFR and FAA reference began as an AI recollection. [C17]{.ref}
 - The page takes an instructor's answers. The review is still waiting on the club's safety officer. [C19]{.ref}
 
 ::: notes
-"Began as an AI recollection" is in the README in those words. The honest version of citing is: here is what we read, when, and here is the question only an instructor can answer. The flag levels themselves, "watch" and "caution", are the app's own words, and on 5 November they became a question on that page rather than a thing the app asserts.
+"Began as an AI recollection" is in the README in those words. What the page can say is what was read and when, and which questions only an instructor can answer. The flag levels themselves, "watch" and "caution", are the app's own words, and on 5 November they became a question on that page rather than a thing the app asserts.
 :::
 
-## The stack, in one slide {.smaller}
+## The stack {.smaller}
 
 - **A static page**: React and TypeScript, built with Vite, deployed to GitHub Pages on every merge. 24,652 lines of source; 1,368 tests, all hermetic. [C20, C21]{.ref}
 - **Data read in the browser** from public sources: the National Weather Service, Open-Meteo (credited wherever its data show, as its licence asks), the Iowa Environmental Mesonet, usairnet, NOAA's archives. [C20, C25]{.ref}
@@ -419,14 +417,14 @@ Every USPA, CFR and FAA reference began as an AI recollection. [C17]{.ref}
 - A winds-aloft table that reproduces a widely used tool's (Mark Schulze's) within 4° and 1 kt, and a written account of every way it can differ. [C26]{.ref}
 
 ::: notes
-Keep this to a minute. The unusual part is not the app, it is the measurement machinery around it and the size of the notes relative to the code: more words of notes than lines of source.
+Keep this to a minute. What is unusual is how much checking runs around the app, and how large the notes are: about 79,000 words of docs, plus CLAUDE.md, against 24,652 lines of source.
 :::
 
 ## AI disclosure
 
 - **Tools**: Claude Code, in cloud sessions, with GitHub, a sandbox with a browser, and an allowlisted network. Two commits on 1 October came from an OpenAI code agent. [C4]{.ref}
 - **Models**, from the commit trailers: Claude Opus 5.5 on 296 commits, Claude Fable 5.1 on 137, Claude Opus 5 on 38, Claude Opus 4.8 on 22, Claude Haiku 4.5 on 2. [C5]{.ref}
-- **What they did**: wrote the code, the tests, the workflows and the notes; ran the comparisons; read the sources and recorded when; drafted this deck and its claims table.
+- **What they did**: wrote the code, the tests, the workflows, and the notes; ran the comparisons; read the sources and recorded when; drafted this deck and its claims table, and revised the deck's wording on 17 December 2026. [C38]{.ref}
 - **How the work was reviewed**: four gates on every change, run again by CI on every pull request; the maintainer's decisions dated in the notes; the citations read at their sources and the review handed to an instructor; this deck's claims checked against the repository by a separate agent before it was shown.
 
 ::: notes
@@ -436,13 +434,13 @@ Say plainly which parts of this talk an agent wrote: the deck and the claims tab
 ## What you could reuse
 
 1. **A rule about what the software may assert**, written down, with the list of what it removed, so the next agent does not add it back.
-2. **The repository as the shared memory**: every finding in a file, dated and attributed; a hook that reminds the agent on every prompt.
-3. **Checks against other decoders and the live site**, not only against fixtures; then a tally of how often each cries wolf.
+2. **Findings go in the repository**: every one in a file, dated and attributed; a hook that reminds the agent on every prompt.
+3. **Checks against other decoders and the live site**, not only against fixtures; then a tally of how often each raises a false alarm.
 4. **Prove a test by breaking the thing it names.**
 5. **Hand the questions a document cannot settle to the people who can**, on a page that takes their answers.
 
 ::: notes
-Close on the first and the last. The rule is the design; the questions page is the humility. Everything in between is plumbing you can copy from the repository.
+Close on the first and the last: the rule, and the page of questions for an instructor. The three in between can be copied from the repository.
 :::
 
 ## Appendix {.center}
@@ -469,7 +467,7 @@ Close on the first and the last. The rule is the design; the questions page is t
 | Deploy to GitHub Pages | every push to `main` | builds and publishes the site, then starts the live-site check |
 | CI | pull requests | the four gates |
 | Sky decode parity | daily | the METAR and TAF decode against aviationweather.gov; the Pilots links; the SIM fingerprints |
-| Live site check | daily and after deploys | every page at 1280, 390 and 320 px; a second leg with the clock at 11:45 PM |
+| Live site check | daily and after deploys | every page at 1280, 390, and 320 px; a second leg with the clock at 11:45 PM |
 | Source comparisons | eight times a day | the winds-aloft table against Mark Schulze's; the observation against usairnet |
 | Parity summary | daily | combines the comparisons, archives them, publishes the parity page |
 | Surface-wind sample | continuous, every 17 min | four forecasts against KPMV's reports |
@@ -481,7 +479,7 @@ Close on the first and the last. The rule is the design; the questions page is t
 
 ## The overcast of 23 September, in full {.smaller}
 
-api.weather.gov served seven consecutive KPMV observations with an empty cloud-layer decode and an empty description while the METAR text read OVC027 to OVC035. Re-read twenty minutes later the same seven were still empty while the next report was decoded: a gap, not a lag. usairnet's decode of the same METAR read "Solid Overcast at 2700 ft". The dashboard showed "Clear", "No ceiling" and VFR under a 2,700 ft overcast, with no flag, found from a screenshot of the deployed site, which no sandbox check had covered.
+api.weather.gov served seven consecutive KPMV observations with an empty cloud-layer decode and an empty description while the METAR text read OVC027 to OVC035. Re-read twenty minutes later the same seven were still empty while the next report was decoded: a gap, not a lag. usairnet's decode of the same METAR read "Solid Overcast at 2700 ft". The dashboard showed "Clear", "No ceiling", and VFR under a 2,700 ft overcast, with no flag, found from a screenshot of the deployed site, which no sandbox check had covered.
 
 Since then: the sky is parsed from the METAR text and the API's decode is used only when the text has none; an empty sky means *not reported*, and the app never shows VFR from a report with no ceiling in it; the Data health card grades the two decodes against each other; and a workflow compares the app's parse with aviationweather.gov's every morning. [C11]{.ref}
 
