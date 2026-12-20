@@ -1,7 +1,7 @@
 # Plan: a heightless ceiling layer no longer hides under a higher one
 
 Amelia, 2026-12-08: "I think yes but make into a plan and dispatch a review agent then implement feedback", of a five-point proposal from that day's whole-project review (item 1).
-First drafted in dirt-dive's template (`dbe1376` there); revised here after a plan review the same day, whose ten points are taken in below and marked (R1) to (R10).
+First drafted in a private template; revised here after a plan review the same day, whose ten points are taken in below and marked (R1) to (R10).
 
 ## The fault
 
@@ -54,7 +54,7 @@ How often: none of 4,166 archived KPMV reports to 2026-11-29 carries a heightles
 ## Where it lands (R7)
 
 1. lspc-weather first, on its own branch, through a pull request: its profile delegates push and merge after the gates, a clean local review, and green CI.
-2. dirt-dive's template takes it from lspc-weather (that direction is allowed; the other is not until a licence is chosen).
+2. A private template takes it from lspc-weather (that direction is allowed; the other is not until a licence is chosen).
 3. Eloy the same, pushed only at Amelia's yes (public, and outside this session's access).
 
 ## Not in this plan
