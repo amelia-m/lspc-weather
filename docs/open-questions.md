@@ -9,6 +9,22 @@
 Live backlog. A closed item is kept for a while under a "Done" or "Settled"
 heading, then deleted; the repository history is the record.
 
+## The Daylight card, 2026-12-18: wording fixed, a 24-hour dial mocked up
+
+Her word that day, with a screenshot at night: "this card repeats the 'how far through the day or night' text, so let's fix that. let's also mock up an alternative card that shows a full circle representing 24 hr and the sun/moon moves around it".
+
+**Changed (`SunArc`):** the subtitle keeps "how far through the day or night"; the note under the arc no longer says it again and keeps only the caveat, by day "By the clock: the sun's place on the arc is not where the sun is in the sky." and by night "By the clock: the moon's place on the arc is not where the moon is in the sky, and its shape is not the moon's phase." Held by tests/sunPanel.test.ts (seen to fail on the old wording). Looked at in a fixture build at 390 and 320 px, by day and by night: no sideways scroll.
+
+**For her, from the mock-up** (docs/mockups/daylight-dial-2026-12-18.html; times from `sun.ts`; recommended: midday at the top):
+
+1. Midday at the top (halfway from sunrise to sunset: 12:21 to 12:22 PM in December, 1:26 PM in June), or 12:00 by the clock? Midday keeps the light arc even about the top and sunrise and sunset level; the clock's hour ticks then sit off the axes, most in summer.
+2. Should the dial print midday's time? It is not drawn; it would be a figure worked from sun.ts's two times.
+3. The sunset and sunrise times are printed twice on today's card, at the arc's feet and in the two rows under it. Keep both, or one? The dial as drawn keeps only the labels on the circle.
+4. On the dial, name the clock's hours (midnight, 6 AM, noon, 6 PM, as drawn), fewer, or none?
+5. The dial's subtitle ("the day and night on a 24-hour dial") is a placeholder.
+
+Assumed, not asked: the site has one (dark) theme, so the mock-up is drawn in that only; the dial adds no line that 14 CFR 105.19 does not set (no twilight, no chord for the horizon).
+
 ## The talk's wording pass, 2026-12-17: merged at her word, three questions left
 
 At her word that day ("review and update the slide deck. in particular, reduce ai slop speak and cliche vibe codey jargon or writing style") a session reworded six slide titles, a few slide sentences, and most of the speaker notes; each change, with the old wording, is in docs/talks/lincoln-ai-meetup/review-2026-12-17.md. No claim changed; C38 was added. Both renders were re-made by `scripts/renderTalk.sh` and measured in Chromium at 1280 and 390 px (26 slides, none over its frame). Pull request #398.

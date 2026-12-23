@@ -16,7 +16,7 @@ describe('SunArc', () => {
     expect(html).toContain('class="sun-arc-sun" transform="translate(150.0 20.0)"');
     expect(html).not.toContain('sun-arc-moon');
     expect(html).toContain('6h 0m since sunrise · 6h 0m to sunset');
-    expect(html).toContain('not where the sun is in the sky');
+    expect(html).toContain('place on the arc is not where the sun is in the sky.');
   });
 
   it('runs from sunrise on the left to sunset on the right', () => {
@@ -32,7 +32,7 @@ describe('SunArc', () => {
     expect(html).not.toContain('sun-arc-sun');
     expect(html).toContain('3h 0m since sunset · 9h 0m to sunrise');
     expect(html).toMatch(/text-anchor="middle">sunset [^<]+<\/text>/);
-    expect(html).toContain('not where the moon is in the sky, or its phase.');
+    expect(html).toContain('not where the moon is in the sky, and its shape is not the moon&#x27;s phase.');
     expect(html).toContain('aria-label="Night: 3h 0m since sunset, 9h 0m to sunrise."');
   });
 
