@@ -14,7 +14,6 @@ import {
   type EditableLimit,
   profileLabel,
   profileShortLabel,
-  WAIVER_TIERS,
   toLicense,
   type License,
   type Thresholds,
@@ -92,7 +91,6 @@ const PROFILE_KEY = 'lspc:windProfile';
 /** The student choice last made (BSR or a waiver tier), so Licensed and back
  *  returns to it; see ProfileSelector. */
 const LAST_STUDENT_KEY = 'lspc:lastStudentProfile';
-const LAST_TIER_KEY = 'lspc:lastWaiverTier';
 /** The license chosen under Licensed; see ProfileSelector. */
 const LICENSE_KEY = 'lspc:license';
 const OVERRIDES_KEY = 'lspc:thresholdOverrides';
@@ -162,28 +160,21 @@ export default function App(): JSX.Element {
   useEffect(() => {
     safeLocalSet(PROFILE_KEY, profile);
   }, [profile]);
-  // The student choice and the waiver tier last made, so Licensed and back,
-  // or BSR and back to the waiver, returns to them (ProfileSelector). The
-  // profile itself is the truth when it is a student one.
+  // The student choice last made (the BSR or a waiver tier), so Licensed and
+  // back returns to it (ProfileSelector). The profile itself is the truth
+  // when it is a student one. A browser that used the site before
+  // 2026-12-18 may still hold 'lspc:lastWaiverTier', the tier a "LSPC
+  // waiver" button opened on; nothing reads or writes it now.
   const [lastStudent, setLastStudent] = useState<WindProfileId>(() => {
     if (profile !== 'licensed') return profile;
     const stored = toWindProfileId(safeLocalGet(LAST_STUDENT_KEY));
     return stored !== 'licensed' ? stored : 'student';
-  });
-  const [lastTier, setLastTier] = useState<WindProfileId>(() => {
-    if (profile.startsWith('waiver')) return profile;
-    const stored = toWindProfileId(safeLocalGet(LAST_TIER_KEY));
-    return stored.startsWith('waiver') ? stored : WAIVER_TIERS[0].id;
   });
   const chooseProfile = (p: WindProfileId): void => {
     setProfile(p);
     if (p !== 'licensed') {
       setLastStudent(p);
       safeLocalSet(LAST_STUDENT_KEY, p);
-    }
-    if (p.startsWith('waiver')) {
-      setLastTier(p);
-      safeLocalSet(LAST_TIER_KEY, p);
     }
   };
 
@@ -426,7 +417,6 @@ export default function App(): JSX.Element {
               <ProfileSelector
                 profile={profile}
                 lastStudent={lastStudent}
-                lastTier={lastTier}
                 onChange={chooseProfile}
                 license={license}
                 onLicenseChange={chooseLicense}

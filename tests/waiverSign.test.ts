@@ -67,7 +67,6 @@ describe('the photo of the waiver sign', () => {
         createElement(ProfileSelector, {
           profile,
           lastStudent: 'student',
-          lastTier: WAIVER_TIERS[0].id,
           onChange: () => {},
           license: 'A',
           onLicenseChange: () => {},
@@ -76,8 +75,9 @@ describe('the photo of the waiver sign', () => {
     for (const profile of [WAIVER_TIERS[0].id, WAIVER_TIERS[3].id, 'student', 'licensed'] as WindProfileId[]) {
       expect(header(profile), profile).not.toMatch(/posted sign|lspc-waiver-sign/i);
     }
-    // The tiers themselves are still there on a waiver profile.
-    expect(header(WAIVER_TIERS[0].id)).toContain('aria-label="Waiver experience tier"');
+    // The tiers themselves are still there on every student profile.
+    expect(header(WAIVER_TIERS[0].id)).toContain(`aria-label="LSPC waiver, ${WAIVER_TIERS[0].label}"`);
+    expect(header('student')).toContain(`aria-label="LSPC waiver, ${WAIVER_TIERS[0].label}"`);
   });
 
   it('points at a photo the site actually serves, sized for the web', async () => {

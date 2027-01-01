@@ -1256,6 +1256,11 @@ export function windCautionReadingKt(t: Thresholds, speedKt: number | null, gust
   return Math.max(speedKt ?? -Infinity, gustKt ?? -Infinity);
 }
 
+/** A tier's label without its unit: "0–5" of "0–5 jumps". The header's
+ *  row of tiers gives the unit once, in the words before them
+ *  (ProfileSelector), and the cards' short profile label drops it. */
+export const tierShortLabel = (label: string): string => label.replace(/ jumps$/, '');
+
 function waiverThresholds(tier: WaiverTier): Thresholds {
   return {
     ...STUDENT,
@@ -1348,7 +1353,7 @@ export function profileLabel(id: WindProfileId): string {
  *  on #citations). */
 export function profileShortLabel(id: WindProfileId): string {
   const tier = WAIVER_TIERS.find((t) => t.id === id);
-  return tier ? `Student · LSPC waiver ${tier.label.replace(/ jumps$/, '')}` : profileLabel(id);
+  return tier ? `Student · LSPC waiver ${tierShortLabel(tier.label)}` : profileLabel(id);
 }
 
 /** Every profile id, for validating one read back from storage. */

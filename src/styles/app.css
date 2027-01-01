@@ -177,8 +177,8 @@ a {
 
 /* margin-left: auto keeps the column against the right edge when it wraps
    under the title on a phone. Without it the column sat at the left of its
-   own line, as wide as its widest row, so choosing LSPC waiver (whose tier
-   row is the widest) threw every toggle from the left to the right. */
+   own line, as wide as its widest row, so a change of profile that changed
+   the widest row threw every toggle from the left to the right. */
 .toggles {
   display: flex;
   flex-direction: column;
@@ -195,13 +195,28 @@ a {
   gap: 6px;
   align-items: flex-end;
 }
+/* From 900 px up, the dashboard's title block gives way before the toggles
+   do: the Student row (the BSR's button, the waiver's words, and four
+   tiers) is about 440 px, and beside a one-line subtitle of about 600 px it
+   no longer fit a 1,120 px window, or a 1,280 px one in a wider font, so
+   the whole column dropped under the title and the header grew from 94 px
+   to 155. With no width of its own to hold, the title block takes what the
+   toggles leave and the subtitle wraps inside it. Only the dashboard's
+   header: the pages behind it share `.app-head`. */
+@media (min-width: 900px) {
+  .app-head-dash > div:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
 /* Below 900 px the toggles no longer fit beside the title and wrapped
    under it as four rows, one control a row: 199 px of a 390 px phone's
    first screen on a waiver tier, 241 px at 320 (the maintainer,
    2026-12-02). There the dashboard's header is a grid instead: the unit
    switch on the title's own line, the subtitle under both, then the
-   profile's groups side by side, wrapping only when they must, with the
-   waiver's tiers on a line of their own. The two wrappers are taken out of
+   profile's groups side by side, wrapping only when they must (the
+   Student row's waiver part, its words and tiers, onto a second line: see
+   `.profile-toggles` below). The two wrappers are taken out of
    the layout (`display: contents`) so the title, the subtitle, the switch,
    and the profile's box are the grid's items. Only the dashboard's header:
    the pages behind it share `.app-head` and hold other things. */
@@ -227,19 +242,34 @@ a {
     grid-area: 2 / 1 / auto / -1;
     margin: 0;
   }
+  /* The profile's groups flow as boxes in right-aligned lines, not as
+     flex items: a flex item wraps whole, and the Student row (the BSR's
+     button, then the waiver's words and tiers) is wider than a phone
+     beside Student | Licensed. As an inline box the row breaks in one
+     place, between the BSR's button and the waiver's part, so the BSR's
+     button rides up beside Student | Licensed and the waiver's words keep
+     their tiers. 3 px above and below each box is the 6 px between
+     lines that the flex gap gave. */
   .app-head-dash .profile-toggles {
     grid-area: 3 / 1 / auto / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
+    display: block;
+    text-align: right;
+    margin: -3px 0;
   }
-  .app-head-dash .tier-toggle {
-    flex-basis: 100%;
+  .app-head-dash .profile-toggles > .class-toggle,
+  .app-head-dash .license-row,
+  .app-head-dash .limits-bsr,
+  .app-head-dash .limits-waiver {
+    display: inline-flex;
+    vertical-align: middle;
+    margin: 3px 0 3px 6px;
+  }
+  .app-head-dash .limits-toggle {
+    display: inline;
   }
   /* Two pixels off each side of a button: with them, Licensed and its
-     four licence letters share a line at 390 px, as Student and its two
-     sources do. The buttons' height, which is what a thumb needs, stays. */
+     four licence letters share a line at 390 px, as Student and the BSR's
+     button do. The buttons' height, which is what a thumb needs, stays. */
   .app-head-dash .class-toggle button {
     padding-left: 10px;
     padding-right: 10px;
@@ -275,11 +305,8 @@ a {
     padding-right: clamp(4px, calc(5.71vw - 14.3px), 8px);
     min-height: 25px;
   }
-  .app-head-dash .tier-toggle button {
+  .app-head-dash .limits-waiver-label {
     font-size: clamp(11px, 3.2vw, 12.48px);
-    padding-left: clamp(4px, calc(5.71vw - 14.3px), 8px);
-    padding-right: clamp(4px, calc(5.71vw - 14.3px), 8px);
-    min-height: 22px;
   }
 }
 .class-toggle button {
@@ -300,8 +327,8 @@ a {
   color: #04121f;
   font-weight: 600;
 }
-/* Under Student, USPA BSR or the club waiver; under Licensed, the USPA
-   license. A step smaller than the class toggle above it, so the two read as
+/* Under Student, the BSR and the club waiver's tiers; under Licensed, the
+   USPA license. A step smaller than the class toggle above it, so the two read as
    a choice and a sub-choice. */
 .class-toggle-sub button {
   padding: 4px 10px;
@@ -354,25 +381,32 @@ a {
   color: var(--muted);
   font-size: 0.78rem;
 }
+/* A student's wind limits: one row of five buttons, one pressed. The
+   BSR's button stands alone at the left; the club waiver's four tiers are
+   joined, behind the words that say whose they are (ProfileSelector; the
+   maintainer, 2026-12-18). All five are the sub-choice's size and press in
+   the one colour: a tier pressed in another colour read as a second
+   control, and its colour was the Watch flag's. */
+.limits-toggle,
+.limits-bsr,
+.limits-waiver,
 .tier-toggle {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  justify-content: flex-end;
+  align-items: center;
 }
-.tier-toggle button {
-  background: var(--panel-2);
+.limits-toggle {
+  gap: 8px;
+}
+.limits-waiver {
+  gap: 6px;
+  white-space: nowrap;
+}
+.limits-waiver-label {
   color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 3px 8px;
   font-size: 0.78rem;
-  cursor: pointer;
 }
-.tier-toggle button.active {
-  background: var(--watch);
-  color: #04121f;
-  font-weight: 600;
+.limits-bsr.class-toggle button {
+  border-radius: 8px;
 }
 .unit-toggle,
 .range-toggle {

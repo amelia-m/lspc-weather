@@ -1,7 +1,7 @@
 // The dashboard header below 900 px, measured: its height, how many rows the
 // profile's buttons take, the smallest type, and any button past the screen or
 // clipped, at 320, 360, 389, and 390 px in each profile state (Student on the
-// BSR, on a waiver tier, Licensed) and on Pilots, in the sandbox's font and in
+// BSR, on each of two waiver tiers, Licensed) and on Pilots, in the sandbox's font and in
 // DejaVu Sans, the runner's and the wider. CLAUDE.md asks for exactly this
 // after any change to the header ("Measure a change at 390, 360, and 320 px in
 // each profile state and on Pilots"); it was a scratch file from 2026-12-06,
@@ -9,6 +9,9 @@
 // Jumpers tab: every row one line, nothing past the card, bars and ticks drawn
 // (observedRowH's first figure is the report's heading line, which wraps on a
 // phone; the two after it are the wind's row and the gust's).
+//
+// buttonRows counts lines by the buttons' centres (by their tops until
+// 2026-12-18, which at some widths split one line of two button sizes in two).
 //
 // It measures and prints; it judges nothing and always exits 0. Compare the
 // lines with CLAUDE.md's figures or with a run on the commit before.
@@ -24,10 +27,10 @@ const server = http.createServer((req, res) => { let p = path.join(dist, decodeU
 await new Promise((r) => server.once('listening', r));
 const base = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch({ executablePath: exe });
-const states = [['student', 'Student BSR', ''], ['waiver:21+', 'Student waiver', ''], ['licensed', 'Licensed', ''], ['student', 'Pilots', '#pilots']];
+const states = [['student', 'Student BSR', ''], ['waiver:21+', 'Student waiver', ''], ['waiver:6-10', 'Student 6-10', ''], ['licensed', 'Licensed', ''], ['student', 'Pilots', '#pilots']];
 for (const font of ['Inter', 'DejaVu']) for (const w of [320, 360, 389, 390]) for (const [profile, name, hash] of states) {
   const page = await (await browser.newContext({ viewport: { width: w, height: 800 }, deviceScaleFactor: w === 320 && font === 'Inter' ? 2 : 1, timezoneId: 'America/Chicago' })).newPage();
-  await page.addInitScript((p) => { try { localStorage.setItem('lspc:windProfile', p); if (p.startsWith('waiver')) { localStorage.setItem('lspc:lastStudentProfile', p); localStorage.setItem('lspc:lastWaiverTier', p); } } catch {} }, profile);
+  await page.addInitScript((p) => { try { localStorage.setItem('lspc:windProfile', p); if (p.startsWith('waiver')) localStorage.setItem('lspc:lastStudentProfile', p); } catch {} }, profile);
   await page.clock.install({ time: new Date('2026-10-30T20:00:00Z') });
   await page.route((u) => !u.href.startsWith(base), (r) => r.abort());
   await page.goto(base + hash); await page.waitForSelector('.app-head-dash');
@@ -35,8 +38,8 @@ for (const font of ['Inter', 'DejaVu']) for (const w of [320, 360, 389, 390]) fo
   if (font === 'DejaVu') await page.addStyleTag({ content: "* { font-family: 'DejaVu Sans' !important }" });
   const m = await page.evaluate(() => {
     const h = document.querySelector('.app-head-dash');
-    const btns = [...h.querySelectorAll('.profile-toggles button, .tier-toggle button')];
-    const rows = new Set(btns.map((x) => Math.round(x.getBoundingClientRect().top / 8)));
+    const btns = [...h.querySelectorAll('.profile-toggles button')];
+    const rows = new Set(btns.map((x) => { const r = x.getBoundingClientRect(); return Math.round((r.top + r.height / 2) / 12); }));
     const sub = h.querySelector('.app-sub');
     const past = btns.filter((x) => x.getBoundingClientRect().right > innerWidth + 0.5 || x.getBoundingClientRect().left < -0.5).length;
     const clipped = btns.filter((x) => x.scrollWidth > x.clientWidth + 1).length;
