@@ -33,7 +33,8 @@ const at = (a: number): string => `${(CX + R * Math.cos(a)).toFixed(1)} ${(CY - 
  * not at the top at the halfway minute, and the real moon keeps its own
  * schedule and may not be up at all. Nor is the crescent the moon's phase,
  * which nothing here computes. The card says so in words, since a picture
- * of a moon reads as a claim about the moon.
+ * of a moon reads as a claim about the moon; what the arc measures is the
+ * card's subtitle, said once.
  */
 export function SunArc({ phase, now }: { phase: SkyPhase; now: number }): JSX.Element {
   const maskId = useId();
@@ -94,9 +95,14 @@ export function SunArc({ phase, now }: { phase: SkyPhase; now: number }): JSX.El
       <p className="sun-arc-text">
         {since} · {until}
       </p>
+      {/* The card's subtitle already says what the arc measures ("how far
+       * through the day or night"); this line says only how, and what the
+       * marker is not, which changes how the picture is read and so stays in
+       * view (the maintainer, 2026-12-18: the card repeated itself). */}
       <p className="muted small">
-        How far through the {day ? 'day' : 'night'} it is, by the clock; not where the{' '}
-        {day ? 'sun is in the sky' : 'moon is in the sky, or its phase'}.
+        {day
+          ? "By the clock: the sun's place on the arc is not where the sun is in the sky."
+          : "By the clock: the moon's place on the arc is not where the moon is in the sky, and its shape is not the moon's phase."}
       </p>
     </div>
   );

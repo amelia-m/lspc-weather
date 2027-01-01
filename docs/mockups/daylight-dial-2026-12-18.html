@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daylight dial mock-up</title>
+<style>
+:root {
+  --bg: #0e1116;
+  --panel: #171c24;
+  --panel-2: #1f2630;
+  --border: #2a323d;
+  --text: #e6edf3;
+  --muted: #93a1b0;
+  --accent: #4aa8ff;
+  /* A second hue, for the side of zero the accent does not take on the
+     #wind-errors charts: magenta, which no flag, band, or limit mark uses,
+     and far enough from the blue to read apart (teal was not: the
+     maintainer, 2026-10-27). */
+  --accent-2: #d65db1;
+  --caution: #ff5d5d;
+  --watch: #ffb454;
+  /* The gust ceiling's mark: the Wind card's band and the hourly
+     chart's line and key. */
+  --gust-ceiling: #c879ff;
+  --info: #4aa8ff;
+  --ok: #3fb950;
+  --stale: #ffb454;
+  --error: #ff5d5d;
+  --radius: 10px;
+  /* The hourly chart's background marks, each defined once so its legend
+     swatch cannot drift from it. Precip is the accent (#4aa8ff) at 25%,
+     written out rather than color-mix()ed: Safari before 16.2 has no
+     color-mix, and an invalid fill paints the bars solid black. Translucent
+     so the gridlines and the night band show through: a bar's height is its
+     chance, and over the band it reads a little darker, the same height. */
+  --hc-night: rgba(0, 0, 0, 0.5);
+  /* The Daylight card's sun and moon: a pale gold and a pale blue-grey,
+     away from the amber the gust line and stale data use. */
+  --sun: #ffe08a;
+  --moon: #cfd8e3;
+  --hc-precip: rgba(74, 168, 255, 0.25);
+  /* NWS sky cover on the Ceiling & sky card: a light slate, apart from the
+     Precip card's blue so cloud cover is not read as precip chance, and
+     from Open-Meteo's grey beside it. */
+  --sky-cover: #b3c2d1;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.panel-head h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.panel-sub {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.panel-body {
+  padding: 12px 14px;
+  /* A long unbroken token (a URL path in a citation's "read" line) widened
+     the whole page at 320 px; break such a word only when it cannot fit. */
+  overflow-wrap: break-word;
+}
+.kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 0;
+}
+.kv dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.kv dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.panel-sources {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.panel-sources a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent);
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.75rem;
+}
+.sun-arc svg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+}
+.sun-arc-horizon {
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+.sun-arc-track {
+  stroke: var(--border);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+}
+.sun-arc-done {
+  stroke-width: 2.5;
+}
+.sun-arc-done.is-day {
+  stroke: var(--sun);
+}
+.sun-arc-done.is-night {
+  stroke: var(--moon);
+}
+.sun-arc-sun circle {
+  fill: var(--sun);
+}
+.sun-arc-sun line {
+  stroke: var(--sun);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.sun-arc-moon > circle {
+  fill: var(--moon);
+}
+.sun-arc-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.sun-arc-text {
+  text-align: center;
+  margin: 2px 0 4px;
+}
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.45; }
+.page { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.3rem; margin: 0 0 4px; }
+h2.sec { font-size: 1.05rem; margin: 28px 0 6px; }
+.lede, .page p.n { color: var(--muted); font-size: 0.9rem; max-width: 70ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; align-items: start; }
+.case { margin: 0; }
+.case figcaption { font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+.cap-sub { display: block; font-weight: 400; color: var(--muted); font-size: 0.78rem; }
+.dd svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; }
+.dd-day { fill: var(--sun); fill-opacity: 0.4; stroke: var(--sun); stroke-opacity: 0.6; stroke-width: 1; }
+.dd-night { fill: var(--panel-2); stroke: var(--border); stroke-width: 1; }
+.dd-tick { stroke: var(--muted); stroke-width: 1; }
+.dd-tick.major { stroke-width: 1.5; }
+.dd-hour { fill: var(--muted); font-size: 9.5px; }
+.dd-edge { stroke: var(--text); stroke-width: 2; }
+.dd-edge-label { fill: var(--muted); font-size: 11px; }
+.dd-time { fill: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; }
+.dd-halo { fill: var(--panel) !important; stroke: none; }
+.dd-marker > circle.dd-halo { fill: var(--panel); }
+.dd-now { fill: var(--text); font-size: 17px; font-variant-numeric: tabular-nums; }
+.dd-now-sub { fill: var(--muted); font-size: 10px; }
+table.facts { border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+table.facts th, table.facts td { border-bottom: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+.scroll { overflow-x: auto; max-width: 100%; }
+.notes li { margin-bottom: 6px; max-width: 75ch; }
+code { font-size: 0.85em; }
+</style></head>
+<body><main class="page">
+<h1>Daylight card: a 24-hour dial (mock-up)</h1>
+<p class="lede">Mock-up, 18 December 2026, for the maintainer to decide on; nothing here is on the site. Every sunrise and sunset is from the site's own <code>src/domain/sun.ts</code> (NOAA's method) for the landing area at Brown's Airport, in Central time. The cards use the site's own colours (it has one, dark, theme). No flag colour is used.</p>
+
+<h2 class="sec">1. The card today, and with this pull request's wording</h2>
+<p class="n">Both at 5:31 PM on 18 December, 33 minutes after sunset (her screenshot's moment). Rendered from the real component; the left one has the old note put back.</p>
+<div class="grid">
+<figure class="case"><figcaption>As on the site<span class="cap-sub">"how far through" in the subtitle and again in the note</span></figcaption><section class="panel panel-secondary"><header class="panel-head"><h2 id=":R0:">Daylight</h2><span class="panel-sub">how far through the day or night</span></header><div class="panel-body"><div class="sun-arc"><svg viewBox="0 0 300 130" role="img" aria-label="Night: 0h 33m since sunset, 14h 13m to sunrise."><line class="sun-arc-horizon" x1="10" y1="108" x2="290" y2="108"></line><path class="sun-arc-track" d="M 64.5 87.0 A 88 88 0 0 1 238 108" fill="none"></path><g class="sun-arc-moon" transform="translate(62.6 97.9)"><mask id=":Rd:"><circle r="10" fill="white"></circle><circle cx="5" cy="-3" r="8.5" fill="black"></circle></mask><circle r="9" mask="url(#:Rd:)"></circle></g><text class="sun-arc-label" x="62" y="124" text-anchor="middle">sunset 4:58 PM</text><text class="sun-arc-label" x="238" y="124" text-anchor="middle">sunrise 7:44 AM</text></svg><p class="sun-arc-text">0h 33m since sunset · 14h 13m to sunrise</p><p class="muted small">How far through the night it is, by the clock; not where the moon is in the sky, or its phase.</p></div><dl class="kv"><dt>Sunset</dt><dd>4:58 PM</dd><dt>Sunrise</dt><dd>7:44 AM</dd></dl></div><footer class="panel-sources">Data: <span><a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" target="_blank" rel="noopener noreferrer">Computed locally · NOAA solar algorithm</a></span></footer></section></figure>
+<figure class="case"><figcaption>With Part 1's fix<span class="cap-sub">said once, in the subtitle; the note keeps the caveat</span></figcaption><section class="panel panel-secondary"><header class="panel-head"><h2 id=":R0:">Daylight</h2><span class="panel-sub">how far through the day or night</span></header><div class="panel-body"><div class="sun-arc"><svg viewBox="0 0 300 130" role="img" aria-label="Night: 0h 33m since sunset, 14h 13m to sunrise."><line class="sun-arc-horizon" x1="10" y1="108" x2="290" y2="108"></line><path class="sun-arc-track" d="M 64.5 87.0 A 88 88 0 0 1 238 108" fill="none"></path><g class="sun-arc-moon" transform="translate(62.6 97.9)"><mask id=":Rd:"><circle r="10" fill="white"></circle><circle cx="5" cy="-3" r="8.5" fill="black"></circle></mask><circle r="9" mask="url(#:Rd:)"></circle></g><text class="sun-arc-label" x="62" y="124" text-anchor="middle">sunset 4:58 PM</text><text class="sun-arc-label" x="238" y="124" text-anchor="middle">sunrise 7:44 AM</text></svg><p class="sun-arc-text">0h 33m since sunset · 14h 13m to sunrise</p><p class="muted small">By the clock: the moon&#x27;s place on the arc is not where the moon is in the sky, and its shape is not the moon&#x27;s phase.</p></div><dl class="kv"><dt>Sunset</dt><dd>4:58 PM</dd><dt>Sunrise</dt><dd>7:44 AM</dd></dl></div><footer class="panel-sources">Data: <span><a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" target="_blank" rel="noopener noreferrer">Computed locally · NOAA solar algorithm</a></span></footer></section></figure>
+</div>
+<p class="n">Repetition still on the card, not changed: the sunset and sunrise times are printed twice, at the arc's feet and in the two rows under it.</p>
+
+<h2 class="sec">2. The dial, midday at the top (recommended)</h2>
+<p class="n">Top is midday, halfway from sunrise to sunset, so the light arc always sits evenly about the top and the dark one about the bottom, and sunrise and sunset sit level with each other. The clock's hours are ticked where they fall, so in summer "noon" sits left of the top, by about an hour and a half.</p>
+<div class="grid">
+<figure class="case"><figcaption>Today, at the screenshot’s moment<span class="cap-sub">December 18, 2026, 5:31 PM · daylight 9h 14m</span></figcaption>
+<section class="panel panel-secondary"><header class="panel-head"><h2>Daylight</h2><span class="panel-sub">the day and night on a 24-hour dial</span></header>
+<div class="panel-body"><div class="dd"><svg viewBox="0 0 320 300" role="img" aria-label="24-hour dial at 5:31 PM: sunrise 7:44 AM, sunset 4:58 PM; 0h 33m since sunset, 14h 13m to sunrise."><path class="dd-day" d="M 74.0 117.4 A 92 92 0 0 1 246.0 117.4 L 231.1 123.1 A 76 76 0 0 0 88.9 123.1 Z"/><path class="dd-night" d="M 246.0 117.4 A 92 92 0 1 1 74.0 117.4 L 88.9 123.1 A 76 76 0 1 0 231.1 123.1 Z"/><line class="dd-tick major" x1="166.4" y1="218.7" x2="167.1" y2="225.7"/><text class="dd-hour" x="165.2" y="209.3" text-anchor="middle">midnight</text><line class="dd-tick" x1="147.8" y1="222.0" x2="147.3" y2="224.9"/><line class="dd-tick" x1="129.6" y1="216.4" x2="128.3" y2="219.1"/><line class="dd-tick" x1="113.4" y1="206.2" x2="111.5" y2="208.5"/><line class="dd-tick" x1="100.5" y1="192.2" x2="98.0" y2="194.0"/><line class="dd-tick" x1="91.6" y1="175.4" x2="88.7" y2="176.4"/><line class="dd-tick major" x1="91.3" y1="156.4" x2="84.3" y2="157.1"/><text class="dd-hour" x="104.2" y="158.7" text-anchor="middle">6 AM</text><line class="dd-tick" x1="88.0" y1="137.8" x2="85.1" y2="137.3"/><line class="dd-tick" x1="93.6" y1="119.6" x2="90.9" y2="118.3"/><line class="dd-tick" x1="103.8" y1="103.4" x2="101.5" y2="101.5"/><line class="dd-tick" x1="117.8" y1="90.5" x2="116.0" y2="88.0"/><line class="dd-tick" x1="134.6" y1="81.6" x2="133.6" y2="78.7"/><line class="dd-tick major" x1="153.6" y1="81.3" x2="152.9" y2="74.3"/><text class="dd-hour" x="154.8" y="97.7" text-anchor="middle">noon</text><line class="dd-tick" x1="172.2" y1="78.0" x2="172.7" y2="75.1"/><line class="dd-tick" x1="190.4" y1="83.6" x2="191.7" y2="80.9"/><line class="dd-tick" x1="206.6" y1="93.8" x2="208.5" y2="91.5"/><line class="dd-tick" x1="219.5" y1="107.8" x2="222.0" y2="106.0"/><line class="dd-tick" x1="228.4" y1="124.6" x2="231.3" y2="123.6"/><line class="dd-tick major" x1="228.7" y1="143.6" x2="235.7" y2="142.9"/><text class="dd-hour" x="215.8" y="148.3" text-anchor="middle">6 PM</text><line class="dd-tick" x1="232.0" y1="162.2" x2="234.9" y2="162.7"/><line class="dd-tick" x1="226.4" y1="180.4" x2="229.1" y2="181.7"/><line class="dd-tick" x1="216.2" y1="196.6" x2="218.5" y2="198.5"/><line class="dd-tick" x1="202.2" y1="209.5" x2="204.0" y2="212.0"/><line class="dd-tick" x1="185.4" y1="218.4" x2="186.4" y2="221.3"/><line class="dd-edge" x1="89.9" y1="123.4" x2="69.3" y2="115.6"/><text class="dd-edge-label" x="64.6" y="107.9" text-anchor="end"><tspan x="64.6">sunrise</tspan><tspan class="dd-time" x="64.6" dy="13">7:44 AM</tspan></text><line class="dd-edge" x1="230.1" y1="123.4" x2="250.7" y2="115.6"/><text class="dd-edge-label" x="255.4" y="107.9" text-anchor="start"><tspan x="255.4">sunset</tspan><tspan class="dd-time" x="255.4" dy="13">4:58 PM</tspan></text><g class="sun-arc-moon dd-marker" transform="translate(242.0 131.7)"><circle r="12" class="dd-halo"/><mask id="dd-moon-4"><circle r="10" fill="white"/><circle cx="5" cy="-3" r="8.5" fill="black"/></mask><circle r="9" mask="url(#dd-moon-4)"/></g><text class="dd-now" x="160" y="152" text-anchor="middle">5:31 PM</text><text class="dd-now-sub" x="160" y="168" text-anchor="middle">midday at top</text></svg><p class="sun-arc-text">0h 33m since sunset · 14h 13m to sunrise</p><p class="muted small">By the clock, with midday at the top: the moon marks the night only; it is not where the moon is in the sky, and its shape is not the moon's phase.</p></div></div>
+<footer class="panel-sources">Data: Computed locally · NOAA solar algorithm</footer></section></figure>
+<figure class="case"><figcaption>Short day, by day<span class="cap-sub">December 21, 2026, 2:00 PM · daylight 9h 14m</span></figcaption>
+<section class="panel panel-secondary"><header class="panel-head"><h2>Daylight</h2><span class="panel-sub">the day and night on a 24-hour dial</span></header>
+<div class="panel-body"><div class="dd"><svg viewBox="0 0 320 300" role="img" aria-label="24-hour dial at 2:00 PM: sunrise 7:45 AM, sunset 4:59 PM; 6h 14m since sunrise, 3h 0m to sunset."><path class="dd-day" d="M 74.0 117.5 A 92 92 0 0 1 246.0 117.5 L 231.1 123.1 A 76 76 0 0 0 88.9 123.1 Z"/><path class="dd-night" d="M 246.0 117.5 A 92 92 0 1 1 74.0 117.5 L 88.9 123.1 A 76 76 0 1 0 231.1 123.1 Z"/><line class="dd-tick major" x1="166.8" y1="218.7" x2="167.5" y2="225.6"/><text class="dd-hour" x="165.5" y="209.2" text-anchor="middle">midnight</text><line class="dd-tick" x1="148.2" y1="222.0" x2="147.7" y2="225.0"/><line class="dd-tick" x1="129.9" y1="216.5" x2="128.7" y2="219.2"/><line class="dd-tick" x1="113.7" y1="206.5" x2="111.8" y2="208.8"/><line class="dd-tick" x1="100.7" y1="192.6" x2="98.3" y2="194.3"/><line class="dd-tick" x1="91.7" y1="175.8" x2="88.9" y2="176.8"/><line class="dd-tick major" x1="91.3" y1="156.8" x2="84.4" y2="157.5"/><text class="dd-hour" x="104.3" y="159.0" text-anchor="middle">6 AM</text><line class="dd-tick" x1="88.0" y1="138.2" x2="85.0" y2="137.7"/><line class="dd-tick" x1="93.5" y1="119.9" x2="90.8" y2="118.7"/><line class="dd-tick" x1="103.5" y1="103.7" x2="101.2" y2="101.8"/><line class="dd-tick" x1="117.4" y1="90.7" x2="115.7" y2="88.3"/><line class="dd-tick" x1="134.2" y1="81.7" x2="133.2" y2="78.9"/><line class="dd-tick major" x1="153.2" y1="81.3" x2="152.5" y2="74.4"/><text class="dd-hour" x="154.5" y="97.8" text-anchor="middle">noon</text><line class="dd-tick" x1="171.8" y1="78.0" x2="172.3" y2="75.0"/><line class="dd-tick" x1="190.1" y1="83.5" x2="191.3" y2="80.8"/><line class="dd-tick" x1="206.3" y1="93.5" x2="208.2" y2="91.2"/><line class="dd-tick" x1="219.3" y1="107.4" x2="221.7" y2="105.7"/><line class="dd-tick" x1="228.3" y1="124.2" x2="231.1" y2="123.2"/><line class="dd-tick major" x1="228.7" y1="143.2" x2="235.6" y2="142.5"/><text class="dd-hour" x="215.7" y="148.0" text-anchor="middle">6 PM</text><line class="dd-tick" x1="232.0" y1="161.8" x2="235.0" y2="162.3"/><line class="dd-tick" x1="226.5" y1="180.1" x2="229.2" y2="181.3"/><line class="dd-tick" x1="216.5" y1="196.3" x2="218.8" y2="198.2"/><line class="dd-tick" x1="202.6" y1="209.3" x2="204.3" y2="211.7"/><line class="dd-tick" x1="185.8" y1="218.3" x2="186.8" y2="221.1"/><line class="dd-edge" x1="89.9" y1="123.5" x2="69.3" y2="115.7"/><text class="dd-edge-label" x="64.6" y="107.9" text-anchor="end"><tspan x="64.6">sunrise</tspan><tspan class="dd-time" x="64.6" dy="13">7:45 AM</tspan></text><line class="dd-edge" x1="230.1" y1="123.5" x2="250.7" y2="115.7"/><text class="dd-edge-label" x="255.4" y="107.9" text-anchor="start"><tspan x="255.4">sunset</tspan><tspan class="dd-time" x="255.4" dy="13">4:59 PM</tspan></text><g class="sun-arc-sun dd-marker" transform="translate(194.6 73.5)"><circle r="15" class="dd-halo"/><line x1="11.0" y1="0.0" x2="15.0" y2="0.0"/><line x1="7.8" y1="7.8" x2="10.6" y2="10.6"/><line x1="0.0" y1="11.0" x2="0.0" y2="15.0"/><line x1="-7.8" y1="7.8" x2="-10.6" y2="10.6"/><line x1="-11.0" y1="0.0" x2="-15.0" y2="0.0"/><line x1="-7.8" y1="-7.8" x2="-10.6" y2="-10.6"/><line x1="-0.0" y1="-11.0" x2="-0.0" y2="-15.0"/><line x1="7.8" y1="-7.8" x2="10.6" y2="-10.6"/><circle r="7.5"/></g><text class="dd-now" x="160" y="152" text-anchor="middle">2:00 PM</text><text class="dd-now-sub" x="160" y="168" text-anchor="middle">midday at top</text></svg><p class="sun-arc-text">6h 14m since sunrise · 3h 0m to sunset</p><p class="muted small">By the clock, with midday (halfway from sunrise to sunset) at the top: the sun on the dial is not its height or bearing in the sky.</p></div></div>
+<footer class="panel-sources">Data: Computed locally · NOAA solar algorithm</footer></section></figure>
+<figure class="case"><figcaption>Short day, by night<span class="cap-sub">December 21, 2026, 9:00 PM · daylight 9h 14m</span></figcaption>
+<section class="panel panel-secondary"><header class="panel-head"><h2>Daylight</h2><span class="panel-sub">the day and night on a 24-hour dial</span></header>
+<div class="panel-body"><div class="dd"><svg viewBox="0 0 320 300" role="img" aria-label="24-hour dial at 9:00 PM: sunrise 7:46 AM, sunset 4:59 PM; 4h 0m since sunset, 10h 46m to sunrise."><path class="dd-day" d="M 74.0 117.4 A 92 92 0 0 1 246.0 117.4 L 231.1 123.0 A 76 76 0 0 0 88.9 123.0 Z"/><path class="dd-night" d="M 246.0 117.4 A 92 92 0 1 1 74.0 117.4 L 88.9 123.0 A 76 76 0 1 0 231.1 123.0 Z"/><line class="dd-tick major" x1="166.9" y1="218.7" x2="167.6" y2="225.6"/><text class="dd-hour" x="165.6" y="209.2" text-anchor="middle">midnight</text><line class="dd-tick" x1="148.2" y1="222.0" x2="147.7" y2="225.0"/><line class="dd-tick" x1="130.0" y1="216.5" x2="128.8" y2="219.3"/><line class="dd-tick" x1="113.8" y1="206.5" x2="111.9" y2="208.8"/><line class="dd-tick" x1="100.7" y1="192.6" x2="98.3" y2="194.4"/><line class="dd-tick" x1="91.7" y1="175.8" x2="88.9" y2="176.9"/><line class="dd-tick major" x1="91.3" y1="156.9" x2="84.4" y2="157.6"/><text class="dd-hour" x="104.3" y="159.1" text-anchor="middle">6 AM</text><line class="dd-tick" x1="88.0" y1="138.2" x2="85.0" y2="137.7"/><line class="dd-tick" x1="93.5" y1="120.0" x2="90.7" y2="118.8"/><line class="dd-tick" x1="103.5" y1="103.8" x2="101.2" y2="101.9"/><line class="dd-tick" x1="117.4" y1="90.7" x2="115.6" y2="88.3"/><line class="dd-tick" x1="134.2" y1="81.7" x2="133.1" y2="78.9"/><line class="dd-tick major" x1="153.1" y1="81.3" x2="152.4" y2="74.4"/><text class="dd-hour" x="154.4" y="97.8" text-anchor="middle">noon</text><line class="dd-tick" x1="171.8" y1="78.0" x2="172.3" y2="75.0"/><line class="dd-tick" x1="190.0" y1="83.5" x2="191.2" y2="80.7"/><line class="dd-tick" x1="206.2" y1="93.5" x2="208.1" y2="91.2"/><line class="dd-tick" x1="219.3" y1="107.4" x2="221.7" y2="105.6"/><line class="dd-tick" x1="228.3" y1="124.2" x2="231.1" y2="123.1"/><line class="dd-tick major" x1="228.7" y1="143.1" x2="235.6" y2="142.4"/><text class="dd-hour" x="215.7" y="147.9" text-anchor="middle">6 PM</text><line class="dd-tick" x1="232.0" y1="161.8" x2="235.0" y2="162.3"/><line class="dd-tick" x1="226.5" y1="180.0" x2="229.3" y2="181.2"/><line class="dd-tick" x1="216.5" y1="196.2" x2="218.8" y2="198.1"/><line class="dd-tick" x1="202.6" y1="209.3" x2="204.4" y2="211.7"/><line class="dd-tick" x1="185.8" y1="218.3" x2="186.9" y2="221.1"/><line class="dd-edge" x1="89.9" y1="123.4" x2="69.3" y2="115.6"/><text class="dd-edge-label" x="64.6" y="107.8" text-anchor="end"><tspan x="64.6">sunrise</tspan><tspan class="dd-time" x="64.6" dy="13">7:46 AM</tspan></text><line class="dd-edge" x1="230.1" y1="123.4" x2="250.7" y2="115.6"/><text class="dd-edge-label" x="255.4" y="107.8" text-anchor="start"><tspan x="255.4">sunset</tspan><tspan class="dd-time" x="255.4" dy="13">4:59 PM</tspan></text><g class="sun-arc-moon dd-marker" transform="translate(225.0 203.2)"><circle r="12" class="dd-halo"/><mask id="dd-moon-5"><circle r="10" fill="white"/><circle cx="5" cy="-3" r="8.5" fill="black"/></mask><circle r="9" mask="url(#dd-moon-5)"/></g><text class="dd-now" x="160" y="152" text-anchor="middle">9:00 PM</text><text class="dd-now-sub" x="160" y="168" text-anchor="middle">midday at top</text></svg><p class="sun-arc-text">4h 0m since sunset · 10h 46m to sunrise</p><p class="muted small">By the clock, with midday at the top: the moon marks the night only; it is not where the moon is in the sky, and its shape is not the moon's phase.</p></div></div>
+<footer class="panel-sources">Data: Computed locally · NOAA solar algorithm</footer></section></figure>
+<figure class="case"><figcaption>Long day, by day<span class="cap-sub">June 21, 2026, 2:00 PM · daylight 15h 7m</span></figcaption>
+<section class="panel panel-secondary"><header class="panel-head"><h2>Daylight</h2><span class="panel-sub">the day and night on a 24-hour dial</span></header>
+<div class="panel-body"><div class="dd"><svg viewBox="0 0 320 300" role="img" aria-label="24-hour dial at 2:00 PM: sunrise 5:52 AM, sunset 8:59 PM; 8h 7m since sunrise, 7h 0m to sunset."><path class="dd-day" d="M 75.5 186.5 A 92 92 0 1 1 244.5 186.5 L 229.8 180.1 A 76 76 0 1 0 90.2 180.1 Z"/><path class="dd-night" d="M 244.5 186.5 A 92 92 0 0 1 75.5 186.5 L 90.2 180.1 A 76 76 0 0 0 229.8 180.1 Z"/><line class="dd-tick major" x1="185.4" y1="214.2" x2="188.0" y2="220.7"/><text class="dd-hour" x="180.6" y="205.6" text-anchor="middle">midnight</text><line class="dd-tick" x1="168.4" y1="222.5" x2="168.7" y2="225.5"/><line class="dd-tick" x1="149.3" y1="222.2" x2="148.9" y2="225.2"/><line class="dd-tick" x1="131.0" y1="217.0" x2="129.8" y2="219.7"/><line class="dd-tick" x1="114.6" y1="207.2" x2="112.8" y2="209.5"/><line class="dd-tick" x1="101.4" y1="193.5" x2="99.0" y2="195.3"/><line class="dd-tick major" x1="95.8" y1="175.4" x2="89.3" y2="178.0"/><text class="dd-hour" x="107.9" y="174.1" text-anchor="middle">6 AM</text><line class="dd-tick" x1="87.5" y1="158.4" x2="84.5" y2="158.7"/><line class="dd-tick" x1="87.8" y1="139.3" x2="84.8" y2="138.9"/><line class="dd-tick" x1="93.0" y1="121.0" x2="90.3" y2="119.8"/><line class="dd-tick" x1="102.8" y1="104.6" x2="100.5" y2="102.8"/><line class="dd-tick" x1="116.5" y1="91.4" x2="114.7" y2="89.0"/><line class="dd-tick major" x1="134.6" y1="85.8" x2="132.0" y2="79.3"/><text class="dd-hour" x="139.4" y="101.4" text-anchor="middle">noon</text><line class="dd-tick" x1="151.6" y1="77.5" x2="151.3" y2="74.5"/><line class="dd-tick" x1="170.7" y1="77.8" x2="171.1" y2="74.8"/><line class="dd-tick" x1="189.0" y1="83.0" x2="190.2" y2="80.3"/><line class="dd-tick" x1="205.4" y1="92.8" x2="207.2" y2="90.5"/><line class="dd-tick" x1="218.6" y1="106.5" x2="221.0" y2="104.7"/><line class="dd-tick major" x1="224.2" y1="124.6" x2="230.7" y2="122.0"/><text class="dd-hour" x="212.1" y="132.9" text-anchor="middle">6 PM</text><line class="dd-tick" x1="232.5" y1="141.6" x2="235.5" y2="141.3"/><line class="dd-tick" x1="232.2" y1="160.7" x2="235.2" y2="161.1"/><line class="dd-tick" x1="227.0" y1="179.0" x2="229.7" y2="180.2"/><line class="dd-tick" x1="217.2" y1="195.4" x2="219.5" y2="197.2"/><line class="dd-tick" x1="203.5" y1="208.6" x2="205.3" y2="211.0"/><line class="dd-edge" x1="91.1" y1="179.7" x2="70.9" y2="188.4"/><text class="dd-edge-label" x="66.4" y="198.4" text-anchor="end"><tspan x="66.4">sunrise</tspan><tspan class="dd-time" x="66.4" dy="13">5:52 AM</tspan></text><line class="dd-edge" x1="228.9" y1="179.7" x2="249.1" y2="188.4"/><text class="dd-edge-label" x="253.6" y="198.4" text-anchor="start"><tspan x="253.6">sunset</tspan><tspan class="dd-time" x="253.6" dy="13">8:59 PM</tspan></text><g class="sun-arc-sun dd-marker" transform="translate(172.3 66.9)"><circle r="15" class="dd-halo"/><line x1="11.0" y1="0.0" x2="15.0" y2="0.0"/><line x1="7.8" y1="7.8" x2="10.6" y2="10.6"/><line x1="0.0" y1="11.0" x2="0.0" y2="15.0"/><line x1="-7.8" y1="7.8" x2="-10.6" y2="10.6"/><line x1="-11.0" y1="0.0" x2="-15.0" y2="0.0"/><line x1="-7.8" y1="-7.8" x2="-10.6" y2="-10.6"/><line x1="-0.0" y1="-11.0" x2="-0.0" y2="-15.0"/><line x1="7.8" y1="-7.8" x2="10.6" y2="-10.6"/><circle r="7.5"/></g><text class="dd-now" x="160" y="152" text-anchor="middle">2:00 PM</text><text class="dd-now-sub" x="160" y="168" text-anchor="middle">midday at top</text></svg><p class="sun-arc-text">8h 7m since sunrise · 7h 0m to sunset</p><p class="muted small">By the clock, with midday (halfway from sunrise to sunset) at the top: the sun on the dial is not its height or bearing in the sky.</p></div></div>
+<footer class="panel-sources">Data: Computed locally · NOAA solar algorithm</footer></section></figure>
+<figure class="case"><figcaption>Long day, by night<span class="cap-sub">June 21, 2026, 11:00 PM · daylight 15h 7m</span></figcaption>
+<section class="panel panel-secondary"><header class="panel-head"><h2>Daylight</h2><span class="panel-sub">the day and night on a 24-hour dial</span></header>
+<div class="panel-body"><div class="dd"><svg viewBox="0 0 320 300" role="img" aria-label="24-hour dial at 11:00 PM: sunrise 5:53 AM, sunset 8:59 PM; 2h 0m since sunset, 6h 53m to sunrise."><path class="dd-day" d="M 75.5 186.4 A 92 92 0 1 1 244.5 186.4 L 229.8 180.1 A 76 76 0 1 0 90.2 180.1 Z"/><path class="dd-night" d="M 244.5 186.4 A 92 92 0 0 1 75.5 186.4 L 90.2 180.1 A 76 76 0 0 0 229.8 180.1 Z"/><line class="dd-tick major" x1="185.4" y1="214.2" x2="188.0" y2="220.7"/><text class="dd-hour" x="180.6" y="205.6" text-anchor="middle">midnight</text><line class="dd-tick" x1="168.4" y1="222.5" x2="168.7" y2="225.5"/><line class="dd-tick" x1="149.3" y1="222.2" x2="148.9" y2="225.2"/><line class="dd-tick" x1="131.0" y1="217.0" x2="129.8" y2="219.8"/><line class="dd-tick" x1="114.7" y1="207.2" x2="112.8" y2="209.6"/><line class="dd-tick" x1="101.4" y1="193.5" x2="99.0" y2="195.3"/><line class="dd-tick major" x1="95.8" y1="175.4" x2="89.3" y2="178.0"/><text class="dd-hour" x="107.9" y="174.1" text-anchor="middle">6 AM</text><line class="dd-tick" x1="87.5" y1="158.4" x2="84.5" y2="158.7"/><line class="dd-tick" x1="87.8" y1="139.3" x2="84.8" y2="138.9"/><line class="dd-tick" x1="93.0" y1="121.0" x2="90.2" y2="119.8"/><line class="dd-tick" x1="102.8" y1="104.7" x2="100.4" y2="102.8"/><line class="dd-tick" x1="116.5" y1="91.4" x2="114.7" y2="89.0"/><line class="dd-tick major" x1="134.6" y1="85.8" x2="132.0" y2="79.3"/><text class="dd-hour" x="139.4" y="101.4" text-anchor="middle">noon</text><line class="dd-tick" x1="151.6" y1="77.5" x2="151.3" y2="74.5"/><line class="dd-tick" x1="170.7" y1="77.8" x2="171.1" y2="74.8"/><line class="dd-tick" x1="189.0" y1="83.0" x2="190.2" y2="80.2"/><line class="dd-tick" x1="205.3" y1="92.8" x2="207.2" y2="90.4"/><line class="dd-tick" x1="218.6" y1="106.5" x2="221.0" y2="104.7"/><line class="dd-tick major" x1="224.2" y1="124.6" x2="230.7" y2="122.0"/><text class="dd-hour" x="212.1" y="132.9" text-anchor="middle">6 PM</text><line class="dd-tick" x1="232.5" y1="141.6" x2="235.5" y2="141.3"/><line class="dd-tick" x1="232.2" y1="160.7" x2="235.2" y2="161.1"/><line class="dd-tick" x1="227.0" y1="179.0" x2="229.8" y2="180.2"/><line class="dd-tick" x1="217.2" y1="195.3" x2="219.6" y2="197.2"/><line class="dd-tick" x1="203.5" y1="208.6" x2="205.3" y2="211.0"/><line class="dd-edge" x1="91.1" y1="179.7" x2="70.9" y2="188.4"/><text class="dd-edge-label" x="66.3" y="198.4" text-anchor="end"><tspan x="66.3">sunrise</tspan><tspan class="dd-time" x="66.3" dy="13">5:53 AM</tspan></text><line class="dd-edge" x1="228.9" y1="179.7" x2="249.1" y2="188.4"/><text class="dd-edge-label" x="253.7" y="198.4" text-anchor="start"><tspan x="253.7">sunset</tspan><tspan class="dd-time" x="253.7" dy="13">8:59 PM</tspan></text><g class="sun-arc-moon dd-marker" transform="translate(210.1 217.4)"><circle r="12" class="dd-halo"/><mask id="dd-moon-6"><circle r="10" fill="white"/><circle cx="5" cy="-3" r="8.5" fill="black"/></mask><circle r="9" mask="url(#dd-moon-6)"/></g><text class="dd-now" x="160" y="152" text-anchor="middle">11:00 PM</text><text class="dd-now-sub" x="160" y="168" text-anchor="middle">midday at top</text></svg><p class="sun-arc-text">2h 0m since sunset · 6h 53m to sunrise</p><p class="muted small">By the clock, with midday at the top: the moon marks the night only; it is not where the moon is in the sky, and its shape is not the moon's phase.</p></div></div>
+<footer class="panel-sources">Data: Computed locally · NOAA solar algorithm</footer></section></figure>
+</div>
+
+<h2 class="sec">3. The same four, 12:00 by the clock at the top</h2>
+<p class="n">Shown because it reads differently: the dial is then a 24-hour clock face, but the light arc leans to the afternoon, most in summer (daylight saving time), and sunrise and sunset are not level.</p>
+<div class="grid">
+<figure class="case"><figcaption>Short day, by day<span class="cap-sub">December 21, 2026, 2:00 PM · daylight 9h 14m</span></figcaption>
+<section class="panel panel-secondary"><header class="panel-head"><h2>Daylight</h2><span class="panel-sub">the day and night on a 24-hour dial</span></header>
+<div class="panel-body"><div class="dd"><svg viewBox="0 0 320 300" role="img" aria-label="24-hour dial at 2:00 PM: sunrise 7:45 AM, sunset 4:59 PM; 6h 14m since sunrise, 3h 0m to sunset."><path class="dd-day" d="M 77.5 109.3 A 92 92 0 0 1 248.8 125.8 L 233.3 130.0 A 76 76 0 0 0 91.8 116.4 Z"/><path class="dd-night" d="M 248.8 125.8 A 92 92 0 1 1 77.5 109.3 L 91.8 116.4 A 76 76 0 1 0 233.3 130.0 Z"/><line class="dd-tick major" x1="160.0" y1="219.0" x2="160.0" y2="226.0"/><text class="dd-hour" x="160.0" y="209.5" text-anchor="middle">midnight</text><line class="dd-tick" x1="141.1" y1="220.5" x2="140.3" y2="223.4"/><line class="dd-tick" x1="123.5" y1="213.2" x2="122.0" y2="215.8"/><line class="dd-tick" x1="108.4" y1="201.6" x2="106.3" y2="203.7"/><line class="dd-tick" x1="96.8" y1="186.5" x2="94.2" y2="188.0"/><line class="dd-tick" x1="89.5" y1="168.9" x2="86.6" y2="169.7"/><line class="dd-tick major" x1="91.0" y1="150.0" x2="84.0" y2="150.0"/><text class="dd-hour" x="104.0" y="153.5" text-anchor="middle">6 AM</text><line class="dd-tick" x1="89.5" y1="131.1" x2="86.6" y2="130.3"/><line class="dd-tick" x1="96.8" y1="113.5" x2="94.2" y2="112.0"/><line class="dd-tick" x1="108.4" y1="98.4" x2="106.3" y2="96.3"/><line class="dd-tick" x1="123.5" y1="86.8" x2="122.0" y2="84.2"/><line class="dd-tick" x1="141.1" y1="79.5" x2="140.3" y2="76.6"/><line class="dd-tick major" x1="160.0" y1="81.0" x2="160.0" y2="74.0"/><text class="dd-hour" x="160.0" y="97.5" text-anchor="middle">noon</text><line class="dd-tick" x1="178.9" y1="79.5" x2="179.7" y2="76.6"/><line class="dd-tick" x1="196.5" y1="86.8" x2="198.0" y2="84.2"/><line class="dd-tick" x1="211.6" y1="98.4" x2="213.7" y2="96.3"/><line class="dd-tick" x1="223.2" y1="113.5" x2="225.8" y2="112.0"/><line class="dd-tick" x1="230.5" y1="131.1" x2="233.4" y2="130.3"/><line class="dd-tick major" x1="229.0" y1="150.0" x2="236.0" y2="150.0"/><text class="dd-hour" x="216.0" y="153.5" text-anchor="middle">6 PM</text><line class="dd-tick" x1="230.5" y1="168.9" x2="233.4" y2="169.7"/><line class="dd-tick" x1="223.2" y1="186.5" x2="225.8" y2="188.0"/><line class="dd-tick" x1="211.6" y1="201.6" x2="213.7" y2="203.7"/><line class="dd-tick" x1="196.5" y1="213.2" x2="198.0" y2="215.8"/><line class="dd-tick" x1="178.9" y1="220.5" x2="179.7" y2="223.4"/><line class="dd-edge" x1="92.7" y1="116.8" x2="73.0" y2="107.1"/><text class="dd-edge-label" x="68.5" y="98.9" text-anchor="end"><tspan x="68.5">sunrise</tspan><tspan class="dd-time" x="68.5" dy="13">7:45 AM</tspan></text><line class="dd-edge" x1="232.4" y1="130.3" x2="253.6" y2="124.5"/><text class="dd-edge-label" x="258.4" y="117.2" text-anchor="start"><tspan x="258.4">sunset</tspan><tspan class="dd-time" x="258.4" dy="13">4:59 PM</tspan></text><g class="sun-arc-sun dd-marker" transform="translate(202.0 77.3)"><circle r="15" class="dd-halo"/><line x1="11.0" y1="0.0" x2="15.0" y2="0.0"/><line x1="7.8" y1="7.8" x2="10.6" y2="10.6"/><line x1="0.0" y1="11.0" x2="0.0" y2="15.0"/><line x1="-7.8" y1="7.8" x2="-10.6" y2="10.6"/><line x1="-11.0" y1="0.0" x2="-15.0" y2="0.0"/><line x1="-7.8" y1="-7.8" x2="-10.6" y2="-10.6"/><line x1="-0.0" y1="-11.0" x2="-0.0" y2="-15.0"/><line x1="7.8" y1="-7.8" x2="10.6" y2="-10.6"/><circle r="7.5"/></g><text class="dd-now" x="160" y="152" text-anchor="middle">2:00 PM</text><text class="dd-now-sub" x="160" y="168" text-anchor="middle">12:00 at top</text></svg><p class="sun-arc-text">6h 14m since sunrise · 3h 0m to sunset</p><p class="muted small">By the clock, with 12:00 at the top: the sun on the dial is not its height or bearing in the sky.</p></div></div>
+<footer class="panel-sources">Data: Computed locally · NOAA solar algorithm</footer></section></figure>
+<figure class="case"><figcaption>Short day, by night<span class="cap-sub">December 21, 2026, 9:00 PM · daylight 9h 14m</span></figcaption>
+<section class="panel panel-secondary"><header class="panel-head"><h2>Daylight</h2><span class="panel-sub">the day and night on a 24-hour dial</span></header>
+<div class="panel-body"><div class="dd"><svg viewBox="0 0 320 300" role="img" aria-label="24-hour dial at 9:00 PM: sunrise 7:46 AM, sunset 4:59 PM; 4h 0m since sunset, 10h 46m to sunrise."><path class="dd-day" d="M 77.7 108.9 A 92 92 0 0 1 248.8 125.8 L 233.3 130.0 A 76 76 0 0 0 92.0 116.1 Z"/><path class="dd-night" d="M 248.8 125.8 A 92 92 0 1 1 77.7 108.9 L 92.0 116.1 A 76 76 0 1 0 233.3 130.0 Z"/><line class="dd-tick major" x1="160.0" y1="219.0" x2="160.0" y2="226.0"/><text class="dd-hour" x="160.0" y="209.5" text-anchor="middle">midnight</text><line class="dd-tick" x1="141.1" y1="220.5" x2="140.3" y2="223.4"/><line class="dd-tick" x1="123.5" y1="213.2" x2="122.0" y2="215.8"/><line class="dd-tick" x1="108.4" y1="201.6" x2="106.3" y2="203.7"/><line class="dd-tick" x1="96.8" y1="186.5" x2="94.2" y2="188.0"/><line class="dd-tick" x1="89.5" y1="168.9" x2="86.6" y2="169.7"/><line class="dd-tick major" x1="91.0" y1="150.0" x2="84.0" y2="150.0"/><text class="dd-hour" x="104.0" y="153.5" text-anchor="middle">6 AM</text><line class="dd-tick" x1="89.5" y1="131.1" x2="86.6" y2="130.3"/><line class="dd-tick" x1="96.8" y1="113.5" x2="94.2" y2="112.0"/><line class="dd-tick" x1="108.4" y1="98.4" x2="106.3" y2="96.3"/><line class="dd-tick" x1="123.5" y1="86.8" x2="122.0" y2="84.2"/><line class="dd-tick" x1="141.1" y1="79.5" x2="140.3" y2="76.6"/><line class="dd-tick major" x1="160.0" y1="81.0" x2="160.0" y2="74.0"/><text class="dd-hour" x="160.0" y="97.5" text-anchor="middle">noon</text><line class="dd-tick" x1="178.9" y1="79.5" x2="179.7" y2="76.6"/><line class="dd-tick" x1="196.5" y1="86.8" x2="198.0" y2="84.2"/><line class="dd-tick" x1="211.6" y1="98.4" x2="213.7" y2="96.3"/><line class="dd-tick" x1="223.2" y1="113.5" x2="225.8" y2="112.0"/><line class="dd-tick" x1="230.5" y1="131.1" x2="233.4" y2="130.3"/><line class="dd-tick major" x1="229.0" y1="150.0" x2="236.0" y2="150.0"/><text class="dd-hour" x="216.0" y="153.5" text-anchor="middle">6 PM</text><line class="dd-tick" x1="230.5" y1="168.9" x2="233.4" y2="169.7"/><line class="dd-tick" x1="223.2" y1="186.5" x2="225.8" y2="188.0"/><line class="dd-tick" x1="211.6" y1="201.6" x2="213.7" y2="203.7"/><line class="dd-tick" x1="196.5" y1="213.2" x2="198.0" y2="215.8"/><line class="dd-tick" x1="178.9" y1="220.5" x2="179.7" y2="223.4"/><line class="dd-edge" x1="92.9" y1="116.5" x2="73.2" y2="106.7"/><text class="dd-edge-label" x="68.7" y="98.5" text-anchor="end"><tspan x="68.7">sunrise</tspan><tspan class="dd-time" x="68.7" dy="13">7:46 AM</tspan></text><line class="dd-edge" x1="232.4" y1="130.3" x2="253.6" y2="124.5"/><text class="dd-edge-label" x="258.4" y="117.2" text-anchor="start"><tspan x="258.4">sunset</tspan><tspan class="dd-time" x="258.4" dy="13">4:59 PM</tspan></text><g class="sun-arc-moon dd-marker" transform="translate(219.4 209.4)"><circle r="12" class="dd-halo"/><mask id="dd-moon-7"><circle r="10" fill="white"/><circle cx="5" cy="-3" r="8.5" fill="black"/></mask><circle r="9" mask="url(#dd-moon-7)"/></g><text class="dd-now" x="160" y="152" text-anchor="middle">9:00 PM</text><text class="dd-now-sub" x="160" y="168" text-anchor="middle">12:00 at top</text></svg><p class="sun-arc-text">4h 0m since sunset · 10h 46m to sunrise</p><p class="muted small">By the clock, with 12:00 at the top: the moon marks the night only; it is not where the moon is in the sky, and its shape is not the moon's phase.</p></div></div>
+<footer class="panel-sources">Data: Computed locally · NOAA solar algorithm</footer></section></figure>
+<figure class="case"><figcaption>Long day, by day<span class="cap-sub">June 21, 2026, 2:00 PM · daylight 15h 7m</span></figcaption>
+<section class="panel panel-secondary"><header class="panel-head"><h2>Daylight</h2><span class="panel-sub">the day and night on a 24-hour dial</span></header>
+<div class="panel-body"><div class="dd"><svg viewBox="0 0 320 300" role="img" aria-label="24-hour dial at 2:00 PM: sunrise 5:52 AM, sunset 8:59 PM; 8h 7m since sunrise, 7h 0m to sunset."><path class="dd-day" d="M 68.1 153.2 A 92 92 0 1 1 225.3 214.8 L 214.0 203.5 A 76 76 0 1 0 84.0 152.7 Z"/><path class="dd-night" d="M 225.3 214.8 A 92 92 0 0 1 68.1 153.2 L 84.0 152.7 A 76 76 0 0 0 214.0 203.5 Z"/><line class="dd-tick major" x1="160.0" y1="219.0" x2="160.0" y2="226.0"/><text class="dd-hour" x="160.0" y="209.5" text-anchor="middle">midnight</text><line class="dd-tick" x1="141.1" y1="220.5" x2="140.3" y2="223.4"/><line class="dd-tick" x1="123.5" y1="213.2" x2="122.0" y2="215.8"/><line class="dd-tick" x1="108.4" y1="201.6" x2="106.3" y2="203.7"/><line class="dd-tick" x1="96.8" y1="186.5" x2="94.2" y2="188.0"/><line class="dd-tick" x1="89.5" y1="168.9" x2="86.6" y2="169.7"/><line class="dd-tick major" x1="91.0" y1="150.0" x2="84.0" y2="150.0"/><text class="dd-hour" x="104.0" y="153.5" text-anchor="middle">6 AM</text><line class="dd-tick" x1="89.5" y1="131.1" x2="86.6" y2="130.3"/><line class="dd-tick" x1="96.8" y1="113.5" x2="94.2" y2="112.0"/><line class="dd-tick" x1="108.4" y1="98.4" x2="106.3" y2="96.3"/><line class="dd-tick" x1="123.5" y1="86.8" x2="122.0" y2="84.2"/><line class="dd-tick" x1="141.1" y1="79.5" x2="140.3" y2="76.6"/><line class="dd-tick major" x1="160.0" y1="81.0" x2="160.0" y2="74.0"/><text class="dd-hour" x="160.0" y="97.5" text-anchor="middle">noon</text><line class="dd-tick" x1="178.9" y1="79.5" x2="179.7" y2="76.6"/><line class="dd-tick" x1="196.5" y1="86.8" x2="198.0" y2="84.2"/><line class="dd-tick" x1="211.6" y1="98.4" x2="213.7" y2="96.3"/><line class="dd-tick" x1="223.2" y1="113.5" x2="225.8" y2="112.0"/><line class="dd-tick" x1="230.5" y1="131.1" x2="233.4" y2="130.3"/><line class="dd-tick major" x1="229.0" y1="150.0" x2="236.0" y2="150.0"/><text class="dd-hour" x="216.0" y="153.5" text-anchor="middle">6 PM</text><line class="dd-tick" x1="230.5" y1="168.9" x2="233.4" y2="169.7"/><line class="dd-tick" x1="223.2" y1="186.5" x2="225.8" y2="188.0"/><line class="dd-tick" x1="211.6" y1="201.6" x2="213.7" y2="203.7"/><line class="dd-tick" x1="196.5" y1="213.2" x2="198.0" y2="215.8"/><line class="dd-tick" x1="178.9" y1="220.5" x2="179.7" y2="223.4"/><line class="dd-edge" x1="85.0" y1="152.6" x2="63.1" y2="153.4"/><text class="dd-edge-label" x="58.1" y="161.6" text-anchor="end"><tspan x="58.1">sunrise</tspan><tspan class="dd-time" x="58.1" dy="13">5:52 AM</tspan></text><line class="dd-edge" x1="213.3" y1="202.8" x2="228.9" y2="218.3"/><text class="dd-edge-label" x="232.4" y="229.8" text-anchor="start"><tspan x="232.4">sunset</tspan><tspan class="dd-time" x="232.4" dy="13">8:59 PM</tspan></text><g class="sun-arc-sun dd-marker" transform="translate(202.0 77.3)"><circle r="15" class="dd-halo"/><line x1="11.0" y1="0.0" x2="15.0" y2="0.0"/><line x1="7.8" y1="7.8" x2="10.6" y2="10.6"/><line x1="0.0" y1="11.0" x2="0.0" y2="15.0"/><line x1="-7.8" y1="7.8" x2="-10.6" y2="10.6"/><line x1="-11.0" y1="0.0" x2="-15.0" y2="0.0"/><line x1="-7.8" y1="-7.8" x2="-10.6" y2="-10.6"/><line x1="-0.0" y1="-11.0" x2="-0.0" y2="-15.0"/><line x1="7.8" y1="-7.8" x2="10.6" y2="-10.6"/><circle r="7.5"/></g><text class="dd-now" x="160" y="152" text-anchor="middle">2:00 PM</text><text class="dd-now-sub" x="160" y="168" text-anchor="middle">12:00 at top</text></svg><p class="sun-arc-text">8h 7m since sunrise · 7h 0m to sunset</p><p class="muted small">By the clock, with 12:00 at the top: the sun on the dial is not its height or bearing in the sky.</p></div></div>
+<footer class="panel-sources">Data: Computed locally · NOAA solar algorithm</footer></section></figure>
+<figure class="case"><figcaption>Long day, by night<span class="cap-sub">June 21, 2026, 11:00 PM · daylight 15h 7m</span></figcaption>
+<section class="panel panel-secondary"><header class="panel-head"><h2>Daylight</h2><span class="panel-sub">the day and night on a 24-hour dial</span></header>
+<div class="panel-body"><div class="dd"><svg viewBox="0 0 320 300" role="img" aria-label="24-hour dial at 11:00 PM: sunrise 5:53 AM, sunset 8:59 PM; 2h 0m since sunset, 6h 53m to sunrise."><path class="dd-day" d="M 68.0 152.8 A 92 92 0 1 1 225.3 214.8 L 214.0 203.5 A 76 76 0 1 0 84.0 152.3 Z"/><path class="dd-night" d="M 225.3 214.8 A 92 92 0 0 1 68.0 152.8 L 84.0 152.3 A 76 76 0 0 0 214.0 203.5 Z"/><line class="dd-tick major" x1="160.0" y1="219.0" x2="160.0" y2="226.0"/><text class="dd-hour" x="160.0" y="209.5" text-anchor="middle">midnight</text><line class="dd-tick" x1="141.1" y1="220.5" x2="140.3" y2="223.4"/><line class="dd-tick" x1="123.5" y1="213.2" x2="122.0" y2="215.8"/><line class="dd-tick" x1="108.4" y1="201.6" x2="106.3" y2="203.7"/><line class="dd-tick" x1="96.8" y1="186.5" x2="94.2" y2="188.0"/><line class="dd-tick" x1="89.5" y1="168.9" x2="86.6" y2="169.7"/><line class="dd-tick major" x1="91.0" y1="150.0" x2="84.0" y2="150.0"/><text class="dd-hour" x="104.0" y="153.5" text-anchor="middle">6 AM</text><line class="dd-tick" x1="89.5" y1="131.1" x2="86.6" y2="130.3"/><line class="dd-tick" x1="96.8" y1="113.5" x2="94.2" y2="112.0"/><line class="dd-tick" x1="108.4" y1="98.4" x2="106.3" y2="96.3"/><line class="dd-tick" x1="123.5" y1="86.8" x2="122.0" y2="84.2"/><line class="dd-tick" x1="141.1" y1="79.5" x2="140.3" y2="76.6"/><line class="dd-tick major" x1="160.0" y1="81.0" x2="160.0" y2="74.0"/><text class="dd-hour" x="160.0" y="97.5" text-anchor="middle">noon</text><line class="dd-tick" x1="178.9" y1="79.5" x2="179.7" y2="76.6"/><line class="dd-tick" x1="196.5" y1="86.8" x2="198.0" y2="84.2"/><line class="dd-tick" x1="211.6" y1="98.4" x2="213.7" y2="96.3"/><line class="dd-tick" x1="223.2" y1="113.5" x2="225.8" y2="112.0"/><line class="dd-tick" x1="230.5" y1="131.1" x2="233.4" y2="130.3"/><line class="dd-tick major" x1="229.0" y1="150.0" x2="236.0" y2="150.0"/><text class="dd-hour" x="216.0" y="153.5" text-anchor="middle">6 PM</text><line class="dd-tick" x1="230.5" y1="168.9" x2="233.4" y2="169.7"/><line class="dd-tick" x1="223.2" y1="186.5" x2="225.8" y2="188.0"/><line class="dd-tick" x1="211.6" y1="201.6" x2="213.7" y2="203.7"/><line class="dd-tick" x1="196.5" y1="213.2" x2="198.0" y2="215.8"/><line class="dd-tick" x1="178.9" y1="220.5" x2="179.7" y2="223.4"/><line class="dd-edge" x1="85.0" y1="152.3" x2="63.0" y2="153.0"/><text class="dd-edge-label" x="58.0" y="161.1" text-anchor="end"><tspan x="58.0">sunrise</tspan><tspan class="dd-time" x="58.0" dy="13">5:53 AM</tspan></text><line class="dd-edge" x1="213.3" y1="202.8" x2="228.9" y2="218.3"/><text class="dd-edge-label" x="232.4" y="229.8" text-anchor="start"><tspan x="232.4">sunset</tspan><tspan class="dd-time" x="232.4" dy="13">8:59 PM</tspan></text><g class="sun-arc-moon dd-marker" transform="translate(181.7 231.1)"><circle r="12" class="dd-halo"/><mask id="dd-moon-8"><circle r="10" fill="white"/><circle cx="5" cy="-3" r="8.5" fill="black"/></mask><circle r="9" mask="url(#dd-moon-8)"/></g><text class="dd-now" x="160" y="152" text-anchor="middle">11:00 PM</text><text class="dd-now-sub" x="160" y="168" text-anchor="middle">12:00 at top</text></svg><p class="sun-arc-text">2h 0m since sunset · 6h 53m to sunrise</p><p class="muted small">By the clock, with 12:00 at the top: the moon marks the night only; it is not where the moon is in the sky, and its shape is not the moon's phase.</p></div></div>
+<footer class="panel-sources">Data: Computed locally · NOAA solar algorithm</footer></section></figure>
+</div>
+
+<h2 class="sec">4. The times drawn</h2>
+<div class="scroll"><table class="facts"><thead><tr><th>Moment</th><th>Sunrise</th><th>Sunset</th><th>Midday</th><th>Daylight</th><th>Midday after 12:00</th></tr></thead><tbody><tr><td>December 18, 2026, 5:31 PM</td><td>7:44 AM</td><td>4:58 PM</td><td>12:21 PM</td><td>9h 14m</td><td>21 min</td></tr><tr><td>December 21, 2026, 2:00 PM</td><td>7:45 AM</td><td>4:59 PM</td><td>12:22 PM</td><td>9h 14m</td><td>22 min</td></tr><tr><td>December 21, 2026, 9:00 PM</td><td>7:46 AM</td><td>4:59 PM</td><td>12:22 PM</td><td>9h 14m</td><td>22 min</td></tr><tr><td>June 21, 2026, 2:00 PM</td><td>5:52 AM</td><td>8:59 PM</td><td>1:26 PM</td><td>15h 7m</td><td>86 min</td></tr><tr><td>June 21, 2026, 11:00 PM</td><td>5:53 AM</td><td>8:59 PM</td><td>1:26 PM</td><td>15h 7m</td><td>86 min</td></tr></tbody></table></div>
+<p class="n">Midday is halfway between <code>sun.ts</code>'s sunrise and sunset (NOAA's own solar noon differs from that by seconds; nothing new was computed). By night the sunrise is the next morning's and the sunset the evening's the night began at, as the card has them.</p>
+
+<h2 class="sec">5. The choices, and what is recommended</h2>
+<ul class="notes">
+<li><strong>Top: midday (recommended).</strong> Her words were "midday at the top"; the sun is highest at midday, not at 12:00, which here is 22 minutes before midday in December and about an hour and a half before it in June. With midday at the top the day arc is symmetric, so sunrise and sunset sit level and the picture reads as a horizon without drawing one. The cost: the clock's hour ticks are off the axes, most in summer.</li>
+<li><strong>Day and night told apart by light and dark, not by a warning colour.</strong> The day arc is the card's existing pale gold (<code>--sun</code>) at 40%, the night arc the panel's own darker grey. No red, amber, or green, and no word on the arcs.</li>
+<li><strong>On the circle:</strong> a mark across the ring at sunrise and sunset, with the word and the time as text beside it; the clock's hours as small ticks, with midnight, 6 AM, noon, and 6 PM named; the time now in the middle. <strong>As text under it:</strong> the time since and to, and the caveat. The two rows of times are dropped here, since the times are on the dial as text.</li>
+<li><strong>Nothing about rules.</strong> The only boundaries drawn are sunrise and sunset, the same times the 14 CFR 105.19 flag uses; nothing is labelled night jumps or too dark, and no line is drawn that the regulation does not set (no twilight, no "last load").</li>
+<li><strong>The caveat changes with the dial.</strong> With midday at the top the marker's angle does follow the sun round the day (top when it is highest), so the note says the dial is not the sun's height or bearing, rather than "not where it is". The moon is still only a sign for night.</li>
+</ul>
+
+<h2 class="sec">6. Questions for her</h2>
+<ol class="notes">
+<li>Midday at the top (section 2) or 12:00 by the clock (section 3)?</li>
+<li>Should the dial print midday's time (for example "midday 12:22 PM")? It is not drawn now; it would be a figure worked from sun.ts's two times.</li>
+<li>Keep the two rows of sunrise and sunset times under the dial as well, or rely on the labels on the dial (as drawn)? The same question stands for today's card, which prints them twice.</li>
+<li>Name the clock's hours on the dial (midnight, 6 AM, noon, 6 PM, as drawn), fewer, or none?</li>
+<li>The subtitle: "the day and night on a 24-hour dial" is a placeholder.</li>
+</ol>
+</main></body></html>

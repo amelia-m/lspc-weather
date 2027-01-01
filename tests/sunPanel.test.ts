@@ -46,4 +46,19 @@ describe('SunPanel', () => {
     expect(html).toContain(`<dt>Sunrise</dt><dd>${fmt(nextMorning.sunrise)}</dd>`);
     expect(html).toContain(' to sunrise</p>');
   });
+
+  /* The subtitle said "how far through the day or night" and the note under
+   * the arc said "How far through the night it is, by the clock" again (the
+   * maintainer, 2026-12-18). Said once now, by day and by night, and the
+   * caveat that the marker is not the sun's or moon's place stays in view. */
+  it('says what the arc measures once, and keeps the caveat, by day and by night', () => {
+    for (const [iso, body] of [
+      ['2026-10-04T18:00:00Z', 'sun'],
+      ['2026-10-05T03:00:00Z', 'moon'],
+    ] as const) {
+      const text = at(iso).replace(/<[^>]+>/g, ' ');
+      expect(text.match(/how far through/gi)).toHaveLength(1);
+      expect(text).toContain(`not where the ${body} is in the sky`);
+    }
+  });
 });
